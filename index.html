@@ -27,6 +27,7 @@
   .t-sf      { --c: #0d9488; }
   .t-graphes { --c: #c27803; }
   .t-info    { --c: #7c3aed; }
+  .t-culture { --c: #be185d; }
 
   .panel {
     background: #fff; border: 2px solid var(--c); border-radius: 0 0 14px 14px;
@@ -67,6 +68,7 @@
   <button class="tab t-sf" role="tab" id="tab-sf" aria-controls="sf" aria-selected="false" tabindex="-1"><b>🧩 Structures fondamentales</b><span>Logique, ensembles, applications, complexes</span></button>
   <button class="tab t-graphes" role="tab" id="tab-graphes" aria-controls="graphes" aria-selected="false" tabindex="-1"><b>🕸️ Théorie des graphes</b><span>Définitions, exos types (cours L2)</span></button>
   <button class="tab t-info" role="tab" id="tab-info" aria-controls="info" aria-selected="false" tabindex="-1"><b>💻 Informatique</b><span>Algo, représentation de l'info, systèmes</span></button>
+  <button class="tab t-culture" role="tab" id="tab-culture" aria-controls="culture" aria-selected="false" tabindex="-1"><b>🌟 Culture maths</b><span>Comprendre, grands théorèmes, logique</span></button>
 </div>
 
 <!-- ============================================================ ANALYSE -->
@@ -259,6 +261,22 @@
   <div class="grid-cards">
     <div class="card"><a href="L1_info/Cours_ENT/index.html">Cours, TD, TP, annales</a><p>Les fichiers de MesCoursJV</p></div>
     <div class="card"><a href="L1_info/index.html">Anciennes notes L1 Info</a><p>Unix, algo, bases</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ CULTURE -->
+<section class="panel t-culture" id="culture" role="tabpanel" aria-labelledby="tab-culture" hidden>
+<h2 class="titre">🌟 Culture mathématique</h2>
+<p class="intro">Comprendre ce qu'on manipule, connaître les grands théorèmes et leurs preuves. <a href="L1_math/Culture_Maths/index.html">Voir le parcours conseillé →</a></p>
+
+<div class="section">
+  <div class="section-head"><h3>📖 Les 4 pages</h3><small>dans l'ordre</small></div>
+  <div class="grid-cards">
+    <div class="card"><a href="L1_math/Culture_Maths/01_comprendre_les_objets.html">1 · Comprendre les objets</a><p>Fonction, limite, dérivée, tangente, intégrale, matrice, déterminant, complexes — avec figures interactives</p></div>
+    <div class="card"><a href="L1_math/Culture_Maths/02_logique_boite_a_outils.html">2 · Logique et preuves</a><p>Implication, quantificateurs, négation, 10 types de preuves, erreurs classiques</p></div>
+    <div class="card"><a href="L1_math/Culture_Maths/03_grands_theoremes.html">3 · Les grands théorèmes</a><p>20 théorèmes démontrés : √2, Euclide, Cantor, Fermat, TVI, Rolle, e irrationnel…</p></div>
+    <div class="card"><a href="L1_math/Culture_Maths/04_exemples_types.html">4 · Exemples et contre-exemples</a><p>Le zoo à tester sur chaque énoncé + quiz vrai/faux</p></div>
   </div>
 </div>
 </section>

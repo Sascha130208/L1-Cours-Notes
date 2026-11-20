@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprendre ce qu'on manipule — fonction, dérivée, tangente, intégrale, matrice</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="culture.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Culture mathématique</a><span>1 · Comprendre les objets</span></div>
+<div class="page">
+
+<h1>🔍 Comprendre ce qu'on manipule</h1>
+<p class="lead">Tu sais calculer une dérivée, multiplier deux matrices, trouver une tangente… mais <em>qu'est-ce que c'est</em> ? Cette page donne, pour chaque objet, <strong>l'image mentale</strong> qui se cache derrière les formules. Chaque section a une figure à manipuler : bouge les curseurs, c'est là que ça « clique ».</p>
+
+<ol class="toc">
+<li><a href="#fonction">Une fonction, c'est quoi ?</a></li>
+<li><a href="#limite">Une limite : le jeu du « aussi près que tu veux »</a></li>
+<li><a href="#continuite">La continuité</a></li>
+<li><a href="#derivee">La dérivée et la tangente</a></li>
+<li><a href="#approx">La dérivée = la meilleure approximation par une droite</a></li>
+<li><a href="#variations">Ce que la dérivée dit de la courbe</a></li>
+<li><a href="#taylor">Aller plus loin : les polynômes de Taylor</a></li>
+<li><a href="#integrale">L'intégrale = une aire (et l'inverse de la dérivée)</a></li>
+<li><a href="#explog">Pourquoi e, exp et ln ?</a></li>
+<li><a href="#matrice">Une matrice = une transformation du plan</a></li>
+<li><a href="#produit">Produit de matrices = enchaîner deux transformations</a></li>
+<li><a href="#det">Le déterminant = un facteur d'aire</a></li>
+<li><a href="#systeme">Un système linéaire, c'est chercher un antécédent</a></li>
+<li><a href="#complexes">Les complexes = des rotations</a></li>
+</ol>
+
+<!-- ================================================================== -->
+<h2 id="fonction">1. Une fonction, c'est quoi ?</h2>
+
+<p>Une fonction \(f : E \to F\), c'est une <strong>machine</strong> : on met un élément \(x\) de \(E\) à l'entrée, il sort <strong>un et un seul</strong> élément \(f(x)\) de \(F\). Rien de plus. Il n'y a pas besoin de formule : « à chaque étudiant, associer sa date de naissance » est une fonction.</p>
+
+<div class="idee"><span class="box-title">💡 Trois choses à ne jamais confondre</span>
+<ul>
+<li>\(f\) : la machine elle-même (un objet).</li>
+<li>\(f(x)\) : un <em>nombre</em>, ce qui sort quand on met \(x\).</li>
+<li>Le <strong>graphe</strong> de \(f\) : l'ensemble des points \((x, f(x))\). La « courbe » qu'on dessine, c'est le graphe, ce n'est pas la fonction.</li>
+</ul>
+Écrire « la fonction \(f(x)\) » est un abus de langage toléré, mais dans une preuve écris « la fonction \(f\) » ou « la fonction \(x \mapsto x^2\) ».</div>
+
+<p><strong>Lire un graphe :</strong> \(f(a)\) est la <em>hauteur</em> de la courbe au-dessus de l'abscisse \(a\). Résoudre \(f(x) = k\), c'est chercher où la courbe coupe la droite horizontale de hauteur \(k\). Résoudre \(f(x) &gt; g(x)\), c'est chercher où la courbe de \(f\) est <em>au-dessus</em> de celle de \(g\).</p>
+
+<p><strong>Injective / surjective en image :</strong> \(f : \mathbb{R}\to\mathbb{R}\) est injective si toute droite horizontale coupe la courbe <em>au plus une fois</em> ; surjective si elle la coupe <em>au moins une fois</em> ; bijective si elle la coupe <em>exactement une fois</em>. La réciproque \(f^{-1}\) a pour courbe le symétrique de celle de \(f\) par rapport à la droite \(y = x\) (on échange les rôles de \(x\) et \(y\)).</p>
+
+<!-- ================================================================== -->
+<h2 id="limite">2. Une limite : le jeu du « aussi près que tu veux »</h2>
+
+<p>« \(u_n \to \ell\) » veut dire : <strong>quelle que soit la précision \(\varepsilon\) que tu exiges, à partir d'un certain rang, tous les termes sont à moins de \(\varepsilon\) de \(\ell\)</strong>.</p>
+<div class="thm kx">\[ \forall \varepsilon&gt;0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\quad |u_n-\ell|&lt;\varepsilon. \]</div>
+
+<p>C'est un <strong>jeu à deux joueurs</strong> : l'adversaire choisit \(\varepsilon\) (aussi petit qu'il veut), tu dois répondre par un rang \(N\). Si tu as une stratégie gagnante pour tout \(\varepsilon\), la suite converge. L'ordre « \(\forall \varepsilon\) puis \(\exists N\) » veut dire que <strong>\(N\) a le droit de dépendre de \(\varepsilon\)</strong>.</p>
+
+<div class="viz">
+<canvas id="cv-eps" width="760" height="260"></canvas>
+<div class="ctrl"><label>ε <input id="eps-e" type="range" min="0.02" max="0.5" step="0.005" value="0.2"></label></div>
+<p class="out" id="eps-out"></p>
+<p class="legende">La suite \(u_n = 1/n\) (points) et la bande \(]-\varepsilon,\varepsilon[\) autour de la limite 0. Diminue \(\varepsilon\) : le rang \(N\) recule, mais il existe toujours. C'est exactement « \(1/n \to 0\) ».</p>
+</div>
+
+<p>Pour \(1/n\) : on veut \(1/n &lt; \varepsilon\), c'est-à-dire \(n &gt; 1/\varepsilon\). On prend donc \(N = \lfloor 1/\varepsilon\rfloor + 1\) : c'est le « je choisis \(N\) » d'une preuve.</p>
+
+<!-- ================================================================== -->
+<h2 id="continuite">3. La continuité</h2>
+<p>\(f\) est continue en \(a\) si \(f(x)\) est aussi proche qu'on veut de \(f(a)\) dès que \(x\) est assez proche de \(a\) :</p>
+<div class="thm kx">\[ \forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ \forall x,\quad |x-a|&lt;\delta \implies |f(x)-f(a)|&lt;\varepsilon. \]</div>
+<p><strong>Image :</strong> une petite erreur sur l'entrée ne produit qu'une petite erreur sur la sortie. C'est pour ça qu'une calculatrice peut calculer \(\sqrt 2\) avec \(1{,}41421\) : la racine est continue, donc en donnant une entrée presque juste on obtient une sortie presque juste.</p>
+<p>« On trace la courbe sans lever le crayon » est une bonne intuition <strong>sur un intervalle</strong>, mais ce n'est pas une définition (la fonction \(x\mapsto x\sin(1/x)\), prolongée par 0, est continue en 0 et oscille une infinité de fois). Les deux grands théorèmes qui en découlent — <strong>TVI</strong> et <strong>une fonction continue sur un segment est bornée et atteint ses bornes</strong> — sont démontrés dans <a href="03_grands_theoremes.html#tvi">les grands théorèmes</a>.</p>
+
+<!-- ================================================================== -->
+<h2 id="derivee">4. La dérivée et la tangente</h2>
+
+<p>Prends deux points de la courbe : \(A = (a, f(a))\) et \(M = (a+h, f(a+h))\). La droite \((AM)\) s'appelle une <strong>sécante</strong>. Sa pente est le <strong>taux d'accroissement</strong> :</p>
+<div class="thm kx">\[ \tau(h) = \frac{f(a+h)-f(a)}{h} = \frac{\text{ce que } y \text{ a monté}}{\text{ce que } x \text{ a avancé}}. \]</div>
+<p>Maintenant <strong>rapproche \(M\) de \(A\)</strong> (fais \(h \to 0\)). Si la pente de la sécante se stabilise vers un nombre, ce nombre s'appelle <strong>\(f'(a)\)</strong>, et la droite limite s'appelle la <strong>tangente</strong>.</p>
+
+<div class="viz">
+<canvas id="cv-tan" width="760" height="380"></canvas>
+<div class="ctrl">
+<label>fonction <select id="tan-f"><option value="carre">x²</option><option value="cube">x³ − 2x</option><option value="sin">sin x</option><option value="exp">eˣ</option><option value="abs">|x| (piège !)</option></select></label>
+<label>a = <span id="tan-av"></span> <input id="tan-a" type="range" min="-2" max="2" step="0.01" value="1"></label>
+<label>h = <span id="tan-hv"></span> <input id="tan-h" type="range" min="-1.5" max="1.5" step="0.005" value="1.2"></label>
+</div>
+<p class="out" id="tan-out"></p>
+<p class="legende">Fais glisser \(h\) vers 0 : la sécante rouge se colle à la tangente verte, et les deux pentes deviennent égales. Avec \(|x|\) et \(a=0\) : à droite la pente vaut 1, à gauche \(-1\) → pas de limite → <strong>pas de dérivée en 0</strong> (la courbe a un « coin »).</p>
+</div>
+
+<h3>Ce que représente \(f'(a)\)</h3>
+<ul>
+<li><strong>En géométrie</strong> : la pente de la tangente. \(f'(a) = 2\) : quand on avance de 1 le long de la tangente, on monte de 2.</li>
+<li><strong>En physique</strong> : une vitesse instantanée. Si \(x(t)\) est la position, \(\frac{x(t+h)-x(t)}{h}\) est la vitesse moyenne entre \(t\) et \(t+h\) ; \(x'(t)\) est la vitesse au compteur à l'instant \(t\).</li>
+<li><strong>En général</strong> : la <em>sensibilité</em> de la sortie à l'entrée. Si \(f'(a) = 5\), une petite variation \(h\) de l'entrée produit une variation d'environ \(5h\) de la sortie.</li>
+</ul>
+
+<h3>L'équation de la tangente, retrouvée en 10 secondes</h3>
+<p>Une droite de pente \(m\) qui passe par \((a, b)\) a pour équation \(y - b = m(x - a)\). Ici \(m = f'(a)\) et \(b = f(a)\) :</p>
+<div class="thm kx">\[ y = f(a) + f'(a)\,(x-a). \]</div>
+<p>Exemple : \(f(x) = x^2\) en \(a = 3\) : \(f(3) = 9\), \(f'(3) = 6\), tangente \(y = 9 + 6(x-3) = 6x - 9\).</p>
+
+<h3>Pourquoi \((x^2)' = 2x\) ? Le calcul à la main</h3>
+<div class="kx">\[ \frac{(a+h)^2-a^2}{h} = \frac{a^2+2ah+h^2-a^2}{h} = 2a+h \xrightarrow[h\to0]{} 2a. \]</div>
+<p>Toutes les formules de ton tableau de dérivées se démontrent comme ça. Par exemple \((uv)' = u'v + uv'\) : un rectangle de côtés \(u\) et \(v\) ; si \(u\) grandit de \(\Delta u\) et \(v\) de \(\Delta v\), l'aire grandit de \(\Delta u\cdot v + u\cdot\Delta v + \Delta u\,\Delta v\), et le dernier terme est négligeable (produit de deux petits).</p>
+
+<!-- ================================================================== -->
+<h2 id="approx">5. La dérivée = la meilleure approximation par une droite</h2>
+<p>Voici la définition qui sert vraiment en maths (et qui se généralise en dimension 2, 3…) :</p>
+<div class="thm kx">\[ f(a+h) = f(a) + f'(a)\,h + h\,\varepsilon(h)\quad\text{avec } \varepsilon(h)\xrightarrow[h\to0]{}0. \]</div>
+<p>Traduction : <strong>près de \(a\), la courbe ressemble à sa tangente</strong>, et l'erreur est négligeable devant \(h\). Zoome sur une courbe dérivable : elle devient une droite.</p>
+
+<div class="viz">
+<canvas id="cv-zoom" width="760" height="300"></canvas>
+<div class="ctrl">
+<label>fonction <select id="zoom-f"><option value="sin">sin x (en 1)</option><option value="carre">x² (en 1)</option><option value="exp">eˣ (en 1)</option><option value="abs">|x| (en 0)</option></select></label>
+<label>zoom <span id="zoom-zv"></span> <input id="zoom-z" type="range" min="0" max="3" step="0.01" value="0"></label>
+</div>
+<p class="legende">En zoomant, \(\sin\), \(x^2\), \(e^x\) deviennent des droites. \(|x|\) reste un « V » à toutes les échelles : c'est ça, <em>ne pas être dérivable</em>.</p>
+</div>
+
+<p><strong>Application (calcul mental) :</strong> \(\sqrt{4{,}1}\) ? Avec \(f(x) = \sqrt x\), \(a = 4\), \(h = 0{,}1\), \(f'(4) = \frac{1}{2\sqrt4} = \frac14\) : \(\sqrt{4{,}1} \approx 2 + \frac14\times0{,}1 = 2{,}025\). (Vraie valeur : \(2{,}02485\ldots\))</p>
+
+<!-- ================================================================== -->
+<h2 id="variations">6. Ce que la dérivée dit de la courbe</h2>
+<table>
+<tr><th>Si…</th><th>alors…</th><th>pourquoi (idée)</th></tr>
+<tr><td>\(f' &gt; 0\) sur un intervalle</td><td>\(f\) strictement croissante</td><td>théorème des accroissements finis : \(f(y)-f(x) = f'(c)(y-x) &gt; 0\)</td></tr>
+<tr><td>\(f' = 0\) sur un <strong>intervalle</strong></td><td>\(f\) constante</td><td>même argument. ⚠ faux sur \(]0,1[\cup]2,3[\) !</td></tr>
+<tr><td>\(f\) a un max/min en \(a\) intérieur, dérivable</td><td>\(f'(a) = 0\) (tangente horizontale)</td><td>avant le max le taux est \(\ge0\), après \(\le 0\) → la limite vaut 0</td></tr>
+<tr><td>\(f'(a) = 0\)</td><td>⚠ <strong>pas forcément</strong> un extremum</td><td>\(x^3\) en 0</td></tr>
+<tr><td>\(f'' &gt; 0\)</td><td>\(f'\) croît : la pente augmente → courbe <strong>convexe</strong> (en « bol »), au-dessus de ses tangentes</td><td>\(x^2\), \(e^x\)</td></tr>
+<tr><td>\(f''\) change de signe en \(a\)</td><td>point d'<strong>inflexion</strong> : la tangente traverse la courbe</td><td>\(x^3\) en 0, \(\sin\) en 0</td></tr>
+</table>
+
+<!-- ================================================================== -->
+<h2 id="taylor">7. Aller plus loin : les polynômes de Taylor</h2>
+<p>La tangente approche \(f\) par un polynôme de degré 1. Pourquoi pas degré 2, 3, … ? On choisit le polynôme qui a <strong>la même valeur, la même dérivée, la même dérivée seconde…</strong> que \(f\) en 0 :</p>
+<div class="thm kx">\[ f(x) \approx f(0) + f'(0)\,x + \frac{f''(0)}{2!}x^2 + \cdots + \frac{f^{(n)}(0)}{n!}x^n. \]</div>
+<div class="viz">
+<canvas id="cv-tay" width="760" height="320"></canvas>
+<div class="ctrl">
+<label>fonction <select id="tay-f"><option value="sin">sin x</option><option value="cos">cos x</option><option value="exp">eˣ</option></select></label>
+<label>degré n = <span id="tay-nv"></span> <input id="tay-n" type="range" min="0" max="19" step="1" value="1"></label>
+</div>
+<p class="legende">En bleu \(f\), en rouge son polynôme de Taylor. Plus le degré monte, plus la zone où ils se confondent s'élargit. C'est comme ça que ta calculatrice calcule \(\sin\) : avec des polynômes.</p>
+</div>
+<p>Les trois à connaître : \(e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!}+\cdots\), \(\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots\), \(\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots\). Remplace \(x\) par \(i\theta\) dans le premier et regroupe : tu obtiens \(e^{i\theta} = \cos\theta + i\sin\theta\) (formule d'Euler).</p>
+
+<!-- ================================================================== -->
+<h2 id="integrale">8. L'intégrale = une aire (et l'inverse de la dérivée)</h2>
+<p>\(\displaystyle\int_a^b f(x)\,dx\) est l'aire (comptée négativement sous l'axe) entre la courbe et l'axe des \(x\). On la calcule en découpant en rectangles très fins : le symbole \(\int\) est un « S » allongé (somme) et \(dx\) rappelle la largeur des rectangles.</p>
+<div class="viz">
+<canvas id="cv-int" width="760" height="320"></canvas>
+<div class="ctrl"><label>nombre de rectangles <input id="int-n" type="range" min="1" max="120" step="1" value="4"></label></div>
+<p class="out" id="int-out"></p>
+<p class="legende">Aire sous \(x^2\) entre 0 et 2. Plus les rectangles sont nombreux, plus la somme s'approche de \(8/3\).</p>
+</div>
+
+<div class="idee"><span class="box-title">💡 Le théorème fondamental de l'analyse (l'idée en une image)</span>
+Note \(F(x) = \int_a^x f(t)\,dt\) l'aire accumulée jusqu'à \(x\). Si on avance de \(h\), on ajoute une bande fine de largeur \(h\) et de hauteur \(\approx f(x)\) : \(F(x+h) - F(x) \approx f(x)\,h\). Donc \(\frac{F(x+h)-F(x)}{h} \to f(x)\), c'est-à-dire <strong>\(F' = f\)</strong>. Dériver et intégrer sont des opérations inverses. D'où :
+\[ \int_a^b f(x)\,dx = G(b) - G(a)\quad\text{pour n'importe quelle primitive } G \text{ de } f. \]
+Vérification : une primitive de \(x^2\) est \(x^3/3\), donc l'aire vaut \(8/3 - 0\). ✔</div>
+
+<!-- ================================================================== -->
+<h2 id="explog">9. Pourquoi \(e\), \(\exp\) et \(\ln\) ?</h2>
+<ul>
+<li><strong>\(\exp\) est la fonction qui est sa propre dérivée</strong> : l'unique \(f\) telle que \(f' = f\) et \(f(0) = 1\). Interprétation : une quantité qui grandit <em>proportionnellement à elle-même</em> (population, intérêts composés, réaction en chaîne). Plus il y en a, plus ça grandit vite.</li>
+<li><strong>\(e = \exp(1) = \lim (1 + 1/n)^n \approx 2{,}718\)</strong> : placer 1 € à 100 % d'intérêt par an, mais avec des intérêts versés \(n\) fois par an (chaque fois \(1/n\) de 100 %). Avec \(n \to \infty\), on obtient \(e\) €.</li>
+<li><strong>\(\exp\) transforme \(+\) en \(\times\)</strong> : \(e^{a+b} = e^a e^b\). <strong>\(\ln\) fait l'inverse</strong> : \(\ln(ab) = \ln a + \ln b\). C'est pour ça que les logarithmes ont été inventés (Napier, 1614) : remplacer les multiplications pénibles par des additions.</li>
+<li><strong>\(\ln x = \int_1^x \frac{dt}{t}\)</strong> : l'aire sous l'hyperbole \(1/t\). Comme \(\int_1^n \frac{dt}{t}\) est proche de \(1 + \frac12 + \cdots + \frac1n\), on voit pourquoi la série harmonique diverge « comme \(\ln n\) ».</li>
+<li><strong>Croissances comparées</strong> : \(\ln x \ll x^a \ll e^x\) en \(+\infty\). Le logarithme est le plus lent, l'exponentielle écrase toute puissance.</li>
+</ul>
+
+<!-- ================================================================== -->
+<h2 id="matrice">10. Une matrice = une transformation du plan</h2>
+<p>Une matrice \(2\times2\) \(A = \begin{pmatrix} a &amp; b\\ c &amp; d\end{pmatrix}\) n'est pas juste un tableau de nombres : c'est une <strong>machine qui transforme les vecteurs</strong>,</p>
+<div class="thm kx">\[ \begin{pmatrix} a &amp; b\\ c &amp; d\end{pmatrix}\begin{pmatrix} x\\ y\end{pmatrix} = \begin{pmatrix} ax+by\\ cx+dy\end{pmatrix} = x\begin{pmatrix} a\\ c\end{pmatrix} + y\begin{pmatrix} b\\ d\end{pmatrix}. \]</div>
+<div class="idee"><span class="box-title">💡 LA phrase à retenir</span>
+<strong>Les colonnes de la matrice sont les images des vecteurs de base</strong> : la 1<sup>re</sup> colonne \(\binom{a}{c}\) est l'endroit où arrive \(e_1 = \binom10\), la 2<sup>e</sup> colonne \(\binom bd\) est l'endroit où arrive \(e_2 = \binom01\). Et comme tout vecteur s'écrit \(x e_1 + y e_2\), il arrive en \(x\cdot(\text{col. }1) + y\cdot(\text{col. }2)\). La transformation est entièrement décidée par ces deux flèches.</div>
+
+<div class="viz">
+<canvas id="cv-mat" width="760" height="420"></canvas>
+<div class="ctrl">
+<label>exemple <select id="mat-pre"><option value="">— choisir —</option><option value="id">identité</option><option value="rot">rotation de 90°</option><option value="sym">symétrie (miroir)</option><option value="hom">homothétie ×2</option><option value="cis">cisaillement</option><option value="ecr">étirement</option><option value="proj">projection (écrase)</option></select></label>
+<label>a <input id="ma" type="number" step="0.1" value="1" style="width:64px"></label>
+<label>b <input id="mb" type="number" step="0.1" value="1" style="width:64px"></label>
+<label>c <input id="mc" type="number" step="0.1" value="0" style="width:64px"></label>
+<label>d <input id="md" type="number" step="0.1" value="1" style="width:64px"></label>
+</div>
+<p class="out" id="mat-out"></p>
+<p class="legende">La grille bleue est l'image du quadrillage, le carré orange l'image du carré unité, la flèche rouge \(f(e_1)\) = 1<sup>re</sup> colonne, la verte \(f(e_2)\) = 2<sup>e</sup> colonne. Les droites restent des droites, l'origine reste fixe : c'est ce que veut dire « <strong>linéaire</strong> ».</p>
+</div>
+
+<p><strong>Exercice réflexe :</strong> quelle est la matrice de la rotation d'angle \(\theta\) ? \(e_1\) va en \((\cos\theta, \sin\theta)\), \(e_2\) va en \((-\sin\theta, \cos\theta)\). On met ces images en colonnes : \(R_\theta = \begin{pmatrix}\cos\theta &amp; -\sin\theta\\ \sin\theta &amp; \cos\theta\end{pmatrix}\). Aucune formule à apprendre.</p>
+
+<!-- ================================================================== -->
+<h2 id="produit">11. Produit de matrices = enchaîner deux transformations</h2>
+<p>\(AB\) est la matrice de « <strong>d'abord \(B\), puis \(A\)</strong> » (comme \(g\circ f\) : on lit de droite à gauche). La règle « ligne × colonne » n'est rien d'autre que le calcul de cette composée. Conséquences :</p>
+<ul>
+<li><strong>\(AB \ne BA\) en général</strong> : tourner puis faire un miroir ≠ faire un miroir puis tourner. Essaie avec ta main.</li>
+<li>\(A^{-1}\) est la transformation qui <strong>défait</strong> \(A\). Elle existe seulement si \(A\) n'écrase pas le plan.</li>
+<li>\((AB)^{-1} = B^{-1}A^{-1}\) : pour enlever chaussettes puis chaussures, on enlève d'abord les chaussures.</li>
+<li>\(A^n\) : appliquer \(n\) fois. Rotation de 90° : \(R^4 = I\).</li>
+</ul>
+
+<!-- ================================================================== -->
+<h2 id="det">12. Le déterminant = un facteur d'aire</h2>
+<p>\(\det\begin{pmatrix} a &amp; b\\ c &amp; d\end{pmatrix} = ad - bc\) est l'<strong>aire (signée) du parallélogramme</strong> formé par les deux colonnes, c'est-à-dire l'image du carré unité. Donc la transformation multiplie <strong>toutes les aires</strong> par \(|\det A|\).</p>
+<ul>
+<li>\(\det A &lt; 0\) : l'orientation est retournée (effet miroir).</li>
+<li>\(\det A = 0\) : le carré est aplati → le plan est écrasé sur une droite → on ne peut pas revenir en arrière → <strong>\(A\) non inversible</strong>. Voilà <em>pourquoi</em> « inversible \(\iff \det\ne0\) ».</li>
+<li>\(\det(AB) = \det A\cdot\det B\) : si \(B\) multiplie les aires par 3 et \(A\) par 2, faire les deux les multiplie par 6. Évident avec l'image, pénible avec le calcul.</li>
+</ul>
+
+<!-- ================================================================== -->
+<h2 id="systeme">13. Un système linéaire, c'est chercher un antécédent</h2>
+<p>Résoudre \(\begin{cases} 2x + y = 5\\ x - y = 1\end{cases}\) c'est résoudre \(AX = B\) avec \(A = \begin{pmatrix}2&amp;1\\1&amp;-1\end{pmatrix}\), \(B = \binom51\) : <strong>quel vecteur \(X\) la transformation \(A\) envoie-t-elle sur \(B\) ?</strong></p>
+<ul>
+<li>\(\det A \neq 0\) : la transformation est une bijection → <strong>une seule solution</strong>, \(X = A^{-1}B\).</li>
+<li>\(\det A = 0\) : le plan est écrasé sur une droite. Si \(B\) est sur cette droite → <strong>une infinité</strong> de solutions ; sinon → <strong>aucune</strong>.</li>
+<li>Géométriquement : chaque équation est une droite, la solution est leur intersection. Deux droites sécantes / confondues / parallèles = 1 / ∞ / 0 solution.</li>
+</ul>
+
+<!-- ================================================================== -->
+<h2 id="complexes">14. Les complexes = des rotations</h2>
+<p>Un complexe \(z = x + iy\) est un point du plan. L'addition, c'est la translation. Et la multiplication par \(w = r e^{i\theta}\), c'est <strong>tourner de \(\theta\) et agrandir de \(r\)</strong>. En particulier multiplier par \(i\), c'est tourner de 90° : \(i\times i = -1\) veut dire « deux quarts de tour = un demi-tour ». Le mystère de \(i^2 = -1\) disparaît.</p>
+<div class="viz">
+<canvas id="cv-cx" width="760" height="360"></canvas>
+<div class="ctrl">
+<label>module r <input id="cx-r" type="range" min="0.3" max="2" step="0.01" value="1"></label>
+<label>argument θ (°) <input id="cx-t" type="range" min="-180" max="180" step="1" value="90"></label>
+</div>
+<p class="out" id="cx-out"></p>
+</div>
+<p>Lien avec les matrices : multiplier par \(a + ib\) agit sur \(\binom xy\) comme la matrice \(\begin{pmatrix}a&amp;-b\\b&amp;a\end{pmatrix}\). C'est la matrice de rotation multipliée par \(r\). Les complexes sont <strong>des matrices déguisées</strong>, et c'est pour ça qu'on peut les multiplier.</p>
+<p>D'où \(|zw| = |z||w|\) (les agrandissements se multiplient) et \(\arg(zw) = \arg z + \arg w\) (les rotations s'ajoutent). Formule de Moivre : \((\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta\) — tourner \(n\) fois de \(\theta\), c'est tourner de \(n\theta\).</p>
+
+<div class="nav-links"><span><a href="index.html">← Culture mathématique</a></span><span><a href="02_logique_boite_a_outils.html">2 · Logique et preuves →</a></span></div>
+</div>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="math.js"></script>
+<script defer src="viz.js"></script>
+</body>
+</html>

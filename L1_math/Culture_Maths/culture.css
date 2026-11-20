@@ -1,0 +1,42 @@
+/* Styles communs aux pages "Culture mathématique" (en plus de ../../style.css) */
+.lead { font-size: 1.05em; color: var(--muted); }
+.idee {
+  background: #fff8e8; border-left: 6px solid #e0a100; border-radius: 8px;
+  padding: 12px 18px; margin: 1.2em 0; color: #5a4100;
+}
+.idee .box-title { color: #b07d00; }
+.thm {
+  background: var(--info-bg); border-left: 6px solid var(--info-border); border-radius: 8px;
+  padding: 12px 18px; margin: 1.2em 0; color: var(--info-text);
+}
+.thm .box-title { color: var(--info-border); }
+details.proof { border-left: 4px solid var(--primary); }
+details.proof > summary::after { content: " (clique pour ouvrir)"; font-weight: 400; color: var(--muted); font-size: .85em; }
+details.q { border-left: 4px solid var(--accent); background: #f6fffc; }
+details.q > summary { color: #0d6e66; }
+.toc { columns: 2; column-gap: 28px; font-size: .95em; padding-left: 1.2em; }
+.toc li { margin: .15em 0; break-inside: avoid; }
+.toc a { color: var(--primary); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.histoire { font-size: .9em; color: var(--muted); font-style: italic; }
+.niveau { font-size: .78em; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+.n1 { background: #e6f7ee; color: #17663f; }
+.n2 { background: #fff1d6; color: #8a5a00; }
+.n3 { background: #fde4e4; color: #8a1f1a; }
+
+/* Visualisations interactives */
+.viz {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px; margin: 1.4em 0; box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+.viz canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: #fbfcff; touch-action: none; }
+.viz .ctrl { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 10px; font-size: .95em; }
+.viz .ctrl label { display: flex; align-items: center; gap: 8px; }
+.viz input[type=range] { width: 160px; }
+.viz select, .viz button { font: inherit; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+.viz .out { font-family: "Cascadia Code", Consolas, monospace; font-size: .9em; color: var(--primary); }
+.viz .legende { font-size: .88em; color: var(--muted); margin: 8px 0 0; }
+
+.kx { overflow-x: auto; }
+@media (max-width: 640px) { .toc { columns: 1; } .viz input[type=range] { width: 120px; } }
+@media print { .topbar, .viz { display: none; } details > * { display: block; } }

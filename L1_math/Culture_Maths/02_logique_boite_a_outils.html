@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logique et preuves — la boîte à outils de la L1</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="culture.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Culture mathématique</a><span>2 · Logique et preuves</span></div>
+<div class="page">
+
+<h1>🧰 Logique et preuves : la boîte à outils</h1>
+<p class="lead">90 % des difficultés de L1 ne viennent pas du contenu, mais de la <strong>logique</strong> : lire un énoncé, savoir ce qu'il faut montrer, choisir le bon type de preuve, et rédiger. Cette page rassemble tout ce qui sert dans <em>toutes</em> les matières.</p>
+
+<ol class="toc">
+<li><a href="#implication">L'implication, enfin claire</a></li>
+<li><a href="#vocab">CN, CS, réciproque, contraposée</a></li>
+<li><a href="#quantif">L'ordre des quantificateurs</a></li>
+<li><a href="#negation">Nier une phrase mécaniquement</a></li>
+<li><a href="#lire">Lire un énoncé : que dois-je montrer ?</a></li>
+<li><a href="#methodes">Les 10 types de preuves (avec modèle)</a></li>
+<li><a href="#inegalites">Les inégalités qui servent partout</a></li>
+<li><a href="#pieges">Les erreurs de raisonnement classiques</a></li>
+<li><a href="#entrainement">Entraînement</a></li>
+</ol>
+
+<!-- ================================================================== -->
+<h2 id="implication">1. L'implication, enfin claire</h2>
+<p>« \(P \implies Q\) » est une <strong>promesse</strong> : « si \(P\) est vrai, je garantis que \(Q\) est vrai ». La promesse n'est rompue que dans un seul cas : \(P\) vrai et \(Q\) faux.</p>
+<table>
+<tr><th>\(P\)</th><th>\(Q\)</th><th>\(P\implies Q\)</th><th>Exemple : « s'il pleut, je prends un parapluie »</th></tr>
+<tr><td>V</td><td>V</td><td>V</td><td>il pleut, j'ai un parapluie : promesse tenue</td></tr>
+<tr><td>V</td><td>F</td><td><b>F</b></td><td>il pleut, pas de parapluie : <b>promesse rompue</b></td></tr>
+<tr><td>F</td><td>V</td><td>V</td><td>il ne pleut pas, j'ai un parapluie : je n'ai pas menti</td></tr>
+<tr><td>F</td><td>F</td><td>V</td><td>il ne pleut pas, pas de parapluie : je n'ai pas menti</td></tr>
+</table>
+<div class="idee"><span class="box-title">💡 Conséquences à connaître</span>
+<ul>
+<li>\(P\implies Q\) a la même table que <strong>\(\lnot P \lor Q\)</strong>. Donc sa négation est <strong>\(P\land\lnot Q\)</strong> (« \(P\) et pas \(Q\) ») — ce n'est <em>pas</em> une implication.</li>
+<li>« Le faux implique n'importe quoi » : \(\forall x\in\varnothing,\ \ldots\) est toujours vrai. Ex. : \(\varnothing\subset A\) pour tout \(A\).</li>
+<li>Pour <strong>montrer</strong> \(P\implies Q\) : on suppose \(P\), et on démontre \(Q\). On ne se demande jamais si \(P\) est vrai.</li>
+<li>L'implication ne parle <strong>pas de cause</strong> : « \(1+1=2 \implies\) Paris est en France » est vrai.</li>
+</ul></div>
+
+<!-- ================================================================== -->
+<h2 id="vocab">2. CN, CS, réciproque, contraposée</h2>
+<table>
+<tr><th>Nom</th><th>Écriture</th><th>Équivalente à \(P\implies Q\) ?</th></tr>
+<tr><td>implication</td><td>\(P\implies Q\)</td><td>—</td></tr>
+<tr><td><strong>contraposée</strong></td><td>\(\lnot Q\implies\lnot P\)</td><td>✅ <strong>oui, toujours</strong></td></tr>
+<tr><td>réciproque</td><td>\(Q\implies P\)</td><td>❌ non (« si c'est un chien, c'est un animal » ≠ « si c'est un animal, c'est un chien »)</td></tr>
+<tr><td>inverse</td><td>\(\lnot P\implies\lnot Q\)</td><td>❌ non (c'est la contraposée de la réciproque)</td></tr>
+</table>
+<p>Dans \(P\implies Q\) : <strong>\(P\) est une condition suffisante pour \(Q\)</strong> (avoir \(P\) suffit), et <strong>\(Q\) est une condition nécessaire pour \(P\)</strong> (sans \(Q\), pas de \(P\)). « \(P\) si et seulement si \(Q\) » = « \(P\) est nécessaire et suffisant » = \(P\iff Q\) = les deux sens.</p>
+<p>Exemple : « \(n\) divisible par 4 » est <strong>suffisant</strong> pour « \(n\) pair », mais pas nécessaire (6 est pair). « \(u\) bornée » est <strong>nécessaire</strong> pour « \(u\) converge », mais pas suffisant (\((-1)^n\)).</p>
+
+<!-- ================================================================== -->
+<h2 id="quantif">3. L'ordre des quantificateurs change tout</h2>
+<div class="thm">
+<p>\(\forall x\in\mathbb{R},\ \exists y\in\mathbb{R},\ y&gt;x\) : « pour chaque \(x\) il y a un \(y\) plus grand » — <strong>vrai</strong> (\(y = x+1\), qui dépend de \(x\)).</p>
+<p>\(\exists y\in\mathbb{R},\ \forall x\in\mathbb{R},\ y&gt;x\) : « il y a un \(y\) plus grand que <em>tous</em> les \(x\) » — <strong>faux</strong> (\(\mathbb{R}\) n'a pas de plus grand élément).</p>
+</div>
+<p><strong>Règle :</strong> dans « \(\forall x\, \exists y\) », <strong>\(y\) peut dépendre de \(x\)</strong>. Dans « \(\exists y\,\forall x\) », \(y\) est choisi <strong>une fois pour toutes</strong>, avant de connaître \(x\). Deux \(\forall\) consécutifs (ou deux \(\exists\)) peuvent s'échanger, mais jamais un \(\forall\) et un \(\exists\).</p>
+<p>Exemple fondamental : <em>continuité</em> (\(\forall x\,\forall\varepsilon\,\exists\delta\) : \(\delta\) dépend de \(x\) et \(\varepsilon\)) contre <em>continuité uniforme</em> (\(\forall\varepsilon\,\exists\delta\,\forall x\) : le même \(\delta\) marche pour tous les \(x\)). \(x\mapsto x^2\) est continue sur \(\mathbb{R}\) mais pas uniformément : plus \(x\) est grand, plus la courbe est raide, plus il faut un \(\delta\) petit.</p>
+
+<!-- ================================================================== -->
+<h2 id="negation">4. Nier une phrase mécaniquement</h2>
+<p>On lit la phrase de gauche à droite et on applique : \(\forall \leftrightarrow \exists\), \(\land\leftrightarrow\lor\), \(&lt;\ \leftrightarrow\ \ge\), \((P\implies Q)\to(P\land\lnot Q)\). Les « \(\in E\) » et « \(&gt;0\) » <strong>attachés aux quantificateurs ne changent pas</strong>.</p>
+<div class="kx">\[ \lnot\big(\forall\varepsilon&gt;0,\ \exists N,\ \forall n\ge N,\ |u_n-\ell|&lt;\varepsilon\big)\iff \exists\varepsilon&gt;0,\ \forall N,\ \exists n\ge N,\ |u_n-\ell|\ge\varepsilon. \]</div>
+<p>En français : « il y a une précision \(\varepsilon\) qu'on n'atteint jamais pour de bon : aussi loin qu'on aille, il reste des termes à distance \(\ge\varepsilon\) ». C'est la définition de « \(u\) ne tend pas vers \(\ell\) ».</p>
+<table>
+<tr><th>Phrase</th><th>Négation</th></tr>
+<tr><td>\(f\) est croissante : \(\forall x,y,\ x\le y\implies f(x)\le f(y)\)</td><td>\(\exists x,y,\ x\le y\) et \(f(x)&gt;f(y)\) (≠ « \(f\) décroissante » !)</td></tr>
+<tr><td>\(f\) injective : \(\forall x,x',\ f(x)=f(x')\implies x=x'\)</td><td>\(\exists x\ne x'\) tels que \(f(x)=f(x')\)</td></tr>
+<tr><td>\(f\) surjective : \(\forall y,\ \exists x,\ f(x)=y\)</td><td>\(\exists y,\ \forall x,\ f(x)\ne y\)</td></tr>
+<tr><td>\(A\) majorée : \(\exists M,\ \forall a\in A,\ a\le M\)</td><td>\(\forall M,\ \exists a\in A,\ a&gt;M\)</td></tr>
+<tr><td>\(A\subset B\) : \(\forall x,\ x\in A\implies x\in B\)</td><td>\(\exists x\in A,\ x\notin B\)</td></tr>
+</table>
+
+<!-- ================================================================== -->
+<h2 id="lire">5. Lire un énoncé : que dois-je montrer ?</h2>
+<p>Avant d'écrire quoi que ce soit, <strong>traduis le but en quantificateurs</strong> : la forme du but te dicte la première ligne de la preuve.</p>
+<table>
+<tr><th>Le but commence par…</th><th>Ta preuve commence par…</th></tr>
+<tr><td>\(\forall x\in E,\ \ldots\)</td><td>« <strong>Soit</strong> \(x\in E\). » (un \(x\) quelconque, sur lequel on ne suppose rien d'autre)</td></tr>
+<tr><td>\(\exists x\in E,\ \ldots\)</td><td>« <strong>Posons</strong> \(x = \ldots\) » (on le construit, souvent trouvé au brouillon), puis on vérifie</td></tr>
+<tr><td>\(P\implies Q\)</td><td>« <strong>Supposons</strong> \(P\). Montrons \(Q\). »</td></tr>
+<tr><td>\(P\iff Q\)</td><td>deux parties : (⇒) puis (⇐)</td></tr>
+<tr><td>\(A = B\) (ensembles)</td><td>double inclusion : \(A\subset B\) puis \(B\subset A\)</td></tr>
+<tr><td>\(P\lor Q\)</td><td>« Supposons \(\lnot P\), montrons \(Q\). »</td></tr>
+<tr><td>\(f\) injective</td><td>« Soient \(x,x'\) tels que \(f(x)=f(x')\). Montrons \(x=x'\). »</td></tr>
+<tr><td>\(f\) surjective</td><td>« Soit \(y\in F\). Cherchons \(x\) tel que \(f(x)=y\). »</td></tr>
+<tr><td>unicité</td><td>« Soient \(x\) et \(x'\) deux solutions. Montrons \(x=x'\). »</td></tr>
+</table>
+<p>Et pour <strong>utiliser</strong> une hypothèse : un \(\forall\) en hypothèse s'applique à <em>ce que tu veux</em> (tu choisis) ; un \(\exists\) en hypothèse te <em>donne</em> un objet (« il existe \(N\)… : fixons un tel \(N\) »).</p>
+
+<!-- ================================================================== -->
+<h2 id="methodes">6. Les 10 types de preuves (avec modèle)</h2>
+
+<h3>① Preuve directe</h3>
+<p>On part des hypothèses, on enchaîne des implications. <em>Ex. : la somme de deux pairs est paire.</em> Soient \(a,b\) pairs : \(a=2k\), \(b=2\ell\). Alors \(a+b=2(k+\ell)\) est pair.</p>
+
+<h3>② Contraposée</h3>
+<p>Pour \(P\implies Q\), on montre \(\lnot Q\implies\lnot P\). <strong>Quand ?</strong> Quand \(\lnot Q\) donne une information plus « concrète » que \(P\). <em>Ex. : si \(n^2\) est pair, alors \(n\) est pair.</em> Contraposée : si \(n\) impair, \(n=2k+1\), \(n^2 = 2(2k^2+2k)+1\) est impair. ✔</p>
+
+<h3>③ Absurde</h3>
+<p>On suppose le contraire de ce qu'on veut, et on arrive à une contradiction. <strong>Quand ?</strong> Pour montrer qu'un objet <em>n'existe pas</em>, ou une propriété « négative » (irrationnel, infini, pas de plus grand…). Modèles : \(\sqrt2\notin\mathbb{Q}\), infinité des nombres premiers (voir <a href="03_grands_theoremes.html">grands théorèmes</a>).</p>
+
+<h3>④ Contre-exemple</h3>
+<p>Pour montrer qu'un « \(\forall\) » est <strong>faux</strong>, un seul exemple suffit. <em>« Tout nombre premier est impair » : faux, 2.</em> Mais pour montrer qu'un « \(\forall\) » est vrai, mille exemples ne suffisent pas (\(n^2+n+41\) est premier pour \(n = 0, \ldots, 39\), mais pas pour \(n = 40\) : \(40^2+40+41 = 41^2\)).</p>
+
+<h3>⑤ Disjonction de cas</h3>
+<p>On découpe en cas qui couvrent toutes les possibilités. <em>Ex. : \(n(n+1)\) est pair.</em> Si \(n\) pair, ✔ ; si \(n\) impair, \(n+1\) pair, ✔. Classique pour \(|x|\) (cas \(x\ge0\) / \(x&lt;0\)), pour les restes modulo \(k\).</p>
+
+<h3>⑥ Récurrence (simple)</h3>
+<p>Pour \(\forall n\ge n_0,\ P(n)\) : <strong>initialisation</strong> \(P(n_0)\) ; <strong>hérédité</strong> : soit \(n\ge n_0\), <em>supposons</em> \(P(n)\), montrons \(P(n+1)\). Image : des dominos. <em>Modèle : \(1+2+\cdots+n = \frac{n(n+1)}2\).</em></p>
+
+<h3>⑦ Récurrence forte</h3>
+<p>Hérédité : on suppose \(P(n_0),\ldots,P(n)\) <em>tous</em> vrais pour montrer \(P(n+1)\). <strong>Quand ?</strong> Quand \(P(n+1)\) dépend d'un rang « plus loin » que \(n\). <em>Modèle : tout entier \(\ge2\) a un diviseur premier</em> (si \(n+1\) n'est pas premier, \(n+1 = ab\) avec \(2\le a\le n\), et \(a\) a un diviseur premier par hypothèse).</p>
+
+<h3>⑧ Analyse-synthèse</h3>
+<p>Pour trouver <em>toutes</em> les solutions, ou montrer existence et unicité. <strong>Analyse</strong> : on suppose qu'une solution existe et on en déduit sa forme (ça donne l'unicité). <strong>Synthèse</strong> : on vérifie que la forme trouvée convient (ça donne l'existence). <em>Modèle : toute fonction \(f:\mathbb{R}\to\mathbb{R}\) s'écrit de façon unique \(f = p + i\) avec \(p\) paire, \(i\) impaire.</em> Analyse : \(f(x) = p(x)+i(x)\) et \(f(-x) = p(x)-i(x)\), donc \(p(x) = \frac{f(x)+f(-x)}2\), \(i(x) = \frac{f(x)-f(-x)}2\). Synthèse : ces deux fonctions conviennent.</p>
+
+<h3>⑨ Double inclusion / double inégalité</h3>
+<p>Pour \(A = B\) : \(A\subset B\) et \(B\subset A\). Pour \(x = y\) entre réels : \(x\le y\) et \(y\le x\). Pour \(x = 0\) : \(\forall\varepsilon&gt;0,\ |x|\le\varepsilon\) (très utilisé en analyse).</p>
+
+<h3>⑩ Principe des tiroirs et comptage</h3>
+<p>Si on range \(n+1\) chaussettes dans \(n\) tiroirs, un tiroir en contient au moins deux. <em>Ex. : parmi 13 personnes, deux sont nées le même mois.</em> Et le <strong>double comptage</strong> : compter la même chose de deux façons pour obtenir une égalité.</p>
+
+<!-- ================================================================== -->
+<h2 id="inegalites">7. Les inégalités qui servent partout</h2>
+<table>
+<tr><th>Nom</th><th>Énoncé</th><th>Idée de preuve</th></tr>
+<tr><td>Inégalité triangulaire</td><td>\(|x+y|\le|x|+|y|\) et \(\big||x|-|y|\big|\le|x-y|\)</td><td>\(-|x|\le x\le|x|\), on additionne</td></tr>
+<tr><td>Valeur absolue</td><td>\(|x-a|&lt;r\iff a-r&lt;x&lt;a+r\)</td><td>« distance de \(x\) à \(a\) plus petite que \(r\) »</td></tr>
+<tr><td>Carré positif</td><td>\(2ab\le a^2+b^2\)</td><td>\((a-b)^2\ge0\)</td></tr>
+<tr><td>Moyennes (AM-GM)</td><td>\(\sqrt{ab}\le\frac{a+b}2\) pour \(a,b\ge0\)</td><td>\((\sqrt a-\sqrt b)^2\ge0\)</td></tr>
+<tr><td>Bernoulli</td><td>\((1+x)^n\ge1+nx\) pour \(x\ge-1\)</td><td>récurrence</td></tr>
+<tr><td>Exponentielle</td><td>\(e^x\ge1+x\) ; \(\ln(1+x)\le x\)</td><td>convexité : la courbe est au-dessus de sa tangente en 0</td></tr>
+<tr><td>Sinus</td><td>\(|\sin x|\le|x|\)</td><td>la corde est plus courte que l'arc</td></tr>
+<tr><td>Cauchy-Schwarz</td><td>\(\big(\sum a_ib_i\big)^2\le\sum a_i^2\sum b_i^2\)</td><td>voir <a href="03_grands_theoremes.html#cs">grands théorèmes</a></td></tr>
+</table>
+
+<!-- ================================================================== -->
+<h2 id="pieges">8. Les erreurs de raisonnement classiques</h2>
+<div class="box danger"><span class="box-title">⚠️ À ne jamais faire</span>
+<ol>
+<li><strong>Partir de la conclusion</strong> : « on veut \(A = B\), donc … donc \(0 = 0\), vrai » ne prouve rien (on a montré \(A=B\implies 0=0\)). Sauf si chaque étape est une <em>équivalence</em> : écris alors \(\iff\) et vérifie-les.</li>
+<li><strong>Diviser par quelque chose qui peut être nul</strong>. De \(x^2 = x\) on ne tire pas \(x=1\) (on perd \(x=0\)). Factorise plutôt : \(x(x-1)=0\).</li>
+<li><strong>Mettre au carré une inégalité sans vérifier les signes</strong> : \(-3&lt;2\) mais \(9&gt;4\). OK seulement si les deux côtés sont \(\ge0\).</li>
+<li><strong>Multiplier une inégalité par un nombre de signe inconnu</strong>.</li>
+<li><strong>Passer à la limite dans une inégalité stricte</strong> : \(\frac1n&gt;0\) pour tout \(n\), mais \(\lim\frac1n = 0\), pas \(&gt;0\). Les inégalités strictes deviennent larges.</li>
+<li><strong>Écrire \(\lim u_n\) avant de savoir qu'elle existe</strong>.</li>
+<li><strong>Confondre \(\in\) et \(\subset\)</strong> : \(1\in\{1,2\}\), \(\{1\}\subset\{1,2\}\), mais \(\{1\}\notin\{1,2\}\).</li>
+<li><strong>Utiliser la réciproque d'un théorème</strong> : « continue ⇒ … » n'implique pas l'inverse ; \(f'(a)=0\) n'implique pas extremum.</li>
+<li><strong>Prouver un \(\forall\) avec un exemple</strong>, ou fixer \(x\) particulier (« prenons \(x=2\) ») au lieu de « soit \(x\) ».</li>
+<li><strong>Réutiliser une lettre</strong> : si \(a = 2k\) et \(b = 2k\), tu as supposé \(a=b\). Prends \(k\) et \(\ell\).</li>
+</ol></div>
+
+<!-- ================================================================== -->
+<h2 id="entrainement">9. Entraînement</h2>
+<p>Réponds sur papier avant d'ouvrir.</p>
+<details class="q"><summary>Q1. Nier : « tout étudiant de L1 a un ami qui aime les maths ».</summary>
+Il existe un étudiant de L1 dont aucun ami n'aime les maths. \(\exists e,\ \forall a\ \text{ami de } e,\ a \text{ n'aime pas les maths}\).</details>
+<details class="q"><summary>Q2. Vrai ou faux : \(\exists x\in\mathbb{R},\ \forall y\in\mathbb{R},\ xy = 0\) ?</summary>
+Vrai : \(x = 0\) convient pour tous les \(y\).</details>
+<details class="q"><summary>Q3. Vrai ou faux : \(\forall y\in\mathbb{R},\ \exists x\in\mathbb{R},\ x^2 = y\) ?</summary>
+Faux : contre-exemple \(y=-1\). (Vrai sur \(\mathbb{R}_+\), ou dans \(\mathbb{C}\).)</details>
+<details class="q"><summary>Q4. Écrire la contraposée de : « si \(f\) est dérivable en \(a\), alors \(f\) est continue en \(a\) ».</summary>
+Si \(f\) n'est pas continue en \(a\), alors \(f\) n'est pas dérivable en \(a\). (La réciproque est fausse : \(|x|\) en 0.)</details>
+<details class="q"><summary>Q5. « \(u\) converge » est-elle une condition nécessaire, suffisante, ou les deux, pour « \(u\) est bornée » ?</summary>
+Suffisante (toute suite convergente est bornée), pas nécessaire (\((-1)^n\) est bornée et diverge).</details>
+<details class="q"><summary>Q6. Quelle méthode pour : « il n'existe pas de plus grand nombre pair » ?</summary>
+Absurde : supposons que \(p\) soit le plus grand nombre pair ; alors \(p+2\) est pair et \(&gt;p\), contradiction.</details>
+<details class="q"><summary>Q7. Où est l'erreur ? « Soit \(a=b\). Alors \(a^2=ab\), \(a^2-b^2=ab-b^2\), \((a-b)(a+b)=b(a-b)\), donc \(a+b=b\), donc \(2b=b\), donc \(2=1\). »</summary>
+On a divisé par \(a-b\), qui vaut 0.</details>
+<details class="q"><summary>Q8. Quelle première ligne pour : « montrer que \(f:x\mapsto 2x+3\) est surjective de \(\mathbb{R}\) dans \(\mathbb{R}\) » ?</summary>
+« Soit \(y\in\mathbb{R}\). » Puis on pose \(x = \frac{y-3}2\) et on vérifie \(f(x) = y\).</details>
+
+<div class="nav-links"><span><a href="01_comprendre_les_objets.html">← 1 · Comprendre les objets</a></span><span><a href="03_grands_theoremes.html">3 · Les grands théorèmes →</a></span></div>
+</div>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le zoo des exemples et contre-exemples</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="culture.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Culture mathématique</a><span>4 · Exemples et contre-exemples</span></div>
+<div class="page">
+
+<h1>🦓 Le zoo des exemples et contre-exemples</h1>
+<p class="lead">Un bon matheux a dans la tête une <strong>collection d'exemples</strong> qu'il teste sur chaque énoncé. Devant un « vrai ou faux ? », on ne réfléchit pas dans le vide : on sort les animaux du zoo un par un. Voici les incontournables de L1.</p>
+
+<div class="box tip"><span class="box-title">💡 Le réflexe</span>Devant « est-ce que A implique B ? » : (1) cherche un exemple qui a A ; (2) regarde s'il a B ; (3) essaie les exemples « bizarres » ci-dessous. Si tu ne trouves pas de contre-exemple, c'est peut-être vrai : alors cherche une preuve.</div>
+
+<ol class="toc">
+<li><a href="#suites">Suites</a></li>
+<li><a href="#series">Sommes et séries</a></li>
+<li><a href="#fonctions">Fonctions</a></li>
+<li><a href="#derivees">Dérivées</a></li>
+<li><a href="#ensembles">Ensembles et nombres</a></li>
+<li><a href="#applications">Applications</a></li>
+<li><a href="#matrices">Matrices</a></li>
+<li><a href="#limites">Limites à connaître par cœur</a></li>
+<li><a href="#quiz">Quiz : sors le bon animal</a></li>
+</ol>
+
+<h2 id="suites">1. Suites</h2>
+<table>
+<tr><th>Exemple</th><th>Ce qu'il montre</th></tr>
+<tr><td>\(u_n = (-1)^n\)</td><td>bornée mais <strong>ne converge pas</strong> ; a deux sous-suites de limites différentes (1 et \(-1\)) ; \(|u_n|\) converge mais \(u_n\) non</td></tr>
+<tr><td>\(u_n = \frac1n\)</td><td>converge vers 0 mais tous les termes sont \(&gt;0\) : les inégalités strictes deviennent larges à la limite</td></tr>
+<tr><td>\(u_n = n\)</td><td>croissante non majorée → \(+\infty\)</td></tr>
+<tr><td>\(u_n = (-1)^n n\)</td><td>non bornée, mais ne tend <strong>ni vers \(+\infty\) ni vers \(-\infty\)</strong></td></tr>
+<tr><td>\(u_n = n\) si \(n\) pair, 0 sinon</td><td>non bornée et pourtant a une sous-suite convergente</td></tr>
+<tr><td>\(u_n = \frac{(-1)^n}n\)</td><td>converge vers 0 sans être monotone</td></tr>
+<tr><td>\(u_n = \sqrt n\)</td><td>\(u_{n+1}-u_n\to0\) et pourtant \(u_n\to+\infty\) (≠ suite de Cauchy !)</td></tr>
+<tr><td>\(u_n = \left(1+\frac1n\right)^n\)</td><td>forme indéterminée \(1^\infty\) : la limite est \(e\), pas 1</td></tr>
+<tr><td>\(u_n = \sin n\)</td><td>bornée, divergente, ses valeurs sont denses dans \([-1,1]\)</td></tr>
+<tr><td>\(u_n = n\), \(v_n = -n\)</td><td>\(\infty-\infty\) : \(u_n+v_n = 0\). Avec \(v_n = -n+1\), la somme vaut 1. Forme indéterminée = « ça dépend »</td></tr>
+</table>
+
+<h2 id="series">2. Sommes et séries</h2>
+<table>
+<tr><th>Exemple</th><th>Ce qu'il montre</th></tr>
+<tr><td>\(\sum\frac1n\)</td><td>terme général \(\to0\) mais la série <strong>diverge</strong></td></tr>
+<tr><td>\(\sum\frac1{n^2}\)</td><td>converge (vers \(\pi^2/6\))</td></tr>
+<tr><td>\(\sum\frac{(-1)^{n+1}}n = 1-\frac12+\frac13-\cdots\)</td><td>converge (vers \(\ln2\)) sans converger absolument ; réordonner les termes peut changer la somme (théorème de Riemann) !</td></tr>
+<tr><td>\(\sum q^n\), \(|q|&lt;1\)</td><td>\(=\frac1{1-q}\) ; la seule série dont on calcule la somme en une ligne</td></tr>
+<tr><td>\(1-1+1-1+\cdots\)</td><td>diverge ; « grouper » les termes donne 0 ou 1 → on n'a pas le droit de réarranger une série divergente</td></tr>
+</table>
+
+<h2 id="fonctions">3. Fonctions</h2>
+<table>
+<tr><th>Exemple</th><th>Ce qu'il montre</th></tr>
+<tr><td>\(x\mapsto|x|\)</td><td>continue partout, <strong>non dérivable en 0</strong></td></tr>
+<tr><td>\(x\mapsto\frac1x\) sur \(]0,1]\)</td><td>continue, non bornée (le segment fermé est nécessaire dans le théorème des bornes)</td></tr>
+<tr><td>\(x\mapsto\frac1x\) sur \(\mathbb{R}^*\)</td><td>décroissante sur \(]-\infty,0[\) et sur \(]0,+\infty[\), mais <strong>pas sur \(\mathbb{R}^*\)</strong> (\(-1&lt;1\) et pourtant \(f(-1) = -1 &lt; f(1) = 1\))</td></tr>
+<tr><td>\(x\mapsto\lfloor x\rfloor\)</td><td>croissante, discontinue en chaque entier ; le TVI échoue (pas de \(x\) avec \(\lfloor x\rfloor = \frac12\))</td></tr>
+<tr><td>\(\mathbb{1}_\mathbb{Q}\) (vaut 1 sur \(\mathbb{Q}\), 0 ailleurs)</td><td>discontinue <strong>partout</strong> (densité de \(\mathbb{Q}\) et de \(\mathbb{R}\setminus\mathbb{Q}\))</td></tr>
+<tr><td>\(x\mapsto\sin\frac1x\)</td><td>pas de limite en 0 (oscille entre \(-1\) et 1 : prendre \(x_n = \frac1{2\pi n}\) et \(y_n = \frac1{\pi/2+2\pi n}\))</td></tr>
+<tr><td>\(x\mapsto x\sin\frac1x\), prolongée par 0</td><td>continue en 0 (gendarmes : \(|x\sin\frac1x|\le|x|\)), mais non dérivable en 0</td></tr>
+<tr><td>\(x\mapsto x^2\) sur \(\mathbb{R}\)</td><td>continue mais pas uniformément continue ; ni injective ni surjective sur \(\mathbb{R}\), bijective de \(\mathbb{R}_+\) dans \(\mathbb{R}_+\)</td></tr>
+<tr><td>\(x\mapsto x^3\)</td><td>strictement croissante et bijective, mais \(f'(0) = 0\) ; sa réciproque \(\sqrt[3]{\ }\) n'est pas dérivable en 0 (tangente verticale)</td></tr>
+<tr><td>\(x\mapsto\arctan x\)</td><td>bornée, strictement croissante, bijective de \(\mathbb{R}\) sur \(]-\frac\pi2,\frac\pi2[\) : n'atteint pas ses bornes (\(\mathbb{R}\) n'est pas un segment)</td></tr>
+<tr><td>\(x\mapsto e^{-x}\)</td><td>minorée par 0, n'atteint jamais 0 ; tend vers 0 en \(+\infty\)</td></tr>
+</table>
+
+<h2 id="derivees">4. Dérivées</h2>
+<table>
+<tr><th>Exemple</th><th>Ce qu'il montre</th></tr>
+<tr><td>\(x^3\) en 0</td><td>\(f'(0) = 0\) sans extremum (point d'inflexion)</td></tr>
+<tr><td>\(|x|\) en 0</td><td>minimum sans dérivée nulle (pas dérivable) — le lemme « extremum ⇒ \(f'=0\) » demande la dérivabilité</td></tr>
+<tr><td>\(x\) sur \([0,1]\)</td><td>maximum en 1 avec \(f'(1) = 1\neq0\) : le lemme demande un point <strong>intérieur</strong></td></tr>
+<tr><td>\(f = 0\) sur \(]0,1[\), \(f = 1\) sur \(]2,3[\)</td><td>\(f' = 0\) partout mais \(f\) non constante : il faut un <strong>intervalle</strong></td></tr>
+<tr><td>\(x^2\sin\frac1x\), prolongée par 0</td><td>dérivable partout, mais \(f'\) n'est pas continue en 0</td></tr>
+<tr><td>\(\sqrt x\) en 0</td><td>continue en 0, non dérivable (taux \(\frac1{\sqrt h}\to+\infty\), tangente verticale)</td></tr>
+</table>
+
+<h2 id="ensembles">5. Ensembles et nombres</h2>
+<table>
+<tr><th>Exemple</th><th>Ce qu'il montre</th></tr>
+<tr><td>\(]0,1[\)</td><td>sup = 1 et inf = 0, mais <strong>ni max ni min</strong></td></tr>
+<tr><td>\(\{\frac1n \mid n\ge1\}\)</td><td>max = 1, inf = 0 non atteint</td></tr>
+<tr><td>\(\{x\in\mathbb{Q} \mid x^2&lt;2\}\)</td><td>majoré dans \(\mathbb{Q}\) mais sans borne sup dans \(\mathbb{Q}\) : \(\mathbb{Q}\) a des « trous »</td></tr>
+<tr><td>\(\sqrt2\) et \(-\sqrt2\)</td><td>somme de deux irrationnels qui est rationnelle (0) ; \(\sqrt2\times\sqrt2 = 2\) aussi</td></tr>
+<tr><td>\(\sqrt2^{\sqrt2}\)</td><td>preuve célèbre : soit \(\sqrt2^{\sqrt2}\) est rationnel, soit \((\sqrt2^{\sqrt2})^{\sqrt2} = 2\) l'est. Dans les deux cas, un irrationnel puissance un irrationnel peut être rationnel</td></tr>
+<tr><td>\(\varnothing\)</td><td>inclus dans tout ensemble ; \(\mathcal{P}(\varnothing) = \{\varnothing\}\) a 1 élément</td></tr>
+<tr><td>\(\{\varnothing\}\)</td><td>n'est pas vide : il contient un élément (une boîte vide n'est pas « rien »)</td></tr>
+<tr><td>\(\mathbb{N}\) et \(2\mathbb{N}\)</td><td>\(n\mapsto2n\) est une bijection : un ensemble infini peut être en bijection avec une partie stricte de lui-même (hôtel de Hilbert)</td></tr>
+</table>
+
+<h2 id="applications">6. Applications</h2>
+<table>
+<tr><th>Exemple</th><th>Ce qu'il montre</th></tr>
+<tr><td>\(x\mapsto x^2\), \(\mathbb{R}\to\mathbb{R}\)</td><td>ni injective (\(f(-1) = f(1)\)) ni surjective (\(-1\) n'a pas d'antécédent). <strong>Changer les ensembles change la réponse</strong></td></tr>
+<tr><td>\(n\mapsto n+1\), \(\mathbb{N}\to\mathbb{N}\)</td><td>injective non surjective (0 n'est pas atteint) — impossible pour un ensemble fini</td></tr>
+<tr><td>\(n\mapsto\lfloor n/2\rfloor\), \(\mathbb{N}\to\mathbb{N}\)</td><td>surjective non injective</td></tr>
+<tr><td>\(f:\mathbb{N}\to\mathbb{N}\), \(n\mapsto n+1\) et \(g\) : \(n\mapsto n-1\) (avec \(g(0) = 0\))</td><td>\(g\circ f = \mathrm{id}\) mais \(f\circ g\neq\mathrm{id}\) : un inverse « d'un seul côté » ne suffit pas pour être bijectif</td></tr>
+<tr><td>\(\exp:\mathbb{R}\to\mathbb{R}\)</td><td>injective non surjective ; bijective de \(\mathbb{R}\) sur \(]0,+\infty[\)</td></tr>
+</table>
+
+<h2 id="matrices">7. Matrices</h2>
+<table>
+<tr><th>Exemple</th><th>Ce qu'il montre</th></tr>
+<tr><td>\(A = \begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\)</td><td>\(A\neq0\) mais \(A^2 = 0\) (matrice <strong>nilpotente</strong>) : on ne peut pas « simplifier » comme avec les nombres</td></tr>
+<tr><td>\(A = \begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}\), \(B = \begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\)</td><td>\(AB = 0\) avec \(A, B\neq0\) ; et \(A^2 = A\) (projection) sans que \(A = 0\) ou \(I\)</td></tr>
+<tr><td>\(A = \begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}\), \(B = \begin{pmatrix}1&amp;0\\1&amp;1\end{pmatrix}\)</td><td>\(AB = \begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}\neq BA = \begin{pmatrix}1&amp;1\\1&amp;2\end{pmatrix}\)</td></tr>
+<tr><td>Rotation \(R = \begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}\)</td><td>\(R^2 = -I\) : une matrice réelle « racine carrée de \(-1\) » — c'est \(i\) !</td></tr>
+<tr><td>\(\begin{pmatrix}1&amp;2\\2&amp;4\end{pmatrix}\)</td><td>déterminant 0 (colonnes proportionnelles) : non inversible, écrase le plan sur la droite \(y = 2x\)</td></tr>
+</table>
+
+<h2 id="limites">8. Limites à connaître par cœur</h2>
+<div class="kx">\[ \frac{\sin x}x\xrightarrow[x\to0]{}1\qquad\frac{e^x-1}x\xrightarrow[x\to0]{}1\qquad\frac{\ln(1+x)}x\xrightarrow[x\to0]{}1\qquad\frac{1-\cos x}{x^2}\xrightarrow[x\to0]{}\frac12 \]</div>
+<div class="kx">\[ \frac{\ln x}{x^a}\xrightarrow[x\to+\infty]{}0\qquad\frac{x^a}{e^x}\xrightarrow[x\to+\infty]{}0\qquad x\ln x\xrightarrow[x\to0^+]{}0\qquad\Big(1+\frac ax\Big)^x\xrightarrow[x\to+\infty]{}e^a\qquad\frac{n!}{n^n}\to0 \]</div>
+<p>Les quatre premières sont des <strong>dérivées déguisées</strong> : \(\frac{\sin x - \sin 0}{x-0}\to\sin'(0) = \cos 0 = 1\). Dès que tu vois \(\frac{f(x)-f(a)}{x-a}\), pense « taux d'accroissement ».</p>
+
+<h2 id="quiz">9. Quiz : sors le bon animal</h2>
+<p>Pour chaque affirmation : vraie ou fausse ? Si fausse, donne un contre-exemple.</p>
+<details class="q"><summary>1. Toute suite bornée converge.</summary>Faux : \((-1)^n\).</details>
+<details class="q"><summary>2. Si \(u_n\to0\), alors \(\sum u_n\) converge.</summary>Faux : \(u_n = \frac1n\).</details>
+<details class="q"><summary>3. Une fonction continue sur \(]0,1[\) est bornée.</summary>Faux : \(\frac1x\).</details>
+<details class="q"><summary>4. Si \(f'(a) = 0\), \(f\) a un extremum en \(a\).</summary>Faux : \(x^3\) en 0.</details>
+<details class="q"><summary>5. La somme de deux fonctions non continues en \(a\) est non continue en \(a\).</summary>Faux : \(f = \mathbb{1}_{[0,+\infty[}\) et \(g = -f\) : \(f+g = 0\) est continue.</details>
+<details class="q"><summary>6. Si \(AB = 0\) (matrices), alors \(A = 0\) ou \(B = 0\).</summary>Faux : \(A = \begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}\), \(B = \begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\).</details>
+<details class="q"><summary>7. Toute partie non vide majorée de \(\mathbb{R}\) a un plus grand élément.</summary>Faux : \(]0,1[\). (Elle a une borne <em>sup</em>, pas forcément un max.)</details>
+<details class="q"><summary>8. Une suite croissante tend vers \(+\infty\).</summary>Faux : \(1-\frac1n\to1\).</details>
+<details class="q"><summary>9. Une fonction dérivable a une dérivée continue.</summary>Faux : \(x^2\sin\frac1x\) prolongée par 0.</details>
+<details class="q"><summary>10. Si \(g\circ f\) est bijective, \(f\) et \(g\) sont bijectives.</summary>Faux : \(f(n) = n+1\), \(g(n) = \max(n-1,0)\) sur \(\mathbb{N}\) : \(g\circ f = \mathrm{id}\). (On a seulement \(f\) injective et \(g\) surjective.)</details>
+<details class="q"><summary>11. Le produit de deux irrationnels est irrationnel.</summary>Faux : \(\sqrt2\times\sqrt2 = 2\).</details>
+<details class="q"><summary>12. Si \(|u_n|\) converge, \(u_n\) converge.</summary>Faux : \((-1)^n\). (Vrai si la limite de \(|u_n|\) est 0.)</details>
+
+<div class="nav-links"><span><a href="03_grands_theoremes.html">← 3 · Les grands théorèmes</a></span><span><a href="index.html">Culture mathématique →</a></span></div>
+</div>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les grands théorèmes — énoncés et démonstrations</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="culture.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Culture mathématique</a><span>3 · Les grands théorèmes</span></div>
+<div class="page">
+
+<h1>🏛️ Les grands théorèmes, démontrés</h1>
+<p class="lead">Les piliers des mathématiques que tout matheux connaît — avec une <strong>démonstration complète</strong> accessible en L1. Pour chacun : l'énoncé, pourquoi il compte, la preuve (cachée), et <strong>l'idée à retenir</strong>, parce que c'est l'idée qui resservira dans tes exercices.</p>
+
+<div class="box tip"><span class="box-title">💡 Comment travailler une démonstration</span>
+<ol>
+<li>Lis l'énoncé et essaie 5 minutes <strong>seul</strong>, au brouillon.</li>
+<li>Ouvre la preuve, lis-la une fois en entier.</li>
+<li>Ferme-la, et <strong>réécris-la de mémoire</strong>. Là où tu bloques, c'est là que se trouve l'idée.</li>
+<li>Résume la preuve en une phrase (l'encadré « idée »). Si tu sais dire la phrase, tu sais refaire la preuve.</li>
+</ol>
+Difficulté : <span class="niveau n1">accessible</span> <span class="niveau n2">demande du soin</span> <span class="niveau n3">plus dur</span></div>
+
+<ol class="toc">
+<li><a href="#racine2">√2 est irrationnel</a></li>
+<li><a href="#premiers">Il y a une infinité de nombres premiers</a></li>
+<li><a href="#gauss-somme">La somme de Gauss et la somme géométrique</a></li>
+<li><a href="#binome">La formule du binôme</a></li>
+<li><a href="#bezout">Bézout et le lemme de Gauss</a></li>
+<li><a href="#tfa">Décomposition en facteurs premiers</a></li>
+<li><a href="#fermat">Le petit théorème de Fermat</a></li>
+<li><a href="#pythagore">Pythagore</a></li>
+<li><a href="#cantor">Cantor : il y a plusieurs infinis</a></li>
+<li><a href="#harmonique">La série harmonique diverge</a></li>
+<li><a href="#bale">\(\sum 1/n^2\) converge</a></li>
+<li><a href="#monotone">Limite monotone</a></li>
+<li><a href="#bw">Bolzano-Weierstrass</a></li>
+<li><a href="#tvi">Théorème des valeurs intermédiaires</a></li>
+<li><a href="#bornes">Bornes atteintes</a></li>
+<li><a href="#rolle">Rolle et accroissements finis</a></li>
+<li><a href="#tfanalyse">Théorème fondamental de l'analyse</a></li>
+<li><a href="#cs">Inégalité de Cauchy-Schwarz</a></li>
+<li><a href="#e">\(e\) est irrationnel</a></li>
+<li><a href="#euler">Formule d'Euler pour les graphes planaires</a></li>
+<li><a href="#culture">Théorèmes célèbres à connaître de nom</a></li>
+</ol>
+
+<!-- =================================================================== ARITHMÉTIQUE -->
+<h2>🔢 Arithmétique et algèbre</h2>
+
+<h3 id="racine2">1. \(\sqrt2\) est irrationnel <span class="niveau n1">accessible</span></h3>
+<div class="thm"><span class="box-title">Théorème (école de Pythagore, ~ –500)</span>Il n'existe pas d'entiers \(p, q\) avec \(q\neq0\) tels que \(\left(\frac pq\right)^2 = 2\).</div>
+<p class="histoire">La légende dit que le pythagoricien Hippase fut noyé pour avoir révélé ce résultat : il ruinait l'idée que « tout est nombre » (entier ou rapport d'entiers).</p>
+<details class="proof"><summary>Démonstration</summary>
+<p>Par l'absurde, supposons \(\sqrt2 = \frac pq\) avec \(p,q\in\mathbb{N}^*\) et la fraction <strong>irréductible</strong> (on peut toujours simplifier).</p>
+<p>Alors \(p^2 = 2q^2\), donc \(p^2\) est pair. Or si \(p\) était impair, \(p^2\) serait impair (\((2k+1)^2 = 2(2k^2+2k)+1\)) : donc \(p\) est pair, \(p = 2k\).</p>
+<p>Alors \(4k^2 = 2q^2\), soit \(q^2 = 2k^2\) : \(q^2\) est pair, donc \(q\) est pair.</p>
+<p>\(p\) et \(q\) sont tous deux pairs : la fraction n'était pas irréductible. Contradiction. \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>Absurde + « irréductible » : on montre que 2 divise à la fois le numérateur et le dénominateur. La même preuve marche pour \(\sqrt p\), \(p\) premier (avec le lemme d'Euclide, voir 5). Plus généralement : \(\sqrt n\) est soit entier, soit irrationnel.</div>
+
+<h3 id="premiers">2. Il y a une infinité de nombres premiers <span class="niveau n1">accessible</span></h3>
+<div class="thm"><span class="box-title">Théorème (Euclide, Éléments, ~ –300)</span>L'ensemble des nombres premiers est infini.</div>
+<details class="proof"><summary>Démonstration</summary>
+<p><em>Lemme : tout entier \(n\ge2\) a au moins un diviseur premier.</em> Le plus petit diviseur \(d\ge2\) de \(n\) est premier : sinon il aurait un diviseur \(d'\) avec \(1&lt;d'&lt;d\), qui diviserait aussi \(n\), contredisant la minimalité de \(d\).</p>
+<p>Par l'absurde, supposons qu'il n'y a qu'un nombre fini de premiers \(p_1, \ldots, p_n\). Posons \(N = p_1p_2\cdots p_n + 1 \ge 2\). Par le lemme, \(N\) a un diviseur premier, donc c'est un des \(p_i\). Mais \(p_i\) divise \(p_1\cdots p_n\) et \(N\), donc il divise leur différence \(N - p_1\cdots p_n = 1\). Impossible. \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>Fabriquer un nombre « fait exprès » pour échapper à une liste (\(+1\) : il n'est divisible par personne de la liste). ⚠ \(N\) n'est pas forcément premier lui-même : \(2\cdot3\cdot5\cdot7\cdot11\cdot13+1 = 30031 = 59\times509\).</div>
+
+<h3 id="gauss-somme">3. La somme de Gauss et la somme géométrique <span class="niveau n1">accessible</span></h3>
+<div class="thm kx">\[ 1+2+\cdots+n = \frac{n(n+1)}2 \qquad\qquad 1+q+q^2+\cdots+q^n = \frac{1-q^{n+1}}{1-q}\quad(q\neq1). \]</div>
+<p class="histoire">L'anecdote dit que Gauss, à 9 ans, aurait calculé \(1+\cdots+100 = 5050\) en quelques secondes.</p>
+<details class="proof"><summary>Démonstration</summary>
+<p><strong>Gauss :</strong> on écrit \(S\) à l'endroit et à l'envers, et on additionne colonne par colonne :</p>
+<div class="kx">\[ \begin{array}{rcccccc} S &amp;=&amp; 1 &amp;+&amp; 2 &amp;+\cdots+&amp; n\\ S &amp;=&amp; n &amp;+&amp; (n-1) &amp;+\cdots+&amp; 1\\\hline 2S &amp;=&amp; (n+1) &amp;+&amp; (n+1) &amp;+\cdots+&amp; (n+1) \end{array} \]</div>
+<p>Il y a \(n\) colonnes, donc \(2S = n(n+1)\).</p>
+<p><strong>Géométrique :</strong> \(qS - S = (q + q^2 + \cdots + q^{n+1}) - (1 + q + \cdots + q^n) = q^{n+1} - 1\) (tout se simplifie sauf les extrémités). Donc \(S(q-1) = q^{n+1}-1\). \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>Le <strong>télescopage</strong> : multiplier/décaler pour que presque tout se simplifie. Conséquence : si \(|q|&lt;1\), \(\sum_{k\ge0}q^k = \frac1{1-q}\). Par exemple \(0{,}999\ldots = 9\sum_{k\ge1}10^{-k} = 9\cdot\frac{1/10}{1-1/10} = 1\).</div>
+
+<h3 id="binome">4. La formule du binôme de Newton <span class="niveau n1">accessible</span></h3>
+<div class="thm kx">Si \(ab = ba\) : \[ (a+b)^n = \sum_{k=0}^n\binom nk a^kb^{n-k},\qquad \binom nk = \frac{n!}{k!(n-k)!}. \]</div>
+<details class="proof"><summary>Démonstration (par le comptage)</summary>
+<p>\((a+b)^n = (a+b)(a+b)\cdots(a+b)\) (\(n\) facteurs). En développant, on choisit dans chaque parenthèse soit \(a\), soit \(b\), et on multiplie : on obtient \(2^n\) produits. Un produit vaut \(a^kb^{n-k}\) exactement quand on a choisi \(a\) dans \(k\) parenthèses (on a besoin de \(ab=ba\) pour regrouper). Le nombre de façons de choisir ces \(k\) parenthèses parmi \(n\) est par définition \(\binom nk\). \(\blacksquare\)</p>
+<p><em>(La preuve par récurrence utilise la relation de Pascal \(\binom nk + \binom n{k+1} = \binom{n+1}{k+1}\), qui se prouve aussi en comptant : parmi \(n+1\) objets, les parties à \(k+1\) éléments contiennent ou non le dernier objet.)</em></p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>Un coefficient \(\binom nk\) <em>compte</em> quelque chose. Avec \(a=b=1\) : \(\sum_k\binom nk = 2^n\) (le nombre de parties d'un ensemble à \(n\) éléments). ⚠ Pour des <strong>matrices</strong>, la formule est fausse si \(AB\neq BA\) : \((A+B)^2 = A^2 + AB + BA + B^2\).</div>
+
+<h3 id="bezout">5. Bézout, le lemme de Gauss, le lemme d'Euclide <span class="niveau n2">demande du soin</span></h3>
+<div class="thm"><span class="box-title">Théorème de Bézout</span>Si \(a, b\in\mathbb{Z}\) ne sont pas tous deux nuls, il existe \(u, v\in\mathbb{Z}\) tels que \(au + bv = \operatorname{pgcd}(a,b)\). En particulier \(a\) et \(b\) sont premiers entre eux \(\iff\) \(\exists u,v,\ au+bv = 1\).</div>
+<details class="proof"><summary>Démonstration</summary>
+<p>Soit \(I = \{au+bv \mid u,v\in\mathbb{Z}\}\cap\mathbb{N}^*\). \(I\) est non vide (il contient \(a^2+b^2&gt;0\)), donc il a un plus petit élément \(d = au_0+bv_0\) (toute partie non vide de \(\mathbb{N}\) a un minimum).</p>
+<p><strong>\(d\) divise \(a\)</strong> : division euclidienne \(a = qd + r\) avec \(0\le r&lt;d\). Alors \(r = a - q(au_0+bv_0) = a(1-qu_0) + b(-qv_0)\) est de la forme \(au+bv\). Si \(r&gt;0\), \(r\in I\) et \(r&lt;d\) : contradiction avec la minimalité. Donc \(r = 0\), \(d\mid a\). De même \(d\mid b\).</p>
+<p><strong>\(d\) est le plus grand</strong> : si \(c\mid a\) et \(c\mid b\), alors \(c\mid au_0+bv_0 = d\), donc \(c\le d\). Ainsi \(d = \operatorname{pgcd}(a,b)\). \(\blacksquare\)</p>
+</details>
+<div class="thm"><span class="box-title">Lemme de Gauss</span>Si \(a\mid bc\) et \(\operatorname{pgcd}(a,b) = 1\), alors \(a\mid c\).<br><span class="box-title" style="margin-top:6px">Lemme d'Euclide (cas particulier)</span>Si \(p\) est premier et \(p\mid bc\), alors \(p\mid b\) ou \(p\mid c\).</div>
+<details class="proof"><summary>Démonstration</summary>
+<p>Bézout : \(au + bv = 1\). On multiplie par \(c\) : \(c = acu + bcv\). Or \(a\mid acu\) et \(a\mid bc\), donc \(a\) divise la somme \(c\).</p>
+<p>Euclide : si \(p\nmid b\), comme les seuls diviseurs de \(p\) sont 1 et \(p\), \(\operatorname{pgcd}(p,b) = 1\), et Gauss donne \(p\mid c\). \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>« Prendre le plus petit élément » d'un ensemble bien choisi, puis montrer par division euclidienne que le reste est nul. Et en pratique, \(u\) et \(v\) se calculent en remontant l'algorithme d'Euclide.</div>
+
+<h3 id="tfa">6. Le théorème fondamental de l'arithmétique <span class="niveau n2">demande du soin</span></h3>
+<div class="thm">Tout entier \(n\ge2\) s'écrit comme produit de nombres premiers, et cette écriture est <strong>unique</strong> à l'ordre des facteurs près. (Ex. : \(360 = 2^3\cdot3^2\cdot5\).)</div>
+<details class="proof"><summary>Démonstration</summary>
+<p><strong>Existence</strong> (récurrence forte) : si \(n\) est premier, c'est fini. Sinon \(n = ab\) avec \(2\le a,b&lt;n\), et par hypothèse de récurrence \(a\) et \(b\) sont des produits de premiers, donc \(n\) aussi.</p>
+<p><strong>Unicité</strong> (récurrence forte) : supposons \(n = p_1\cdots p_r = q_1\cdots q_s\). Alors \(p_1\mid q_1\cdots q_s\) ; par le lemme d'Euclide (appliqué plusieurs fois), \(p_1\) divise un \(q_j\), et comme \(q_j\) est premier, \(p_1 = q_j\). On simplifie par \(p_1\) : \(n/p_1 &lt; n\) a deux décompositions, qui sont les mêmes par hypothèse de récurrence. \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>Les premiers sont les « atomes » des entiers. L'unicité n'est pas évidente : elle repose sur le lemme d'Euclide, donc sur Bézout. (Dans certains ensembles de nombres, elle est fausse : dans \(\{a+b\sqrt{-5}\}\), \(6 = 2\cdot3 = (1+\sqrt{-5})(1-\sqrt{-5})\).)</div>
+
+<h3 id="fermat">7. Le petit théorème de Fermat <span class="niveau n2">demande du soin</span></h3>
+<div class="thm"><span class="box-title">Théorème (Fermat, 1640)</span>Si \(p\) est premier, pour tout entier \(a\) : \(a^p\equiv a\pmod p\). Si de plus \(p\nmid a\) : \(a^{p-1}\equiv1\pmod p\).</div>
+<p>C'est la base du chiffrement <strong>RSA</strong>, qui protège tes paiements en ligne.</p>
+<details class="proof"><summary>Démonstration</summary>
+<p><strong>Étape 1 : pour \(0&lt;k&lt;p\), \(p\mid\binom pk\).</strong> On a \(k!\,(p-k)!\,\binom pk = p!\), donc \(p\) divise \(k!(p-k)!\binom pk\). Mais \(p\) ne divise aucun des facteurs de \(k!\) ni de \((p-k)!\) (ils sont tous entre 1 et \(p-1\)), donc par le lemme d'Euclide, \(p\nmid k!(p-k)!\), et donc \(p\mid\binom pk\).</p>
+<p><strong>Étape 2 : récurrence sur \(a\ge0\).</strong> \(0^p = 0\). Si \(a^p\equiv a\), alors par le binôme \((a+1)^p = a^p + \sum_{k=1}^{p-1}\binom pk a^k + 1 \equiv a^p + 1\equiv a+1\pmod p\). Pour \(a&lt;0\), on se ramène à un \(a'\ge0\) congru à \(a\).</p>
+<p><strong>Étape 3 :</strong> \(p\mid a^p - a = a(a^{p-1}-1)\) et \(p\nmid a\), donc par Euclide \(p\mid a^{p-1}-1\). \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>« Modulo \(p\), le binôme devient \((a+b)^p\equiv a^p+b^p\) » (le « rêve de l'étudiant », vrai modulo un premier !).</div>
+
+<h3 id="pythagore">8. Le théorème de Pythagore <span class="niveau n1">accessible</span></h3>
+<div class="thm">Dans un triangle rectangle de côtés \(a, b\) et d'hypoténuse \(c\) : \(a^2 + b^2 = c^2\).</div>
+<details class="proof"><summary>Démonstration (par les aires)</summary>
+<svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Grand carré de côté a+b contenant 4 triangles rectangles et un carré incliné de côté c" style="display:block;margin:6px auto">
+<rect x="10" y="10" width="200" height="200" fill="#eef0ff" stroke="#4338ca" stroke-width="2"/>
+<polygon points="10,10 140,10 10,80" fill="#fff2a8" stroke="#b07d00"/>
+<polygon points="140,10 210,10 210,140" fill="#fff2a8" stroke="#b07d00"/>
+<polygon points="210,140 210,210 80,210" fill="#fff2a8" stroke="#b07d00"/>
+<polygon points="80,210 10,210 10,80" fill="#fff2a8" stroke="#b07d00"/>
+<polygon points="140,10 210,140 80,210 10,80" fill="rgba(67,56,202,.15)" stroke="#4338ca" stroke-width="2"/>
+<text x="70" y="26" font-size="13" fill="#5a4100">a</text><text x="172" y="26" font-size="13" fill="#5a4100">b</text>
+<text x="100" y="118" font-size="16" fill="#4338ca" font-weight="bold">c²</text>
+</svg>
+<p>Dans un carré de côté \(a+b\), on place 4 copies du triangle (aires \(\frac{ab}2\) chacune) ; ce qui reste est un carré de côté \(c\) (ses angles sont droits, car les deux angles aigus du triangle font \(90°\) ensemble). En comptant l'aire de deux façons :</p>
+<div class="kx">\[ (a+b)^2 = 4\cdot\frac{ab}2 + c^2 \iff a^2+2ab+b^2 = 2ab+c^2 \iff a^2+b^2 = c^2.\ \blacksquare \]</div>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span><strong>Double comptage</strong> : calculer la même quantité de deux façons. Conséquence : la distance entre \((x_1,y_1)\) et \((x_2,y_2)\) est \(\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\), et \(|z| = \sqrt{x^2+y^2}\) pour un complexe, et \(\cos^2+\sin^2 = 1\).</div>
+
+<h3 id="cantor">9. Cantor : il y a plusieurs tailles d'infini <span class="niveau n2">demande du soin</span></h3>
+<div class="thm"><span class="box-title">Théorèmes (Cantor, 1874-1891)</span>
+(a) \(\mathbb{Q}\) est dénombrable : on peut numéroter tous les rationnels \(r_1, r_2, r_3,\ldots\)<br>
+(b) \(\mathbb{R}\) n'est <strong>pas</strong> dénombrable : il y a « strictement plus » de réels que d'entiers.<br>
+(c) Pour tout ensemble \(E\), il n'existe aucune surjection \(E\to\mathcal{P}(E)\).</div>
+<p class="histoire">Ce résultat a choqué ses contemporains (Kronecker le traitait de « corrupteur de la jeunesse ») ; Hilbert dira : « Nul ne nous chassera du paradis que Cantor a créé pour nous. »</p>
+<details class="proof"><summary>Démonstration de (a)</summary>
+<p>On range les fractions \(\frac pq\) (\(p\in\mathbb{Z}\), \(q\ge1\)) par « hauteur » \(|p|+q\) croissante : hauteur 1 : \(\frac01\) ; hauteur 2 : \(\frac{-1}1,\frac11\) ; hauteur 3 : \(\frac{-2}1, \frac{-1}2,\frac12,\frac21\) ; … Chaque hauteur ne contient qu'un nombre fini de fractions, donc en les parcourant hauteur par hauteur (en sautant celles déjà vues) on atteint tout rationnel en un nombre fini d'étapes.</p>
+</details>
+<details class="proof"><summary>Démonstration de (b) — l'argument diagonal</summary>
+<p>Il suffit de montrer que \([0,1[\) n'est pas dénombrable. Par l'absurde, supposons \([0,1[ = \{x_1, x_2, x_3, \ldots\}\). Écrivons chaque \(x_n\) en développement décimal propre (qui ne finit pas par une infinité de 9) :</p>
+<div class="kx">\[ \begin{aligned} x_1 &amp;= 0{,}\,\mathbf{d_{11}}\,d_{12}\,d_{13}\ldots\\ x_2 &amp;= 0{,}\,d_{21}\,\mathbf{d_{22}}\,d_{23}\ldots\\ x_3 &amp;= 0{,}\,d_{31}\,d_{32}\,\mathbf{d_{33}}\ldots \end{aligned} \]</div>
+<p>Construisons \(y = 0{,}\,e_1e_2e_3\ldots\) avec \(e_n = 5\) si \(d_{nn}\neq5\), et \(e_n = 4\) si \(d_{nn} = 5\). Alors \(y\in[0,1[\), son développement ne contient pas de 9 donc il est son unique développement propre, et pour tout \(n\), \(y\) diffère de \(x_n\) à la \(n\)-ième décimale : \(y\neq x_n\). Donc \(y\) n'est pas dans la liste. Contradiction. \(\blacksquare\)</p>
+</details>
+<details class="proof"><summary>Démonstration de (c)</summary>
+<p>Soit \(f : E\to\mathcal{P}(E)\). Posons \(A = \{x\in E \mid x\notin f(x)\}\). Si \(A = f(a)\) pour un \(a\in E\), alors \(a\in A\iff a\notin f(a)\iff a\notin A\) : absurde. Donc \(A\) n'a pas d'antécédent, \(f\) n'est pas surjective. \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>La <strong>diagonale</strong> : pour échapper à une liste, on construit un objet qui diffère du \(n\)-ième élément à la \(n\)-ième place. La même idée prouve (c), le paradoxe de Russell, le théorème de Gödel et, en informatique, l'indécidabilité du problème de l'arrêt (Turing).</div>
+
+<!-- =================================================================== ANALYSE -->
+<h2>📉 Analyse</h2>
+
+<h3 id="harmonique">10. La série harmonique diverge <span class="niveau n1">accessible</span></h3>
+<div class="thm"><span class="box-title">Théorème (Oresme, ~1350)</span>\(H_n = 1 + \frac12 + \frac13 + \cdots + \frac1n \xrightarrow[n\to\infty]{} +\infty\), bien que \(\frac1n\to0\).</div>
+<details class="proof"><summary>Démonstration</summary>
+<p>On regroupe les termes par paquets de longueur 1, 2, 4, 8, … :</p>
+<div class="kx">\[ H_{2^k} = 1 + \tfrac12 + \underbrace{\tfrac13+\tfrac14}_{\ge 2\cdot\frac14 = \frac12} + \underbrace{\tfrac15+\cdots+\tfrac18}_{\ge4\cdot\frac18=\frac12} + \cdots + \underbrace{\tfrac1{2^{k-1}+1}+\cdots+\tfrac1{2^k}}_{\ge 2^{k-1}\cdot\frac1{2^k} = \frac12} \ge 1 + \frac k2. \]</div>
+<p>Donc \(H_{2^k}\to+\infty\), et comme \((H_n)\) est croissante, \(H_n\to+\infty\). \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>« Le terme général tend vers 0 » est <strong>nécessaire</strong> pour qu'une série converge, <strong>pas suffisant</strong>. En fait \(H_n\approx\ln n\) : il faut environ \(1{,}5\times10^{43}\) termes pour dépasser 100.</div>
+
+<h3 id="bale">11. \(\sum\frac1{n^2}\) converge <span class="niveau n1">accessible</span></h3>
+<div class="thm">La suite \(S_n = \sum_{k=1}^n\frac1{k^2}\) converge (et sa limite est \(\frac{\pi^2}6\) — Euler, 1734, « problème de Bâle »).</div>
+<details class="proof"><summary>Démonstration (de la convergence)</summary>
+<p>Pour \(k\ge2\) : \(\frac1{k^2}\le\frac1{k(k-1)} = \frac1{k-1}-\frac1k\). Donc par télescopage :</p>
+<div class="kx">\[ S_n \le 1 + \sum_{k=2}^n\Big(\frac1{k-1}-\frac1k\Big) = 1 + 1 - \frac1n &lt; 2. \]</div>
+<p>\((S_n)\) est croissante et majorée par 2, donc converge (théorème de la limite monotone, 12). \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>Majorer par quelque chose qui <strong>télescope</strong>, puis « croissante + majorée ⇒ converge ». On sait que la limite existe sans la connaître ! (La valeur \(\pi^2/6\) demande des outils de L2-L3.)</div>
+
+<h3 id="monotone">12. Théorème de la limite monotone <span class="niveau n2">demande du soin</span></h3>
+<div class="thm">Toute suite réelle croissante et majorée converge, vers \(\sup\{u_n\}\). (De même décroissante minorée.)</div>
+<details class="proof"><summary>Démonstration</summary>
+<p>\(A = \{u_n \mid n\in\mathbb{N}\}\) est non vide et majoré, donc (axiome de la borne supérieure) il a une borne sup \(\ell\). Soit \(\varepsilon&gt;0\). \(\ell-\varepsilon\) n'est pas un majorant de \(A\) (car \(\ell\) est le <em>plus petit</em> majorant) : il existe \(N\) avec \(u_N&gt;\ell-\varepsilon\). Pour \(n\ge N\), par croissance et parce que \(\ell\) majore :</p>
+<div class="kx">\[ \ell-\varepsilon &lt; u_N\le u_n\le\ell,\quad\text{donc } |u_n-\ell|&lt;\varepsilon.\ \blacksquare \]</div>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>C'est ici qu'on utilise vraiment que \(\mathbb{R}\) n'a « pas de trous ». Dans \(\mathbb{Q}\) c'est faux : \(1;\ 1{,}4;\ 1{,}41;\ 1{,}414;\ldots\) est croissante, majorée, mais sa limite \(\sqrt2\) n'est pas dans \(\mathbb{Q}\).</div>
+
+<h3 id="bw">13. Bolzano-Weierstrass <span class="niveau n2">demande du soin</span></h3>
+<div class="thm">De toute suite réelle bornée, on peut extraire une sous-suite convergente.</div>
+<details class="proof"><summary>Démonstration (par dichotomie)</summary>
+<p>Soit \((u_n)\) à valeurs dans \([a_0,b_0]\). On construit des segments emboîtés \([a_k,b_k]\) contenant chacun <strong>une infinité de termes</strong> de la suite (au sens : une infinité d'indices \(n\) avec \(u_n\) dedans). C'est vrai pour \(k=0\). Si \([a_k,b_k]\) convient, coupons-le en deux au milieu \(m\) : au moins une des deux moitiés contient une infinité de termes (sinon le tout n'en contiendrait qu'un nombre fini). On la prend comme \([a_{k+1},b_{k+1}]\).</p>
+<p>\((a_k)\) croît, \((b_k)\) décroît, \(b_k-a_k = \frac{b_0-a_0}{2^k}\to0\) : les suites sont <strong>adjacentes</strong>, elles convergent vers une même limite \(\ell\).</p>
+<p>On choisit les indices : \(\varphi(0)\) quelconque avec \(u_{\varphi(0)}\in[a_0,b_0]\), puis \(\varphi(k)&gt;\varphi(k-1)\) avec \(u_{\varphi(k)}\in[a_k,b_k]\) (possible car il y a une infinité de tels indices). Alors \(a_k\le u_{\varphi(k)}\le b_k\), et par les gendarmes \(u_{\varphi(k)}\to\ell\). \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>La <strong>dichotomie</strong> (couper en deux, garder la bonne moitié) fabrique des suites adjacentes qui « attrapent » un point. C'est la même idée que la recherche dichotomique en algorithmique.</div>
+
+<h3 id="tvi">14. Théorème des valeurs intermédiaires <span class="niveau n2">demande du soin</span></h3>
+<div class="thm"><span class="box-title">Théorème (Bolzano, 1817)</span>Si \(f\) est continue sur \([a,b]\), alors pour tout \(k\) compris entre \(f(a)\) et \(f(b)\), il existe \(c\in[a,b]\) tel que \(f(c) = k\).</div>
+<details class="proof"><summary>Démonstration (par dichotomie)</summary>
+<p>Quitte à remplacer \(f\) par \(\pm(f-k)\), on suppose \(f(a)\le0\le f(b)\) et on cherche \(c\) avec \(f(c)=0\).</p>
+<p>Posons \(a_0 = a\), \(b_0 = b\). Étant donnés \(a_n, b_n\) avec \(f(a_n)\le0\le f(b_n)\), soit \(m = \frac{a_n+b_n}2\) : si \(f(m)\le0\), on pose \(a_{n+1} = m\), \(b_{n+1} = b_n\) ; sinon \(a_{n+1} = a_n\), \(b_{n+1} = m\). On garde \(f(a_n)\le0\le f(b_n)\) pour tout \(n\).</p>
+<p>Les suites \((a_n)\) et \((b_n)\) sont adjacentes (\(b_n-a_n = \frac{b-a}{2^n}\)), de limite commune \(c\in[a,b]\). Par continuité, \(f(a_n)\to f(c)\) et \(f(b_n)\to f(c)\). En passant à la limite dans les inégalités larges : \(f(c)\le0\) et \(f(c)\ge0\), donc \(f(c) = 0\). \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>Dichotomie + continuité. C'est aussi un <strong>algorithme</strong> : il donne \(c\) à \(\frac{b-a}{2^n}\) près en \(n\) étapes. Applications : tout polynôme de degré impair a une racine réelle ; \(\cos x = x\) a une solution ; « à tout moment, deux points diamétralement opposés de l'équateur ont la même température ».</div>
+
+<h3 id="bornes">15. Une fonction continue sur un segment est bornée et atteint ses bornes <span class="niveau n3">plus dur</span></h3>
+<div class="thm"><span class="box-title">Théorème (Weierstrass)</span>Si \(f\) est continue sur \([a,b]\), il existe \(c, d\in[a,b]\) tels que \(f(c)\le f(x)\le f(d)\) pour tout \(x\in[a,b]\).</div>
+<details class="proof"><summary>Démonstration</summary>
+<p><strong>Bornée :</strong> par l'absurde, si \(f\) n'est pas majorée, pour tout \(n\) il existe \(x_n\in[a,b]\) avec \(f(x_n)&gt;n\). La suite \((x_n)\) est bornée ; par Bolzano-Weierstrass une sous-suite \(x_{\varphi(n)}\) converge vers un \(\ell\), et \(\ell\in[a,b]\) (passage à la limite dans \(a\le x_{\varphi(n)}\le b\)). Par continuité \(f(x_{\varphi(n)})\to f(\ell)\), mais \(f(x_{\varphi(n)})&gt;\varphi(n)\ge n\to+\infty\). Contradiction.</p>
+<p><strong>Atteint son sup :</strong> soit \(M = \sup_{[a,b]} f\) (existe car \(f\) majorée). Pour tout \(n\ge1\), \(M-\frac1n\) n'est pas un majorant : il existe \(x_n\) avec \(M-\frac1n&lt;f(x_n)\le M\). Une sous-suite \(x_{\varphi(n)}\to d\in[a,b]\), et par continuité et gendarmes \(f(d) = M\). Même chose pour l'inf. \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>« Fabriquer une suite qui s'approche du sup, extraire avec Bolzano-Weierstrass, passer à la limite par continuité ». Les trois hypothèses sont nécessaires : \(x\mapsto1/x\) sur \(]0,1]\) (pas fermé), \(x\mapsto x\) sur \([0,+\infty[\) (pas borné), une fonction avec un saut.</div>
+
+<h3 id="rolle">16. Rolle et les accroissements finis <span class="niveau n2">demande du soin</span></h3>
+<div class="thm"><span class="box-title">Théorème de Rolle</span>Si \(f\) est continue sur \([a,b]\), dérivable sur \(]a,b[\) et \(f(a) = f(b)\), il existe \(c\in]a,b[\) tel que \(f'(c) = 0\).<br>
+<span class="box-title" style="margin-top:6px">Théorème des accroissements finis (TAF)</span>Si \(f\) est continue sur \([a,b]\) et dérivable sur \(]a,b[\), il existe \(c\in]a,b[\) tel que \(\displaystyle f'(c) = \frac{f(b)-f(a)}{b-a}\).</div>
+<p><strong>En image :</strong> il existe un point où la tangente est parallèle à la corde. <strong>En voiture :</strong> si tu as fait 120 km en 1 h, à un instant ton compteur indiquait exactement 120 km/h.</p>
+<details class="proof"><summary>Démonstration</summary>
+<p><strong>Lemme : si \(f\) a un maximum en un point \(c\) intérieur où elle est dérivable, \(f'(c) = 0\).</strong> Pour \(h&gt;0\) petit, \(\frac{f(c+h)-f(c)}h\le0\) (numérateur \(\le0\)), donc à la limite \(f'(c)\le0\). Pour \(h&lt;0\), le quotient est \(\ge0\), donc \(f'(c)\ge0\). D'où \(f'(c)=0\). (Idem pour un minimum.)</p>
+<p><strong>Rolle :</strong> si \(f\) est constante, tout \(c\) convient. Sinon, \(f\) prend une valeur \(\neq f(a)\), disons \(&gt;f(a)\). Par le théorème 15, \(f\) atteint son max en un \(c\in[a,b]\), et \(f(c)&gt;f(a) = f(b)\), donc \(c\neq a, b\) : \(c\) est intérieur, et le lemme donne \(f'(c) = 0\). (Cas \(&lt;f(a)\) : prendre le min.)</p>
+<p><strong>TAF :</strong> on applique Rolle à \(g(x) = f(x) - \frac{f(b)-f(a)}{b-a}(x-a)\) (on retire la corde) : \(g(a) = g(b) = f(a)\), donc il existe \(c\) avec \(g'(c) = f'(c) - \frac{f(b)-f(a)}{b-a} = 0\). \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>Le TAF transforme une information sur la dérivée en information sur la fonction. Conséquences : \(f'\ge0\Rightarrow f\) croissante ; \(|f'|\le M\Rightarrow|f(x)-f(y)|\le M|x-y|\) (inégalité des accroissements finis, ex. \(|\sin x-\sin y|\le|x-y|\)) ; la règle de l'Hospital.</div>
+
+<h3 id="tfanalyse">17. Le théorème fondamental de l'analyse <span class="niveau n2">demande du soin</span></h3>
+<div class="thm"><span class="box-title">Théorème (Newton, Leibniz, ~1670)</span>Si \(f\) est continue sur un intervalle \(I\) et \(a\in I\), la fonction \(F(x) = \int_a^x f(t)\,dt\) est dérivable et \(F' = f\). Par conséquent, pour toute primitive \(G\) de \(f\) : \(\int_a^b f = G(b)-G(a)\).</div>
+<details class="proof"><summary>Démonstration</summary>
+<p>Soit \(x\in I\) et \(h\neq0\). Par la relation de Chasles et parce que \(\int_x^{x+h}f(x)\,dt = h f(x)\) :</p>
+<div class="kx">\[ \frac{F(x+h)-F(x)}h - f(x) = \frac1h\int_x^{x+h}\big(f(t)-f(x)\big)\,dt. \]</div>
+<p>Soit \(\varepsilon&gt;0\). Par continuité en \(x\), il existe \(\delta&gt;0\) tel que \(|t-x|&lt;\delta\Rightarrow|f(t)-f(x)|&lt;\varepsilon\). Pour \(0&lt;|h|&lt;\delta\), tous les \(t\) entre \(x\) et \(x+h\) vérifient ça, donc la valeur absolue du membre de droite est \(\le\frac1{|h|}\cdot|h|\varepsilon = \varepsilon\). Donc \(F'(x) = f(x)\).</p>
+<p>Si \(G\) est une autre primitive, \((G-F)' = 0\) sur l'intervalle \(I\), donc \(G - F\) est constante (TAF) : \(G(b)-G(a) = F(b)-F(a) = \int_a^b f\). \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>Calculer une aire (problème de somme infinie) se ramène à trouver une primitive (problème de dérivée). C'est <em>la</em> découverte qui a lancé le calcul différentiel.</div>
+
+<h3 id="cs">18. L'inégalité de Cauchy-Schwarz <span class="niveau n2">demande du soin</span></h3>
+<div class="thm kx">Pour tous réels \(a_1,\ldots,a_n,b_1,\ldots,b_n\) : \[ \Big(\sum_{i=1}^n a_ib_i\Big)^2\le\Big(\sum_{i=1}^n a_i^2\Big)\Big(\sum_{i=1}^n b_i^2\Big). \] Autrement dit \(|\vec u\cdot\vec v|\le\|\vec u\|\,\|\vec v\|\).</div>
+<details class="proof"><summary>Démonstration (l'astuce du trinôme)</summary>
+<p>Posons \(A = \sum a_i^2\), \(B = \sum a_ib_i\), \(C = \sum b_i^2\). Pour tout réel \(t\) :</p>
+<div class="kx">\[ 0\le\sum_{i=1}^n(a_it+b_i)^2 = At^2+2Bt+C. \]</div>
+<p>Si \(A = 0\), tous les \(a_i\) sont nuls et l'inégalité est \(0\le0\). Sinon, le trinôme \(At^2+2Bt+C\) est toujours \(\ge0\), donc il a au plus une racine réelle : son discriminant est \(\le0\), c'est-à-dire \(4B^2-4AC\le0\). \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>« Un carré est positif » + « un trinôme positif a un discriminant négatif ». En géométrie : \(\vec u\cdot\vec v = \|\vec u\|\|\vec v\|\cos\theta\) et \(|\cos\theta|\le1\). L'inégalité triangulaire \(\|\vec u+\vec v\|\le\|\vec u\|+\|\vec v\|\) en découle.</div>
+
+<h3 id="e">19. \(e\) est irrationnel <span class="niveau n3">plus dur</span></h3>
+<div class="thm"><span class="box-title">Théorème (Euler, 1737 ; preuve de Fourier, 1815)</span>\(e = \sum_{k=0}^{\infty}\frac1{k!} = 1 + 1 + \frac12 + \frac16 + \cdots\) est irrationnel.</div>
+<details class="proof"><summary>Démonstration</summary>
+<p>Par l'absurde, \(e = \frac pq\) avec \(p, q\in\mathbb{N}^*\). Posons</p>
+<div class="kx">\[ x = q!\Big(e - \sum_{k=0}^q\frac1{k!}\Big) = q!\,e - \sum_{k=0}^q\frac{q!}{k!}. \]</div>
+<p><strong>\(x\) est un entier</strong> : \(q!\,e = p\,(q-1)!\) est entier, et \(\frac{q!}{k!}\) est entier pour \(k\le q\).</p>
+<p><strong>\(0&lt;x&lt;1\)</strong> : \(x = \sum_{k&gt;q}\frac{q!}{k!} = \frac1{q+1} + \frac1{(q+1)(q+2)} + \cdots &gt; 0\), et chaque terme \(\frac{q!}{k!}\le\frac1{(q+1)^{k-q}}\), donc</p>
+<div class="kx">\[ x &lt; \sum_{j\ge1}\frac1{(q+1)^j} = \frac{1/(q+1)}{1-1/(q+1)} = \frac1q\le1. \]</div>
+<p>(Inégalité stricte car dès \(k = q+2\), \(\frac{q!}{k!} &lt; \frac1{(q+1)^{k-q}}\).) Un entier strictement entre 0 et 1 : contradiction. \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>Fabriquer un <strong>entier</strong> qui est <strong>strictement entre 0 et 1</strong>. C'est le schéma de la plupart des preuves d'irrationalité (\(\pi\), \(e^r\)…). Ici on utilise que la série de \(e\) converge très vite.</div>
+
+<!-- =================================================================== GRAPHES -->
+<h2>🕸️ Graphes et combinatoire</h2>
+
+<h3 id="euler">20. Formule d'Euler et lemme des poignées de main <span class="niveau n2">demande du soin</span></h3>
+<div class="thm"><span class="box-title">Lemme des poignées de main</span>Dans tout graphe, \(\sum_{v}\deg(v) = 2|E|\). Donc le nombre de sommets de degré impair est pair.<br>
+<span class="box-title" style="margin-top:6px">Formule d'Euler (1752)</span>Pour un graphe planaire connexe dessiné sans croisement, avec \(S\) sommets, \(A\) arêtes et \(F\) faces (y compris la face extérieure) : \(S - A + F = 2\). (Un cube : \(8 - 12 + 6 = 2\).)</div>
+<details class="proof"><summary>Démonstration</summary>
+<p><strong>Poignées de main</strong> (double comptage) : chaque arête a deux extrémités, donc elle est comptée exactement 2 fois dans la somme des degrés. Une somme paire contient un nombre pair de termes impairs.</p>
+<p><strong>Euler</strong> (récurrence sur \(A\), à \(S\) fixé) : si le graphe est un <em>arbre</em>, \(A = S-1\) et il n'y a qu'une face : \(S - (S-1) + 1 = 2\). ✔ Sinon, il contient un cycle ; retirons une arête de ce cycle. Le graphe reste connexe (on peut contourner par le reste du cycle), et les deux faces de part et d'autre de l'arête (différentes, car un cycle sépare le plan en intérieur et extérieur) fusionnent : \(A\) et \(F\) baissent de 1, \(S - A + F\) ne change pas. Par hypothèse de récurrence, il vaut 2. \(\blacksquare\)</p>
+</details>
+<div class="idee"><span class="box-title">💡 Idée à retenir</span>Un <strong>invariant</strong> : une quantité qui ne change pas quand on simplifie l'objet. Conséquences : il n'y a que 5 solides de Platon ; \(K_5\) et \(K_{3,3}\) ne sont pas planaires (un graphe planaire simple avec \(S\ge3\) vérifie \(A\le3S-6\), et \(K_5\) a \(10&gt;9\) arêtes).</div>
+
+<!-- =================================================================== CULTURE -->
+<h2 id="culture">🌍 Théorèmes célèbres à connaître de nom</h2>
+<p>Hors de portée en L1, mais tout matheux en a entendu parler.</p>
+<table>
+<tr><th>Nom</th><th>Énoncé (simplifié)</th><th>Statut</th></tr>
+<tr><td>Théorème fondamental de l'algèbre (d'Alembert-Gauss)</td><td>Tout polynôme non constant à coefficients complexes a une racine dans \(\mathbb{C}\). Donc un polynôme de degré \(n\) a exactement \(n\) racines comptées avec multiplicité.</td><td>démontré (Gauss, 1799) — vu en L2</td></tr>
+<tr><td>Transcendance de \(\pi\)</td><td>\(\pi\) n'est racine d'aucun polynôme à coefficients entiers. Donc la quadrature du cercle à la règle et au compas est impossible.</td><td>Lindemann, 1882</td></tr>
+<tr><td>Théorème des nombres premiers</td><td>Le nombre de premiers \(\le x\) est environ \(\frac{x}{\ln x}\).</td><td>Hadamard, de la Vallée Poussin, 1896</td></tr>
+<tr><td>Grand théorème de Fermat</td><td>\(x^n+y^n = z^n\) n'a pas de solution entière \(&gt;0\) pour \(n\ge3\).</td><td>Wiles, 1994, après 358 ans</td></tr>
+<tr><td>Théorèmes d'incomplétude</td><td>Dans tout système d'axiomes raisonnable contenant l'arithmétique, il existe des énoncés vrais mais indémontrables.</td><td>Gödel, 1931</td></tr>
+<tr><td>Théorème des quatre couleurs</td><td>Toute carte se colorie avec 4 couleurs sans que deux pays voisins aient la même.</td><td>Appel-Haken, 1976, première grande preuve par ordinateur</td></tr>
+<tr><td>Conjecture de Poincaré</td><td>Toute 3-variété compacte simplement connexe est une sphère.</td><td>Perelman, 2003 (a refusé la médaille Fields et le million de dollars)</td></tr>
+<tr><td>Hypothèse de Riemann</td><td>Les zéros non triviaux de la fonction \(\zeta\) ont une partie réelle \(\frac12\) ; contrôle la répartition des nombres premiers.</td><td><strong>ouverte</strong> — 1 million de dollars</td></tr>
+<tr><td>Conjecture de Goldbach</td><td>Tout entier pair \(\ge4\) est somme de deux premiers.</td><td><strong>ouverte</strong> (vérifiée jusqu'à \(4\times10^{18}\))</td></tr>
+<tr><td>P = NP ?</td><td>Un problème dont la solution se <em>vérifie</em> vite peut-il toujours se <em>résoudre</em> vite ?</td><td><strong>ouverte</strong> — la grande question de l'informatique</td></tr>
+</table>
+
+<div class="nav-links"><span><a href="02_logique_boite_a_outils.html">← 2 · Logique et preuves</a></span><span><a href="04_exemples_types.html">4 · Exemples et contre-exemples →</a></span></div>
+</div>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>
