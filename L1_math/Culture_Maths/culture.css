@@ -40,3 +40,23 @@ details.q > summary { color: #0d6e66; }
 .kx { overflow-x: auto; }
 @media (max-width: 640px) { .toc { columns: 1; } .viz input[type=range] { width: 120px; } }
 @media print { .topbar, .viz { display: none; } details > * { display: block; } }
+
+/* Page vidéos et lectures */
+.vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 1em 0 1.4em; }
+.vid { background: #fff; border: 1px solid var(--border); border-left: 5px solid #e0483f; border-radius: 10px; padding: 12px 14px; }
+.vid.lire { border-left-color: var(--accent); }
+.vid a { font-weight: 700; color: var(--primary); text-decoration: none; }
+.vid a:hover { text-decoration: underline; }
+.vid .src { display: block; font-size: .82em; color: var(--muted); margin: 2px 0 6px; }
+.vid p { margin: 0; font-size: .92em; }
+.lang { font-size: .72em; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 4px; vertical-align: middle; }
+.fr { background: #e6efff; color: #1c3d78; }
+.en { background: #fde4e4; color: #8a1f1a; }
+.cherche { font-size: .92em; }
+.cherche a { display: inline-block; margin: 3px 6px 3px 0; padding: 3px 10px; border-radius: 999px; background: var(--primary-light); color: var(--primary); text-decoration: none; font-weight: 600; }
+.cherche a:hover { text-decoration: underline; }
+
+/* Sur téléphone, les tableaux défilent dans leur cadre au lieu d'élargir la page */
+@media (max-width: 640px) { table { display: block; overflow-x: auto; } }
+/* Les formules centrées trop longues défilent au lieu d'élargir la page */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
