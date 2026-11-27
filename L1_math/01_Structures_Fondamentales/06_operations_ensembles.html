@@ -9,7 +9,7 @@
 <div class="topbar"><a href="../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Chapitre 3.3</span></div>
 <div class="page">
 
-<span class="chip">📄 Cours vu jusqu'à la page 17</span>
+<span class="chip">📄 Poly pages 16-18</span>
 <h1>🛠️ Chapitre 3 — Opérations sur les ensembles</h1>
 
 <h2>1️⃣ Intersection</h2>
@@ -90,14 +90,49 @@ Plus généralement, deux <code>n</code>-uplets sont égaux lorsque leurs coordo
 <p>Par exemple, on convient d'ordinaire que :</p>
 <pre><code>∏_{i∈{1,2,3}} E_i = E_1 × E_2 × E_3 = ∏_{i=1}^{3} E_i</code></pre>
 
+<h2>7️⃣ L'axiome du choix (pour aller plus loin)</h2>
+<p>Le produit d'une famille quelconque d'ensembles sert surtout à formuler des énoncés très généraux. Le plus célèbre est l'<strong>axiome du choix</strong> :</p>
+<pre><code>Pour toute famille (E_i)_{i∈I} d'ensembles NON VIDES, le produit ∏_{i∈I} E_i est non vide.</code></pre>
+<p>Pourquoi ce nom ? Un élément <code>(x_i)_{i∈I}</code> du produit, c'est exactement <strong>un choix</strong> d'un élément <code>x_i</code> dans chaque <code>E_i</code>, fait « d'un coup » pour tous les <code>i</code>. Quand <code>I</code> est fini, c'est évident (on choisit un par un). Quand <code>I</code> est infini (par exemple <code>I = R</code>), faire une infinité de choix simultanés n'a plus rien d'évident : c'est pour cela qu'on l'<em>admet</em> comme axiome.</p>
+<div class="box info">
+<span class="box-title">📌 À retenir</span>
+On a montré que cet axiome ne rend pas la théorie des ensembles contradictoire. On le considère donc comme intuitivement évident. Ce n'est <strong>pas</strong> exigible à l'examen : c'est de la culture.
+</div>
+
+<h2>8️⃣ Règles de calcul sur ∪ et ∩</h2>
+<p>La réunion et l'intersection obéissent à des règles pratiques, qui ressemblent à celles de <code>+</code> et <code>×</code> :</p>
+<table>
+<tr><th>Propriété</th><th>Pour ∪</th><th>Pour ∩</th></tr>
+<tr><td><strong>Associativité</strong></td><td><code>A ∪ (B ∪ C) = (A ∪ B) ∪ C</code></td><td><code>A ∩ (B ∩ C) = (A ∩ B) ∩ C</code></td></tr>
+<tr><td><strong>Commutativité</strong></td><td><code>A ∪ B = B ∪ A</code></td><td><code>A ∩ B = B ∩ A</code></td></tr>
+<tr><td><strong>Distributivité</strong></td><td colspan="2"><code>A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</code> (et aussi <code>A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)</code>)</td></tr>
+</table>
+<p>Grâce à l'associativité, on peut écrire <code>A ∪ B ∪ C</code> sans parenthèses.</p>
+
+<details>
+<summary>✏️ Exercice du cours : prouver la distributivité <code>A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</code></summary>
+<p>On procède par <strong>double inclusion</strong> (c'est la méthode standard pour prouver une égalité d'ensembles).</p>
+<p><strong>(⊂)</strong> Soit <code>x ∈ A ∩ (B ∪ C)</code>. Alors <code>x ∈ A</code> et (<code>x ∈ B</code> ou <code>x ∈ C</code>).<br>
+• Si <code>x ∈ B</code> : alors <code>x ∈ A ∩ B</code>, donc <code>x ∈ (A ∩ B) ∪ (A ∩ C)</code>.<br>
+• Si <code>x ∈ C</code> : alors <code>x ∈ A ∩ C</code>, donc <code>x ∈ (A ∩ B) ∪ (A ∩ C)</code>.</p>
+<p><strong>(⊃)</strong> Soit <code>x ∈ (A ∩ B) ∪ (A ∩ C)</code>.<br>
+• Si <code>x ∈ A ∩ B</code> : alors <code>x ∈ A</code> et <code>x ∈ B ⊂ B ∪ C</code>, donc <code>x ∈ A ∩ (B ∪ C)</code>.<br>
+• Si <code>x ∈ A ∩ C</code> : même raisonnement.</p>
+<p>Les deux inclusions sont vraies, donc les deux ensembles sont égaux. ∎</p>
+</details>
+
 <div class="box warn">
-<span class="box-title">⏩ À suivre</span>
-Le cours continue au-delà de la page 17 (compléments sur le produit cartésien, puis la notion de relation et d'application au chapitre 4). Cette page sera complétée à la prochaine séance.
+<span class="box-title">⚠️ La différence se comporte mal</span>
+<code>A \ B</code> n'est <strong>ni commutative</strong> (<code>A \ B ≠ B \ A</code> en général) <strong>ni associative</strong> : avec <code>A = B = C = {1}</code>, on a <code>A \ (B \ C) = {1} \ ∅ = {1}</code> mais <code>(A \ B) \ C = ∅ \ {1} = ∅</code>.
+</div>
+<div class="box tip">
+<span class="box-title">💡 Conseil du prof</span>
+« Il n'est pas raisonnable d'apprendre sans comprendre pourquoi ces règles sont vraies. » Pour chaque règle, refais la preuve par double inclusion : c'est exactement le type de question posé en TD.
 </div>
 
 <div class="nav-links">
   <a href="05_notion_ensemble.html">← Notion d'ensemble : appartenance, inclusion</a>
-  <a href="../../index.html#sf">Retour au sommaire →</a>
+  <a href="09_relations.html">Chapitre 4 — Les relations →</a>
 </div>
 
 </div>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arithmétique dans Z</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<div class="topbar"><a href="../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Chapitre 7.3.5-7.3.6</span></div>
+<div class="page">
+
+<span class="chip">📄 Poly pages 49-54</span>
+<h1>➗ Chapitre 7 — Divisibilité, congruences et arithmétique dans \(\mathbb Z\)</h1>
+
+<p>Dernière partie du cours. Le prof cite la <strong>divisibilité dans les entiers</strong> comme un des principaux « savoir-faire » du chapitre 7. Les outils à maîtriser : division euclidienne, PGCD, algorithme d'Euclide, Bézout, Gauss, décomposition en facteurs premiers, congruences.</p>
+
+<h2>1️⃣ Divisibilité dans un anneau commutatif</h2>
+<p>Soit \(\mathbb A\) un anneau commutatif non nul (pense à \(\mathbb A = \mathbb Z\)).</p>
+<div class="box info">
+<span class="box-title">📌 Définitions</span>
+• \(a\) <strong>divise</strong> \(b\) (ou \(b\) est un <strong>multiple</strong> de \(a\)), noté \(a\mid b\), s'il existe \(c\in\mathbb A\) tel que \(b = ac\).<br>
+• \(\mathrm{Div}(a_1,\dots,a_n)\) = les diviseurs <strong>communs</strong> ; \(\mathrm{Mult}(a_1,\dots,a_n)\) = les multiples communs.<br>
+• \(a\) et \(b\) sont <strong>premiers entre eux</strong> si leurs seuls diviseurs communs sont les inversibles (dans \(\mathbb Z\) : \(\pm1\)).<br>
+• \(a\) est <strong>irréductible</strong> si \(a\notin\mathrm{Inv}\,\mathbb A\) et si \(a = bc\) implique \(b\) ou \(c\) inversible.
+</div>
+<div class="box danger">
+<span class="box-title">🚨 Ne pas confondre</span>
+« \(a\mid b\) » est une <strong>affirmation</strong> (vraie ou fausse) : \(3\mid12\) est vraie. « \(a/b\) » est un <strong>nombre</strong>. Et la barre « \(\mid\) » de « tel que » dans \(\{x\mid\dots\}\) n'a rien à voir.
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ « Premiers dans leur ensemble » vs « deux à deux premiers entre eux »</span>
+\(6, 10, 15\) sont premiers dans leur ensemble (aucun diviseur commun aux trois sauf \(\pm1\)), mais <strong>pas</strong> deux à deux premiers entre eux (\(6\) et \(10\) sont divisibles par 2).
+</div>
+<p>Dans \(\mathbb Z\), \(n\) est irréductible ssi \(|n|\) est un <strong>nombre premier</strong> : un entier \(p\ge2\) dont les seuls diviseurs sont \(\pm1,\pm p\).</p>
+<div class="box info">
+<span class="box-title">📌 Proposition 53 — règles de base</span>
+\(a\mid a\) ; \(\ a\mid0\) ; \(\ (a\mid b\) et \(b\mid c)\Rightarrow a\mid c\) ; \(\ a\mid b\Rightarrow\mathrm{Div}(a,b) = \mathrm{Div}(a)\) ;<br>
+et la clé de l'algorithme d'Euclide : <strong>\(\mathrm{Div}(bq+r,\ b) = \mathrm{Div}(b,\ r)\)</strong>.
+</div>
+<div class="box tip">
+<span class="box-title">💡 Règle très utile en exercice</span>
+Si \(d\mid a\) et \(d\mid b\), alors \(d\mid ua+vb\) pour tous entiers \(u,v\). (Car \(a = da'\), \(b = db'\), donc \(ua+vb = d(ua'+vb')\).)
+</div>
+
+<h2>2️⃣ Classes d'équivalence et ensemble quotient</h2>
+<p>On a utilisé l'idée au chapitre 5 ; voici la définition propre. Soit \(\mathcal R\) une relation d'équivalence sur \(E\) (réflexive, symétrique, transitive).</p>
+<div class="box info">
+<span class="box-title">📌 Définitions 55-56</span>
+• La <strong>classe d'équivalence</strong> de \(x\) : \(\tilde x = \{y\in E\mid x\,\mathcal R\,y\}\) (tous ceux qui « ressemblent » à \(x\)).<br>
+• L'<strong>ensemble quotient</strong> : \(E/\mathcal R = \{\tilde x\mid x\in E\}\) (l'ensemble des classes).<br>
+• La <strong>surjection canonique</strong> : \(E\to E/\mathcal R,\ x\mapsto\tilde x\).<br>
+<strong>Propriété fondamentale :</strong> les classes forment une <strong>partition</strong> de \(E\) (non vides, deux à deux disjointes, de réunion \(E\)), et \(x\,\mathcal R\,y\iff\tilde x = \tilde y\).
+</div>
+
+<h2>3️⃣ Congruences et anneaux \(\mathbb Z/n\mathbb Z\)</h2>
+<div class="box info">
+<span class="box-title">📌 Congruence modulo \(a\)</span>
+\(b\) et \(c\) sont <strong>congrus modulo \(a\)</strong> si \(a\mid c-b\), c'est-à-dire \(c-b\in a\mathbb Z\). On note \(b\equiv c\ [a]\). C'est une relation d'équivalence.
+</div>
+<p>Exemple : \(17\equiv2\ [5]\) car \(17-2 = 15 = 5\times3\). Les entiers pairs sont exactement ceux \(\equiv0\ [2]\).</p>
+<div class="box info">
+<span class="box-title">📌 Théorème 57 (anneau quotient)</span>
+L'ensemble quotient \(\mathbb Z/a\mathbb Z\) est un anneau commutatif, avec la surjection \(b\mapsto\tilde b\) (souvent notée \(\bar b\)) vérifiant :
+\[\tilde b = \tilde c\iff b\equiv c\ [a],\qquad\tilde b+\tilde c = \widetilde{b+c},\qquad\tilde b\,\tilde c = \widetilde{bc}.\]
+</div>
+<div class="box tip">
+<span class="box-title">💡 Ce que ça veut dire concrètement</span>
+On peut <strong>additionner et multiplier les congruences</strong> : si \(b\equiv b'\ [a]\) et \(c\equiv c'\ [a]\), alors \(b+c\equiv b'+c'\ [a]\) et \(bc\equiv b'c'\ [a]\). On peut donc remplacer un nombre par son reste à tout moment dans un calcul.
+</div>
+<details open>
+<summary>✏️ Exemple : reste de \(7^{100}\) dans la division par 6</summary>
+<p>\(7\equiv1\ [6]\), donc \(7^{100}\equiv1^{100} = 1\ [6]\). Le reste est 1.</p>
+<p>Plus dur : reste de \(2^{100}\) modulo 7. On a \(2^3 = 8\equiv1\ [7]\), et \(100 = 3\times33+1\), donc \(2^{100} = (2^3)^{33}\times2\equiv1\times2 = 2\ [7]\).</p>
+</details>
+<div class="box info">
+<span class="box-title">📌 Proposition 59</span>
+Pour \(n\in\mathbb N^*\) : \(\mathbb Z/n\mathbb Z = \{\tilde0,\tilde1,\dots,\widetilde{n-1}\}\), de cardinal \(n\) (une classe par reste possible).
+</div>
+
+<h2>4️⃣ Division euclidienne ⭐</h2>
+<div class="box info">
+<span class="box-title">📌 Proposition 58</span>
+Soient \(a\in\mathbb Z\) et \(b\in\mathbb N^*\). Il existe un <strong>unique</strong> couple \((q,r)\in\mathbb Z^2\) tel que
+\[a = bq+r\qquad\text{et}\qquad0\le r\lt b.\]
+\(q\) est le <strong>quotient</strong>, \(r\) le <strong>reste</strong>. On a \(b\mid a\iff r = 0\), et \(q = E\!\left(\frac ab\right)\) (partie entière).
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ Attention aux négatifs</span>
+\(17 = 5\times3+2\) : quotient 3, reste 2. Mais \(-17 = 5\times(-4)+3\) : quotient \(-4\), reste <strong>3</strong> (et non \(-2\), car le reste doit être \(\ge0\)).
+</div>
+
+<h2>5️⃣ PGCD, PPCM</h2>
+<div class="box info">
+<span class="box-title">📌 Définitions</span>
+• Le <strong>PGCD</strong> de \(a_1,\dots,a_n\) (non tous nuls), noté \(a_1\wedge\dots\wedge a_n\), est le plus grand de leurs diviseurs communs.<br>
+• Le <strong>PPCM</strong>, noté \(a_1\vee\dots\vee a_n\), est le plus petit de leurs multiples communs \(\gt0\) (et vaut 0 si l'un des \(a_i\) est nul).<br>
+• \(a\) et \(b\) premiers entre eux \(\iff a\wedge b = 1\).
+</div>
+
+<h3>Algorithme d'Euclide</h3>
+<p>Idée : \(\mathrm{Div}(a,b) = \mathrm{Div}(b,r)\) où \(r\) est le reste de \(a\) par \(b\). On remplace donc \((a,b)\) par \((b,r)\) jusqu'à obtenir un reste nul : <strong>le PGCD est le dernier reste non nul</strong>.</p>
+<details open>
+<summary>✏️ Exemple : \(252\wedge198\)</summary>
+<p>
+\(252 = 1\times198+\mathbf{54}\)<br>
+\(198 = 3\times54+\mathbf{36}\)<br>
+\(54 = 1\times36+\mathbf{18}\)<br>
+\(36 = 2\times18+0\)
+</p>
+<p>Dernier reste non nul : \(252\wedge198 = 18\).</p>
+</details>
+
+<h2>6️⃣ Bézout et Gauss ⭐</h2>
+<div class="box info">
+<span class="box-title">📌 Théorème 60 (identité de Bézout)</span>
+Pour tous \(a,b\in\mathbb Z\), il existe \(u,v\in\mathbb Z\) tels que
+\[ua+vb = a\wedge b.\]
+De plus, <strong>théorème de Bézout</strong> :
+\[a\wedge b = 1\iff\exists u,v\in\mathbb Z,\ ua+vb = 1.\]
+Et \(\mathrm{Div}(a,b) = \mathrm{Div}(a\wedge b)\) : tout diviseur commun divise le PGCD.
+</div>
+<div class="box tip">
+<span class="box-title">💡 Trouver \(u\) et \(v\) : on « remonte » l'algorithme d'Euclide</span>
+On part de la dernière ligne utile et on remplace les restes un par un.
+</div>
+<details open>
+<summary>✏️ Exemple : coefficients de Bézout de 252 et 198</summary>
+<p>D'après les divisions ci-dessus :</p>
+<p>\(18 = 54 - 1\times36\)<br>
+\(\phantom{18} = 54 - (198 - 3\times54) = 4\times54 - 198\)<br>
+\(\phantom{18} = 4\times(252 - 198) - 198 = 4\times252 - 5\times198.\)</p>
+<p>Donc \(u = 4,\ v = -5\). Vérification : \(1008 - 990 = 18\) ✅. (Les coefficients ne sont pas uniques.)</p>
+</details>
+<div class="box info">
+<span class="box-title">📌 Corollaire 61 (lemme de Gauss, forme du cours)</span>
+Si \(a\) est premier avec chacun des \(b_1,\dots,b_n\), alors \(a\) est premier avec leur produit \(b_1\cdots b_n\).
+</div>
+<div class="box info">
+<span class="box-title">📌 Lemme de Gauss (forme classique, très utilisée)</span>
+Si \(a\mid bc\) et \(a\wedge b = 1\), alors \(a\mid c\).
+</div>
+<details>
+<summary>✏️ Preuve (application directe de Bézout)</summary>
+<p>Comme \(a\wedge b = 1\), il existe \(u,v\) avec \(ua+vb = 1\). En multipliant par \(c\) : \(uac+vbc = c\). Or \(a\mid uac\) et \(a\mid bc\) donc \(a\mid vbc\). Ainsi \(a\) divise la somme, c'est-à-dire \(c\). ∎</p>
+</details>
+
+<h2>7️⃣ Nombres premiers et décomposition</h2>
+<p>\(\mathbb P = \{2,3,5,7,11,13,17,\dots\}\) est l'ensemble des nombres premiers.</p>
+<div class="box info">
+<span class="box-title">📌 Théorème 62 (factorialité)</span>
+Tout rationnel \(a\gt0\), \(a\neq1\), s'écrit de manière <strong>unique</strong>
+\[a = p_1^{\alpha_1}\cdots p_n^{\alpha_n}\]
+avec \(p_1\lt\dots\lt p_n\) premiers et \(\alpha_i\in\mathbb Z^*\). Et \(a\in\mathbb N^*\iff\) tous les \(\alpha_i\gt0\).
+</div>
+<p>Exemples : \(360 = 2^3\cdot3^2\cdot5\) ; \(\ \frac{9}{20} = 2^{-2}\cdot3^2\cdot5^{-1}\).</p>
+<p>L'exposant de \(p\) s'appelle la <strong>valuation \(p\)-adique</strong> : \(\mathrm{val}_p(a)\). Ex. : \(\mathrm{val}_2(360) = 3\), \(\mathrm{val}_7(360) = 0\).</p>
+<div class="box info">
+<span class="box-title">📌 Proposition 63 (Euclide) : \(\mathbb P\) est infini</span>
+<em>Preuve :</em> si \(p_1,\dots,p_n\) étaient tous les premiers, \(a = p_1p_2\cdots p_n+1\) aurait un facteur premier \(p\). Mais \(a\equiv1\ [p_i]\) pour tout \(i\), donc aucun \(p_i\) ne divise \(a\) : \(p\) n'est pas dans la liste. Contradiction. ∎
+</div>
+<div class="box info">
+<span class="box-title">📌 Propositions 64-70 — calculer avec les valuations</span>
+<ul>
+<li>\(\mathrm{val}_p(ab) = \mathrm{val}_p(a)+\mathrm{val}_p(b)\) (les exposants s'additionnent) ;</li>
+<li>\(a\mid b\iff\forall p\in\mathbb P,\ \mathrm{val}_p(a)\le\mathrm{val}_p(b)\) ;</li>
+<li><strong>PGCD = min des exposants</strong>, <strong>PPCM = max des exposants</strong> ;</li>
+<li><strong>\(ab = (a\wedge b)(a\vee b)\)</strong> pour \(a,b\in\mathbb N\) (car \(\min+\max = \alpha+\beta\)) ;</li>
+<li>si \(a_1,\dots,a_N\) sont deux à deux premiers entre eux, leur PPCM est leur produit ;</li>
+<li>\(\sqrt a\in\mathbb Q\iff\) toutes les valuations de \(a\) sont paires. En particulier \(\sqrt2\notin\mathbb Q\) (car \(\mathrm{val}_2(2) = 1\)).</li>
+</ul>
+</div>
+<details open>
+<summary>✏️ Exemple : PGCD et PPCM de 360 et 84</summary>
+<p>\(360 = 2^3\cdot3^2\cdot5\) et \(84 = 2^2\cdot3\cdot7\).</p>
+<p>PGCD (min) : \(2^2\cdot3^1\cdot5^0\cdot7^0 = 12\). PPCM (max) : \(2^3\cdot3^2\cdot5\cdot7 = 2520\).</p>
+<p>Vérif : \(12\times2520 = 30\,240 = 360\times84\) ✅.</p>
+</details>
+
+<h2>8️⃣ Théorème des restes chinois</h2>
+<div class="box info">
+<span class="box-title">📌 Théorème 71</span>
+Soient \(a_1,\dots,a_N\in\mathbb N^*\) <strong>deux à deux premiers entre eux</strong> et \(a = a_1\cdots a_N\). Pour tous entiers \(b_1,\dots,b_N\), le système
+\[n\equiv b_1\ [a_1],\quad\dots,\quad n\equiv b_N\ [a_N]\]
+a une <strong>unique solution</strong> \(n\) dans \(\{0,1,\dots,a-1\}\). (Autrement dit, \(\mathbb Z/a\mathbb Z\to\mathbb Z/a_1\mathbb Z\times\dots\times\mathbb Z/a_N\mathbb Z\) est une bijection, et même un isomorphisme d'anneaux.)
+</div>
+<details>
+<summary>✏️ Idée de la preuve</summary>
+<p>L'application \(n\mapsto(n \bmod a_1,\dots,n\bmod a_N)\) va d'un ensemble à \(a\) éléments dans un ensemble à \(a_1\cdots a_N = a\) éléments. D'après le chapitre 4, il suffit de montrer qu'elle est <strong>injective</strong>. Si \(m\) et \(n\) ont la même image, chaque \(a_k\) divise \(n-m\), donc (deux à deux premiers entre eux) leur produit \(a\) divise \(n-m\). Comme \(0\le|n-m|\lt a\), on a \(n = m\). ∎</p>
+</details>
+<details open>
+<summary>✏️ Exemple : \(n\equiv2\ [3]\) et \(n\equiv3\ [5]\)</summary>
+<p>Les entiers \(\equiv3\ [5]\) entre 0 et 14 sont \(3,\ 8,\ 13\). Lequel est \(\equiv2\ [3]\) ? \(3\equiv0\), \(8\equiv2\) ✅. Donc \(n = 8\) (et toutes les solutions sont les \(8+15k\)).</p>
+<p>L'exemple du poly (\(n\equiv10\ [17]\), \(n\equiv14\ [20]\), \(n\equiv21\ [23]\)) a pour unique solution entre 0 et \(17\cdot20\cdot23 = 7820\) : \(n = 3954\).</p>
+</details>
+
+<div class="box tip">
+<span class="box-title">🎉 Fin du cours</span>
+Tu as parcouru tout le polycopié de Structures Fondamentales. Pour réviser : les <a href="../Flashcards/structures_fondamentales.html">flashcards</a>, les <a href="../Revision_Structures/index.html">fiches de révision</a>, et les <a href="../../index.html#sf">exercices corrigés</a>.
+</div>
+
+<div class="nav-links">
+  <a href="17_permutations.html">← Les permutations</a>
+  <a href="../../index.html#sf">Retour au sommaire →</a>
+</div>
+
+</div>
+</body>
+</html>

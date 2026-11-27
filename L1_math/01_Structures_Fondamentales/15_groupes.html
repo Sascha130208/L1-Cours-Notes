@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lois et groupes</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<div class="topbar"><a href="../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Chapitre 7.1</span></div>
+<div class="page">
+
+<span class="chip">📄 Poly pages 41-44</span>
+<h1>⚙️ Chapitre 7 — Lois de composition et groupes</h1>
+
+<p>On a vu beaucoup d'« opérations » : \(+\) et \(\times\) sur les nombres, \(\cup\) et \(\cap\) sur les ensembles, \(\circ\) sur les applications. Elles partagent des propriétés communes (associativité, élément neutre…). L'algèbre consiste à <strong>étudier ces propriétés une fois pour toutes</strong>, sans regarder la nature des objets. Le prof prévient : beaucoup de définitions abstraites, le but est surtout de <strong>s'habituer au langage</strong>.</p>
+
+<h2>1️⃣ Loi de composition interne</h2>
+<div class="box info">
+<span class="box-title">📌 Définition</span>
+Une <strong>loi de composition interne</strong> (ou opération) sur \(E\) est une application \(E\times E\to E\), \((x,y)\mapsto x\star y\).<br>
+« Interne » = le résultat reste dans \(E\).
+</div>
+<p>Notations : \(x+y\) (additive, réservée aux lois commutatives et associatives), \(xy\) (multiplicative), ou \(x\star y,\ x\triangle y,\ x\odot y\) en général.</p>
+<p>Exemples : \(+\) sur \(\mathbb N\) ✅ ; \(-\) sur \(\mathbb N\) ❌ (\(1-2\notin\mathbb N\), pas interne) ; \(\circ\) sur l'ensemble des applications \(E\to E\) ✅.</p>
+
+<h2>2️⃣ Propriétés possibles d'une loi</h2>
+<table>
+<tr><th>Propriété</th><th>Définition</th><th>Exemple / contre-exemple</th></tr>
+<tr><td><strong>commutative</strong></td><td>\(\forall x,y,\ x\star y = y\star x\)</td><td>\(+\) oui ; \(\circ\) non</td></tr>
+<tr><td><strong>associative</strong></td><td>\(\forall x,y,z,\ x\star(y\star z) = (x\star y)\star z\)</td><td>\(+,\times,\circ\) oui ; \(-\) sur \(\mathbb Z\) non</td></tr>
+<tr><td><strong>élément neutre</strong> \(e\)</td><td>\(\forall x,\ e\star x = x\star e = x\)</td><td>\(0\) pour \(+\), \(1\) pour \(\times\), \(\mathrm{Id}_E\) pour \(\circ\)</td></tr>
+<tr><td><strong>symétrique</strong> \(y\) de \(x\)</td><td>\(x\star y = y\star x = e\)</td><td>\(-x\) pour \(+\) ; \(\frac1x\) pour \(\times\) (si \(x\neq0\)) ; \(f^{-1}\) pour \(\circ\)</td></tr>
+</table>
+<p>Associativité ⇒ on peut écrire \(x\star y\star z\) sans parenthèses.</p>
+<p><strong>Distributivité</strong> de \(\star\) par rapport à \(\triangle\) : \(x\star(y\triangle z) = (x\star y)\triangle(x\star z)\) (à gauche) et \((y\triangle z)\star x = (y\star x)\triangle(z\star x)\) (à droite). Exemple : \(\times\) est distributive sur \(+\) ; \(\cap\) est distributive sur \(\cup\).</p>
+
+<div class="box info">
+<span class="box-title">📌 Proposition 40 — unicité</span>
+• Une loi admet <strong>au plus un</strong> élément neutre.<br>
+• Si la loi est associative, tout \(x\) admet <strong>au plus un</strong> symétrique, noté \(x^{-1}\) (ou \(-x\) en notation additive). Et \((x^{-1})^{-1} = x\).
+</div>
+<details>
+<summary>✏️ Preuve (à savoir refaire, très courte)</summary>
+<p><strong>Neutre.</strong> Si \(e\) et \(e'\) sont neutres, alors \(e = e\star e'\) (car \(e'\) neutre) \(= e'\) (car \(e\) neutre).</p>
+<p><strong>Symétrique.</strong> Si \(y\) et \(y'\) sont deux symétriques de \(x\) : \(y = y\star e = y\star(x\star y') = (y\star x)\star y' = e\star y' = y'\). (On a utilisé l'associativité.) ∎</p>
+</details>
+<p><strong>Vocabulaire :</strong> en notation additive, le neutre est \(0\) et le symétrique est l'<strong>opposé</strong> \(-x\). En notation multiplicative, le neutre est \(e\) ou \(1\) et le symétrique est l'<strong>inverse</strong> \(x^{-1}\). On n'écrit \(\frac1x\) que si la loi est en plus commutative.</p>
+<p><strong>Partie stable :</strong> \(A\subset E\) est <strong>stable</strong> par \(\star\) si \(\forall x,y\in A,\ x\star y\in A\). Alors \(\star\) induit une loi sur \(A\). Exemple : les entiers pairs sont stables par \(+\), les impairs non (\(1+1 = 2\)).</p>
+
+<h2>3️⃣ Puissances et multiples</h2>
+<p>Si la loi est associative, on note (notation multiplicative) \(x^n = x\cdots x\) (\(n\) fois), \(x^0 = e\), \(x^{-n} = (x^{-1})^n = (x^n)^{-1}\). On a \(x^{m+n} = x^mx^n\).<br>
+En notation additive : \(nx = x+\dots+x\), \(0x = 0\), \((-n)x = n(-x)\), et \((m+n)x = mx+nx\).</p>
+<p>Si la loi est associative <strong>et</strong> commutative, l'ordre des termes d'un produit ne compte pas : on peut écrire \(\prod_{i\in I}a_i\) ou \(\sum_{i\in I}a_i\) pour une famille finie.</p>
+
+<h2>4️⃣ Groupes ⭐</h2>
+<div class="box info">
+<span class="box-title">📌 Définition 41 (groupe)</span>
+Un <strong>groupe</strong> est un couple \((G,\star)\) où \(\star\) est une loi de composition interne sur \(G\) telle que :
+<ol>
+<li>\(\star\) est <strong>associative</strong> ;</li>
+<li>il existe un <strong>élément neutre</strong> \(e\) ;</li>
+<li>tout élément admet un <strong>symétrique</strong>.</li>
+</ol>
+Le groupe est <strong>commutatif</strong> (ou abélien) si en plus \(\star\) est commutative.
+</div>
+<div class="box tip">
+<span class="box-title">💡 Checklist pour prouver que \((G,\star)\) est un groupe</span>
+0. La loi est bien <strong>interne</strong> (\(x,y\in G\Rightarrow x\star y\in G\)) — on l'oublie souvent !<br>
+1. Associativité. 2. Neutre (le trouver et vérifier). 3. Symétrique de chaque élément (le trouver et vérifier qu'il est dans \(G\)).
+</div>
+<div class="box info">
+<span class="box-title">📌 Règles de calcul dans un groupe</span>
+• On peut <strong>simplifier</strong> : \(a\star x = a\star y\Rightarrow x = y\) (et à droite). <em>Preuve : composer à gauche par \(a^{-1}\).</em><br>
+• \((x^{-1})^{-1} = x\) et <strong>\((xy)^{-1} = y^{-1}x^{-1}\)</strong> (l'ordre s'inverse, comme pour \((g\circ f)^{-1}\)).
+</div>
+
+<h3>Exemples à connaître</h3>
+<table>
+<tr><th>Ensemble et loi</th><th>Groupe ?</th><th>Pourquoi</th></tr>
+<tr><td>\((\mathbb Z,+)\), \((\mathbb Q,+)\), \((\mathbb R,+)\), \((\mathbb C,+)\)</td><td>✅ commutatif</td><td>neutre 0, opposé \(-x\)</td></tr>
+<tr><td>\((\mathbb N,+)\)</td><td>❌</td><td>\(1\) n'a pas d'opposé dans \(\mathbb N\)</td></tr>
+<tr><td>\((\mathbb R,\times)\)</td><td>❌</td><td>\(0\) n'a pas d'inverse</td></tr>
+<tr><td>\((\mathbb R^*,\times)\), \((\mathbb C^*,\times)\)</td><td>✅ commutatif</td><td>on a retiré 0</td></tr>
+<tr><td>\(\mathbb U = \{z\in\mathbb C\mid|z| = 1\}\), \(\times\)</td><td>✅</td><td>sous-groupe de \((\mathbb C^*,\times)\)</td></tr>
+<tr><td>\((\mathrm{Perm}\,E,\circ)\), bijections de \(E\) dans \(E\)</td><td>✅ <strong>non commutatif</strong> (si \(\mathrm{card}\,E\ge3\))</td><td>neutre \(\mathrm{Id}_E\), symétrique \(f^{-1}\)</td></tr>
+</table>
+<p>\(S_n = \mathrm{Perm}(\{1,\dots,n\})\) est le <strong>groupe symétrique</strong> ; \(\mathrm{card}\,S_n = n!\). On l'étudie en détail dans la partie « Permutations ».</p>
+
+<h3>Sous-groupes</h3>
+<div class="box info">
+<span class="box-title">📌 Sous-groupe</span>
+Soit \((G,\star)\) un groupe et \(H\subset G\). \(H\) est un <strong>sous-groupe</strong> de \(G\) si :
+<ul>
+<li>\(H\) contient le neutre \(e\) ;</li>
+<li>\(H\) est stable par \(\star\) : \(x,y\in H\Rightarrow x\star y\in H\) ;</li>
+<li>\(H\) est stable par passage au symétrique : \(x\in H\Rightarrow x^{-1}\in H\).</li>
+</ul>
+Alors \((H,\star)\) est lui-même un groupe.
+</div>
+<div class="box tip">
+<span class="box-title">💡 Astuce</span>
+Pour montrer qu'un ensemble est un groupe, il est souvent <strong>beaucoup plus rapide</strong> de montrer que c'est un sous-groupe d'un groupe connu (l'associativité est alors gratuite). Exemple : \(\mathbb U\) : \(1\in\mathbb U\) ; si \(|z| = |z'| = 1\) alors \(|zz'| = 1\) et \(|z^{-1}| = 1\). Donc \(\mathbb U\) est un sous-groupe de \((\mathbb C^*,\times)\).
+</div>
+<p>Autres exemples : \((\mathbb Z,+)\) et \((\mathbb R,+)\) sont des sous-groupes de \((\mathbb C,+)\) ; l'ensemble des entiers pairs \(2\mathbb Z\) est un sous-groupe de \((\mathbb Z,+)\).</p>
+
+<h2>5️⃣ Ordre d'un élément</h2>
+<div class="box info">
+<span class="box-title">📌 Proposition 42 et définition</span>
+Soit \(x\) dans un groupe \((G,\cdot)\). Exactement un des deux cas a lieu :
+<ol>
+<li>la suite \((x^n)_{n\in\mathbb Z}\) est injective (toutes les puissances sont différentes) ;</li>
+<li>il existe \(p\in\mathbb N^*\) tel que \(x^p = e\) : la suite des puissances est alors <strong>périodique</strong>.</li>
+</ol>
+L'<strong>ordre</strong> de \(x\) est le plus petit \(p\ge1\) tel que \(x^p = e\) (et \(0\) s'il n'existe pas). Alors \(x^n = e\iff p\) divise \(n\).
+</div>
+<p>Exemples : dans \((\mathbb C^*,\times)\), \(i\) est d'ordre 4 (\(i,\ -1,\ -i,\ 1\)) ; \(-1\) est d'ordre 2 ; \(2\) est d'ordre 0 (ses puissances ne reviennent jamais à 1).</p>
+<div class="box info">
+<span class="box-title">📌 Théorème 43 (Lagrange)</span>
+Si \(G\) est un groupe <strong>fini</strong> et \(H\) un sous-groupe de \(G\), alors <strong>\(\mathrm{card}\,H\) divise \(\mathrm{card}\,G\)</strong>.
+</div>
+<p>Exemple : le groupe des racines 6-ièmes de l'unité a 6 éléments ; ses sous-groupes ne peuvent avoir que 1, 2, 3 ou 6 éléments (jamais 4 ou 5).</p>
+
+<div class="nav-links">
+  <a href="14_complexes_equations.html">← Complexes (2/2)</a>
+  <a href="16_anneaux_corps.html">Anneaux et corps →</a>
+</div>
+
+</div>
+</body>
+</html>

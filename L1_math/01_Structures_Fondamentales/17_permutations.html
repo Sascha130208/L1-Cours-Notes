@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les permutations</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<div class="topbar"><a href="../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Chapitre 7.3</span></div>
+<div class="page">
+
+<span class="chip">📄 Poly pages 45-47</span>
+<h1>🔀 Chapitre 7 — Les permutations</h1>
+
+<p>Une <strong>permutation</strong> d'un ensemble fini \(E\) est une bijection \(E\to E\) : elle « mélange » les éléments. Elles forment le groupe \((\mathrm{Perm}\,E,\circ)\), de cardinal \((\mathrm{card}\,E)!\), de neutre \(\mathrm{Id}_E\). Pour \(E = \{1,\dots,n\}\), on le note \(S_n\). Objectif de cette page : savoir <strong>décomposer une permutation en cycles</strong>, et calculer son <strong>ordre</strong> et sa <strong>signature</strong>.</p>
+
+<h2>1️⃣ Notation et composition</h2>
+<p>On écrit une permutation \(\sigma\in S_n\) sur deux lignes : en haut les éléments, en bas leurs images.</p>
+\[\sigma = \begin{pmatrix}1&2&3&4&5&6\\3&5&4&1&2&6\end{pmatrix}\quad\text{signifie}\quad \sigma(1) = 3,\ \sigma(2) = 5,\ \sigma(3) = 4,\ \dots\]
+<div class="box warn">
+<span class="box-title">⚠️ La composition n'est pas commutative</span>
+\(\sigma\circ\tau\) : on applique <strong>d'abord \(\tau\)</strong>, puis \(\sigma\). Dans \(S_3\), avec \(\tau = \langle1,2\rangle\) et \(\rho = \langle2,3\rangle\) : \(\tau\circ\rho = \langle1,2,3\rangle\) mais \(\rho\circ\tau = \langle1,3,2\rangle\). Différent !
+</div>
+
+<h2>2️⃣ Support et points fixes</h2>
+<div class="box info">
+<span class="box-title">📌 Définitions</span>
+• <strong>Support</strong> : \(\mathrm{Supp}\,\sigma = \{x\in E\mid\sigma(x)\neq x\}\) (les éléments qui bougent).<br>
+• <strong>Points fixes</strong> : \(\mathrm{Fix}\,\sigma = \{x\in E\mid\sigma(x) = x\} = E\setminus\mathrm{Supp}\,\sigma\).
+</div>
+<div class="box info">
+<span class="box-title">📌 Proposition 46</span>
+Deux permutations à <strong>supports disjoints commutent</strong> : \(\mathrm{Supp}\,\sigma\cap\mathrm{Supp}\,\tau = \emptyset\Rightarrow\sigma\circ\tau = \tau\circ\sigma\).<br>
+(Intuition : elles ne bougent pas les mêmes éléments, donc l'ordre n'a pas d'importance.)
+</div>
+
+<h2>3️⃣ Cycles et transpositions</h2>
+<div class="box info">
+<span class="box-title">📌 Cycle de longueur \(p\)</span>
+Si \(a_0,\dots,a_{p-1}\) sont deux à deux distincts (\(p\ge2\)), le <strong>cycle</strong> \(\langle a_0,a_1,\dots,a_{p-1}\rangle\) est la permutation qui envoie
+\[a_0\mapsto a_1\mapsto a_2\mapsto\dots\mapsto a_{p-1}\mapsto a_0\]
+et laisse fixes tous les autres éléments. Son support a \(p\) éléments.
+</div>
+<ul>
+<li>L'écriture n'est pas unique : \(\langle1,3,4\rangle = \langle3,4,1\rangle = \langle4,1,3\rangle\) (on peut « tourner »).</li>
+<li>Un cycle de longueur \(p\) est d'<strong>ordre \(p\)</strong> (il faut l'appliquer \(p\) fois pour revenir au départ).</li>
+<li>La réciproque d'un cycle se lit à l'envers : \(\langle a_0,\dots,a_{p-1}\rangle^{-1} = \langle a_{p-1},\dots,a_1,a_0\rangle\).</li>
+</ul>
+<div class="box info">
+<span class="box-title">📌 Transposition</span>
+Une <strong>transposition</strong> est un cycle de longueur 2 : \(\langle a,b\rangle\) échange \(a\) et \(b\). Elle est égale à sa réciproque.<br>
+Un cycle de longueur \(p\) est un produit de \(p-1\) transpositions :
+\[\langle a_0,\dots,a_{p-1}\rangle = \langle a_0,a_1\rangle\circ\langle a_1,a_2\rangle\circ\dots\circ\langle a_{p-2},a_{p-1}\rangle.\]
+</div>
+
+<h2>4️⃣ Décomposition en cycles à supports disjoints ⭐</h2>
+<div class="box info">
+<span class="box-title">📌 Théorème 48 (1)</span>
+Toute permutation \(\sigma\neq\mathrm{Id}\) se décompose en un produit de cycles <strong>à supports deux à deux disjoints</strong> (qui commutent donc entre eux) :
+\[\sigma = \gamma_1\circ\dots\circ\gamma_q.\]
+Cette décomposition est <strong>unique à l'ordre près</strong>.
+</div>
+<p>Les supports des cycles sont les <strong>orbites</strong> de \(\sigma\) non réduites à un point. L'orbite de \(x\) est \(\mathrm{Orb}_\sigma(x) = \{x,\sigma(x),\sigma^2(x),\dots\}\) : on suit \(x\) jusqu'à ce qu'on revienne à \(x\). Les orbites forment une <strong>partition</strong> de \(E\).</p>
+
+<div class="box tip">
+<span class="box-title">💡 Méthode pratique</span>
+<ol>
+<li>Prendre le plus petit élément non encore traité, et suivre ses images jusqu'à revenir à lui : on obtient un cycle.</li>
+<li>Recommencer avec le plus petit élément pas encore rencontré.</li>
+<li>Ignorer les points fixes (cycles de longueur 1).</li>
+</ol>
+</div>
+<details open>
+<summary>✏️ Exemple complet</summary>
+\[\sigma = \begin{pmatrix}1&2&3&4&5&6\\3&5&4&1&2&6\end{pmatrix}\]
+<p>• On part de 1 : \(1\to3\to4\to1\). Cycle \(\langle1,3,4\rangle\).<br>
+• Plus petit non traité : 2 : \(2\to5\to2\). Cycle \(\langle2,5\rangle\).<br>
+• 6 est fixe.</p>
+<p>Donc \(\sigma = \langle1,3,4\rangle\circ\langle2,5\rangle\) (dans n'importe quel ordre, les supports sont disjoints).</p>
+<p>Diagramme : on peut dessiner des « circuits fermés » 1 → 3 → 4 → 1, 2 ⇄ 5, et une boucle sur 6.</p>
+</details>
+
+<h2>5️⃣ Ordre d'une permutation</h2>
+<div class="box info">
+<span class="box-title">📌 Théorème 48 (4)</span>
+L'ordre de \(\sigma\) est le <strong>PPCM des longueurs</strong> des cycles de sa décomposition.
+</div>
+<p>Pourquoi ? Comme les cycles commutent, \(\sigma^n = \gamma_1^n\circ\dots\circ\gamma_q^n\), et c'est l'identité ssi chaque \(\gamma_i^n = \mathrm{Id}\), c'est-à-dire ssi chaque longueur divise \(n\).<br>
+Exemple : \(\sigma = \langle1,3,4\rangle\circ\langle2,5\rangle\) est d'ordre \(\mathrm{PPCM}(3,2) = 6\).</p>
+<div class="box warn">
+<span class="box-title">⚠️ PPCM, pas produit</span>
+\(\langle1,2\rangle\circ\langle3,4\rangle\) est d'ordre \(\mathrm{PPCM}(2,2) = 2\), pas 4.
+</div>
+
+<h2>6️⃣ Signature ⭐</h2>
+<div class="box info">
+<span class="box-title">📌 Définition (formule (2) du cours)</span>
+\[\varepsilon(\sigma) = (-1)^{\mathrm{card}\,E\ -\ \mathrm{card}\,\mathrm{Orb}(\sigma)}\]
+où \(\mathrm{Orb}(\sigma)\) est l'ensemble des orbites de \(\sigma\) (points fixes compris). La signature vaut toujours \(+1\) ou \(-1\).
+</div>
+<div class="box info">
+<span class="box-title">📌 Théorème 48 — les propriétés qui servent</span>
+<ul>
+<li>\(\varepsilon(\mathrm{Id}) = 1\) et <strong>\(\varepsilon(\text{transposition}) = -1\)</strong>.</li>
+<li>Si \(\sigma = \tau_1\circ\dots\circ\tau_m\) (produit de \(m\) transpositions), alors <strong>\(\varepsilon(\sigma) = (-1)^m\)</strong>.</li>
+<li><strong>\(\varepsilon(\sigma\circ\tau) = \varepsilon(\sigma)\,\varepsilon(\tau)\)</strong> (la signature est un morphisme \((\mathrm{Perm}\,E,\circ)\to(\{\pm1\},\times)\)).</li>
+<li>Un cycle de longueur \(p\) a pour signature \((-1)^{p-1}\). Donc si \(\sigma\) a des cycles de longueurs \(p_1,\dots,p_q\) :
+\[\varepsilon(\sigma) = (-1)^{p_1-1}\cdots(-1)^{p_q-1}.\]</li>
+</ul>
+</div>
+<div class="box tip">
+<span class="box-title">💡 Moyen mnémotechnique</span>
+Un cycle de longueur <strong>paire</strong> est une permutation <strong>impaire</strong> (signature \(-1\)), et inversement. Piège classique !
+</div>
+<details open>
+<summary>✏️ Exemple : signature de \(\sigma = \langle1,3,4\rangle\circ\langle2,5\rangle\) dans \(S_6\)</summary>
+<p><strong>Méthode 1 (cycles) :</strong> \((-1)^{3-1}\times(-1)^{2-1} = 1\times(-1) = -1\).</p>
+<p><strong>Méthode 2 (orbites) :</strong> les orbites sont \(\{1,3,4\},\{2,5\},\{6\}\) : 3 orbites. \(\varepsilon = (-1)^{6-3} = -1\).</p>
+<p><strong>Méthode 3 (transpositions) :</strong> \(\langle1,3,4\rangle = \langle1,3\rangle\circ\langle3,4\rangle\), donc \(\sigma = \langle1,3\rangle\circ\langle3,4\rangle\circ\langle2,5\rangle\) : 3 transpositions, \(\varepsilon = (-1)^3 = -1\). Les trois méthodes concordent ✅.</p>
+</details>
+<div class="box info">
+<span class="box-title">📌 Définition 49</span>
+\(\sigma\) est <strong>paire</strong> si \(\varepsilon(\sigma) = 1\), <strong>impaire</strong> si \(\varepsilon(\sigma) = -1\). Les permutations paires forment un sous-groupe \(\mathcal A(E)\), le <strong>groupe alterné</strong>.
+</div>
+<p><strong>Culture (point 5 du théorème) :</strong> \(\varepsilon\) est l'unique morphisme non constant de \(\mathrm{Perm}\,E\) dans \((\mathbb C^*,\cdot)\). La décomposition d'une permutation en transpositions n'est pas unique, mais la <strong>parité</strong> du nombre de transpositions, elle, l'est toujours.</p>
+
+<div class="nav-links">
+  <a href="16_anneaux_corps.html">← Anneaux, corps, morphismes</a>
+  <a href="18_arithmetique.html">Arithmétique dans Z →</a>
+</div>
+
+</div>
+</body>
+</html>
