@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche examen : premiers et Bézout</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<div class="topbar"><a href="../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Fiche examen</span></div>
+<div class="page">
+
+<span class="chip">📝 Examen final 2025-2026 · exercices 5 et 6</span>
+<h1>🔢 Fiche examen : nombres premiers, Bézout, Gauss, Wilson</h1>
+
+<p>Tout ce qu'il faut savoir pour les <strong>exercices 5</strong> (théorème de Wilson, 9 points) et <strong>6</strong> (équation \(124x+47y = 10\,000\), 5 points) de l'examen final 2025-2026. Ensemble, ils valent <strong>14 points sur 31,5</strong>.</p>
+<p>Plan : <a href="#methode">0. Méthodes de rédaction</a> · <a href="#outils">1. Boîte à outils</a> · <a href="#exo5">2. Exercice 5 corrigé</a> · <a href="#exo6">3. Exercice 6 corrigé</a> · <a href="#pieges">4. Pièges</a></p>
+
+<!-- ============================================================ -->
+<h2 id="methode">0️⃣ Méthodes de rédaction (à lire en premier)</h2>
+
+<div class="box tip">
+<span class="box-title">💡 Quand il y a trop de lettres : le tableau des rôles</span>
+Avant de commencer, classe chaque lettre dans l'une de ces trois catégories :<br>
+1. <strong>Donnée</strong> : fixée par l'énoncé (« soit \(p\) premier », « pour tout \(a\) »). On ne la choisit pas, on l'utilise.<br>
+2. <strong>Inconnue</strong> : ce qu'on doit trouver (« il existe \(b\) »). C'est à toi de la <strong>construire</strong>.<br>
+3. <strong>Outil</strong> : une lettre qu'un théorème te donne gratuitement (les \(u, v\) de Bézout, le \(k\) de « \(47\) divise \(x-x_0\) »).<br>
+En général, il n'y a qu'<strong>une seule</strong> vraie inconnue.
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Prouver « il existe un unique… »</span>
+On fait <strong>deux parties séparées</strong> :<br>
+1. <strong>Existence</strong> : on construit un objet qui marche, et on vérifie qu'il marche.<br>
+2. <strong>Unicité</strong> : on suppose que deux objets \(b\) et \(b'\) marchent, et on montre que \(b = b'\).<br>
+Schéma type de l'unicité : on fait la différence, puis on montre qu'elle vaut \(0\).
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Prouver « … si et seulement si … »</span>
+Deux sens à prouver séparément : \((\Rightarrow)\), puis \((\Leftarrow)\). En général, un des deux est très facile : commence par lui.
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Analyse-synthèse (pour « trouver toutes les solutions »)</span>
+1. <strong>Analyse</strong> (souvent au brouillon) : on suppose qu'une solution existe et on trouve ce qu'elle doit valoir.<br>
+2. <strong>Synthèse</strong> : on vérifie que les candidats trouvés marchent vraiment.<br>
+Sans la synthèse, on a seulement prouvé « si une solution existe, alors elle est de cette forme ».
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 « En déduire » et « On pourra utiliser… »</span>
+« En déduire » signifie : utilise la question <strong>juste avant</strong>. Si tu n'as pas réussi la question d'avant, tu as le droit d'admettre son résultat et de t'en servir. Écris « D'après (4), admise… ».
+</div>
+
+<!-- ============================================================ -->
+<h2 id="outils">1️⃣ Boîte à outils : les théorèmes</h2>
+
+<h3>Nombres premiers</h3>
+<div class="box info">
+<span class="box-title">📌 Définition</span>
+Un entier \(p\ge 2\) est <strong>premier</strong> si ses seuls diviseurs positifs sont \(1\) et \(p\).<br>
+Premiers nombres premiers : \(2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47\dots\) (\(1\) n'est <strong>pas</strong> premier.)
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Fait n°1 : premier avec tout ce qui est plus petit</span>
+Si \(p\) est premier et \(1\le a\le p-1\), alors \(\mathrm{pgcd}(a,p) = 1\).<br>
+Plus généralement : si \(p\) est premier et \(p\nmid a\), alors \(\mathrm{pgcd}(a,p) = 1\).
+</div>
+<details>
+<summary>✏️ Démonstration (2 lignes)</summary>
+<p>Soit \(d = \mathrm{pgcd}(a,p)\). \(d\) divise \(p\) premier, donc \(d = 1\) ou \(d = p\). Or \(d\) divise \(a\) et \(1 \le a \lt p\), donc \(d\le a \lt p\), et \(d\ne p\). Donc \(d = 1\). ∎</p>
+<p>⚠️ Ne pas écrire « aucun nombre de \(\{1,\dots,p-1\}\) ne divise \(p\) » : c'est faux, \(1\) divise \(p\).</p>
+</details>
+
+<div class="box info">
+<span class="box-title">📌 Fait n°2 : théorème de Bézout</span>
+\[\mathrm{pgcd}(a,b) = 1 \iff \exists\,u,v\in\mathbb Z,\quad au+bv = 1.\]
+Plus généralement, il existe toujours \(u,v\) avec \(au+bv = \mathrm{pgcd}(a,b)\).<br>
+<strong>Réflexe :</strong> dès que tu vois « \(\exists u,v\in\mathbb Z,\ au+bv = \dots\) », c'est Bézout.
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Fait n°3 : lemme de Gauss</span>
+\[a\mid bc\ \text{ et }\ \mathrm{pgcd}(a,b) = 1 \implies a\mid c.\]
+C'est l'outil central des équations \(ax+by = c\) (exercice 6).
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Fait n°4 : lemme d'Euclide (cas particulier de Gauss)</span>
+\[p \text{ premier et } p\mid bc \implies p\mid b\ \text{ ou }\ p\mid c.\]
+⚠️ C'est « \(p\) <strong>divise</strong> \(b\) », pas « \(p = b\) ».
+</div>
+<details>
+<summary>✏️ Pourquoi Euclide découle de Gauss</summary>
+<p>Si \(p\mid b\), c'est fini. Sinon, d'après le fait n°1, \(\mathrm{pgcd}(p,b) = 1\), et Gauss donne \(p\mid c\). ∎</p>
+</details>
+
+<div class="box info">
+<span class="box-title">📌 Fait n°5 : petit théorème de Fermat</span>
+\(p\) premier et \(p\nmid a\) \(\implies a^{p-1}\equiv 1\pmod p\).<br>
+Ne pas confondre avec Bézout : Fermat parle de <strong>puissances</strong>, Bézout d'une <strong>égalité \(au+bv = 1\)</strong>.
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Fait n°6 : théorème de Wilson (c'est tout l'exercice 5)</span>
+\[p\ge 2 \text{ est premier} \iff (p-1)!\equiv -1 \pmod p \iff p \mid (p-1)!+1.\]
+</div>
+
+<h3>Congruences</h3>
+<div class="box info">
+<span class="box-title">📌 Définition et règles de calcul</span>
+\(x\equiv y\pmod n\) \(\iff\) \(n\mid x-y\) \(\iff\) \(x\) et \(y\) ont le même reste dans la division par \(n\).<br>
+• <strong>Autorisé :</strong> additionner, soustraire, multiplier deux congruences, élever à une puissance, et remplacer un nombre par un nombre congru.<br>
+• <strong>Pas toujours autorisé : diviser.</strong> On peut « diviser » par \(a\) modulo \(n\) seulement si \(a\) est <strong>inversible</strong> modulo \(n\).<br>
+• \(a\) est inversible modulo \(n\) \(\iff\) \(\mathrm{pgcd}(a,n) = 1\).<br>
+• Si \(p\) est premier, <strong>tout</strong> \(a\not\equiv 0\) est inversible modulo \(p\) (\(\mathbb Z/p\mathbb Z\) est un corps).
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Astuces de calcul modulo p</span>
+• \(p-1\equiv -1\pmod p\). Donc \((p-1)^2\equiv(-1)^2 = 1\).<br>
+• Tout multiple de \(p\) vaut \(0\) : dans \(au+pv = 1\), le terme \(pv\) disparaît, d'où \(au\equiv 1\).<br>
+• Le reste \(r\) de la division de \(u\) par \(p\) vérifie \(r\equiv u\), et \(0\le r\le p-1\). C'est ce qui permet de ramener un nombre dans \(\{0,\dots,p-1\}\).<br>
+• Le seul multiple de \(p\) strictement entre \(-p\) et \(p\) est \(0\). C'est très utile pour les unicités.<br>
+• \(a^2\equiv 1 \iff (a-1)(a+1)\equiv 0\), puis lemme d'Euclide.
+</div>
+
+<h3>PGCD et algorithme d'Euclide</h3>
+<div class="box info">
+<span class="box-title">📌 Trois façons d'obtenir un pgcd</span>
+1. <strong>Algorithme d'Euclide</strong> (avec des nombres) : on divise, puis on recommence avec le diviseur et le reste. Le pgcd est le <strong>dernier reste non nul</strong>.<br>
+2. <strong>Décomposition en facteurs premiers</strong> : on garde les facteurs communs avec le plus petit exposant.<br>
+3. <strong>Raisonnement sur les diviseurs</strong> (avec des lettres) : on coince \(d\), comme dans le fait n°1.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="exo5">2️⃣ Exercice 5 corrigé : le théorème de Wilson</h2>
+
+<p>Énoncé : \(p\) est premier, et \(\mathbb P_p = \{1, 2,\dots, p-1\}\).</p>
+
+<div class="box tip">
+<span class="box-title">💡 Le fil rouge de l'exercice</span>
+1. Chaque \(a\in\mathbb P_p\) a un <strong>inverse</strong> \(b\) modulo \(p\) : c'est son « partenaire », avec \(ab\equiv1\). Questions 1 à 4.<br>
+2. Seuls \(1\) et \(p-1\) sont <strong>leur propre partenaire</strong>. Question 5.<br>
+3. Dans \((p-1)! = 1\times2\times\dots\times(p-1)\), tous les autres se rangent <strong>par couples</strong> qui valent \(1\). Il reste \(1\times(p-1)\equiv -1\). Question 6.<br>
+4. Réciproque : si \(n\) n'est pas premier, ça ne marche plus. Question 8.
+</div>
+
+<details open>
+<summary>🔍 Voir l'exercice en entier avec p = 7</summary>
+<p>\(\mathbb P_7 = \{1,2,3,4,5,6\}\). Le tableau des inverses modulo \(7\) :</p>
+<table>
+<tr><th>\(a\)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>inverse \(b\)</th><td>1</td><td>4</td><td>5</td><td>2</td><td>3</td><td>6</td></tr>
+</table>
+<p>• Bézout pour \(a = 3\) : \(3\times5+7\times(-2) = 1\), donc \(3\times5\equiv1\) et l'inverse de \(3\) est \(5\).<br>
+• Seuls \(1\) et \(6 = p-1\) sont leur propre inverse.<br>
+• \(6! = 1\times(2\times4)\times(3\times5)\times6\equiv1\times1\times1\times6\equiv-1\pmod 7\).<br>
+• Vérification : \(6!+1 = 721 = 7\times103\) ✓</p>
+</details>
+
+<h3>Question 1 (0,5 pt) : tout élément de \(\mathbb P_p\) est premier avec \(p\)</h3>
+<details>
+<summary>✏️ Rédaction</summary>
+<p>Soit \(a\in\mathbb P_p\), donc \(1\le a\le p-1\). Posons \(d = \mathrm{pgcd}(a,p)\).<br>
+\(d\) divise \(p\), et \(p\) est premier, donc \(d = 1\) ou \(d = p\).<br>
+Or \(d\) divise \(a\), donc \(d\le a\le p-1 \lt p\). Ainsi \(d\ne p\).<br>
+Donc \(d = 1\) : \(a\) est premier avec \(p\). ∎</p>
+</details>
+
+<h3>Question 2 (0,5 pt) : il existe \(u, v\) avec \(au+pv = 1\)</h3>
+<details>
+<summary>✏️ Rédaction</summary>
+<p>Soit \(a\in\mathbb P_p\). D'après (1), \(\mathrm{pgcd}(a,p) = 1\). D'après le <strong>théorème de Bézout</strong>, il existe \(u, v\in\mathbb Z\) tels que \(au+pv = 1\). ∎</p>
+</details>
+
+<h3>Question 3 (0,5 pt) : \((u+kp,\ v-ka)\) est aussi solution</h3>
+<details>
+<summary>✏️ Rédaction</summary>
+<p>Soit \((u,v)\) tel que \(au+pv = 1\), et soit \(k\in\mathbb Z\). Alors
+\[a(u+kp)+p(v-ka) = au+akp+pv-pka = au+pv = 1.\]
+Donc \((u+kp,\ v-ka)\) est solution. ∎</p>
+<p>💡 Sens : on peut ajouter ou retirer autant de \(p\) qu'on veut à \(u\), à condition de compenser sur \(v\).</p>
+</details>
+
+<h3>Question 4 (1 pt) : existence et unicité de l'inverse \(b\in\mathbb P_p\)</h3>
+<div class="box tip">
+<span class="box-title">💡 Rôles des lettres</span>
+Données : \(p, a\). Inconnue : \(b\). Outils : \(u, v\) (Bézout), \(q, r\) (division euclidienne).
+</div>
+<details>
+<summary>✏️ Rédaction : existence</summary>
+<p>1. Soit \(a\in\mathbb P_p\). D'après (2), il existe \(u, v\in\mathbb Z\) tels que \(au+pv = 1\).<br>
+2. Modulo \(p\), on a \(pv\equiv 0\), donc \(au\equiv 1\pmod p\).<br>
+3. Mais \(u\) n'est pas forcément dans \(\mathbb P_p\). On écrit la division euclidienne \(u = qp+r\), avec \(0\le r\le p-1\). Alors \(r = u-qp\equiv u\), donc \(ar\equiv au\equiv 1\). (C'est la question (3) avec \(k = -q\).)<br>
+4. On pose \(b = r\). On a \(ab\equiv 1\) et \(0\le b\le p-1\).<br>
+5. \(b\ne 0\), car sinon \(ab = 0\not\equiv 1\). Donc \(b\in\mathbb P_p\). ∎</p>
+</details>
+<details>
+<summary>✏️ Rédaction : unicité</summary>
+<p>1. Soient \(b, b'\in\mathbb P_p\) tels que \(ab\equiv1\) et \(ab'\equiv1\pmod p\).<br>
+2. En soustrayant, \(a(b-b')\equiv 0\), donc \(p\mid a(b-b')\).<br>
+3. \(p\) est premier, donc d'après le lemme d'Euclide, \(p\mid a\) ou \(p\mid b-b'\).<br>
+4. Comme \(1\le a\le p-1\), \(p\) ne divise pas \(a\). Donc \(p\mid b-b'\).<br>
+5. Comme \(b\) et \(b'\) sont entre \(1\) et \(p-1\), on a \(-(p-2)\le b-b'\le p-2\), donc \(-p \lt b-b' \lt p\).<br>
+6. Le seul multiple de \(p\) dans \(]-p, p[\) est \(0\). Donc \(b = b'\). ∎</p>
+<p>⚠️ Pour encadrer \(b-b'\) : le maximum est atteint avec \(b\) au maximum et \(b'\) au minimum. Le minimum, c'est l'inverse.</p>
+</details>
+
+<h3>Question 5 (2 pts) : \(a^2\equiv1 \iff a = 1\) ou \(a = p-1\)</h3>
+<details>
+<summary>✏️ Rédaction</summary>
+<p><strong>(\(\Leftarrow\)), le sens facile.</strong> Si \(a = 1\) : \(1^2 = 1\). Si \(a = p-1\) : \((p-1)^2 = p^2-2p+1 = p(p-2)+1\equiv 1\pmod p\). (Ou plus vite : \(p-1\equiv-1\), donc \((p-1)^2\equiv1\).)</p>
+<p><strong>(\(\Rightarrow\)).</strong> Soit \(a\in\mathbb P_p\) tel que \(a^2\equiv1\).<br>
+1. Alors \(a^2-1\equiv 0\), c'est-à-dire \((a-1)(a+1)\equiv 0\), donc \(p\mid(a-1)(a+1)\).<br>
+2. D'après le lemme d'Euclide, \(p\mid a-1\) ou \(p\mid a+1\).<br>
+3. <em>Cas \(p\mid a-1\)</em> : \(0\le a-1\le p-2 \lt p\), et le seul multiple de \(p\) dans \([0, p-2]\) est \(0\). Donc \(a = 1\).<br>
+4. <em>Cas \(p\mid a+1\)</em> : \(2\le a+1\le p\), et le seul multiple de \(p\) dans \([2, p]\) est \(p\). Donc \(a = p-1\). ∎</p>
+<p>💡 L'idée clé : <strong>« \(a^2\equiv1\) » se factorise en \((a-1)(a+1)\equiv0\)</strong>, et on termine avec Euclide. Ça ne marche que parce que \(p\) est premier. Modulo \(8\), par exemple, \(3^2 = 9\equiv1\) alors que \(3\ne1\) et \(3\ne7\).</p>
+</details>
+
+<h3>Question 6 (2 pts) : \((p-1)!+1\equiv 0\pmod p\)</h3>
+<details>
+<summary>✏️ Rédaction</summary>
+<p><strong>Petits cas.</strong> \(p = 2\) : \(1!+1 = 2\equiv0\). \(p = 3\) : \(2!+1 = 3\equiv 0\). ✓</p>
+<p><strong>Cas \(p\ge5\).</strong><br>
+1. On isole \(1\) et \(p-1\) : \((p-1)! = 1\times\big[2\times3\times\dots\times(p-2)\big]\times(p-1)\).<br>
+2. Soit \(a\in\{2,\dots,p-2\}\). D'après (4), \(a\) a un unique inverse \(b\in\mathbb P_p\).<br>
+3. D'après (5), \(b\ne a\), puisque \(a\ne1\) et \(a\ne p-1\).<br>
+4. \(b\ne 1\) et \(b\ne p-1\), car ces deux-là sont leur propre inverse (5), et un inverse est unique (4). Donc \(b\in\{2,\dots,p-2\}\).<br>
+5. Si \(b\) est l'inverse de \(a\), alors \(a\) est l'inverse de \(b\), puisque \(ab\equiv1\) se lit dans les deux sens.<br>
+6. Les éléments de \(\{2,\dots,p-2\}\) se regroupent donc en <strong>couples</strong> \(\{a, b\}\) disjoints, avec \(ab\equiv 1\). Chaque couple vaut \(1\), donc \(2\times3\times\dots\times(p-2)\equiv1\).<br>
+7. Finalement, \((p-1)!\equiv1\times1\times(p-1)\equiv-1\), donc \((p-1)!+1\equiv0\pmod p\). ∎</p>
+<p>💡 L'image : une soirée où chacun danse avec son partenaire. Seuls \(1\) et \(p-1\) dansent seuls.</p>
+</details>
+
+<h3>Question 7 (0,5 pt) : \(p\) divise \((p-1)!+1\)</h3>
+<details>
+<summary>✏️ Rédaction</summary>
+<p>D'après (6), \((p-1)!+1\equiv 0\pmod p\), ce qui signifie exactement que \(p\mid(p-1)!+1\). ∎</p>
+<p>(L'énoncé écrit « \(p\ge1\) », mais un nombre premier vaut toujours au moins \(2\).)</p>
+</details>
+
+<h3>Question 8 (2 pts) : réciproque, par l'absurde</h3>
+<div class="box info">
+<span class="box-title">📌 À montrer</span>
+Si \(n\ge2\) et \(n\mid(n-1)!+1\), alors \(n\) est premier.
+</div>
+<details>
+<summary>✏️ Rédaction</summary>
+<p>Supposons par l'absurde que \(n\ge2\) divise \((n-1)!+1\), mais que \(n\) n'est pas premier.<br>
+1. Alors \(n\) a un diviseur \(a\) tel que \(1 \lt a \lt n\). (\(n = ac\) avec \(1 \lt a, c \lt n\).)<br>
+2. Comme \(2\le a\le n-1\), \(a\) apparaît dans le produit \((n-1)! = 1\times2\times\dots\times(n-1)\). Donc \(a\mid(n-1)!\), c'est-à-dire \((n-1)!\equiv0\pmod a\).<br>
+3. Comme \(a\mid n\) et \(n\mid(n-1)!+1\), on a \(a\mid(n-1)!+1\), c'est-à-dire \((n-1)!+1\equiv0\pmod a\).<br>
+4. En combinant 2 et 3 : \(0+1\equiv 0\pmod a\), donc \(a\mid1\), donc \(a = 1\). Cela contredit \(a \gt 1\). ∎</p>
+<p>💡 La « classe de congruence bien choisie » dont parle l'énoncé est la classe <strong>modulo un diviseur \(a\) de \(n\)</strong>. Modulo \(a\), \((n-1)!\) vaut \(0\), donc \((n-1)!+1\) vaut \(1\), et pas \(0\).</p>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="exo6">3️⃣ Exercice 6 corrigé : l'équation \(124x+47y = 10\,000\)</h2>
+
+<div class="box info">
+<span class="box-title">📌 Le schéma type pour toute équation \(ax+by = c\)</span>
+1. <strong>Euclide</strong> : calculer \(\mathrm{pgcd}(a,b)\). S'il ne divise pas \(c\), il n'y a aucune solution.<br>
+2. <strong>Remontée</strong> : trouver \(u_0, v_0\) avec \(au_0+bv_0 = \mathrm{pgcd}\) (ici \(1\)).<br>
+3. <strong>Solution particulière</strong> : multiplier par \(c\), ce qui donne \((x_0,y_0) = (cu_0,\ cv_0)\).<br>
+4. <strong>Soustraire</strong> les deux égalités : \(a(x-x_0) = b(y_0-y)\).<br>
+5. <strong>Gauss</strong> : \(b\mid x-x_0\), donc \(x = x_0+bk\), puis \(y = y_0-ak\).<br>
+6. <strong>Vérifier</strong> (synthèse).<br>
+Formule finale si \(\mathrm{pgcd}(a,b) = 1\) : \(\ (x,y) = (x_0+bk,\ y_0-ak)\), \(k\in\mathbb Z\).
+</div>
+
+<h3>Question 1 (1,5 pt) : trouver \(u_0, v_0\) avec \(124u_0+47v_0 = 1\)</h3>
+<details>
+<summary>✏️ Étape 1 : algorithme d'Euclide (on descend)</summary>
+<table>
+<tr><th>Ligne</th><th>Division</th><th>donc le reste vaut</th></tr>
+<tr><td>(L1)</td><td>\(124 = 2\times47+30\)</td><td>\(30 = 124-2\times47\)</td></tr>
+<tr><td>(L2)</td><td>\(47 = 1\times30+17\)</td><td>\(17 = 47-30\)</td></tr>
+<tr><td>(L3)</td><td>\(30 = 1\times17+13\)</td><td>\(13 = 30-17\)</td></tr>
+<tr><td>(L4)</td><td>\(17 = 1\times13+4\)</td><td>\(4 = 17-13\)</td></tr>
+<tr><td>(L5)</td><td>\(13 = 3\times4+1\)</td><td>\(1 = 13-3\times4\)</td></tr>
+<tr><td>(L6)</td><td>\(4 = 4\times1+0\)</td><td>fin</td></tr>
+</table>
+<p>Le dernier reste non nul est \(1\), donc \(\mathrm{pgcd}(124,47) = 1\).</p>
+</details>
+<details>
+<summary>✏️ Étape 2 : la remontée (on remplace un reste à la fois)</summary>
+<p><strong>Pourquoi :</strong> la dernière ligne écrit \(1\) avec de petits nombres (\(13\) et \(4\)). Chaque ligne permet de remplacer un petit nombre par les deux plus grands au-dessus. En remontant, on finit avec \(124\) et \(47\).</p>
+<p>
+\(1 = 13-3\times\mathbf{4}\)<br>
+\(\ \ = 13-3\times(17-13) = \mathbf{4}\times13-3\times17\) &nbsp;&nbsp;<em>(on a remplacé 4 avec L4)</em><br>
+\(\ \ = 4\times(30-17)-3\times17 = 4\times30\mathbf{-7}\times17\) &nbsp;&nbsp;<em>(13 avec L3)</em><br>
+\(\ \ = 4\times30-7\times(47-30) = \mathbf{11}\times30-7\times47\) &nbsp;&nbsp;<em>(17 avec L2)</em><br>
+\(\ \ = 11\times(124-2\times47)-7\times47 = 11\times124\mathbf{-29}\times47\) &nbsp;&nbsp;<em>(30 avec L1)</em>
+</p>
+<p><strong>Vérification :</strong> \(11\times124 = 1364\), \(29\times47 = 1363\), et \(1364-1363 = 1\) ✓<br>
+Donc \(\boxed{u_0 = 11,\ v_0 = -29}\).</p>
+<p>💡 Vérifie à <strong>chaque</strong> étape : \(4\times13-3\times17 = 52-51 = 1\), \(4\times30-7\times17 = 120-119 = 1\), \(11\times30-7\times47 = 330-329 = 1\). Si une étape ne donne pas \(1\), l'erreur est juste là.</p>
+</details>
+
+<h3>Question 2 (1,5 pt) : toutes les solutions de \(124x+47y = 10\,000\)</h3>
+<details>
+<summary>✏️ Rédaction</summary>
+<p><strong>Solution particulière.</strong> En multipliant \(124\times11+47\times(-29) = 1\) par \(10\,000\) :
+\[124\times110\,000+47\times(-290\,000) = 10\,000.\]
+Donc \((x_0,y_0) = (110\,000,\ -290\,000)\) est solution.</p>
+<p><strong>Analyse.</strong> Soit \((x,y)\in\mathbb Z^2\) une solution. En soustrayant \(124x_0+47y_0 = 10\,000\) :<br>
+1. \(124(x-x_0)+47(y-y_0) = 0\), donc \(124(x-x_0) = 47(y_0-y)\).<br>
+2. Donc \(47\mid124(x-x_0)\). Comme \(\mathrm{pgcd}(124,47) = 1\), le <strong>lemme de Gauss</strong> donne \(47\mid x-x_0\).<br>
+3. Il existe donc \(k\in\mathbb Z\) tel que \(x = x_0+47k\).<br>
+4. En remplaçant : \(124\times47k = 47(y_0-y)\), donc \(y = y_0-124k\).</p>
+<p><strong>Synthèse.</strong> Pour tout \(k\in\mathbb Z\), \(124(x_0+47k)+47(y_0-124k) = 124x_0+47y_0+124\cdot47k-47\cdot124k = 10\,000\) ✓</p>
+<p><strong>Conclusion :</strong> les solutions sont les couples \(\boxed{(110\,000+47k,\ -290\,000-124k),\ k\in\mathbb Z}\).</p>
+<p>⚠️ Une somme nulle \(124(x-x_0)+47(y-y_0) = 0\) n'impose <strong>pas</strong> que chaque terme soit nul. \(x-x_0 = 47\) et \(y-y_0 = -124\) marche aussi. C'est pour ça qu'on a besoin de Gauss.</p>
+</details>
+
+<h3>Question 3 (2 pts) : combien de couples avec \(u\ge0\) et \(v\ge0\) ?</h3>
+<details>
+<summary>✏️ Rédaction</summary>
+<p>On cherche les \(k\in\mathbb Z\) tels que \(u = 110\,000+47k\ge0\) et \(v = -290\,000-124k\ge0\).</p>
+<p><strong>Condition sur \(u\) :</strong> \(k\ge-\dfrac{110\,000}{47}\). Sans calculatrice, on encadre :<br>
+\(47\times2340 = 109\,980\le110\,000 \lt 110\,027 = 47\times2341\). Donc \(-2341 \lt -\frac{110\,000}{47}\le-2340\), et comme \(k\) est entier, \(k\ge-2340\).</p>
+<p><strong>Condition sur \(v\) :</strong> \(k\le-\dfrac{290\,000}{124}\). On encadre :<br>
+\(124\times2338 = 289\,912\le290\,000 \lt 290\,036 = 124\times2339\). Donc \(-2339 \lt -\frac{290\,000}{124} \lt -2338\), et comme \(k\) est entier, \(k\le-2339\).</p>
+<p><strong>Bilan :</strong> \(-2340\le k\le-2339\), soit <strong>2 valeurs</strong>.</p>
+<table>
+<tr><th>\(k\)</th><th>\(u\)</th><th>\(v\)</th><th>vérification</th></tr>
+<tr><td>\(-2340\)</td><td>\(20\)</td><td>\(160\)</td><td>\(2480+7520 = 10\,000\) ✓</td></tr>
+<tr><td>\(-2339\)</td><td>\(67\)</td><td>\(36\)</td><td>\(8308+1692 = 10\,000\) ✓</td></tr>
+</table>
+<p>Il y a donc <strong>2 couples</strong> : \((20,160)\) et \((67,36)\). ∎</p>
+<p>💡 Astuce de calcul sans calculatrice : \(47\times2340 = 47\times2000+47\times340 = 94\,000+15\,980\). Pour \(\frac{290\,000}{124}\), commence par \(124\times2000 = 248\,000\), puis ajoute des \(124\) par paquets.</p>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="pieges">4️⃣ Les pièges (ceux qu'on a vraiment faits)</h2>
+
+<div class="box danger">
+<span class="box-title">🚨 Erreurs de calcul</span>
+• <strong>Distribution :</strong> \(4\times(30-17) = 4\times30-\mathbf 4\times17\). Le facteur multiplie <strong>tous</strong> les termes de la parenthèse.<br>
+• <strong>Signe :</strong> \(-7\times(47-30) = -7\times47\ \mathbf{+}\ 7\times30\).<br>
+• <strong>Terme oublié :</strong> dans \(11\times(124-2\times47)-7\times47\), le \(-7\times47\) reste là. Il faut le regrouper avec les autres \(47\).<br>
+• <strong>Simplification :</strong> \(\frac{(n+1)-1}{n+1} = 1-\frac1{n+1}\). Le \(\frac{n+1}{n+1}\) vaut \(1\), il ne disparaît pas.
+</div>
+
+<div class="box danger">
+<span class="box-title">🚨 Erreurs de raisonnement</span>
+• « \(p\mid bc\) donc \(p = b\) ou \(p = c\) » : <strong>faux</strong>. C'est \(p\mid b\) ou \(p\mid c\).<br>
+• « \(A+B = 0\) donc \(A = 0\) et \(B = 0\) » : <strong>faux</strong> en général.<br>
+• Diviser modulo \(n\) par un nombre non inversible : \(2x\equiv2x'\pmod{20}\) n'implique <strong>pas</strong> \(x\equiv x'\) (contre-exemple : \(x = 0\), \(x' = 10\)).<br>
+• Confondre Bézout (\(au+bv = 1\)) et Fermat (\(a^{p-1}\equiv1\)).<br>
+• Oublier la vérification (synthèse) à la fin d'une analyse.
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Stratégie d'examen</span>
+L'examen est sur 31,5 points et la note maximale s'obtient à 20. Les petites questions faciles de l'exercice 5 (Q1, Q2, Q3, Q7 : 2 points au total) se font en quelques lignes, même sans avoir compris le reste. Et tu peux toujours admettre une question pour faire la suivante.
+</div>
+
+<div class="nav-links">
+  <a href="18_arithmetique.html">← Arithmétique dans Z</a>
+  <a href="19_toutes_les_notions.html">Récap : toutes les notions →</a>
+</div>
+
+</div>
+</body>
+</html>
