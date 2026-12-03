@@ -1,0 +1,22 @@
+/* Style commun des fiches méthode (pages 22 à 28) */
+.page { line-height: 1.9; }
+h2 { margin-top: 56px; }
+.box { margin: 22px 0; padding: 18px 22px; }
+.steps { margin: 6px 0 0; padding-left: 1.4em; }
+.steps li { margin: 6px 0; }
+.type { border: 2px solid var(--border); border-radius: 14px; background: var(--card); padding: 6px 24px 14px; margin: 34px 0; }
+.type h3 { margin-top: 16px; }
+.tag { display: inline-block; font-size: 13px; background: var(--primary-light); color: var(--primary); border-radius: 999px; padding: 1px 10px; margin: 0 6px 4px 0; }
+.see { color: var(--muted); font-size: 15px; }
+table.map { width: 100%; border-collapse: collapse; margin: 16px 0; }
+table.map td, table.map th { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; vertical-align: top; }
+table.map th { background: var(--primary-light); }
+.recopie { border: 3px dashed var(--primary); border-radius: 14px; padding: 10px 26px 18px; background: var(--card); }
+.recopie ol > li { margin: 12px 0; }
+.big { font-size: 1.15em; font-weight: 600; }
+.fiches-nav { font-size: 15px; color: var(--muted); }
+@media print {
+  .topbar, .noprint { display: none; }
+  details > * { display: block !important; }
+  .type, .recopie { break-inside: avoid; }
+}

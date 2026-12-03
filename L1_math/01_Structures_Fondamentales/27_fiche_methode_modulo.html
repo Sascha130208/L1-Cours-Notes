@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche méthode modulo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="fiche-methode.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<div class="topbar"><a href="../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Fiche méthode</span></div>
+<div class="page">
+
+<p class="fiches-nav noprint">Fiches méthode : <a href="23_fiche_methode_logique.html">Logique</a> · <a href="24_fiche_methode_ensembles.html">Ensembles</a> · <a href="25_fiche_methode_applications.html">Applications</a> · <a href="26_fiche_methode_suites_bornes.html">Suites et bornes</a> · <strong>Modulo</strong> · <a href="28_fiche_methode_groupes.html">Groupes</a> · <a href="22_fiche_methode_permutations.html">Permutations</a></p>
+
+<span class="chip">🧭 Examens 2024 et 2025, TD 4 partie 1</span>
+<h1>🕐 Fiche méthode : congruences et \(\mathbb Z/n\mathbb Z\)</h1>
+
+<p class="noprint">Plan : <a href="#recopie">📋 À recopier</a> · <a href="#carte">🗺️ Quel type d'exo ?</a> · <a href="#types">🛠️ Les méthodes</a> · <a href="#pieges">⚠️ Pièges</a> · <a href="#annales">📚 Ce qui est tombé</a></p>
+
+<!-- ============================================================ -->
+<h2 id="recopie">📋 La fiche à recopier</h2>
+
+<div class="recopie">
+<ol>
+<li><span class="big">\(a\equiv b\ [n]\)</span> ⟺ \(n\) divise \(a-b\) ⟺ \(a\) et \(b\) ont le même reste dans la division par \(n\).</li>
+
+<li><span class="big">On peut remplacer</span> un nombre par un autre congru, dans les sommes, les produits et les puissances :<br>
+si \(a\equiv b\ [n]\) alors \(a^k\equiv b^k\ [n]\).</li>
+
+<li><span class="big">Grande puissance :</span> réduis la base, trouve une petite puissance \(\equiv1\) (ou \(\equiv-1\)), puis divise l'exposant.</li>
+
+<li><span class="big">Inversible :</span> \(a\) a un inverse modulo \(n\) ⟺ \(\mathrm{pgcd}(a,n)=1\).<br>
+On le trouve par essais (petits \(n\)) ou avec Bézout : \(au+nv=1\Rightarrow a^{-1}=u\).</li>
+
+<li><span class="big">\(ax\equiv b\ [n]\) :</span> si \(a\) inversible, \(x\equiv a^{-1}b\).<br>
+Sinon, avec \(d=\mathrm{pgcd}(a,n)\) : pas de solution si \(d\nmid b\) ; sinon divise tout par \(d\).</li>
+
+<li><span class="big">Produit nul :</span> dans \(\mathbb Z/p\mathbb Z\) (\(p\) <strong>premier</strong>) : \(xy=0\Rightarrow x=0\) ou \(y=0\).<br>
+Faux si \(n\) n'est pas premier : \(2\times3=0\) dans \(\mathbb Z/6\mathbb Z\).</li>
+
+<li><span class="big">\(x\mapsto ax+b\)</span> est bijective sur \(\mathbb Z/n\mathbb Z\) ⟺ \(\mathrm{pgcd}(a,n)=1\).</li>
+
+<li><span class="big">Chiffres :</span> \(10\equiv1\ [9]\) → somme des chiffres. \(10\equiv-1\ [11]\) → somme alternée des chiffres.</li>
+</ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="carte">🗺️ Je bloque : c'est quel type d'exo ?</h2>
+
+<table class="map">
+<tr><th>L'énoncé dit…</th><th>Méthode</th></tr>
+<tr><td>« reste de la division euclidienne de \(4007^{1235}\) par 13 », « \(2^{147}+1\) est-il divisible par 3 ? »</td><td><a href="#t1">M1</a></td></tr>
+<tr><td>« montrer que … est divisible par 9 pour tout \(n\) »</td><td><a href="#t2">M2</a></td></tr>
+<tr><td>« \(x\mapsto ax+b\) est-elle bijective dans \(\mathbb Z/n\mathbb Z\) ? »</td><td><a href="#t3">M3</a></td></tr>
+<tr><td>« éléments inversibles de \(\mathbb Z/12\mathbb Z\) », « donner l'inverse »</td><td><a href="#t4">M4</a></td></tr>
+<tr><td>« trouver les \(m\) tels que \(3m\equiv2\ [7]\) », « résoudre \(6x+17=0\) dans \(\mathbb Z/8\mathbb Z\) »</td><td><a href="#t5">M5</a></td></tr>
+<tr><td>une équation avec \(x^2\) ou \(x^3\) dans \(\mathbb Z/n\mathbb Z\)</td><td><a href="#t6">M6</a></td></tr>
+<tr><td>« critère de divisibilité », « somme des chiffres »</td><td><a href="#t7">M7</a></td></tr>
+<tr><td>Bézout, \(124x+47y=\dots\), \(7u+11v=20\), Wilson</td><td><a href="#t8">M8</a></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="types">🛠️ Les méthodes, une par une</h2>
+<p class="see">Corrigés des exemples cachés : essaie d'abord.</p>
+
+<!-- M1 -->
+<div class="type" id="t1">
+<h3>M1 · Reste d'une grande puissance</h3>
+<p><span class="tag">Examen 2024 exo 4</span><span class="tag">TD 4 exos 3, 4, 17</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Réduis la base : remplace-la par son reste modulo \(n\) (ou par un nombre négatif proche, comme \(-1\)).</li>
+<li>Calcule les petites puissances jusqu'à tomber sur \(1\) ou \(-1\).</li>
+<li>Division euclidienne de l'exposant par cette petite puissance : \(N=qk+r\).</li>
+<li>\(a^N=(a^k)^q\cdot a^r\equiv1^q\cdot a^r=a^r\).</li>
+<li>Conclus avec un reste entre \(0\) et \(n-1\).</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemple : examen 2024, \(4007^{1235}\) modulo 13</summary>
+<p>1. \(4007=13\times308+3\), donc \(4007\equiv3\ [13]\).<br>
+2. \(3^2=9\), \(3^3=27=2\times13+1\equiv1\ [13]\).<br>
+3. \(1235=3\times411+2\).<br>
+4. \(4007^{1235}\equiv3^{1235}=(3^3)^{411}\times3^2\equiv1\times9=9\ [13]\).<br>
+5. Le reste est \(9\).</p>
+</details>
+
+<details>
+<summary>✏️ Exemple : \(2^{147}+1\) est-il divisible par 3 ?</summary>
+<p>\(2\equiv-1\ [3]\), donc \(2^{147}\equiv(-1)^{147}=-1\), et \(2^{147}+1\equiv0\ [3]\). Oui.</p>
+</details>
+</div>
+
+<!-- M2 -->
+<div class="type" id="t2">
+<h3>M2 · Divisible pour tout \(n\)</h3>
+<p><span class="tag">TD 4 exos 5, 14</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Deux façons</span>
+<ol class="steps">
+<li><strong>Congruences</strong> : réduis chaque morceau modulo le diviseur (M1) et montre que la somme \(\equiv0\).</li>
+<li><strong>Récurrence</strong> : montre que \(f(0)\) est divisible, et que \(f(n+1)-f(n)\) est divisible (l'énoncé te le fait souvent faire en question (a)). Alors \(f(n+1)=f(n)+[f(n+1)-f(n)]\) est divisible.</li>
+</ol>
+</div>
+</div>
+
+<!-- M3 -->
+<div class="type" id="t3">
+<h3>M3 · \(x\mapsto ax+b\) bijective dans \(\mathbb Z/n\mathbb Z\) ?</h3>
+<p><span class="tag">Examen 2024 exo 2</span><span class="tag">TD 4 exo 7</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Calcule \(d=\mathrm{pgcd}(a,n)\).</li>
+<li><strong>Si \(d=1\)</strong> : trouve l'inverse \(a'\) de \(a\). Alors \(f(x)=y\iff x=a'(y-b)\) : une seule solution, \(f\) est bijective et \(f^{-1}(y)=a'(y-b)\).</li>
+<li><strong>Si \(d\gt1\)</strong> : \(f\) n'est pas surjective. Prends \(y=b+1\) : \(ax+b=b+1\) donnerait \(ax\equiv1\ [n]\), donc \(d\) diviserait \(1\). Contradiction.</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemple : examen 2024</summary>
+<p><strong>\(f(x)=34x+91\) dans \(\mathbb Z/101\mathbb Z\)</strong> : 101 est premier et ne divise pas 34, donc \(\mathrm{pgcd}=1\). \(3\times34=102\equiv1\), donc \(34^{-1}=3\).<br>
+\(f(x)=y\iff x=3(y-91)=3y-273\equiv3y+30\ [101]\). \(f\) est bijective, \(f^{-1}(y)=3y+30\).</p>
+<p><strong>\(g(x)=18x+15\) dans \(\mathbb Z/51\mathbb Z\)</strong> : \(\mathrm{pgcd}(18,51)=3\). Si \(g(x)=16\), alors \(18x\equiv1\ [51]\) : \(18x-1=51k\), et 3 diviserait \(1\). Impossible : \(16\) n'est pas atteint, \(g\) n'est pas bijective.</p>
+</details>
+</div>
+
+<!-- M4 -->
+<div class="type" id="t4">
+<h3>M4 · Inversibles et inverses</h3>
+<p><span class="tag">TD 4 exos 8, 12</span><span class="tag">Examen 2025 exo 5</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Les inversibles de \(\mathbb Z/n\mathbb Z\) : les \(a\in\{1,\dots,n-1\}\) avec \(\mathrm{pgcd}(a,n)=1\).</li>
+<li>Pour l'inverse : cherche \(b\) avec \(ab\equiv1\) (essaie \(b=1,2,3,\dots\), ou cherche un multiple de \(n\) plus 1 qui est divisible par \(a\)).</li>
+<li>Pour de grands nombres : algorithme d'Euclide étendu (M8).</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemple : \(\mathbb Z/12\mathbb Z\)</summary>
+<p>Premiers avec 12 : \(1,5,7,11\). Et \(5\times5=25\equiv1\), \(7\times7=49\equiv1\), \(11\times11=121\equiv1\) : chacun est son propre inverse.</p>
+</details>
+</div>
+
+<!-- M5 -->
+<div class="type" id="t5">
+<h3>M5 · Équation \(ax\equiv b\ [n]\)</h3>
+<p><span class="tag">TD 4 exos 10, 12(d), 13</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Mets sous la forme \(ax\equiv c\ [n]\) (passe les constantes de l'autre côté).</li>
+<li>\(d=\mathrm{pgcd}(a,n)\).</li>
+<li>\(d=1\) : multiplie par l'inverse de \(a\). Une solution modulo \(n\).</li>
+<li>\(d\gt1\) et \(d\nmid c\) : aucune solution.</li>
+<li>\(d\gt1\) et \(d\mid c\) : divise \(a\), \(c\), \(n\) par \(d\), résous, puis écris les \(d\) solutions modulo \(n\).</li>
+<li>Vérifie une solution en remplaçant.</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemples</summary>
+<p>1. \(3m\equiv2\ [7]\) : \(3\times5=15\equiv1\), donc on multiplie par 5 : \(m\equiv10\equiv3\ [7]\). Vérif : \(9\equiv2\) ✓. Solutions : \(m=3+7k\), \(k\in\mathbb Z\).<br>
+2. \(6x+17=0\) dans \(\mathbb Z/8\mathbb Z\) : \(6x\equiv-17\equiv7\ [8]\). \(\mathrm{pgcd}(6,8)=2\) ne divise pas 7 : aucune solution.<br>
+3. \(6x+2=0\) dans \(\mathbb Z/8\mathbb Z\) : \(6x\equiv6\ [8]\), on divise par 2 : \(3x\equiv3\ [4]\), donc \(x\equiv1\ [4]\). Dans \(\mathbb Z/8\mathbb Z\) : \(x\in\{1,5\}\).</p>
+</details>
+</div>
+
+<!-- M6 -->
+<div class="type" id="t6">
+<h3>M6 · Équations de degré 2 ou 3</h3>
+<p><span class="tag">Examen 2024 exo 7</span><span class="tag">TD 4 exos 12, 15</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Si \(n\) est petit (\(\le12\)) : <strong>teste toutes les valeurs</strong>, c'est une preuve valable. Fais un tableau.</li>
+<li>Sinon, factorise : \(x^2-1=(x-1)(x+1)\), \(x^3-x=x(x-1)(x+1)\), ou la factorisation donnée par l'énoncé.</li>
+<li>\(n\) premier : produit nul ⇒ un facteur nul.</li>
+<li>\(n=pq\) (deux premiers différents) : \(n\mid AB\) ⟺ 4 cas (\(n\mid A\), \(n\mid B\), \(p\mid A\) et \(q\mid B\), \(q\mid A\) et \(p\mid B\)). Les cas mixtes se résolvent avec Bézout (M8).</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemples</summary>
+<p>1. \((x+4)^2=1\) dans \(\mathbb Z/7\mathbb Z\) : \((x+4-1)(x+4+1)=0\), 7 premier, donc \(x+3=0\) ou \(x+5=0\) : \(x\in\{4,2\}\).<br>
+2. \(x^3=x\) dans \(\mathbb Z/11\mathbb Z\) : \(x(x-1)(x+1)=0\), 11 premier : \(x\in\{0,1,10\}\).<br>
+3. Examen 2024 : \(x^2+5x+41=(x+31)(x+51)\) dans \(\mathbb Z/77\mathbb Z\), \(77=7\times11\). Les 4 cas donnent \(\{4,26,46,68\}\).</p>
+</details>
+</div>
+
+<!-- M7 -->
+<div class="type" id="t7">
+<h3>M7 · Critères de divisibilité</h3>
+<p><span class="tag">TD 4 exos 14, 16</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Écris \(N=c_k10^k+\dots+c_110+c_0\) (les \(c_i\) sont les chiffres).</li>
+<li>Remplace \(10\) par ce qu'il vaut modulo le diviseur (\(1\) modulo 9, \(-1\) modulo 11…).</li>
+<li>Simplifie : tu obtiens la règle (somme des chiffres, somme alternée…).</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemple</summary>
+<p>\(1\,234\,567\,890\) : somme des chiffres \(=45\equiv0\ [9]\). Divisible par 9 (donc aussi par 3).</p>
+</details>
+</div>
+
+<!-- M8 -->
+<div class="type" id="t8">
+<h3>M8 · Bézout, \(ax+by=c\), Wilson</h3>
+<p><span class="tag">Examen 2025 exos 5-6</span><span class="tag">Examen 2024 exo 7 (3)</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Résoudre \(ax+by=c\) en 5 étapes</span>
+<ol class="steps">
+<li>Algorithme d'Euclide sur \(a\) et \(b\) → \(d=\mathrm{pgcd}(a,b)\). Si \(d\nmid c\) : pas de solution.</li>
+<li>« Remonte » Euclide → \(au_0+bv_0=d\).</li>
+<li>Multiplie par \(c/d\) → une solution particulière \((x_0,y_0)\).</li>
+<li>Solutions générales : \(x=x_0+\frac bd k\), \(y=y_0-\frac ad k\), \(k\in\mathbb Z\) (justification : lemme de Gauss).</li>
+<li>« Combien de solutions positives ? » : écris \(x\ge0\) et \(y\ge0\), déduis un encadrement de \(k\), compte les entiers.</li>
+</ol>
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Tout est détaillé ailleurs</span>
+Corrigés complets (Wilson, \(124x+47y=10\,000\)) : <a href="20_fiche_examen_premiers_bezout.html">fiche examen premiers, Bézout, Wilson</a>.
+</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="pieges">⚠️ Les pièges qui coûtent des points</h2>
+
+<div class="box danger">
+<span class="box-title">⚠️ À vérifier</span>
+<ol class="steps">
+<li>On ne divise <strong>pas</strong> dans une congruence : on multiplie par un inverse (s'il existe).</li>
+<li>Le produit nul ne marche que modulo un nombre <strong>premier</strong>.</li>
+<li>Le reste final doit être entre \(0\) et \(n-1\) (pas \(-1\) : écris \(n-1\)).</li>
+<li>Dans \(\mathbb Z/n\mathbb Z\), donne les solutions comme des éléments de \(\{0,\dots,n-1\}\).</li>
+<li>Vérifier sa solution en remplaçant : 10 secondes, et ça évite de perdre tous les points.</li>
+</ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="annales">📚 Ce qui est tombé</h2>
+
+<table class="map">
+<tr><th>Sujet</th><th>Questions</th><th>Méthodes</th></tr>
+<tr><td>Examen 2024 exo 2 (3 pts)</td><td>\(34x+91\) sur \(\mathbb Z/101\mathbb Z\), \(18x+15\) sur \(\mathbb Z/51\mathbb Z\) : bijectives ?</td><td>M3</td></tr>
+<tr><td>Examen 2024 exo 4 (2 pts)</td><td>reste de \(4007^{1235}\) par 13</td><td>M1</td></tr>
+<tr><td>Examen 2024 exo 7 (5 pts)</td><td>\(x^2+5x+41=0\) dans \(\mathbb Z/77\mathbb Z\), \(7u+11v=20\)</td><td>M6, M8</td></tr>
+<tr><td>Examen 2025 exos 5-6 (14 pts)</td><td>Wilson, inverses modulo \(p\) ; \(124x+47y=10\,000\)</td><td>M4, M8</td></tr>
+</table>
+
+</div>
+</body>
+</html>
