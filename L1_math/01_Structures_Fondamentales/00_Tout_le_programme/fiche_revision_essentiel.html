@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche de révision : l'essentiel de Structures fondamentales</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  .toc { columns: 2; column-gap: 28px; padding-left: 18px; }
+  .toc li { margin: 2px 0; }
+  .star { color: #d97706; font-weight: bold; }
+  td, th { vertical-align: top; }
+  @media (max-width: 640px) { .toc { columns: 1; } }
+  @media print {
+    .topbar, .noprint { display: none; }
+    details { border: none; }
+    h2 { break-before: auto; }
+    .box, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Tout le programme</a><span>Structures Fondamentales — Fiche de révision</span></div>
+<div class="page">
+
+<span class="chip">📚 Tout le programme · ch. 2 à 7</span>
+<h1>⚡ Fiche de révision : l'essentiel de Structures fondamentales</h1>
+
+<p>Les définitions, théorèmes et formules à connaître <strong>par cœur</strong>, chapitre par chapitre. Les parties les plus tombées à l'examen (<strong>complexes</strong> et <strong>arithmétique</strong> : congruences, nombres premiers, Bézout, Gauss, Fermat, De Moivre…) sont les plus détaillées. Les <span class="star">⭐</span> marquent ce qui tombe presque à coup sûr.</p>
+
+<ol class="toc">
+  <li><a href="#logique">Logique et raisonnements</a></li>
+  <li><a href="#ensembles">Ensembles</a></li>
+  <li><a href="#applications">Relations et applications</a></li>
+  <li><a href="#reels">Nombres réels</a></li>
+  <li><a href="#complexes">Nombres complexes ⭐</a></li>
+  <li><a href="#arith">Arithmétique et congruences ⭐</a></li>
+  <li><a href="#groupes">Groupes, anneaux, corps</a></li>
+  <li><a href="#perm">Permutations</a></li>
+  <li><a href="#pieges">Les pièges qui coûtent des points</a></li>
+  <li><a href="#test">Auto-test express</a></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="logique">1️⃣ Logique et raisonnements</h2>
+
+<table>
+<tr><th>Formule</th><th>Équivalent à retenir</th></tr>
+<tr><td>\(P \Rightarrow Q\)</td><td>\(\neg P \lor Q\) · contraposée : \(\neg Q \Rightarrow \neg P\)</td></tr>
+<tr><td>\(\neg(P \Rightarrow Q)\)</td><td>\(P \land \neg Q\) (« \(P\) vrai et pourtant \(Q\) faux »)</td></tr>
+<tr><td>\(\neg(P\land Q)\) / \(\neg(P\lor Q)\)</td><td>\(\neg P\lor\neg Q\) / \(\neg P\land\neg Q\) (De Morgan)</td></tr>
+<tr><td>\(\neg(\forall x,\ P(x))\)</td><td>\(\exists x,\ \neg P(x)\)</td></tr>
+<tr><td>\(\neg(\exists x,\ P(x))\)</td><td>\(\forall x,\ \neg P(x)\)</td></tr>
+<tr><td>\(P \Leftrightarrow Q\)</td><td>\((P\Rightarrow Q)\land(Q\Rightarrow P)\)</td></tr>
+</table>
+
+<div class="box warn">
+<span class="box-title">⚠️ L'ordre des quantificateurs compte</span>
+\(\forall x\ \exists y\) : le \(y\) peut <strong>dépendre</strong> de \(x\). \(\exists y\ \forall x\) : un <strong>même</strong> \(y\) pour tous les \(x\). Exemple : \(\forall n\in\mathbb N\ \exists m,\ m>n\) est vrai ; \(\exists m\ \forall n,\ m>n\) est faux.
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Les 6 types de raisonnement</span>
+<strong>Direct</strong> (on suppose \(P\), on arrive à \(Q\)) · <strong>Contraposée</strong> (on suppose \(\neg Q\), on arrive à \(\neg P\)) · <strong>Absurde</strong> (on suppose le contraire, on trouve une contradiction) · <strong>Disjonction de cas</strong> · <strong>Contre-exemple</strong> (pour nier un \(\forall\)) · <strong>Analyse-synthèse</strong> (trouver toutes les solutions).<br>
+<strong>Récurrence</strong> : initialisation \(P(n_0)\) + hérédité « soit \(n\ge n_0\) tel que \(P(n)\) ; montrons \(P(n+1)\) ». Variante <strong>forte</strong> : on suppose \(P(n_0),\dots,P(n)\) tous vrais.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="ensembles">2️⃣ Ensembles</h2>
+
+<ul>
+  <li>\(A\subset B \iff \forall x,\ (x\in A\Rightarrow x\in B)\). <strong>Égalité</strong> : \(A=B \iff A\subset B\) et \(B\subset A\) (double inclusion).</li>
+  <li><strong>De Morgan</strong> : \(\overline{A\cup B}=\overline A\cap\overline B\), \(\overline{A\cap B}=\overline A\cup\overline B\).</li>
+  <li><strong>Distributivité</strong> : \(A\cap(B\cup C)=(A\cap B)\cup(A\cap C)\) et \(A\cup(B\cap C)=(A\cup B)\cap(A\cup C)\).</li>
+  <li>\(A\setminus B = A\cap\overline B\). \(A\times B=\{(a,b)\mid a\in A,\ b\in B\}\).</li>
+  <li>\(\mathcal P(E)\) = ensemble des parties de \(E\) ; si \(|E|=n\), \(|\mathcal P(E)|=2^n\). Attention : \(X\in\mathcal P(E)\iff X\subset E\).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="applications">3️⃣ Relations et applications</h2>
+
+<table>
+<tr><th>Notion</th><th>Définition</th></tr>
+<tr><td>Relation d'<strong>équivalence</strong></td><td>Réflexive + symétrique + transitive. Les classes forment une <strong>partition</strong>.</td></tr>
+<tr><td>Relation d'<strong>ordre</strong></td><td>Réflexive + <strong>antisymétrique</strong> (\(x\mathcal Ry\) et \(y\mathcal Rx\Rightarrow x=y\)) + transitive. Totale si on peut toujours comparer.</td></tr>
+<tr><td>\(f\) <strong>injective</strong></td><td>\(\forall x,x',\ f(x)=f(x')\Rightarrow x=x'\) (pas deux antécédents)</td></tr>
+<tr><td>\(f\) <strong>surjective</strong></td><td>\(\forall y\in F\ \exists x\in E,\ f(x)=y\) (au moins un antécédent)</td></tr>
+<tr><td>\(f\) <strong>bijective</strong></td><td>Injective et surjective \(\iff\) \(\exists g,\ g\circ f=\mathrm{id}_E\) et \(f\circ g=\mathrm{id}_F\)</td></tr>
+<tr><td>Image directe</td><td>\(f(A)=\{f(x)\mid x\in A\}\)</td></tr>
+<tr><td>Image réciproque</td><td>\(f^{-1}(B)=\{x\in E\mid f(x)\in B\}\) (existe même si \(f\) n'est pas bijective !)</td></tr>
+</table>
+
+<div class="box tip">
+<span class="box-title">💡 Composition</span>
+\(f,g\) injectives \(\Rightarrow g\circ f\) injective ; idem surjective, bijective, avec \((g\circ f)^{-1}=f^{-1}\circ g^{-1}\).<br>
+\(g\circ f\) injective \(\Rightarrow f\) injective. \(g\circ f\) surjective \(\Rightarrow g\) surjective.<br>
+Ensembles finis de même cardinal : injective \(\iff\) surjective \(\iff\) bijective.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="reels">4️⃣ Nombres réels</h2>
+
+<ul>
+  <li><strong>Borne supérieure</strong> : toute partie de \(\mathbb R\) non vide et majorée admet un plus petit majorant \(\sup A\).</li>
+  <li><strong>Caractérisation</strong> : \(M=\sup A \iff\) (1) \(\forall a\in A,\ a\le M\) et (2) \(\forall\varepsilon>0\ \exists a\in A,\ a>M-\varepsilon\). Version suites : il existe \((a_n)\) dans \(A\) qui tend vers \(M\).</li>
+  <li><strong>Archimède</strong> : \(\forall x>0,\ \forall y\in\mathbb R,\ \exists n\in\mathbb N,\ nx>y\).</li>
+  <li><strong>Partie entière</strong> : \(\lfloor x\rfloor\le x&lt;\lfloor x\rfloor+1\). Attention : \(\lfloor -2{,}5\rfloor=-3\).</li>
+  <li><strong>Densité</strong> : entre deux réels distincts, il y a toujours un rationnel et un irrationnel.</li>
+  <li>\(\sqrt2\notin\mathbb Q\) : par l'absurde, \(\sqrt2=p/q\) irréductible \(\Rightarrow p^2=2q^2\Rightarrow p\) pair \(\Rightarrow q\) pair, contradiction.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="complexes">5️⃣ Nombres complexes <span class="star">⭐</span></h2>
+
+<h3>Les trois écritures</h3>
+\[ z = a+ib = r(\cos\theta+i\sin\theta) = re^{i\theta},\qquad r=|z|=\sqrt{a^2+b^2},\quad \cos\theta=\tfrac ar,\ \sin\theta=\tfrac br. \]
+
+<table>
+<tr><th>Conjugué \(\bar z=a-ib\)</th><th>Module \(|z|\)</th></tr>
+<tr><td>
+\(\overline{z+w}=\bar z+\bar w\), \(\overline{zw}=\bar z\,\bar w\), \(\overline{z/w}=\bar z/\bar w\)<br>
+\(z+\bar z=2\,\mathrm{Re}(z)\), \(z-\bar z=2i\,\mathrm{Im}(z)\)<br>
+\(z\in\mathbb R\iff z=\bar z\) ; \(z\in i\mathbb R\iff z=-\bar z\)
+</td><td>
+\(|z|^2=z\bar z\) <span class="star">⭐</span><br>
+\(|zw|=|z||w|\), \(|z/w|=|z|/|w|\), \(|z^n|=|z|^n\)<br>
+<strong>Inégalité triangulaire</strong> : \(\big||z|-|w|\big|\le|z+w|\le|z|+|w|\)
+</td></tr>
+</table>
+
+<div class="box tip">
+<span class="box-title">💡 Quotient : multiplier par le conjugué du dénominateur</span>
+\[ \frac{1+2i}{3-i}=\frac{(1+2i)(3+i)}{(3-i)(3+i)}=\frac{3+i+6i-2}{9+1}=\frac{1+7i}{10}. \]
+</div>
+
+<h3>Forme exponentielle, Euler, De Moivre <span class="star">⭐</span></h3>
+
+<div class="box info">
+<span class="box-title">📌 Règles de calcul</span>
+\(e^{i\theta}e^{i\varphi}=e^{i(\theta+\varphi)}\) ; \(\dfrac{e^{i\theta}}{e^{i\varphi}}=e^{i(\theta-\varphi)}\) ; \(\overline{e^{i\theta}}=e^{-i\theta}=\dfrac1{e^{i\theta}}\) ; \(|e^{i\theta}|=1\)<br>
+\(\arg(zw)=\arg z+\arg w\), \(\arg(z/w)=\arg z-\arg w\), \(\arg(z^n)=n\arg z\) (modulo \(2\pi\)).<br>
+\(re^{i\theta}=r'e^{i\theta'}\) (avec \(r,r'>0\)) \(\iff r=r'\) et \(\theta\equiv\theta'\ [2\pi]\).<br>
+Valeurs : \(e^{i\pi}=-1\), \(e^{i\pi/2}=i\), \(e^{2i\pi}=1\), \(e^{i\pi/3}=\tfrac12+i\tfrac{\sqrt3}2\), \(e^{i\pi/4}=\tfrac{\sqrt2}2(1+i)\).
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Formules d'Euler</span>
+\[ \cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2},\qquad \sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}. \]
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Formule de De Moivre</span>
+\[ (\cos\theta+i\sin\theta)^n=\cos(n\theta)+i\sin(n\theta)\qquad\text{c'est-à-dire}\qquad (e^{i\theta})^n=e^{in\theta},\ n\in\mathbb Z. \]
+<strong>Usage 1 — développer \(\cos(n\theta)\), \(\sin(n\theta)\)</strong> : on développe le membre de gauche avec le binôme, puis on identifie partie réelle et partie imaginaire. Avec \(c=\cos\theta\), \(s=\sin\theta\) :<br>
+\(n=2\) : \((c+is)^2=c^2-s^2+2ics\) donc \(\cos2\theta=c^2-s^2=2c^2-1\), \(\sin2\theta=2sc\).<br>
+\(n=3\) : \((c+is)^3=c^3+3ic^2s-3cs^2-is^3\) donc \(\cos3\theta=c^3-3cs^2=4c^3-3c\), \(\sin3\theta=3c^2s-s^3=3s-4s^3\).
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Usage 2 — linéariser \(\cos^p\theta\,\sin^q\theta\) (Euler + binôme)</span>
+1. Remplacer par Euler. 2. Développer avec le binôme. 3. Regrouper \(e^{ik\theta}\) avec \(e^{-ik\theta}\). 4. Reconnaître des \(\cos\) / \(\sin\).<br>
+Exemple : \(\cos^3\theta=\dfrac{(e^{i\theta}+e^{-i\theta})^3}{8}=\dfrac{e^{3i\theta}+3e^{i\theta}+3e^{-i\theta}+e^{-3i\theta}}{8}=\dfrac{\cos3\theta+3\cos\theta}{4}\).
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Astuce de l'angle moitié (factorisation)</span>
+\[ 1+e^{i\theta}=e^{i\theta/2}\big(e^{-i\theta/2}+e^{i\theta/2}\big)=2\cos\tfrac\theta2\,e^{i\theta/2},\qquad 1-e^{i\theta}=-2i\sin\tfrac\theta2\,e^{i\theta/2}. \]
+Plus généralement \(e^{ia}+e^{ib}=2\cos\frac{a-b}2\,e^{i\frac{a+b}2}\). Sert pour le module/argument de \(1+e^{i\theta}\) et les sommes \(\sum\cos(k\theta)\).
+</div>
+
+<h3>Équations</h3>
+
+<div class="box info">
+<span class="box-title">📌 Second degré \(az^2+bz+c=0\) (\(a\ne0\), coefficients complexes)</span>
+\(\Delta=b^2-4ac\). On cherche \(\delta\) tel que \(\delta^2=\Delta\) (il existe toujours). Solutions : \(z=\dfrac{-b\pm\delta}{2a}\) (une racine double si \(\Delta=0\)).<br>
+Si \(\Delta\in\mathbb R_-^*\) : \(\delta=i\sqrt{-\Delta}\).<br>
+Somme et produit : \(z_1+z_2=-\dfrac ba\), \(z_1z_2=\dfrac ca\).
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Trouver \(\delta=x+iy\) avec \(\delta^2=\Delta=\alpha+i\beta\)</span>
+On résout le système (la 3ᵉ équation vient de \(|\delta|^2=|\Delta|\)) :
+\[ x^2-y^2=\alpha,\qquad 2xy=\beta,\qquad x^2+y^2=\sqrt{\alpha^2+\beta^2}. \]
+On additionne et soustrait les équations 1 et 3 pour obtenir \(x^2\) et \(y^2\) ; le signe de \(xy\) (celui de \(\beta\)) fixe les signes.<br>
+Exemple : \(\delta^2=3+4i\) : \(x^2+y^2=5\), \(x^2-y^2=3\Rightarrow x^2=4,\ y^2=1\), \(xy>0\Rightarrow\delta=\pm(2+i)\).
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Racines \(n\)-ièmes de l'unité (\(n\ge1\))</span>
+\[ z^n=1\iff z=\omega_k=e^{2ik\pi/n},\quad k\in\{0,1,\dots,n-1\}. \]
+Il y en a exactement \(n\), placées sur le cercle unité (polygone régulier). Avec \(\omega=e^{2i\pi/n}\), ce sont \(1,\omega,\omega^2,\dots,\omega^{n-1}\).<br>
+<strong>Somme</strong> (\(n\ge2\)) : \(\sum_{k=0}^{n-1}\omega^k=\dfrac{1-\omega^n}{1-\omega}=0\). <strong>Produit</strong> : \((-1)^{n-1}\). <strong>Factorisation</strong> : \(z^n-1=\prod_{k=0}^{n-1}(z-\omega_k)\).<br>
+Cas \(n=3\) : \(j=e^{2i\pi/3}=-\tfrac12+i\tfrac{\sqrt3}2\), avec \(1+j+j^2=0\) et \(j^3=1\), \(\bar j=j^2\).
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Résoudre \(z^n=a\) avec \(a=\rho e^{i\alpha}\ne0\)</span>
+On écrit \(z=re^{i\theta}\) : \(r^n=\rho\) et \(n\theta\equiv\alpha\ [2\pi]\), donc \(z_k=\rho^{1/n}e^{i(\alpha+2k\pi)/n}\), \(k=0,\dots,n-1\). Autrement dit : <strong>une</strong> solution \(z_0\) fois les racines \(n\)-ièmes de l'unité.
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Théorème de d'Alembert-Gauss</span>
+Tout polynôme non constant à coefficients complexes a au moins une racine dans \(\mathbb C\). Donc un polynôme de degré \(n\) a exactement \(n\) racines comptées avec multiplicité. Si les coefficients sont <strong>réels</strong>, les racines non réelles vont par paires conjuguées \(z,\bar z\).
+</div>
+
+<!-- ============================================================ -->
+<h2 id="arith">6️⃣ Arithmétique et congruences <span class="star">⭐</span></h2>
+
+<h3>Divisibilité et division euclidienne</h3>
+<ul>
+  <li>\(a\mid b\iff\exists k\in\mathbb Z,\ b=ka\). Si \(a\mid b\) et \(a\mid c\), alors \(a\mid ub+vc\) pour tous \(u,v\in\mathbb Z\) <span class="star">⭐</span> (la règle qui sert tout le temps).</li>
+  <li><strong>Division euclidienne</strong> : pour \(a\in\mathbb Z\), \(b\ge1\), il existe un unique couple \((q,r)\) avec \(a=bq+r\) et \(0\le r&lt;b\). Attention aux négatifs : \(-17=5\times(-4)+3\), donc \(r=3\) (et non \(-2\)).</li>
+</ul>
+
+<h3>Congruences</h3>
+
+<div class="box info">
+<span class="box-title">📌 Définition et règles</span>
+\(a\equiv b\ [n]\iff n\mid a-b\iff\) \(a\) et \(b\) ont le même reste dans la division par \(n\).<br>
+C'est une relation d'équivalence, compatible avec \(+\) et \(\times\) : si \(a\equiv b\) et \(c\equiv d\ [n]\), alors
+\[ a+c\equiv b+d,\qquad ac\equiv bd,\qquad a^k\equiv b^k\ [n]\quad(k\in\mathbb N). \]
+</div>
+
+<div class="box danger">
+<span class="box-title">🚨 On ne divise pas dans une congruence</span>
+\(2\times3\equiv2\times1\ [4]\) mais \(3\not\equiv1\ [4]\). On a le droit de simplifier par \(c\) seulement si \(\mathrm{pgcd}(c,n)=1\) : alors \(ca\equiv cb\ [n]\Rightarrow a\equiv b\ [n]\) (c'est Gauss). De même, \(ab\equiv0\ [n]\) n'implique pas \(a\equiv0\) ou \(b\equiv0\) si \(n\) n'est pas premier.
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Calculer \(a^k\) modulo \(n\) : chercher une puissance qui vaut \(\pm1\)</span>
+Exemple : reste de \(3^{2026}\) par \(7\). \(3^1\equiv3,\ 3^2\equiv2,\ 3^3\equiv6\equiv-1\) donc \(3^6\equiv1\ [7]\).<br>
+\(2026=6\times337+4\), donc \(3^{2026}=(3^6)^{337}\cdot3^4\equiv1\cdot3^4=81\equiv4\ [7]\). Le reste est \(4\).<br>
+Penser aussi à : \(10\equiv1\ [9]\) (somme des chiffres), \(10\equiv-1\ [11]\) (somme alternée), \(-1\) au lieu de \(n-1\).
+</div>
+
+<div class="box info">
+<span class="box-title">📌 L'anneau \(\mathbb Z/n\mathbb Z\)</span>
+\(\mathbb Z/n\mathbb Z=\{\bar0,\bar1,\dots,\overline{n-1}\}\), avec \(\bar a+\bar b=\overline{a+b}\) et \(\bar a\cdot\bar b=\overline{ab}\) : c'est un anneau commutatif.<br>
+\(\bar a\) est <strong>inversible</strong> dans \(\mathbb Z/n\mathbb Z\) \(\iff\mathrm{pgcd}(a,n)=1\). On trouve l'inverse avec Bézout : \(au+nv=1\Rightarrow\bar a^{-1}=\bar u\).<br>
+\(\mathbb Z/n\mathbb Z\) est un <strong>corps</strong> \(\iff n\) est premier <span class="star">⭐</span>. Sinon, il a des diviseurs de zéro (\(\bar2\cdot\bar3=\bar0\) dans \(\mathbb Z/6\mathbb Z\)).
+</div>
+
+<h3>PGCD, Bézout, Gauss <span class="star">⭐</span></h3>
+
+<div class="box info">
+<span class="box-title">📌 Algorithme d'Euclide</span>
+\(\mathrm{pgcd}(a,b)=\mathrm{pgcd}(b,r)\) où \(r\) est le reste de \(a\) par \(b\). Le PGCD est le <strong>dernier reste non nul</strong>.<br>
+Exemple \(\mathrm{pgcd}(124,47)\) : \(124=2\cdot47+30\), \(47=1\cdot30+17\), \(30=1\cdot17+13\), \(17=1\cdot13+4\), \(13=3\cdot4+1\), \(4=4\cdot1+0\). PGCD \(=1\).
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Théorème de Bézout</span>
+Pour tous \(a,b\) entiers non tous deux nuls, il existe \(u,v\in\mathbb Z\) tels que \(au+bv=\mathrm{pgcd}(a,b)\).<br>
+<strong>Corollaire (le plus utilisé)</strong> : \(\mathrm{pgcd}(a,b)=1\iff\exists u,v\in\mathbb Z,\ au+bv=1\).<br>
+Pour trouver \(u,v\), on <strong>remonte</strong> l'algorithme d'Euclide en partant de la ligne qui donne le PGCD.
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Lemme de Gauss</span>
+Si \(a\mid bc\) et \(\mathrm{pgcd}(a,b)=1\), alors \(a\mid c\).<br>
+<em>Preuve</em> : \(au+bv=1\) donc \(c=acu+bcv\) ; \(a\) divise \(acu\) et \(bc\), donc \(a\mid c\).<br>
+<strong>Conséquences</strong> :<br>
+• <strong>Lemme d'Euclide</strong> : si \(p\) est premier et \(p\mid ab\), alors \(p\mid a\) ou \(p\mid b\).<br>
+• Si \(a\mid c\), \(b\mid c\) et \(\mathrm{pgcd}(a,b)=1\), alors \(ab\mid c\).<br>
+• \(\mathrm{pgcd}(a,b)\times\mathrm{ppcm}(a,b)=|ab|\).
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Méthode : résoudre \(ax+by=c\) dans \(\mathbb Z^2\)</span>
+1. \(d=\mathrm{pgcd}(a,b)\). Si \(d\nmid c\) : <strong>aucune solution</strong>. Sinon on divise tout par \(d\) : on se ramène à \(\mathrm{pgcd}(a,b)=1\).<br>
+2. <strong>Solution particulière</strong> \((x_0,y_0)\) : Bézout donne \(au+bv=1\), donc \((x_0,y_0)=(cu,cv)\).<br>
+3. On soustrait : \(a(x-x_0)=-b(y-y_0)\). Comme \(\mathrm{pgcd}(a,b)=1\), Gauss donne \(b\mid x-x_0\), donc \(x=x_0+bk\), puis \(y=y_0-ak\).<br>
+4. <strong>Synthèse</strong> : on vérifie que tous les \((x_0+bk,\ y_0-ak)\), \(k\in\mathbb Z\), sont solutions.
+</div>
+
+<h3>Nombres premiers</h3>
+
+<div class="box info">
+<span class="box-title">📌 Les résultats à connaître</span>
+• \(p\ge2\) est <strong>premier</strong> si ses seuls diviseurs positifs sont \(1\) et \(p\).<br>
+• Si \(n\ge2\) n'a aucun diviseur premier \(p\le\sqrt n\), alors \(n\) est premier (crible).<br>
+• <strong>Euclide</strong> : il y a une infinité de nombres premiers (par l'absurde : \(N=p_1p_2\cdots p_k+1\) n'est divisible par aucun \(p_i\)).<br>
+• <strong>Décomposition</strong> : tout \(n\ge2\) s'écrit de façon unique \(n=p_1^{\alpha_1}\cdots p_k^{\alpha_k}\) (à l'ordre près).<br>
+• Avec les valuations : \(\mathrm{pgcd}\) = produit des \(p^{\min}\), \(\mathrm{ppcm}\) = produit des \(p^{\max}\). \(a\mid b\iff v_p(a)\le v_p(b)\) pour tout \(p\).<br>
+• Nombre de diviseurs positifs de \(n\) : \((\alpha_1+1)(\alpha_2+1)\cdots(\alpha_k+1)\).<br>
+• Si \(p\) premier et \(p\nmid a\), alors \(\mathrm{pgcd}(a,p)=1\).
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Petit théorème de Fermat <span class="star">⭐</span></span>
+Soit \(p\) premier. Pour tout \(a\in\mathbb Z\) :
+\[ a^p\equiv a\ [p],\qquad\text{et si }p\nmid a:\quad a^{p-1}\equiv1\ [p]. \]
+<em>Idée de preuve</em> : si \(p\nmid a\), \(x\mapsto ax\) permute les classes non nulles \(\bar1,\dots,\overline{p-1}\), donc \(a^{p-1}(p-1)!\equiv(p-1)!\ [p]\), et on simplifie par \((p-1)!\) (premier avec \(p\)).<br>
+<strong>Usage</strong> : réduire l'exposant modulo \(p-1\). Ex. : \(2^{100}\) mod \(13\) : \(2^{12}\equiv1\), \(100=12\cdot8+4\), donc \(2^{100}\equiv2^4=16\equiv3\ [13]\).<br>
+<strong>Inverse modulo \(p\)</strong> : si \(p\nmid a\), \(a^{-1}\equiv a^{p-2}\ [p]\).
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Théorème de Wilson</span>
+\(p\ge2\) est premier \(\iff(p-1)!\equiv-1\ [p]\).<br>
+<em>Idée</em> : dans \(\mathbb Z/p\mathbb Z\), chaque \(\bar a\) s'apparie avec son inverse ; seuls \(\bar1\) et \(\overline{p-1}=\overline{-1}\) sont leur propre inverse (\(x^2=1\iff(x-1)(x+1)=0\), et \(\mathbb Z/p\mathbb Z\) est un corps). Le produit vaut donc \(-1\).
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Théorème des restes chinois</span>
+Si \(\mathrm{pgcd}(m,n)=1\), le système \(x\equiv a\ [m]\), \(x\equiv b\ [n]\) a des solutions, et elles forment <strong>une seule classe modulo \(mn\)</strong>.<br>
+<strong>Construction</strong> : Bézout \(mu+nv=1\) ; alors \(x_0=a\,nv+b\,mu\) convient (car \(nv\equiv1\ [m]\) et \(mu\equiv1\ [n]\)). Toutes les solutions : \(x=x_0+kmn\).<br>
+Exemple : \(x\equiv2\ [3]\), \(x\equiv3\ [5]\) : \(3\cdot2+5\cdot(-1)=1\), \(x_0=2\cdot5\cdot(-1)+3\cdot3\cdot2=8\). Solutions : \(x\equiv8\ [15]\).
+</div>
+
+<details class="noprint">
+<summary>Bonus (si vu en TD) : indicatrice d'Euler et théorème d'Euler</summary>
+\(\varphi(n)\) = nombre d'entiers de \(\{1,\dots,n\}\) premiers avec \(n\) = nombre d'inversibles de \(\mathbb Z/n\mathbb Z\). \(\varphi(p)=p-1\), \(\varphi(p^k)=p^k-p^{k-1}\), \(\varphi(mn)=\varphi(m)\varphi(n)\) si \(\mathrm{pgcd}(m,n)=1\).<br>
+<strong>Euler</strong> : si \(\mathrm{pgcd}(a,n)=1\), alors \(a^{\varphi(n)}\equiv1\ [n]\). C'est Fermat généralisé (et une conséquence de Lagrange dans le groupe des inversibles).
+</details>
+
+<!-- ============================================================ -->
+<h2 id="groupes">7️⃣ Groupes, anneaux, corps</h2>
+
+<div class="box info">
+<span class="box-title">📌 Groupe \((G,\star)\) : la checklist</span>
+0. \(\star\) est une <strong>loi interne</strong> : \(\forall x,y\in G,\ x\star y\in G\).<br>
+1. <strong>Associative</strong> : \((x\star y)\star z=x\star(y\star z)\).<br>
+2. <strong>Neutre</strong> : \(\exists e,\ \forall x,\ x\star e=e\star x=x\) (il est unique).<br>
+3. <strong>Inverse</strong> : \(\forall x\ \exists x',\ x\star x'=x'\star x=e\) (unique). \((x\star y)^{-1}=y^{-1}\star x^{-1}\).<br>
++ <strong>Abélien</strong> si \(\star\) est commutative.<br>
+Exemples : \((\mathbb Z,+)\), \((\mathbb Q^*,\times)\), \((\mathbb C^*,\times)\), \((\mathbb U,\times)\), \((\mathbb U_n,\times)\), \((\mathbb Z/n\mathbb Z,+)\), \((\mathfrak S_n,\circ)\) (non abélien si \(n\ge3\)). Contre-exemples : \((\mathbb N,+)\), \((\mathbb Z,\times)\).
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Sous-groupe, ordre, Lagrange</span>
+\(H\subset G\) est un <strong>sous-groupe</strong> \(\iff\) \(e\in H\) et \(\forall x,y\in H,\ x\star y^{-1}\in H\).<br>
+<strong>Ordre</strong> de \(x\) : le plus petit \(k\ge1\) tel que \(x^k=e\). Alors \(x^m=e\iff k\mid m\).<br>
+<strong>Lagrange</strong> : si \(G\) est fini et \(H\) sous-groupe de \(G\), alors \(|H|\) divise \(|G|\). En particulier l'ordre de tout élément divise \(|G|\), et \(x^{|G|}=e\).
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Anneau, corps, morphisme</span>
+<strong>Anneau</strong> \((A,+,\cdot)\) : \((A,+)\) groupe abélien, \(\cdot\) associative avec neutre \(1\), distributive sur \(+\). Pas besoin d'inverse ni de commutativité pour \(\cdot\).<br>
+<strong>Corps</strong> : anneau commutatif, \(1\ne0\), où tout élément non nul est inversible. Exemples : \(\mathbb Q,\mathbb R,\mathbb C,\mathbb Z/p\mathbb Z\) (\(p\) premier). \(\mathbb Z\) n'est pas un corps.<br>
+<strong>Morphisme</strong> \(\varphi:G\to G'\) : \(\varphi(x\star y)=\varphi(x)\star'\varphi(y)\). Alors \(\varphi(e)=e'\), \(\varphi(x^{-1})=\varphi(x)^{-1}\), \(\ker\varphi=\{x\mid\varphi(x)=e'\}\) est un sous-groupe, et \(\varphi\) injectif \(\iff\ker\varphi=\{e\}\). Exemples : \(\exp:(\mathbb R,+)\to(\mathbb R_+^*,\times)\), \(\theta\mapsto e^{i\theta}\), \(|\cdot|\), la signature.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="perm">8️⃣ Permutations</h2>
+
+<table>
+<tr><th>Notion</th><th>À retenir</th></tr>
+<tr><td>\(\mathfrak S_n\)</td><td>Bijections de \(\{1,\dots,n\}\) ; \(|\mathfrak S_n|=n!\). La composition \(\sigma\circ\tau\) se lit <strong>de droite à gauche</strong> (on applique \(\tau\) d'abord).</td></tr>
+<tr><td>Décomposition</td><td>Toute permutation se décompose en produit de <strong>cycles à supports disjoints</strong> (unique à l'ordre près) ; ces cycles commutent.</td></tr>
+<tr><td>Ordre</td><td>Ordre d'un \(p\)-cycle : \(p\). Ordre de \(\sigma\) = <strong>PPCM</strong> des longueurs de ses cycles (pas le produit !).</td></tr>
+<tr><td>Transpositions</td><td>Toute permutation est un produit de transpositions : \((a_1\,a_2\,\dots\,a_p)=(a_1\,a_2)(a_2\,a_3)\cdots(a_{p-1}\,a_p)\).</td></tr>
+<tr><td>Signature</td><td>\(\varepsilon(\sigma\circ\tau)=\varepsilon(\sigma)\varepsilon(\tau)\) ; \(\varepsilon(\text{transposition})=-1\) ; \(\varepsilon(p\text{-cycle})=(-1)^{p-1}\) ; \(\varepsilon(\sigma)=(-1)^{\text{nb d'inversions}}\) ; \(\varepsilon(\sigma^{-1})=\varepsilon(\sigma)\).</td></tr>
+</table>
+
+<div class="box tip">
+<span class="box-title">💡 Exemple complet</span>
+\(\sigma=\begin{pmatrix}1&2&3&4&5&6\\3&5&1&6&2&4\end{pmatrix}\) : \(1\to3\to1\), \(2\to5\to2\), \(4\to6\to4\), donc \(\sigma=(1\,3)(2\,5)(4\,6)\).<br>
+Ordre \(=\mathrm{ppcm}(2,2,2)=2\). Signature \(=(-1)^3=-1\) (impaire).
+</div>
+
+<!-- ============================================================ -->
+<h2 id="pieges">🚨 Les pièges qui coûtent des points</h2>
+
+<ol>
+  <li>Écrire \(\sqrt{\Delta}\) ou \(\sqrt{-3}\) pour un complexe : interdit, on écrit « soit \(\delta\) tel que \(\delta^2=\Delta\) ».</li>
+  <li>Croire que \(|z+w|=|z|+|w|\) : faux en général (seulement l'inégalité).</li>
+  <li>Oublier le « modulo \(2\pi\) » sur un argument, ou donner un argument sans vérifier le quadrant (\(\arg(-1-i)=-\frac{3\pi}4\), pas \(\frac\pi4\)).</li>
+  <li>\(\mathrm{Im}(a+ib)=b\), <strong>pas</strong> \(ib\).</li>
+  <li>Diviser dans une congruence sans vérifier \(\mathrm{pgcd}(c,n)=1\).</li>
+  <li>Utiliser Gauss sans avoir écrit « or \(\mathrm{pgcd}(a,b)=1\) ».</li>
+  <li>Fermat \(a^{p-1}\equiv1\) sans vérifier que \(p\) est premier <strong>et</strong> que \(p\nmid a\).</li>
+  <li>Un reste de division euclidienne négatif : toujours \(0\le r&lt;b\).</li>
+  <li>Équation diophantienne : oublier la <strong>synthèse</strong> ou le cas « \(d\nmid c\) ⇒ pas de solution ».</li>
+  <li>Ordre d'une permutation = produit des longueurs : non, c'est le <strong>PPCM</strong>.</li>
+  <li>Signature d'un \(p\)-cycle \(=(-1)^p\) : non, c'est \((-1)^{p-1}\).</li>
+  <li>Sous-groupe : oublier de montrer que le neutre est dedans (ou que \(H\ne\emptyset\)).</li>
+  <li>Nier « \(\forall\varepsilon>0\ \exists\dots\) » sans inverser <strong>tous</strong> les quantificateurs.</li>
+  <li>Confondre \(f^{-1}(B)\) (image réciproque, existe toujours) et la bijection réciproque \(f^{-1}\).</li>
+  <li>« Premiers entre eux deux à deux » \(\ne\) « premiers entre eux dans leur ensemble » : \(6,10,15\) ont un PGCD global égal à \(1\) mais ne sont pas premiers deux à deux.</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="test">✅ Auto-test express</h2>
+<p>Essaie de répondre <strong>avant</strong> d'ouvrir la réponse.</p>
+
+<details><summary>1. Module et argument de \(z=1+i\sqrt3\), puis \(z^6\).</summary>
+\(|z|=2\), \(\arg z=\frac\pi3\), donc \(z=2e^{i\pi/3}\). De Moivre : \(z^6=2^6e^{2i\pi}=64\).
+</details>
+
+<details><summary>2. Résoudre \(z^2+z+1=0\) dans \(\mathbb C\).</summary>
+\(\Delta=-3=(i\sqrt3)^2\), donc \(z=\frac{-1\pm i\sqrt3}2\), c'est-à-dire \(j\) et \(\bar j=j^2\).
+</details>
+
+<details><summary>3. Exprimer \(\sin^2\theta\) en fonction de \(\cos2\theta\) avec Euler.</summary>
+\(\sin^2\theta=\left(\frac{e^{i\theta}-e^{-i\theta}}{2i}\right)^2=\frac{e^{2i\theta}-2+e^{-2i\theta}}{-4}=\frac{1-\cos2\theta}2\).
+</details>
+
+<details><summary>4. Reste de \(5^{100}\) dans la division par \(7\).</summary>
+Fermat : \(5^6\equiv1\ [7]\). \(100=6\cdot16+4\), donc \(5^{100}\equiv5^4=625\equiv625-623=2\ [7]\). Reste \(2\).
+</details>
+
+<details><summary>5. Inverse de \(\bar5\) dans \(\mathbb Z/17\mathbb Z\).</summary>
+\(5\times7=35=2\cdot17+1\), donc \(\bar5^{-1}=\bar7\). (Ou Bézout : \(17=3\cdot5+2\), \(5=2\cdot2+1\) ⇒ \(1=5-2\cdot2=5-2(17-3\cdot5)=7\cdot5-2\cdot17\).)
+</details>
+
+<details><summary>6. Résoudre \(7x+4y=1\) dans \(\mathbb Z^2\).</summary>
+\(\mathrm{pgcd}(7,4)=1\) ; solution particulière \((x_0,y_0)=(-1,2)\). \(7(x+1)=-4(y-2)\), Gauss ⇒ \(4\mid x+1\) : \(x=-1+4k\), \(y=2-7k\), \(k\in\mathbb Z\) (et on vérifie : \(7(-1+4k)+4(2-7k)=1\)).
+</details>
+
+<details><summary>7. Montrer que pour tout \(n\in\mathbb Z\), \(6\mid n^3-n\).</summary>
+\(n^3-n=(n-1)n(n+1)\) : produit de 3 entiers consécutifs, donc divisible par \(2\) et par \(3\). Comme \(\mathrm{pgcd}(2,3)=1\), \(6\mid n^3-n\). (Ou Fermat : \(n^3\equiv n\ [3]\) et \(n^2\equiv n\ [2]\Rightarrow n^3\equiv n^2\equiv n\ [2]\).)
+</details>
+
+<details><summary>8. \(\{\bar0,\bar2,\bar4\}\) est-il un sous-groupe de \((\mathbb Z/6\mathbb Z,+)\) ? Lagrange est-il respecté ?</summary>
+Oui : il contient \(\bar0\), et \(\bar x-\bar y\) reste dans \(\{\bar0,\bar2,\bar4\}\) (somme de pairs). Il a \(3\) éléments et \(3\mid6\) : conforme à Lagrange.
+</details>
+
+<details><summary>9. Ordre et signature de \(\sigma=(1\,2\,3)(4\,5)\) dans \(\mathfrak S_5\).</summary>
+Ordre \(=\mathrm{ppcm}(3,2)=6\). Signature \(=(-1)^{2}\cdot(-1)^{1}=-1\).
+</details>
+
+<details><summary>10. Écrire la négation de « \(f\) est injective ».</summary>
+\(\exists x,x'\in E,\ f(x)=f(x')\ \text{et}\ x\ne x'\).
+</details>
+
+<div class="box tip" style="margin-top:28px">
+<span class="box-title">📎 Pour aller plus loin</span>
+<a href="fiche_toutes_les_notions.html">Toutes les notions (avec démonstrations)</a> ·
+<a href="../Ch6_Complexes/fiche_complexes.html">Fiche complexes</a> ·
+<a href="../Ch7_Arithmetique_Modulo/fiche_examen_premiers_bezout_wilson.html">Fiche premiers, Bézout, Wilson</a> ·
+<a href="../Ch7_Arithmetique_Modulo/methode_congruences_modulo.html">Méthode congruences</a> ·
+<a href="examen_blanc_2026.html">Examen blanc</a>
+</div>
+
+</div>
+</body>
+</html>
