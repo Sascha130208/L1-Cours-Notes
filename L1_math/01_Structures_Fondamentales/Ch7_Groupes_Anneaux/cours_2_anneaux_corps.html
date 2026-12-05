@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anneaux, corps, morphismes</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<div class="topbar"><a href="../../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Chapitre 7.2 (+ 7.3.4)</span></div>
+<div class="page">
+
+<span class="chip">📄 Poly pages 44 et 47-49</span>
+<h1>💍 Chapitre 7 — Anneaux, corps et morphismes</h1>
+
+<p>Un groupe a <strong>une</strong> loi. Mais dans \(\mathbb Z\), \(\mathbb R\), \(\mathbb C\), on a <strong>deux</strong> lois (\(+\) et \(\times\)) qui interagissent par la distributivité. C'est la notion d'<strong>anneau</strong> : une généralisation de la notion de nombre.</p>
+
+<h2>1️⃣ Anneau</h2>
+<div class="box info">
+<span class="box-title">📌 Définition 44 (anneau)</span>
+Un <strong>anneau</strong> est un triplet \((A,+,\cdot)\) tel que :
+<ol>
+<li>\((A,+)\) est un <strong>groupe commutatif</strong> (neutre noté \(0_A\)) ;</li>
+<li>\(\cdot\) est une loi interne <strong>associative</strong> ;</li>
+<li>\(\cdot\) est <strong>distributive</strong> par rapport à \(+\) (à gauche et à droite) ;</li>
+<li>\(\cdot\) admet un <strong>élément neutre</strong> \(1_A\).</li>
+</ol>
+L'anneau est <strong>commutatif</strong> si \(\cdot\) l'est.
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ Ce qu'on n'exige PAS pour \(\cdot\)</span>
+Dans un anneau, les éléments n'ont pas forcément d'inverse pour \(\times\). Par exemple dans \(\mathbb Z\), \(2\) n'a pas d'inverse (\(\frac12\notin\mathbb Z\)).
+</div>
+<p>On note \(\mathrm{Inv}(A)\) l'ensemble des éléments <strong>inversibles</strong> (pour \(\cdot\)).</p>
+<div class="box info">
+<span class="box-title">📌 Proposition 45</span>
+Soit \(A\) un anneau.
+<ol>
+<li>\(\forall x\in A,\ x\cdot0 = 0\cdot x = 0\) ;</li>
+<li>\((\mathrm{Inv}\,A,\cdot)\) est un groupe, le <strong>groupe des inversibles</strong> ;</li>
+<li>si \(1_A = 0_A\), alors \(A = \{0_A\}\) (l'<strong>anneau nul</strong>).</li>
+</ol>
+</div>
+<details>
+<summary>✏️ Preuve de \(x\cdot0 = 0\) (exemple typique de calcul « axiomatique »)</summary>
+<p>\(x\cdot0 = x\cdot(0+0) = x\cdot0 + x\cdot0\) par distributivité. Dans le groupe \((A,+)\), on simplifie par \(x\cdot0\) : \(0 = x\cdot0\). ∎</p>
+<p>Moralité : même « \(x\times0 = 0\) » n'est pas un axiome, c'est une conséquence de la distributivité !</p>
+</details>
+
+<h2>2️⃣ Corps</h2>
+<div class="box info">
+<span class="box-title">📌 Définition (corps)</span>
+Un anneau \(A\) est un <strong>corps</strong> si <strong>tout élément non nul est inversible</strong> : \(A\setminus\{0\} = \mathrm{Inv}\,A\).<br>
+Un <strong>corps commutatif</strong> est un anneau commutatif qui est un corps. (En particulier \(1_A\neq0_A\).)
+</div>
+<div class="box tip">
+<span class="box-title">💡 En une phrase</span>
+<strong>Anneau</strong> = on peut additionner, soustraire, multiplier. <strong>Corps</strong> = en plus, on peut diviser par tout ce qui n'est pas nul.
+</div>
+
+<h3>Exemples à connaître</h3>
+<table>
+<tr><th>Structure</th><th>Anneau commutatif ?</th><th>Corps ?</th><th>Inversibles</th></tr>
+<tr><td>\((\mathbb Z,+,\cdot)\)</td><td>✅</td><td>❌</td><td>\(\mathrm{Inv}\,\mathbb Z = \{-1,1\}\)</td></tr>
+<tr><td>\((\mathbb Q,+,\cdot)\), \((\mathbb R,+,\cdot)\), \((\mathbb C,+,\cdot)\)</td><td>✅</td><td>✅</td><td>tout sauf 0</td></tr>
+<tr><td>\(\mathcal F(I,A)\) (fonctions \(I\to A\))</td><td>✅ si \(A\) l'est</td><td>❌ si \(\mathrm{card}\,I\neq1\)</td><td>fonctions qui ne s'annulent pas</td></tr>
+<tr><td>\(M_n(\mathbb R)\), \(M_n(\mathbb C)\) (matrices)</td><td>❌ non commutatif si \(n\ge2\)</td><td>❌</td><td>matrices inversibles</td></tr>
+<tr><td>\(\mathbb Z/n\mathbb Z\) (voir arithmétique)</td><td>✅</td><td>✅ ssi \(n\) est premier</td><td>—</td></tr>
+</table>
+<p>Pour \(\mathcal F(I,A)\), les lois sont « point par point » : \((f+g)(t) = f(t)+g(t)\), \((fg)(t) = f(t)g(t)\). Le neutre de \(+\) est la fonction nulle, celui de \(\times\) la fonction constante égale à 1.</p>
+
+<h3>Sous-anneau, sous-corps</h3>
+<p>\(B\subset A\) est un <strong>sous-anneau</strong> s'il contient \(0\) et \(1_A\), et si \(\forall a,b\in B,\ a-b\in B\) et \(ab\in B\). C'est un <strong>sous-corps</strong> si en plus (quand \(A\) est un corps) \(\forall b\in B\setminus\{0\},\ b^{-1}\in B\). Exemple : \(\mathbb Q\) est un sous-corps de \(\mathbb R\), lui-même sous-corps de \(\mathbb C\).</p>
+
+<h2>3️⃣ Morphismes de groupes (vocabulaire, maîtrise non exigible)</h2>
+<div class="box info">
+<span class="box-title">📌 Définition 50</span>
+Soient \((G,\star)\) et \((G',\cdot)\) deux groupes de neutres \(e\) et \(e'\). Une application \(\varphi : G\to G'\) est un <strong>morphisme de groupes</strong> si
+\[\forall x,y\in G,\ \varphi(x\star y) = \varphi(x)\cdot\varphi(y).\]
+• Le <strong>noyau</strong> est \(\ker\varphi = \varphi^{-1}(\{e'\})\) (les éléments envoyés sur le neutre).<br>
+• <strong>Isomorphisme</strong> = morphisme bijectif. <strong>Endomorphisme</strong> = morphisme de \(G\) dans \(G\). <strong>Automorphisme</strong> = isomorphisme de \(G\) dans \(G\).
+</div>
+<p><strong>En clair :</strong> un morphisme « transporte » une loi en l'autre. L'exemple que tu connais depuis le lycée : \(\exp(a+b) = \exp(a)\exp(b)\).</p>
+<div class="box info">
+<span class="box-title">📌 Proposition 51 — si \(\varphi\) est un morphisme</span>
+\(\varphi(e) = e'\), \(\ \varphi(g^{-1}) = \varphi(g)^{-1}\), \(\ \varphi(g_1\star\dots\star g_n) = \varphi(g_1)\cdots\varphi(g_n)\), \(\mathrm{Im}\,\varphi\) est un sous-groupe de \(G'\) et \(\ker\varphi\) un sous-groupe de \(G\).
+</div>
+<h3>Exemples</h3>
+<ul>
+<li>\((\mathbb R,+)\to(\mathbb R_+^*,\cdot),\ t\mapsto e^t\) est un <strong>isomorphisme</strong> de réciproque \(\ln\) (« le log transforme les produits en sommes »).</li>
+<li>\((\mathbb R,+)\to(\mathbb C^*,\cdot),\ t\mapsto e^{it}\) est un morphisme d'image le cercle \(\mathbb U\) (et de noyau \(2\pi\mathbb Z\)).</li>
+<li>\(|\cdot| : (\mathbb C^*,\times)\to(\mathbb R_+^*,\times)\) est un morphisme car \(|zz'| = |z||z'|\).</li>
+<li>Pour \(g\) dans un groupe \(G\) : \((\mathbb Z,+)\to G,\ n\mapsto g^n\) est un morphisme ; son noyau est \(p\mathbb Z\) où \(p\) est l'ordre de \(g\).</li>
+<li>La composée de deux morphismes est un morphisme ; la réciproque d'un isomorphisme est un isomorphisme.</li>
+</ul>
+<p><strong>Conjugaison (Prop. 52) :</strong> si \(\varphi : E\to F\) est une bijection et \(f : E\to E\), on pose \(\tilde f = \varphi\circ f\circ\varphi^{-1}\) : c'est « \(f\) vue à travers le changement de variable \(\varphi\) ». On a \(\widetilde{g\circ f} = \tilde g\circ\tilde f\). Exemple : \(f(z) = z^2\) sur \(\mathbb C\), vue dans \(\mathbb R^2\) via \(z\mapsto(\mathrm{Re}\,z,\mathrm{Im}\,z)\), devient \(\tilde f(x,y) = (x^2-y^2,\ 2xy)\). Trouver un changement de variable qui simplifie \(f\) est un objectif fréquent (algèbre linéaire, suites récurrentes).</p>
+
+<div class="nav-links">
+  <a href="cours_1_groupes.html">← Lois et groupes</a>
+  <a href="../Ch7_Permutations/cours_permutations.html">Les permutations →</a>
+</div>
+
+</div>
+</body>
+</html>

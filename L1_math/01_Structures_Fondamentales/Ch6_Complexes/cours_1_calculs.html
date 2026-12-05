@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nombres complexes (1)</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<div class="topbar"><a href="../../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Chapitre 6.1 à 6.4</span></div>
+<div class="page">
+
+<span class="chip">📄 Poly pages 31-36</span>
+<h1>🌀 Chapitre 6 — Les nombres complexes (1/2) : calculs, module, forme exponentielle</h1>
+
+<p><strong>Pourquoi les complexes ?</strong> L'équation \(x^2+1 = 0\) n'a pas de solution réelle (un carré est toujours \(\ge0\)). On construit un ensemble plus grand, \(\mathbb C\), où elle en a une. Miracle : dans \(\mathbb C\), <strong>toutes</strong> les équations polynomiales ont des solutions (théorème de d'Alembert-Gauss, page suivante).</p>
+
+<h2>1️⃣ Définition : un complexe est un couple de réels</h2>
+<div class="box info">
+<span class="box-title">📌 Définition 23</span>
+\(\mathbb C\) est l'ensemble des couples \((x,y)\) de réels, muni de :
+<ul>
+<li><strong>addition :</strong> \((x,y)+(x',y') = (x+x',\ y+y')\) ;</li>
+<li><strong>multiplication :</strong> \((x,y)\cdot(x',y') = (xx'-yy',\ xy'+yx')\).</li>
+</ul>
+</div>
+<p>Le point du plan de coordonnées \((x,y)\) a pour <strong>affixe</strong> \(z\). On note \(1 = (1,0)\) et \(i = (0,1)\). Avec la règle de multiplication :</p>
+\[i^2 = (0,1)\cdot(0,1) = (0\cdot0 - 1\cdot1,\ 0\cdot1+1\cdot0) = (-1,0) = -1.\]
+<div class="box tip">
+<span class="box-title">💡 Pourquoi cette définition bizarre de la multiplication ?</span>
+Elle est choisie exactement pour que \(i^2 = -1\). Ainsi on ne « suppose » pas qu'un nombre de carré \(-1\) existe : on le <strong>construit</strong> avec des couples de réels (comme au chapitre 5).
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Théorèmes 24-25 : \(\mathbb C\) est un corps</span>
+Pour tous \(z,z',z''\in\mathbb C\) :
+<ul>
+<li><strong>commutativité</strong> : \(z+z' = z'+z\), \(zz' = z'z\) ;</li>
+<li><strong>associativité</strong> : \((z+z')+z'' = z+(z'+z'')\), \((zz')z'' = z(z'z'')\) ;</li>
+<li><strong>distributivité</strong> : \(z(z'+z'') = zz'+zz''\) ;</li>
+<li>neutre \(0 = (0,0)\) pour \(+\), opposé \(-z = (-x,-y)\) ;</li>
+<li>neutre \(1 = (1,0)\) pour \(\times\), et tout \(z = (x,y)\neq0\) a un <strong>inverse</strong> \(\left(\frac{x}{x^2+y^2},\ \frac{-y}{x^2+y^2}\right)\).</li>
+</ul>
+On peut donc calculer dans \(\mathbb C\) <strong>exactement comme dans \(\mathbb R\)</strong>, avec en plus \(i^2 = -1\). (On dira au chapitre 7 que \(\mathbb C\) est un <em>corps commutatif</em>.)
+</div>
+
+<h2>2️⃣ Forme algébrique, partie réelle, partie imaginaire</h2>
+<p>Comme \((x,y) = (x,0) + (0,1)\cdot(y,0)\) et qu'on identifie \((x,0)\) au réel \(x\), on écrit</p>
+\[z = x + iy\qquad\text{(forme algébrique).}\]
+<p>On développe alors comme d'habitude : \((x+iy)(x'+iy') = (xx'-yy') + i(xy'+x'y)\).</p>
+<p><strong>Exemple :</strong> \((1+2i)(3+4i) = 3+4i+6i+8i^2 = (3-8)+i(4+6) = -5+10i\).</p>
+<div class="box info">
+<span class="box-title">📌 Définition 26</span>
+Si \(z = x+iy\) avec \(x,y\in\mathbb R\) : \(\mathrm{Re}(z) = x\) (<strong>partie réelle</strong>), \(\mathrm{Im}(z) = y\) (<strong>partie imaginaire</strong>).<br>
+• \(z\) est <strong>réel</strong> si \(\mathrm{Im}(z) = 0\) ; • \(z\) est <strong>imaginaire pur</strong> si \(\mathrm{Re}(z) = 0\).
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ La partie imaginaire est un réel !</span>
+\(\mathrm{Im}(3+4i) = 4\), et <strong>pas</strong> \(4i\).
+</div>
+
+<h2>3️⃣ Conjugué</h2>
+<div class="box info">
+<span class="box-title">📌 Définition 27 et Proposition 28</span>
+Le <strong>conjugué</strong> de \(z = x+iy\) est \(\overline z = x - iy\) (symétrique par rapport à l'axe des réels). Pour tous \(z,z'\) :
+\[\overline{\overline z} = z,\qquad \overline{z+z'} = \overline z+\overline{z'},\qquad \overline{zz'} = \overline z\,\overline{z'},\qquad \overline{z^n} = \overline z^{\,n},\]
+\[\mathrm{Re}(z) = \frac{z+\overline z}{2},\qquad \mathrm{Im}(z) = \frac{z-\overline z}{2i}.\]
+</div>
+<p>Exemples : \(\overline i = -i\), \(\overline 2 = 2\), \(\overline{3+4i} = 3-4i\).</p>
+<p>Observation essentielle : \(z\overline z = (x+iy)(x-iy) = x^2+y^2\) est un <strong>réel positif</strong>.</p>
+
+<h2>4️⃣ Module</h2>
+<div class="box info">
+<span class="box-title">📌 Définition 29</span>
+Le <strong>module</strong> de \(z = x+iy\) est le réel \(|z| = \sqrt{x^2+y^2} = \sqrt{z\overline z}\). C'est la <strong>distance</strong> entre l'origine et le point \((x,y)\) (Prop. 30, Pythagore). Si \(z\) est réel, c'est la valeur absolue habituelle.
+</div>
+<div class="box tip">
+<span class="box-title">💡 Méthode : calculer un quotient — multiplier par le conjugué du dénominateur</span>
+Pour \(z\neq0\) : \(\displaystyle\frac1z = \frac{\overline z}{z\overline z} = \frac{\overline z}{|z|^2}\). Exemple :
+\[\frac{2+i}{1-i} = \frac{(2+i)(1+i)}{(1-i)(1+i)} = \frac{2+2i+i+i^2}{1+1} = \frac{1+3i}{2}.\]
+</div>
+<div class="box info">
+<span class="box-title">📌 Proposition 31 — propriétés du module</span>
+Pour tous \(z,z'\in\mathbb C\) :
+<ol>
+<li>\(|\overline z| = |z|\) ;</li>
+<li>\(|z| = 0\iff z = 0\) ;</li>
+<li>\(|zz'| = |z|\,|z'|\) et \(\left|\frac z{z'}\right| = \frac{|z|}{|z'|}\) si \(z'\neq0\) ;</li>
+<li>\(|z^n| = |z|^n\) pour \(n\in\mathbb Z\) ;</li>
+<li>\(|\mathrm{Re}(z)|\le|z|\) et \(|\mathrm{Im}(z)|\le|z|\) ;</li>
+<li><strong>inégalité triangulaire</strong> : \(\big||z|-|z'|\big|\le|z-z'|\le|z|+|z'|\).</li>
+</ol>
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ Le module ne passe pas à la somme</span>
+\(|z+z'|\neq|z|+|z'|\) en général : \(|1 + (-1)| = 0\) alors que \(|1|+|-1| = 2\). On a seulement l'inégalité triangulaire.
+</div>
+<details>
+<summary>✏️ Preuve de l'inégalité triangulaire \(|z-z'|\le|z|+|z'|\)</summary>
+\[|z-z'|^2 = (z-z')(\overline z-\overline{z'}) = |z|^2+|z'|^2 - (z\overline{z'}+\overline z z') = |z|^2+|z'|^2 - 2\,\mathrm{Re}(z\overline{z'}).\]
+<p>Or \(-\mathrm{Re}(z\overline{z'})\le|z\overline{z'}| = |z||z'|\), donc \(|z-z'|^2\le|z|^2+|z'|^2+2|z||z'| = (|z|+|z'|)^2\). On prend la racine (tout est positif). Pour l'autre inégalité : \(|z| = |(z-z')+z'|\le|z-z'|+|z'|\), donc \(|z|-|z'|\le|z-z'|\), et de même en échangeant les rôles. ∎</p>
+</details>
+
+<h2>5️⃣ Forme trigonométrique et argument</h2>
+<p>Un point \(Z = (x,y)\) peut être repéré par ses coordonnées <strong>cartésiennes</strong> \((x,y)\) ou <strong>polaires</strong> \((r,\theta)\) : \(r = |z|\) est la distance à l'origine et \(\theta\) l'angle entre l'axe \((Ox)\) et \((OZ)\).</p>
+<p>Si \(z\neq0\) : \(\ \cos\theta = \dfrac{x}{|z|},\quad \sin\theta = \dfrac{y}{|z|}\), d'où</p>
+\[z = |z|(\cos\theta + i\sin\theta)\qquad\text{(forme trigonométrique).}\]
+<p>\(\theta\) est un <strong>argument</strong> de \(z\), noté \(\arg(z)\) ; il est défini <strong>à \(2\pi\) près</strong>. Un complexe non nul est entièrement déterminé par son module et son argument.</p>
+
+<h2>6️⃣ Forme exponentielle et formules d'Euler ⭐</h2>
+<div class="box info">
+<span class="box-title">📌 Définition</span>
+Pour \(\theta\in\mathbb R\) : \(\ e^{i\theta} = \cos\theta + i\sin\theta\). Pour \(z = a+ib\) : \(e^{a+ib} = e^a(\cos b + i\sin b)\).
+</div>
+<p>On vérifie : \(e^{z+z'} = e^z e^{z'}\) et \(\overline{e^{i\theta}} = e^{-i\theta}\). En additionnant/soustrayant \(e^{i\theta}\) et \(e^{-i\theta}\) :</p>
+<div class="box info">
+<span class="box-title">📌 Formules d'Euler</span>
+\[\cos\theta = \frac{e^{i\theta}+e^{-i\theta}}{2}\qquad\qquad\sin\theta = \frac{e^{i\theta}-e^{-i\theta}}{2i}\]
+</div>
+<div class="box info">
+<span class="box-title">📌 Théorème 32 (forme exponentielle)</span>
+Tout complexe s'écrit \(z = re^{i\theta} = r(\cos\theta + i\sin\theta)\) où \(r = |z|\) est unique et \(\theta = \arg(z)\) est unique à \(2\pi\) près.
+</div>
+<details open>
+<summary>✏️ Exemple : mettre \(z = 2+2i\) sous forme exponentielle</summary>
+<p>1. Module : \(|z| = \sqrt{4+4} = 2\sqrt2\).<br>
+2. On factorise : \(z = 2\sqrt2\left(\frac{2}{2\sqrt2}+i\frac{2}{2\sqrt2}\right) = 2\sqrt2\left(\frac{\sqrt2}2+i\frac{\sqrt2}2\right)\).<br>
+3. On reconnaît \(\cos\frac\pi4 = \sin\frac\pi4 = \frac{\sqrt2}2\) : \(\ z = 2\sqrt2\,e^{i\pi/4}\).</p>
+</details>
+<table>
+<tr><th>\(\theta\)</th><th>\(0\)</th><th>\(\pi/6\)</th><th>\(\pi/4\)</th><th>\(\pi/3\)</th><th>\(\pi/2\)</th><th>\(\pi\)</th></tr>
+<tr><td>\(\cos\theta\)</td><td>\(1\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac12\)</td><td>\(0\)</td><td>\(-1\)</td></tr>
+<tr><td>\(\sin\theta\)</td><td>\(0\)</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(1\)</td><td>\(0\)</td></tr>
+</table>
+<div class="box tip">
+<span class="box-title">💡 Pourquoi la forme exponentielle est géniale : les produits deviennent faciles</span>
+\[(re^{i\theta})(r'e^{i\theta'}) = rr'\,e^{i(\theta+\theta')}\qquad\frac{re^{i\theta}}{r'e^{i\theta'}} = \frac r{r'}e^{i(\theta-\theta')}\]
+Donc : <strong>on multiplie les modules et on additionne les arguments</strong> :
+\(\arg(zz') = \arg z+\arg z'\) et \(\arg(z/z') = \arg z - \arg z'\) (mod \(2\pi\)).
+</div>
+
+<h2>7️⃣ Formule de De Moivre et trigonométrie</h2>
+<div class="box info">
+<span class="box-title">📌 Théorème 33 (De Moivre)</span>
+Pour tout \(\theta\in\mathbb R\) et \(n\in\mathbb Z\) : \(\ (\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta)\).<br>
+<em>Preuve :</em> \((e^{i\theta})^n = e^{in\theta}\).
+</div>
+<p>De \(e^{i(a\pm b)} = e^{ia}e^{\pm ib}\), en identifiant parties réelles et imaginaires, on retrouve toutes les formules d'addition :</p>
+\[\cos(a+b) = \cos a\cos b - \sin a\sin b\qquad \cos(a-b) = \cos a\cos b + \sin a\sin b\]
+\[\sin(a+b) = \sin a\cos b + \cos a\sin b\qquad \sin(a-b) = \sin a\cos b - \cos a\sin b\]
+<p>et les formules somme → produit :</p>
+\[\cos a+\cos b = 2\cos\tfrac{a+b}2\cos\tfrac{a-b}2,\quad \cos a-\cos b = -2\sin\tfrac{a+b}2\sin\tfrac{a-b}2,\quad \sin a+\sin b = 2\sin\tfrac{a+b}2\cos\tfrac{a-b}2.\]
+<div class="box tip">
+<span class="box-title">💡 Plus besoin d'apprendre par cœur</span>
+Si tu oublies une formule de trigo, retrouve-la en 30 secondes : écris \(e^{i(a+b)} = e^{ia}e^{ib}\), développe le membre de droite avec \(e^{ia} = \cos a+i\sin a\), et compare les parties réelles et imaginaires.
+</div>
+
+<h2>8️⃣ Linéarisation de \(\cos^p x\,\sin^q x\)</h2>
+<p><strong>But :</strong> transformer un produit de puissances de \(\cos\) et \(\sin\) en une <strong>somme</strong> de \(\cos(nx)\), \(\sin(mx)\) et de constantes (très utile pour calculer des intégrales en analyse).</p>
+<div class="box tip">
+<span class="box-title">💡 Méthode en 4 étapes</span>
+<ol>
+<li>Remplacer avec Euler : \(\cos^p x\sin^q x = \left(\frac{e^{ix}+e^{-ix}}2\right)^p\left(\frac{e^{ix}-e^{-ix}}{2i}\right)^q\).</li>
+<li>Développer (binôme de Newton).</li>
+<li>Simplifier avec \(e^{ikx}e^{i\ell x} = e^{i(k+\ell)x}\).</li>
+<li>Regrouper les termes deux par deux : \(e^{inx}+e^{-inx} = 2\cos(nx)\) et \(e^{inx}-e^{-inx} = 2i\sin(nx)\).</li>
+</ol>
+</div>
+<details open>
+<summary>✏️ Exemple 1 : \(\cos^2 x\)</summary>
+\[\cos^2x = \left(\frac{e^{ix}+e^{-ix}}2\right)^2 = \frac14\left(e^{2ix}+2+e^{-2ix}\right) = \frac14\cdot2\cos(2x)+\frac24 = \frac{\cos(2x)}2+\frac12.\]
+</details>
+<details>
+<summary>✏️ Exemple 2 : \(\sin^3 x\)</summary>
+<p>Comme \((2i)^3 = 8i^3 = -8i\) :</p>
+\[\sin^3x = \frac{(e^{ix}-e^{-ix})^3}{-8i} = -\frac1{8i}\left(e^{3ix}-3e^{ix}+3e^{-ix}-e^{-3ix}\right) = -\frac1{8i}\Big[(e^{3ix}-e^{-3ix}) - 3(e^{ix}-e^{-ix})\Big]\]
+\[= -\frac{2i\sin(3x)}{8i}+\frac{3\cdot2i\sin x}{8i} = -\frac{\sin(3x)}4+\frac34\sin x.\]
+</details>
+
+<div class="nav-links">
+  <a href="../Ch5_Nombres_Reels/cours_construction_nombres.html">← Construction des nombres</a>
+  <a href="cours_2_equations.html">Complexes (2/2) : équations, racines de l'unité →</a>
+</div>
+
+</div>
+</body>
+</html>

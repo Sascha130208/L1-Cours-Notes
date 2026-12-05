@@ -1,0 +1,49 @@
+#separator:tab
+#html:true
+#tags column:3
+Qu'est-ce qu'une <b>assertion</b> (proposition) ?	Un énoncé mathématique <b>susceptible d'être vrai ou faux</b>. Un souhait, un ordre, une question, une exclamation n'en sont pas.	Ch2_Logique
+« Soit \(n\) un entier pair. » est-ce une assertion ?	<b>Non</b> : c'est une consigne qui <b>fixe</b> un objet, pas un énoncé vrai ou faux.	Ch2_Logique
+Table de vérité de \(P \wedge Q\) ?	Vraie <b>seulement</b> si \(P\) et \(Q\) sont toutes deux vraies.	Ch2_Logique
+Table de vérité de \(P \vee Q\) ? Le « ou » est-il exclusif ?	Vraie dès qu'<b>au moins une</b> est vraie. En maths le « ou » est <b>inclusif</b>.	Ch2_Logique
+Quelles assertions sont <b>toujours</b> vraie / <b>toujours</b> fausse : \(P \vee \neg P\) et \(P \wedge \neg P\) ?	\(P \vee \neg P\) : <b>toujours vraie</b> (tiers exclu). \(P \wedge \neg P\) : <b>toujours fausse</b>.	Ch2_Logique
+<b>Définition</b> de l'implication \(P \Rightarrow Q\) dans le cours ?	\(P \Rightarrow Q\) est, par définition, l'expression \(Q \vee \neg P\).	Ch2_Logique
+Quand \(P \Rightarrow Q\) est-elle <b>fausse</b> ?	<b>Uniquement</b> quand \(P\) est vraie et \(Q\) est fausse.	Ch2_Logique
+\(P\) est fausse. Que vaut \(P \Rightarrow Q\) ?	<b>Vraie</b> (« vraie à vide »). Ex. \((0=1) \Rightarrow (2&lt;5)\) est vraie.	Ch2_Logique
+Différence entre \(\Rightarrow\) et « donc » ?	\((1=2) \Rightarrow (6>7)\) est <b>vraie</b>. « \(1=2\) donc \(6>7\) » affirme <b>deux faussetés</b> et une causalité. \(\Rightarrow\) n'affirme rien sur \(P\) ni \(Q\).	Ch2_Logique
+Réciproque vs contraposée de \(P \Rightarrow Q\) ?	Réciproque : \(Q \Rightarrow P\) (<b>pas</b> équivalente). Contraposée : \(\neg Q \Rightarrow \neg P\) (<b>équivalente</b>).	Ch2_Logique
+Définition de \(P \Leftrightarrow Q\) ?	\((P \Rightarrow Q) \wedge (Q \Rightarrow P)\) : \(P\) et \(Q\) ont <b>toujours la même valeur de vérité</b>.	Ch2_Logique
+Lois de De Morgan ?	\(\neg(P \wedge Q) \Leftrightarrow (\neg P) \vee (\neg Q)\) et \(\neg(P \vee Q) \Leftrightarrow (\neg P) \wedge (\neg Q)\).	Ch2_Logique
+Négation de \(P \Rightarrow Q\) ?	\(P \wedge \neg Q\) (car \(\neg(Q \vee \neg P) = \neg Q \wedge P\)).	Ch2_Logique
+Règle de <b>contraposition</b> ?	\((P \Rightarrow Q) \Leftrightarrow (\neg Q \Rightarrow \neg P)\).	Ch2_Logique
+Quelle formule <b>justifie</b> le raisonnement par l'absurde ?	\(\big((\neg P) \Rightarrow (Q \wedge \neg Q)\big) \Rightarrow P\).	Ch2_Logique
+Un prédicat \(P(x)\) sur \(E\), c'est quoi ?	Une <b>fonction</b> \(P : E \to \{\text{Vrai}, \text{Faux}\}\), \(x \mapsto P(x)\).	Ch2_Logique
+Lire : \(\forall x \in E,\ P(x)\) et \(\exists x \in E \mid P(x)\)	« Pour tout \(x\) de \(E\), \(P(x)\) » ; « il existe \(x\) dans \(E\) tel que \(P(x)\) ».	Ch2_Logique
+Négation de \(\forall x \in E,\ P(x)\) ?	\(\exists x \in E \mid \neg P(x)\).	Ch2_Logique
+Négation de \(\exists x \in E \mid P(x)\) ?	\(\forall x \in E,\ \neg P(x)\).	Ch2_Logique
+Recette pour <b>nier</b> une phrase quantifiée ?	1) \(\forall \leftrightarrow \exists\) ; 2) on <b>garde l'ordre</b> ; 3) on <b>nie la fin</b>.	Ch2_Logique
+Négation de « \(\forall \varepsilon>0,\ \exists n_0,\ \forall n \ge n_0,\ |u_n-\ell|&lt;\varepsilon\) » ?	\(\exists \varepsilon>0,\ \forall n_0,\ \exists n \ge n_0,\ |u_n-\ell| \ge \varepsilon\).	Ch2_Logique
+\(\forall x\, \exists y\) est-il équivalent à \(\exists y\, \forall x\) ?	<b>Non.</b> Dans \(\forall x\,\exists y\), \(y\) peut <b>dépendre de \(x\)</b>. Ex. \(\forall x \in \mathbb{R},\exists y,\ y>x\) est vrai, mais \(\exists y,\forall x,\ y>x\) est faux.	Ch2_Logique
+Si \(E=\emptyset\), que valent \(\forall x\in E, P(x)\) et \(\exists x \in E, P(x)\) ?	\(\forall\) : <b>toujours vraie</b> ; \(\exists\) : <b>toujours fausse</b>.	Ch2_Logique
+Définition de \(\exists !\, x \in E \mid P(x)\) ?	<b>Existence</b> (\(\exists x, P(x)\)) <b>et unicité</b> (\(\forall x,x',\ (P(x) \wedge P(x')) \Rightarrow x = x'\)).	Ch2_Logique
+\(\forall\) distribue sur quel connecteur (en équivalence) ? \(\exists\) sur lequel ?	\(\forall\) sur <b>\(\wedge\)</b> ; \(\exists\) sur <b>\(\vee\)</b>.	Ch2_Logique
+Contre-exemple de \((\exists x,P(x))\wedge(\exists x,Q(x)) \Rightarrow \exists x, P(x) \wedge Q(x)\) ?	\(E=\mathbb{R}\), \(P(x): x>0\), \(Q(x): x&lt;0\). Les deux \(\exists\) sont vrais, mais aucun \(x\) n'est \(>0\) et \(&lt;0\).	Ch2_Logique
+Contre-exemple de \(\forall x,(P(x)\vee Q(x)) \Rightarrow (\forall x,P(x))\vee(\forall x,Q(x))\) ?	\(E=\mathbb{N}\), \(P\): pair, \(Q\): impair. Tout entier est pair ou impair, mais ni tous pairs ni tous impairs.	Ch2_Logique
+Lettre <b>muette</b> vs lettre <b>affectée</b> ?	Muette : liée par \(\forall,\exists\), \(\sum\), \(\int\), \(x\mapsto\)… (renommable). Affectée : fixée par « Soit », « Posons », « Fixons ».	Ch2_Logique
+Comment <b>prouver</b> \(\forall x \in E, P(x)\) ?	« <b>Soit \(x \in E\)</b> quelconque. » puis on prouve \(P(x)\).	Ch2_Logique
+Comment <b>prouver</b> \(\exists x \in E \mid P(x)\) ?	On <b>exhibe</b> un \(x_0\) : « \(x_0 = \dots\) convient car… ».	Ch2_Logique
+Comment <b>utiliser</b> \(\exists x, P(x)\) (déjà vrai) ?	« D'après (A), <b>fixons</b> un \(x\) tel que \(P(x)\). »	Ch2_Logique
+Comment <b>utiliser</b> \(\forall x, P(x)\) (déjà vrai) ?	On <b>choisit</b> le \(x_0\) qui nous arrange : \(P(x_0)\) est vrai.	Ch2_Logique
+Comment <b>prouver</b> \(P \Rightarrow Q\) en rédaction ?	« <b>Supposons \(P\).</b> » puis on prouve \(Q\) à l'aide de cette hypothèse.	Ch2_Logique
+Comment <b>prouver</b> \(P \Leftrightarrow Q\) ?	Deux étapes : « Montrons \(P \Rightarrow Q\). » puis la <b>réciproque</b> \(Q \Rightarrow P\).	Ch2_Logique
+Squelette d'une démonstration en 4 mots ?	<b>Soit</b> (fixer) → <b>Supposons</b> (hypothèses) → <b>Alors</b> (calcul) → <b>Donc</b> (conclure en citant la définition).	Ch2_Logique
+Règle d'or : prouver vs réfuter une propriété ?	<b>Prouver</b> : calcul avec \(x,y,z\) <b>quelconques</b>. <b>Réfuter</b> : <b>contre-exemple</b> avec valeurs précises. Tester avec des nombres ne prouve rien.	Ch2_Logique
+Principe du raisonnement <b>par l'absurde</b> ?	On suppose \(\neg P\), on en déduit une contradiction (\(Q\) et \(\neg Q\)), donc \(P\) est vraie.	Ch2_Logique
+Principe du raisonnement <b>par contraposée</b> ?	Pour prouver \(P \Rightarrow Q\), on prouve \(\neg Q \Rightarrow \neg P\).	Ch2_Logique
+Trois énoncés \(P,Q,R\) équivalents : combien d'implications à prouver ?	<b>Trois</b> (un cycle) : \(P\Rightarrow Q\), \(Q\Rightarrow R\), \(R\Rightarrow P\).	Ch2_Logique
+Principe du <b>contre-exemple</b> ?	Pour réfuter \(\forall x, P(x)\) on exhibe \(x_0\) avec \(P(x_0)\) <b>faux</b> (négation : \(\exists x \mid \neg P(x)\)).	Ch2_Logique
+Un exemple suffit-il à prouver un énoncé universel ? un énoncé existentiel ?	Universel (\(\forall\)) : <b>non, jamais</b>. Existentiel (\(\exists\)) : <b>oui</b>, un exemple suffit.	Ch2_Logique
+Trois étapes d'une <b>récurrence</b> ?	1) <b>Initialisation</b> \(P(n_0)\) ; 2) <b>hérédité</b> : \(\forall n\ge n_0\), \(P(n)\Rightarrow P(n+1)\) ; 3) <b>conclusion</b>.	Ch2_Logique
+En quoi consiste la récurrence <b>forte</b> ?	Pour prouver \(P(n+1)\) on suppose \(P(k)\) pour <b>tous</b> les \(k\) avec \(n_0\le k\le n\).	Ch2_Logique
+Quelle propriété de \(\mathbb{N}\) <b>fonde</b> la récurrence ?	<b>Toute partie non vide de \(\mathbb{N}\) a un plus petit élément</b> (bon ordre).	Ch2_Logique
+\(10^n+7\) multiple de 9 est héréditaire. Que peut-on en conclure ?	<b>Rien</b> sans initialisation : en fait \(10^n+7 \equiv 8 \pmod 9\), c'est faux pour tout \(n\).	Ch2_Logique
+Pourquoi \(]0,1[\) n'est-il pas bien ordonné ?	Non vide, minoré, majoré mais <b>sans plus petit élément</b> ni plus grand.	Ch2_Logique

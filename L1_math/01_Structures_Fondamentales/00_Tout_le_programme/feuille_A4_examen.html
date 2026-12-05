@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF : modèle de feuille A4 à recopier à la main</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+.sheet {
+  width: 210mm; min-height: 297mm; box-sizing: border-box; margin: 1.5em auto; padding: 7mm 7mm;
+  background-color: #fff;
+  background-image: linear-gradient(#e8eef7 1px, transparent 1px), linear-gradient(90deg, #e8eef7 1px, transparent 1px);
+  background-size: 5mm 5mm;
+  box-shadow: 0 2px 10px rgba(0,0,0,.18); border-radius: 2px;
+  column-count: 2; column-gap: 6mm; column-rule: 1px solid #c9d3e3;
+  font-size: 8.6pt; line-height: 1.32; color: #1a1a2e;
+}
+.sheet .tag { column-span: all; display: flex; justify-content: space-between; font-weight: 700; font-size: 10pt;
+  border-bottom: 2px solid #1a1a2e; margin-bottom: 2mm; padding-bottom: 1mm; }
+.bk { break-inside: avoid; margin: 0 0 2.2mm; }
+.bk h3 { font-size: 9.4pt; margin: 0 0 .6mm; padding: .3mm 1.5mm; border-radius: 2px; color: #fff; display: inline-block; }
+.c1 h3 { background: #c0392b; } .c2 h3 { background: #2471a3; } .c3 h3 { background: #1e8449; }
+.c4 h3 { background: #7d3c98; } .c5 h3 { background: #b9770e; }
+.bk p, .bk ul { margin: 0 0 .5mm; }
+.bk ul { padding-left: 3.5mm; }
+.bk li { margin: 0; }
+.star { color: #c0392b; font-weight: 700; }
+.ex { color: #555; font-style: italic; }
+.sheet .katex { font-size: 1em; }
+.howto li { margin-bottom: .3em; }
+@media print {
+  .topbar, .intro { display: none; }
+  .page { padding: 0; max-width: none; }
+  .sheet { margin: 0; box-shadow: none; page-break-after: always; }
+}
+@media (max-width: 820px) { .sheet { width: 100%; min-height: 0; column-count: 1; font-size: 10pt; } }
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Feuille A4 de l'examen</span></div>
+<div class="page">
+
+<div class="intro">
+<span class="chip">✍️ Examen SF · feuille A4 manuscrite autorisée</span>
+<h1>📄 Modèle de feuille A4 à recopier à la main</h1>
+
+<p>Le sujet le précise : la feuille doit être <strong>écrite à la main</strong>. Ce n'est donc pas à imprimer : c'est un modèle à recopier. Il a été construit à partir du cours 2026-27, des TD 1 à 4, des examens finaux 2024 et 2025, des partiels 2024 et 2025, et du partiel 2026.</p>
+
+<div class="box info">
+<span class="box-title">🖊️ Comment la recopier</span>
+<ol class="howto">
+<li><strong>Recto</strong> = logique, ensembles, applications, nombres réels, complexes. <strong>Verso</strong> = arithmétique, ℤ/nℤ, groupes, permutations (le gros de l'examen final).</li>
+<li>Coupe la feuille en <strong>2 colonnes</strong> au crayon et garde l'ordre des blocs : le jour J tu sauras où chercher.</li>
+<li>Stylo fin. Une couleur pour les titres, une autre pour les <span class="star">★</span>.</li>
+<li>Recopie d'abord tous les <span class="star">★</span> (ce qui tombe à chaque examen), puis le reste s'il te reste de la place.</li>
+<li>En recopiant, tu révises : si une ligne ne te parle pas, va voir la fiche correspondante sur le site avant de l'écrire.</li>
+</ol>
+</div>
+</div>
+
+<!-- ======================= RECTO ======================= -->
+<div class="sheet">
+<div class="tag"><span>RECTO : logique · ensembles · applications · ℝ · ℂ</span><span>SF L1</span></div>
+
+<div class="bk c1"><h3>1. Logique</h3>
+<ul>
+<li><span class="star">★</span> \(\lnot(P\land Q)=\lnot P\lor\lnot Q\) ; \(\lnot(P\lor Q)=\lnot P\land\lnot Q\)</li>
+<li><span class="star">★</span> \(\lnot(P\Rightarrow Q)= P\land\lnot Q\) ; \(\lnot(\forall x,P)=\exists x,\lnot P\)</li>
+<li>Contraposée \(\lnot Q\Rightarrow\lnot P\) : <b>équivalente</b>. Réciproque \(Q\Rightarrow P\) : <b>pas</b> équivalente.</li>
+<li>\(\exists x\,\forall y\Rightarrow\forall y\,\exists x\) mais pas l'inverse : l'<b>ordre compte</b>.</li>
+<li>Prouver « faux » = <b>un</b> contre-exemple. <span class="ex">\(x^2=y^2\not\Rightarrow x=y\) : \(1,-1\)</span></li>
+<li>Implication fausse seulement si V ⇒ F. Si \(P\) faux, \(P\Rightarrow Q\) vrai.</li>
+</ul>
+<p><span class="star">★</span> <b>Phrases types</b> (et négation) :</p>
+<ul>
+<li>\(f=g\) : \(\forall x,\ f(x)=g(x)\) | ¬ : \(\exists x,\ f(x)\neq g(x)\)</li>
+<li>\(f(x)=g(x)\) a une solution : \(\exists x,\ f(x)=g(x)\) | ¬ : \(\forall x,\ f(x)\ne g(x)\)</li>
+<li>\(f\nearrow\) : \(\forall x,y,\ x\le y\Rightarrow f(x)\le f(y)\) | ¬ : \(\exists x,y,\ x\le y \land f(x)>f(y)\)</li>
+<li>\(f\) constante : \(\exists c,\forall x, f(x)=c\) | ¬ : \(\exists x,y,\ f(x)\ne f(y)\)</li>
+<li>\(f\) s'annule : \(\exists x,\ f(x)=0\) ; \(f\) majorée : \(\exists M,\forall x, f(x)\le M\)</li>
+</ul>
+</div>
+
+<div class="bk c1"><h3>2. Raisonnements</h3>
+<ul>
+<li><b>Absurde</b> : « Supposons \(\lnot P\) … contradiction. »</li>
+<li><b>Contraposée</b> : pour \(P\Rightarrow Q\), montrer \(\lnot Q\Rightarrow\lnot P\).</li>
+<li><span class="star">★</span> <b>Récurrence</b> : \(\mathcal P(n)\) ; init. \(n_0\) ; hérédité « suppose \(\mathcal P(n)\), montre \(\mathcal P(n+1)\) » ; conclure.<br>
+<span class="ex">\(3^n\le n!\) dès \(n_0=7\) (\(3^7=2187\le5040\)) : \(3^{n+1}=3\cdot3^n\le3\,n!\le(n+1)\,n!\) car \(n+1\ge3\).</span></li>
+<li><b>Tiroirs</b> : 9 entiers de somme 90 → 3 paquets de 3 ; si tous \(\lt 30\), somme \(\lt 90\) : absurde.</li>
+<li>« ou » : si \(\lnot A\) alors montrer \(B\). Équivalence : ⇒ puis ⇐.</li>
+<li>\(a+b\notin\mathbb Q\Rightarrow a\notin\mathbb Q\) ou \(b\notin\mathbb Q\) : contraposée (\(\mathbb Q\) stable par +). Réciproque fausse : \(\sqrt2+(-\sqrt2)=0\).</li>
+</ul>
+</div>
+
+<div class="bk c2"><h3>3. Ensembles</h3>
+<ul>
+<li><span class="star">★</span> \(A\subset B\) : « Soit \(x\in A\) … donc \(x\in B\). » \(A=B\) : <b>double inclusion</b>.</li>
+<li>\(A\setminus B=A\cap \overline B\) ; \(\overline{A\cup B}=\overline A\cap\overline B\) ; \(\overline{A\cap B}=\overline A\cup\overline B\)</li>
+<li>\(A\cap(B\cup C)=(A\cap B)\cup(A\cap C)\) (et en échangeant ∩, ∪)</li>
+<li>\(A\Delta B=(A\setminus B)\cup(B\setminus A)=(A\cup B)\setminus(A\cap B)\) ; \(A\Delta B=B\iff A=\varnothing\)</li>
+<li><span class="star">★</span> \(A\cup B=A\cup C\not\Rightarrow B=C\) (prendre \(A=E\)) ; idem ∩ (\(A=\varnothing\)). Les <b>deux</b> ensemble ⇒ \(B=C\).</li>
+<li>\(A\cap B=A\cup B\Rightarrow A=B\) ; \(A\setminus B\subset (A\setminus C)\cup(C\setminus B)\) (cas \(x\in C\) / \(x\notin C\))</li>
+<li>\((A\times B)\cap(C\times D)=(A\cap C)\times(B\cap D)\) ; \(|\mathcal P(E)|=2^{|E|}\)</li>
+<li>Indicatrices : \(1_{\overline A}=1-1_A\), \(1_{A\cap B}=1_A1_B\), \(1_{A\cup B}=1_A+1_B-1_A1_B\)</li>
+</ul>
+</div>
+
+<div class="bk c3"><h3>4. Applications</h3>
+<ul>
+<li><span class="star">★</span> <b>Inj</b> : \(f(x)=f(x')\Rightarrow x=x'\). <b>Surj</b> : \(\forall y\in F,\exists x\in E, f(x)=y\). <b>Bij</b> : \(\exists!\).</li>
+<li>Non inj : \(x\ne x'\) avec \(f(x)=f(x')\). Non surj : un \(y\) sans antécédent.</li>
+<li><span class="star">★</span> <b>Bijection + réciproque</b> : soit \(y\in F\), résoudre \(f(x)=y\), trouver un unique \(x\) et vérifier \(x\in E\). <span class="ex">\(g(x)=\frac{x}{x+1}\) : \([0,+\infty[\to[0,1[\), \(g^{-1}(y)=\frac{y}{1-y}\).</span></li>
+<li>\((x,y)\mapsto(ax+by,cx+dy)\) : bij. sur \(\mathbb R^2\) ssi \(ad-bc\ne0\) ; sur \((\mathbb Z/n)^2\) ssi \(ad-bc\) <b>inversible</b> mod \(n\). <span class="ex">\((x+y,x-y)\) : \(-2\) ; non inj. sur \(\mathbb Z/20\) : \((10,10)\mapsto(0,0)\).</span></li>
+<li><span class="star">★</span> \(g\circ f\) inj ⇒ \(f\) inj ; \(g\circ f\) surj ⇒ \(g\) surj ; \(f,g\) bij ⇒ \((g\circ f)^{-1}=f^{-1}\circ g^{-1}\)</li>
+<li>\(g\circ f\) inj + \(f\) surj ⇒ \(g\) inj : \(g(y)=g(y')\), \(y=f(x)\), \(y'=f(x')\) ⇒ \(g f(x)=g f(x')\) ⇒ \(x=x'\) ⇒ \(y=y'\).</li>
+<li>\(g\circ f\) surj + \(g\) inj ⇒ \(f\) surj : \(y\in F\), \(\exists x\), \(g(f(x))=g(y)\) ⇒ \(f(x)=y\).</li>
+<li>Contre-ex. : \(g\circ f\) bij sans \(f,g\) bij : \(f:\{1\}\to\{1,2\}\), \(g:\{1,2\}\to\{1\}\).</li>
+</ul>
+<p><span class="star">★</span> <b>Images</b> : \(y\in f(A)\iff\exists x\in A, y=f(x)\) ; \(x\in f^{-1}(B)\iff f(x)\in B\)</p>
+<ul>
+<li>\(A\subset f^{-1}(f(A))\) (= si inj) ; \(f(f^{-1}(B))\subset B\) (= si surj). <span class="ex">\(x^2\), \(A=[0,1]\) → \([-1,1]\) ; \(B=[-1,1]\) → \([0,1]\).</span></li>
+<li>\(f(A)\cap B=\varnothing\iff A\cap f^{-1}(B)=\varnothing\) : \(x\in A\cap f^{-1}(B)\iff f(x)\in f(A)\cap B\) (contraposée).</li>
+<li>\(f\) inj \(\iff\) (\(A\cap B=\varnothing\Rightarrow f(A)\cap f(B)=\varnothing\)) : prendre \(A=\{x\},B=\{x'\}\).</li>
+</ul>
+</div>
+
+<div class="bk c3"><h3>5. Cardinaux, dénombrable</h3>
+<ul>
+<li>Dénombrable = en bijection avec \(\mathbb N\). \(\mathbb N,\mathbb Z,\mathbb Q,\mathbb N^2,\mathbb Z^2\) oui ; \(\mathbb R\) non.</li>
+<li>\(f:E\to F\) injective ⇒ \(E\) en bijection avec \(f(E)\). Infini + inclus dans un dénombrable ⇒ dénombrable.</li>
+<li>\(\alpha\notin\mathbb Q\), \(m+n\alpha=0\) ⇒ \(n=0\) (sinon \(\alpha=-m/n\in\mathbb Q\)) puis \(m=0\).</li>
+<li>\(|E\times F|=|E||F|\) ; \(|F^E|=|F|^{|E|}\) ; injections \(\frac{n!}{(n-p)!}\) ; parties à \(p\) éléments \(\binom np\).</li>
+</ul>
+</div>
+
+<div class="bk c4"><h3>6. ℝ : sup, inf, limites</h3>
+<ul>
+<li><span class="star">★</span> \(M=\sup A\) ⇔ \(M\) majorant et \(\forall\varepsilon>0,\exists a\in A, a>M-\varepsilon\). (inf : pareil, minorant, \(a\lt m+\varepsilon\))</li>
+<li>Méthode : chercher max/min ou limite d'une sous-suite. <span class="ex">\(\frac{(-1)^n n}{n+1}\) : \(\sup=1\), \(\inf=-1\), non atteints.</span></li>
+<li>\(u_n\to\ell\) : \(\forall\varepsilon>0,\exists N,\forall n\ge N, |u_n-\ell|\lt\varepsilon\). Majorer \(|u_n-\ell|\le\frac Cn\lt\varepsilon\) dès \(n>\frac C\varepsilon\).<br><span class="ex">\(\frac{3n^2+1}{n^2+2}-3=\frac{-5}{n^2+2}\), \(|\cdot|\le\frac5n\).</span></li>
+<li>\((-1)^n\) diverge : si \(\to\ell\), \(\varepsilon=\frac12\) : \(2=|u_n-u_{n+1}|\lt 1\), absurde.</li>
+<li>\(\mathbb Q\) et \(\mathbb R\setminus\mathbb Q\) denses : entre 2 réels il y a un rationnel et un irrationnel.</li>
+</ul>
+</div>
+
+<div class="bk c5"><h3>7. Complexes</h3>
+<ul>
+<li>\(z\bar z=|z|^2\) ; \(\frac1z=\frac{\bar z}{|z|^2}\) ; \(|zz'|=|z||z'|\) ; \(\arg(zz')=\arg z+\arg z'\ [2\pi]\)</li>
+<li>\(e^{i\theta}=\cos\theta+i\sin\theta\) ; \(\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2\), \(\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}\) ; \((e^{i\theta})^n=e^{in\theta}\)</li>
+<li>\(\cos\frac\pi6=\frac{\sqrt3}2\), \(\cos\frac\pi4=\frac{\sqrt2}2\), \(\cos\frac\pi3=\frac12\)</li>
+<li>Linéariser \(\cos^p\sin^q\) : Euler, binôme, regrouper \(e^{ik\theta}+e^{-ik\theta}=2\cos k\theta\).</li>
+<li><span class="star">★</span> \(\delta^2=\Delta=\alpha+i\beta\), \(\delta=x+iy\) : \(x^2-y^2=\alpha\), \(x^2+y^2=|\Delta|\), \(2xy=\beta\) (signe).</li>
+<li>\(az^2+bz+c=0\) : \(z=\frac{-b\pm\delta}{2a}\) ; somme \(-\frac ba\), produit \(\frac ca\).</li>
+<li>Racines \(n\)-ièmes de 1 : \(e^{2ik\pi/n}\), \(k=0..n-1\), somme \(=0\). De \(re^{i\theta}\) : \(r^{1/n}e^{i(\theta+2k\pi)/n}\).</li>
+</ul>
+</div>
+</div>
+
+<!-- ======================= VERSO ======================= -->
+<div class="sheet">
+<div class="tag"><span>VERSO : arithmétique · ℤ/nℤ · groupes · permutations</span><span>SF L1</span></div>
+
+<div class="bk c1"><h3>8. Arithmétique</h3>
+<ul>
+<li>Div. euclidienne : \(a=bq+r\), \(0\le r\lt b\). \(d\mid a\) et \(d\mid b\) ⇒ \(d\mid au+bv\).</li>
+<li><span class="star">★</span> <b>Euclide + remontée</b> (Bézout). <span class="ex">124 = 2·47+30 ; 47 = 30+17 ; 30 = 17+13 ; 17 = 13+4 ; 13 = 3·4+1. On remonte : 1 = 13−3·4 = 4·13−3·17 = 4·30−7·17 = 11·30−7·47 = <b>11·124 − 29·47</b>.</span> Toujours vérifier !</li>
+<li><span class="star">★</span> <b>Bézout</b> : \(\mathrm{pgcd}(a,b)=1\iff\exists u,v,\ au+bv=1\). <b>Gauss</b> : \(a\mid bc\), \(\mathrm{pgcd}(a,b)=1\) ⇒ \(a\mid c\).</li>
+<li>\(p\) premier, \(p\mid ab\) ⇒ \(p\mid a\) ou \(p\mid b\). \(p\) premier, \(1\le a\le p-1\) ⇒ \(\mathrm{pgcd}(a,p)=1\).</li>
+</ul>
+<p><span class="star">★</span> <b>Équation \(ax+by=c\)</b>, \(d=\mathrm{pgcd}(a,b)\) :</p>
+<ul>
+<li>Solutions ⇔ \(d\mid c\). Particulière : \(\frac cd(u_0,v_0)\).</li>
+<li>Soustraire : \(a(x-x_0)=-b(y-y_0)\) ; Gauss ⇒ \(x=x_0+k\frac bd\), \(y=y_0-k\frac ad\), \(k\in\mathbb Z\). Réciproque : vérifier.</li>
+<li>Solutions <b>positives</b> : \(x\ge0\) et \(y\ge0\) donnent un encadrement de \(k\) ; compter les \(k\). <span class="ex">124x+47y=10000 : 2 couples, (20,160) et (67,36).</span></li>
+<li>Ex : \(7\cdot(-3)+11\cdot2=1\) ; \(7u+11v=20\) : \((-60+11k,\ 40-7k)\).</li>
+</ul>
+</div>
+
+<div class="bk c1"><h3>9. Premiers : Wilson (examen 2025)</h3>
+<ul>
+<li><span class="star">★</span> \(a^2\equiv1\ [p]\iff p\mid(a-1)(a+1)\iff a\equiv1\) ou \(a\equiv-1=p-1\).</li>
+<li>Inverse unique : \(au+pv=1\) ⇒ \(\bar a^{-1}=\bar u\) ; \((u+kp,\ v-ka)\) aussi solution.</li>
+<li>\((p-1)!\equiv-1\ [p]\) : dans \(2,\dots,p-2\), chaque \(a\) se groupe avec son inverse \(b\ne a\) (produit ≡ 1), reste \(1\cdot(p-1)\equiv-1\).</li>
+<li>Réciproque : \(n=ab\), \(1\lt a\lt n\) ⇒ \(a\mid(n-1)!\) ; si \(a\mid(n-1)!+1\) alors \(a\mid1\) : absurde.</li>
+<li>Petit Fermat : \(p\) premier, \(p\nmid a\) ⇒ \(a^{p-1}\equiv1\ [p]\).</li>
+</ul>
+</div>
+
+<div class="bk c2"><h3>10. Congruences, ℤ/nℤ</h3>
+<ul>
+<li>\(a\equiv b\ [n]\iff n\mid a-b\). Compatible avec \(+,\times\), puissances.</li>
+<li><span class="star">★</span> <b>Grosse puissance</b> \(a^N\) mod \(n\) : réduire \(a\) mod \(n\), trouver \(k\) petit avec \(a^k\equiv\pm1\), écrire \(N=kq+r\) ⇒ \(a^N\equiv(\pm1)^q a^r\).</li>
+<li>Critères : \(10\equiv1\ [9]\) (somme des chiffres), \(10\equiv-1\ [11]\) (somme alternée).</li>
+<li><span class="star">★</span> \(\bar a\) inversible dans \(\mathbb Z/n\iff\mathrm{pgcd}(a,n)=1\) ; inverse = \(u\) de Bézout. \(\mathbb Z/p\) corps.</li>
+<li><span class="star">★</span> \(x\mapsto ax+b\) bijective sur \(\mathbb Z/n\iff\mathrm{pgcd}(a,n)=1\). <span class="ex">34 dans ℤ/101 (101 premier) : oui. 18 dans ℤ/51 (pgcd 3) : non.</span></li>
+<li>\(\bar a x=\bar b\) : si \(\bar a\) inversible \(x=\bar a^{-1}\bar b\) ; sinon solutions ⇔ \(d\mid b\) (\(d\) solutions).</li>
+<li>\(\mathbb Z/n\), \(n\) non premier : \(xy=0\not\Rightarrow x=0\) ou \(y=0\) (\(2\cdot3=0\) dans ℤ/6).</li>
+<li>\(n=7\cdot11\) : \(77\mid N\iff7\mid N\) et \(11\mid N\). \(x\equiv a\ [7]\), \(x\equiv b\ [11]\) ⇒ \(x\equiv 22a-21b\ [77]\) (de \(7\cdot(-3)+11\cdot2=1\)).</li>
+</ul>
+</div>
+
+<div class="bk c3"><h3>11. Groupes</h3>
+<ul>
+<li><span class="star">★</span> Groupe : loi <b>interne</b>, <b>associative</b>, <b>neutre</b> \(e\), tout \(x\) a un <b>symétrique</b>. Abélien = commutatif.</li>
+<li>Table : neutre = ligne/colonne recopiée ; chaque élément 1 fois par ligne et colonne ; commutatif ⇔ table symétrique. Associativité : vient de ∘ (sous-groupe de Perm).</li>
+<li><b>Klein</b> \(\{e,u,v,w\}\) : \(u^2=v^2=w^2=e\), \(uv=w\), \(vw=u\), \(wu=v\) (commutatif). \(uvw=e\).</li>
+<li><span class="star">★</span> Sous-groupe : \(H\ne\varnothing\) (\(e\in H\)) et \(\forall a,b\in H,\ ab^{-1}\in H\). ∩ de sous-groupes = sous-groupe. Sous-groupes de \(\mathbb Z\) : \(n\mathbb Z\).</li>
+<li>\((ab)^{-1}=b^{-1}a^{-1}\) ; \(x^2=e\ \forall x\) ⇒ abélien : \(ab=(ab)^{-1}=b^{-1}a^{-1}=ba\).</li>
+<li>Ordre de \(a\) : plus petit \(k\ge1\), \(a^k=e\). <b>Lagrange</b> : \(|H|\) divise \(|G|\) ; ordre de \(a\) divise \(|G|\).</li>
+<li>\(x*y=x+y+xy=(x+1)(y+1)-1\) : neutre 0, sym. \(\frac{-x}{1+x}\), groupe sur \(\mathbb R\setminus\{-1\}\).</li>
+<li>Anneau : \((A,+)\) abélien, × associative, distributive, neutre 1. Corps : tout \(x\ne0\) inversible.</li>
+</ul>
+</div>
+
+<div class="bk c4"><h3>12. Permutations (gros exercice)</h3>
+<ul>
+<li>Attention \(N_n=\{0,\dots,n\}\) a <b>\(n+1\)</b> éléments ; \(|\mathrm{Perm}(E)|=|E|!\).</li>
+<li><span class="star">★</span> <b>Cycles disjoints</b> : partir du plus petit, suivre \(x\to\sigma(x)\to\dots\) jusqu'au retour ; recommencer avec le plus petit non utilisé. Cycles disjoints commutent.</li>
+<li>\(\sigma\tau(x)=\sigma(\tau(x))\) : on lit <b>de droite à gauche</b>.</li>
+<li><span class="star">★</span> \((a_1\,a_2\dots a_\ell)=(a_1\,a_2)(a_2\,a_3)\cdots(a_{\ell-1}\,a_\ell)\) : \(\ell-1\) transpositions.</li>
+<li><span class="star">★</span> <b>Ordre</b> = ppcm des longueurs. <b>Signature</b> \(\varepsilon=\prod(-1)^{\ell-1}=(-1)^{\text{nb transpo}}\) ; \(\varepsilon(\sigma\tau)=\varepsilon(\sigma)\varepsilon(\tau)\).</li>
+<li>\(\sigma^{-1}\) : renverser chaque cycle (ou lire le tableau de bas en haut).</li>
+<li><span class="star">★</span> \(\sigma^N\) : sur un cycle de longueur \(\ell\), \(\sigma^N=\sigma^{N \bmod \ell}\). Globalement \(\sigma^N=\sigma^{N\bmod\text{ordre}}\). \(\sigma^m=\mathrm{id}\iff\text{ordre}\mid m\).</li>
+<li>Ordre \(m\) possible dans \(\mathrm{Perm}(E)\) ⇔ longueurs de ppcm \(m\) et de somme \(\le|E|\). <span class="ex">13 él. : ordre 30 = 2+3+5 oui ; 26 = 2+13 = 15 &gt; 13 non.</span></li>
+<li>\(x\) fixe par \(\sigma^2\) ⇔ \(x\) dans un cycle de longueur 1 ou 2. Plus de point fixe : que des cycles de longueur ≥ 2.</li>
+<li>Ex : \(\sigma=(0\,12\,2)(1\,4\,6\,10)(3\,11\,8\,7\,9)\) : ordre ppcm(3,4,5)=60, \(\varepsilon=(-1)^{2+3+4}=-1\).</li>
+</ul>
+</div>
+
+<div class="bk c5"><h3>13. Le jour J</h3>
+<ul>
+<li>Lire tout, faire d'abord les exos « cours » : 20 pts suffisent sur ~28-31.</li>
+<li>Une question bloque ? L'<b>admettre</b> et faire la suivante.</li>
+<li>Toujours justifier (vrai/faux sans justification = 0). Vérifier Bézout et les cycles.</li>
+</ul>
+</div>
+</div>
+
+</div>
+</body>
+</html>

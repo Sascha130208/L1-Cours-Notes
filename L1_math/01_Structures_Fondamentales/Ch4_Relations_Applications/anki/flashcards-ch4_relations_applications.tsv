@@ -1,0 +1,70 @@
+#separator:tab
+#html:true
+#tags column:3
+Définition d'une <b>relation binaire</b> de \(E\) vers \(F\) ?	Donnée d'une partie \(\operatorname{Gr}(R)\subset E\times F\) (le <b>graphe</b>). \(xRy\) ssi \((x,y)\in\operatorname{Gr}(R)\).	Ch4_Relations
+Définition de <b>réflexive</b> ?	\(\forall x\in E,\ xRx\).	Ch4_Relations
+Définition de <b>symétrique</b> ?	\(\forall x,y\in E,\ (xRy \Leftrightarrow yRx)\).	Ch4_Relations
+Définition d'<b>antisymétrique</b> ?	\(\forall x,y\in E,\ ((xRy\text{ et }yRx)\Rightarrow x=y)\).	Ch4_Relations
+Définition de <b>transitive</b> ?	\(\forall x,y,z\in E,\ ((xRy\text{ et }yRz)\Rightarrow xRz)\).	Ch4_Relations
+Symétrique et antisymétrique sont-elles contraires ?	<b>Non.</b> L'égalité est les deux ; une relation peut n'être <b>ni l'une ni l'autre</b>.	Ch4_Relations
+Définition d'une <b>relation d'équivalence</b> ?	Relation interne <b>réflexive + symétrique + transitive</b>.	Ch4_Relations
+Définition d'une <b>relation d'ordre</b> ?	Relation interne <b>réflexive + antisymétrique + transitive</b>. \((E,\preceq)\) est un ensemble <b>ordonné</b>.	Ch4_Relations
+Ordre <b>total</b> ? ordre <b>strict</b> ?	Total : \(\forall x,y,\ xRy\) <b>ou</b> \(yRx\). Strict : \(xRy\Rightarrow x\neq y\).	Ch4_Relations
+Majorant, minorant d'une partie \(A\) ?	Majorant \(M\) : \(\forall a\in A, a\le M\). Minorant \(m\) : \(\forall a\in A, m\le a\).	Ch4_Relations
+Plus grand élément vs borne supérieure ?	Plus grand élément : majorant <b>appartenant à \(A\)</b>. Borne sup : <b>plus petit des majorants</b> (peut être \(\notin A\), ex. \(\sup[0,1[=1\)).	Ch4_Relations
+Borne sup et borne inf dans \((\mathcal{P}(E),\subset)\) ?	\(\sup\) = <b>union</b>, \(\inf\) = <b>intersection</b> (des éléments de la famille).	Ch4_Relations
+\(xRy\Leftrightarrow\sin x=\sin y\) sur \(\mathbb{R}\) : quelle nature ?	Relation d'<b>équivalence</b> (réflexive, symétrique, transitive, par propriétés de \(=\)). Pas antisymétrique (\(0\) et \(\pi\)).	Ch4_Relations
+<b>Fonction</b> vs <b>application</b> ?	Fonction : à tout \(x\) <b>au plus un</b> \(y\). Application : fonction avec \(\operatorname{Dom}(f)=E\) (<b>exactement un</b> \(y\)).	Ch4_Applications
+Domaine de définition \(\operatorname{Dom}(f)\) ?	L'ensemble des \(x\in E\) qui <b>ont une image</b> par \(f\).	Ch4_Applications
+Graphe d'une fonction \(f\) ?	\(\operatorname{Gr}(f)=\{(x,f(x))\mid x\in\operatorname{Dom}(f)\}\).	Ch4_Applications
+Quand deux fonctions \(f,g\) <b>coïncident</b>-elles ?	Même domaine, même ensemble d'arrivée et \(\forall x\in D,\ f(x)=g(x)\).	Ch4_Applications
+Définition d'<b>antécédent</b> ?	\(x\) est un antécédent de \(y\) par \(f\) si \(f(x)=y\).	Ch4_Applications
+Définition de <b>injective</b> (en formule) ?	\(\forall x,x'\in E,\ f(x)=f(x')\Rightarrow x=x'\) (<b>au plus un</b> antécédent).	Ch4_Applications
+Définition de <b>surjective</b> (en formule) ?	\(\forall y\in F,\ \exists x\in E,\ f(x)=y\) (<b>au moins un</b> antécédent). Équivaut à \(\operatorname{Im}f=F\).	Ch4_Applications
+Définition de <b>bijective</b> ?	<b>Injective et surjective</b> : tout \(y\in F\) a <b>exactement un</b> antécédent.	Ch4_Applications
+Comment <b>prouver</b> qu'une application est injective ?	« Soient \(x,x'\in E\) tels que \(f(x)=f(x')\). [calcul] Donc \(x=x'\). »	Ch4_Applications
+Comment <b>prouver</b> qu'une application est surjective ?	« Soit \(y\in F\). <b>Résolvons</b> \(f(x)=y\) ; posons \(x=\dots\). On a \(x\in E\) et \(f(x)=y\). » Vérifier que \(x\in E\) !	Ch4_Applications
+Comment <b>réfuter</b> injective / surjective ?	Injective : exhiber \(x\ne x'\) avec \(f(x)=f(x')\). Surjective : exhiber un \(y\in F\) <b>sans antécédent</b>.	Ch4_Applications
+Bijection réciproque : définition et propriétés ?	\(f^{-1}(y)\) = l'unique antécédent de \(y\). \(f^{-1}:F\to E\) est bijective, \(f^{-1}\circ f=\operatorname{Id}_E\), \(f\circ f^{-1}=\operatorname{Id}_F\).	Ch4_Applications
+Composée \(g\circ f\) : définition, condition, ordre ?	\(f:E\to F\), \(g:F\to G\) ; \((g\circ f)(x)=g(f(x))\) : on applique <b>\(f\) d'abord</b>.	Ch4_Applications
+Associativité et commutativité de \(\circ\) ?	\(h\circ(g\circ f)=(h\circ g)\circ f\) ✓. Commutativité : <b>non</b>, en général.	Ch4_Applications
+\(f,g\) surjectives / injectives / bijectives : que dire de \(g\circ f\) ?	Surjective / injective / bijective, et \((g\circ f)^{-1}=f^{-1}\circ g^{-1}\).	Ch4_Applications
+\(g\circ f=\operatorname{Id}_E\) et \(f\circ g=\operatorname{Id}_F\) : conclusion ?	\(f\) est <b>bijective</b> de réciproque \(g\) (Prop. 6).	Ch4_Applications
+\(g\circ f\) injective : qui est forcément injective ? \(g\circ f\) surjective ?	\(g\circ f\) injective \(\Rightarrow\) <b>\(f\)</b> injective. \(g\circ f\) surjective \(\Rightarrow\) <b>\(g\)</b> surjective.	Ch4_Applications
+\(g\circ f\) injective <b>et</b> \(f\) surjective : que dire de \(g\) ?	\(g\) est <b>injective</b>.	Ch4_Applications
+\(g\circ f\) surjective <b>et</b> \(g\) injective : que dire de \(f\) ?	\(f\) est <b>surjective</b>.	Ch4_Applications
+Définition de l'<b>image directe</b> \(f(A)\) ?	\(f(A)=\{f(a)\mid a\in A\}=\{y\in F\mid\exists x\in A, f(x)=y\}\).	Ch4_Applications
+Définition de l'<b>image réciproque</b> \(f^{-1}(B)\) ?	\(f^{-1}(B)=\{x\in E\mid f(x)\in B\}\). <b>Aucune</b> hypothèse de bijectivité requise.	Ch4_Applications
+Définition de \(\operatorname{Im} f\) ? Lien avec la surjectivité ?	\(\operatorname{Im}f=f(E)\). \(f\) surjective \(\Leftrightarrow\operatorname{Im}f=F\).	Ch4_Applications
+Restriction de \(f\) à \(A\) ?	\(f_{|A}:A\to F\), \(x\mapsto f(x)\). Si \(f(A)\subset B\), on a aussi \(f_{A\to B}:A\to B\).	Ch4_Applications
+Si \(f\) est injective, quelle bijection en déduit-on ?	\(E\to f(E)\), \(x\mapsto f(x)\).	Ch4_Applications
+Image directe d'une union / d'une intersection ?	\(f(A_1\cup A_2)=f(A_1)\cup f(A_2)\) ; \(f(A_1\cap A_2)\subset f(A_1)\cap f(A_2)\) (<b>seulement</b> une inclusion).	Ch4_Applications
+Image réciproque d'une union / intersection / complémentaire ?	\(f^{-1}(B_1\cup B_2)=f^{-1}(B_1)\cup f^{-1}(B_2)\) ; idem pour \(\cap\) ; \(f^{-1}(F\setminus B)=E\setminus f^{-1}(B)\) (<b>égalités</b>).	Ch4_Applications
+Caractérisations de l'injectivité et de la surjectivité par les images ?	Surjective \(\Leftrightarrow f(f^{-1}(B))=B\ \forall B\). Injective \(\Leftrightarrow f^{-1}(f(A))=A\ \forall A\).	Ch4_Applications
+Toujours vrai : \(f(f^{-1}(B))\ ?\ B\) et \(A\ ?\ f^{-1}(f(A))\)	\(f(f^{-1}(B))\subset B\) et \(A\subset f^{-1}(f(A))\).	Ch4_Applications
+Définition de l'<b>équipotence</b> \(E\sim F\) ?	Il existe une <b>bijection</b> \(E\to F\). C'est une relation d'<b>équivalence</b> entre ensembles.	Ch4_Cardinal
+Définition d'un ensemble <b>fini</b> et de son <b>cardinal</b> ?	Vide, ou équipotent à \(\{1,\dots,n\}\) ; l'entier \(n\) (unique) est \(\operatorname{card}E\).	Ch4_Cardinal
+Que signifie « \(\operatorname{card}A\ge n\) » ? et « \(\operatorname{card}A\le n\) » ?	\(\ge n\) : fini de cardinal \(\ge n\) <b>ou infini</b>. \(\le n\) : <b>fini</b> de cardinal \(\le n\).	Ch4_Cardinal
+\(E\) fini, \(f:E\to F\) injective / surjective : conséquence sur les cardinaux ?	Injective \(\Rightarrow\operatorname{card}E\le\operatorname{card}F\) ; surjective \(\Rightarrow\operatorname{card}E\ge\operatorname{card}F\).	Ch4_Cardinal
+Si \(\operatorname{card}E=\operatorname{card}F\) finis : que dire de injective, surjective, bijective ?	Elles sont <b>équivalentes</b> (principe des tiroirs). <b>Faux</b> pour les ensembles infinis.	Ch4_Cardinal
+Définition d'un ensemble <b>dénombrable</b> ?	<b>Fini ou équipotent à \(\mathbb{N}\)</b>.	Ch4_Cardinal
+Quels ensembles sont dénombrables ? lesquels ne le sont pas ?	Dénombrables : \(2\mathbb{N}\), \(\mathbb{Z}\), \(\mathbb{N}^2\), \(\mathbb{Q}\), toute partie de \(\mathbb{N}\). <b>Non</b> : \(\mathbb{R}\), \([0,1]\), \(\mathcal{P}(\mathbb{N})\), \(\{0,1\}^{\mathbb{N}}\).	Ch4_Cardinal
+Idée de la preuve : « toute partie de \(\mathbb{N}\) est dénombrable » ?	On numérote \(E\) <b>dans l'ordre croissant</b> : \(e(0)=\min E\), \(e(1)=\min(E\setminus\{e(0)\})\), … (bon ordre). \(e\) est injective par construction, surjective car \(e(k)\ge k\).	Ch4_Cardinal
+Énoncé du théorème de <b>Cantor</b> ?	Pour tout ensemble \(E\), il <b>n'existe pas de surjection</b> \(E\to\mathcal{P}(E)\).	Ch4_Cardinal
+Preuve du théorème de Cantor : quelle partie \(P\) construit-on ?	\(P=\{x\in E\mid x\notin f(x)\}\). Si \(P=f(a)\) alors \(a\in P\Leftrightarrow a\notin P\) : <b>absurde</b>.	Ch4_Cardinal
+Conséquence du théorème de Cantor sur les cardinaux ?	\(\operatorname{card}E&lt;\operatorname{card}\mathcal{P}(E)\) : <b>pas de plus grand infini</b>.	Ch4_Cardinal
+Idée de la preuve de « \(\mathbb{R}\) non dénombrable » (diagonale) ?	Si \(f:\mathbb{N}\to\mathbb{R}\) était bijective, on construit \(x\) dont le \(n\)-ième chiffre décimal <b>diffère</b> de celui de \(f(n)\) : \(x\notin f(\mathbb{N})\), contradiction.	Ch4_Cardinal
+Théorème de <b>Cantor-Bernstein</b> ?	Si \(\exists\) une injection \(E\to F\) <b>et</b> une injection \(F\to E\), alors \(E\sim F\).	Ch4_Cardinal
+Paradoxe de <b>Russell</b> ?	\(E=\{A\mid A\notin A\}\) : alors \(E\in E\Leftrightarrow E\notin E\). Donc cet « ensemble » ne doit pas exister dans la théorie.	Ch4_Cardinal
+<b>Hypothèse du continu</b> ?	Il n'y a <b>aucun cardinal</b> strictement entre \(\operatorname{card}\mathbb{N}\) et \(\operatorname{card}\mathbb{R}\). Elle est <b>indécidable</b>.	Ch4_Cardinal
+\(\operatorname{card}(E\cup F)+\operatorname{card}(E\cap F)\) vaut ?	\(\operatorname{card}E+\operatorname{card}F\) (formule du crible pour 2 ensembles).	Ch4_Combinatoire
+\(\operatorname{card}(A_1\times\dots\times A_n)\) et \(\operatorname{card}(A^n)\) ?	\(\prod\operatorname{card}A_i\) ; \((\operatorname{card}A)^n\).	Ch4_Combinatoire
+Nombre d'applications d'un ensemble à \(n\) éléments vers un ensemble à \(m\) éléments ?	\(m^n\).	Ch4_Combinatoire
+Nombre d'<b>arrangements</b> \(A_n^p\) ?	\(\dfrac{n!}{(n-p)!}\) : \(p\)-uplets d'éléments <b>deux à deux distincts</b>.	Ch4_Combinatoire
+Nombre de <b>permutations</b> d'un ensemble à \(n\) éléments ?	\(n!\) (nombre de bijections \(E\to E\)).	Ch4_Combinatoire
+Nombre de <b>combinaisons</b> \(\binom{n}{p}\) ?	\(\dfrac{n!}{p!(n-p)!}\) : nombre de <b>parties à \(p\) éléments</b>.	Ch4_Combinatoire
+Formule de Pascal ?	\(\binom{n}{k}=\binom{n-1}{k-1}+\binom{n-1}{k}\) (parties contenant \(n\) / ne le contenant pas).	Ch4_Combinatoire
+Symétrie des coefficients binomiaux ?	\(\binom{n}{k}=\binom{n}{n-k}\) (bijection \(A\mapsto E\setminus A\)).	Ch4_Combinatoire
+Binôme de Newton ?	\((a+b)^n=\sum_{k=0}^{n}\binom{n}{k}a^kb^{n-k}\).	Ch4_Combinatoire
+Formule de Vandermonde ?	\(\sum_{k=0}^{r}\binom{m}{k}\binom{n}{r-k}=\binom{m+n}{r}\).	Ch4_Combinatoire
+Valeurs de \(0!\) et \(1!\) ?	\(0!=1!=1\).	Ch4_Combinatoire

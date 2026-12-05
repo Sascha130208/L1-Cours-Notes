@@ -1,0 +1,42 @@
+#separator:tab
+#html:true
+#tags column:3
+Qu'est-ce qu'une <b>loi de composition interne</b> sur \(E\) ?	Une application \(E\times E\to E\), \((x,y)\mapsto x\star y\) (le résultat reste dans \(E\)).	Ch7_Groupes
+La soustraction est-elle une loi interne sur \(\mathbb{N}\) ?	<b>Non</b> : \(1-2\notin\mathbb{N}\).	Ch7_Groupes
+Définition d'une loi <b>associative</b> ?	\(\forall x,y,z,\ x\star(y\star z)=(x\star y)\star z\).	Ch7_Groupes
+Définition d'un <b>élément neutre</b> \(e\) ?	\(\forall x,\ e\star x=x\star e=x\).	Ch7_Groupes
+Définition d'un <b>symétrique</b> \(y\) de \(x\) ?	\(x\star y=y\star x=e\).	Ch7_Groupes
+Combien d'éléments neutres une loi peut-elle avoir ? Preuve ?	Au plus un : si \(e,e'\) neutres, \(e=e\star e'=e'\).	Ch7_Groupes
+Unicité du symétrique : sous quelle hypothèse ?	Si la loi est <b>associative</b> : \(y=y\star(x\star y')=(y\star x)\star y'=y'\).	Ch7_Groupes
+Définition d'une partie <b>stable</b> \(A\) ?	\(\forall x,y\in A,\ x\star y\in A\).	Ch7_Groupes
+Les 3 axiomes d'un <b>groupe</b> \((G,\star)\) ?	Loi interne <b>associative</b>, avec un <b>élément neutre</b>, et où <b>tout élément a un symétrique</b>.	Ch7_Groupes
+Groupe <b>commutatif</b> (abélien) ?	Un groupe dont la loi est commutative : \(x\star y=y\star x\).	Ch7_Groupes
+\((\mathbb{N},+)\) est-il un groupe ?	<b>Non</b> : \(1\) n'a pas d'opposé dans \(\mathbb{N}\).	Ch7_Groupes
+\((\mathbb{R},\times)\) est-il un groupe ? Et \((\mathbb{R}^*,\times)\) ?	Non (\(0\) n'a pas d'inverse). Oui pour \(\mathbb{R}^*\).	Ch7_Groupes
+\((xy)^{-1}\) dans un groupe ?	\(y^{-1}x^{-1}\) (l'ordre s'inverse).	Ch7_Groupes
+Simplification dans un groupe ?	\(a\star x=a\star y\Rightarrow x=y\) (on compose à gauche par \(a^{-1}\)), idem à droite.	Ch7_Groupes
+Les 3 conditions pour que \(H\) soit un <b>sous-groupe</b> de \(G\) ?	\(e\in H\) ; \(H\) stable par \(\star\) ; \(x\in H\Rightarrow x^{-1}\in H\).	Ch7_Groupes
+Pourquoi montrer qu'un ensemble est un sous-groupe plutôt qu'un groupe ?	L'<b>associativité est gratuite</b> (héritée du grand groupe) : moins à vérifier.	Ch7_Groupes
+\(\mathbb{U}=\{z\in\mathbb{C}\mid|z|=1\}\) est un sous-groupe de quoi ?	De \((\mathbb{C}^*,\times)\).	Ch7_Groupes
+Qu'est-ce que \((\mathrm{Perm}\,E,\circ)\) ? Neutre ? Symétrique ?	Le groupe des bijections \(E\to E\) ; neutre \(\mathrm{Id}_E\) ; symétrique \(f^{-1}\).	Ch7_Groupes
+\(\mathrm{card}\,S_n\) ?	\(n!\)	Ch7_Groupes
+Définition de l'<b>ordre</b> d'un élément \(x\) ?	Le plus petit \(p\ge1\) tel que \(x^p=e\) (et \(0\) s'il n'existe pas).	Ch7_Groupes
+Ordre de \(i\) dans \((\mathbb{C}^*,\times)\) ? de \(-1\) ? de \(2\) ?	\(4\), \(2\), et \(0\) (les puissances de 2 ne valent jamais 1).	Ch7_Groupes
+Si \(x\) est d'ordre \(p\), quand a-t-on \(x^n=e\) ?	Si et seulement si \(p\) divise \(n\).	Ch7_Groupes
+Théorème de <b>Lagrange</b> ?	Si \(G\) est fini et \(H\) sous-groupe de \(G\), alors \(\mathrm{card}\,H\) <b>divise</b> \(\mathrm{card}\,G\).	Ch7_Groupes
+Les axiomes d'un <b>anneau</b> \((A,+,\cdot)\) ?	\((A,+)\) groupe <b>commutatif</b> ; \(\cdot\) <b>associative</b>, <b>distributive</b> sur \(+\), avec un neutre \(1_A\).	Ch7_Anneaux
+Dans un anneau, tout élément non nul est-il inversible ?	<b>Non</b> (ex. \(2\) dans \(\mathbb{Z}\)). C'est la définition d'un <b>corps</b>.	Ch7_Anneaux
+Définition d'un <b>corps</b> ?	Un anneau où <b>tout élément non nul est inversible</b> : \(A\setminus\{0\}=\mathrm{Inv}\,A\).	Ch7_Anneaux
+\(\mathrm{Inv}(\mathbb{Z})\) ?	\(\{-1,1\}\).	Ch7_Anneaux
+\(\mathbb{Z}\), \(\mathbb{Q}\), \(\mathbb{R}\), \(\mathbb{C}\) : anneaux ou corps ?	Tous des anneaux commutatifs ; \(\mathbb{Q},\mathbb{R},\mathbb{C}\) sont des <b>corps</b>, pas \(\mathbb{Z}\).	Ch7_Anneaux
+Pourquoi \(x\cdot0=0\) dans un anneau ?	\(x\cdot0=x(0+0)=x\cdot0+x\cdot0\), puis on simplifie dans \((A,+)\).	Ch7_Anneaux
+Quelle structure a \(\mathrm{Inv}(A)\) ?	Un <b>groupe</b> pour la multiplication.	Ch7_Anneaux
+Que se passe-t-il si \(1_A=0_A\) ?	\(A=\{0\}\) : l'anneau nul.	Ch7_Anneaux
+\(M_n(\mathbb{R})\) est-il un anneau commutatif ?	Anneau oui, mais <b>non commutatif</b> si \(n\ge2\).	Ch7_Anneaux
+Quand \(\mathbb{Z}/n\mathbb{Z}\) est-il un corps ?	Si et seulement si \(n\) est <b>premier</b>.	Ch7_Anneaux
+Définition d'un <b>morphisme de groupes</b> \(\varphi:G\to G'\) ?	\(\forall x,y,\ \varphi(x\star y)=\varphi(x)\cdot\varphi(y)\).	Ch7_Anneaux
+Définition du <b>noyau</b> \(\ker\varphi\) ?	\(\varphi^{-1}(\{e'\})\) : les éléments envoyés sur le neutre.	Ch7_Anneaux
+Isomorphisme / endomorphisme / automorphisme ?	Morphisme bijectif / de \(G\) dans \(G\) / bijectif de \(G\) dans \(G\).	Ch7_Anneaux
+\(\varphi(e)\) et \(\varphi(g^{-1})\) pour un morphisme ?	\(e'\) et \(\varphi(g)^{-1}\).	Ch7_Anneaux
+Exemple d'isomorphisme \((\mathbb{R},+)\to(\mathbb{R}_+^*,\times)\) ?	\(t\mapsto e^t\), de réciproque \(\ln\).	Ch7_Anneaux
+Image et noyau de \(t\mapsto e^{it}\) de \((\mathbb{R},+)\) dans \((\mathbb{C}^*,\times)\) ?	Image : le cercle \(\mathbb{U}\). Noyau : \(2\pi\mathbb{Z}\).	Ch7_Anneaux

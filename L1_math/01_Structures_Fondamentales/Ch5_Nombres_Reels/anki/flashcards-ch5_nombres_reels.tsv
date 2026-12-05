@@ -1,0 +1,17 @@
+#separator:tab
+#html:true
+#tags column:3
+Comment construit-on les entiers (idée de von Neumann) ?	\(0=\emptyset\), \(1=\{0\}\), \(2=\{0,1\}\), … : \(n+1=n\cup\{n\}\). L'ensemble \(\mathbb{N}\) exige l'<b>axiome de l'infini</b>.	Ch5_Nombres
+Quelle relation d'équivalence sur \(\mathbb{N}\times\mathbb{N}\) construit \(\mathbb{Z}\) ?	\((n,m)R(n',m')\Leftrightarrow n+m'=n'+m\) (idée : \(n-m=n'-m'\) sans soustraction).	Ch5_Nombres
+Quelle relation d'équivalence sur \(\mathbb{Z}\times\mathbb{N}^*\) construit \(\mathbb{Q}\) ?	\((a,b)R(c,d)\Leftrightarrow ad=cb\).	Ch5_Nombres
+Qu'est-ce que le <b>passage au quotient</b> ?	Identifier des éléments « pareils » via une <b>relation d'équivalence</b> : on travaille avec les classes.	Ch5_Nombres
+Définition d'une suite de <b>Cauchy</b> ?	\(\forall\varepsilon>0,\ \exists n_0,\ \forall n,m\ge n_0,\ |r_n-r_m|&lt;\varepsilon\).	Ch5_Nombres
+Comment construit-on \(\mathbb{R}\) (Cantor/Méray) ?	Suites de Cauchy de rationnels, quotientées par \((u_n)R(v_n)\Leftrightarrow\lim(u_n-v_n)=0\).	Ch5_Nombres
+Propriété-clé de \(\mathbb{R}\) (admise) ?	Toute suite <b>croissante majorée</b> converge vers un réel.	Ch5_Nombres
+<b>Propriété d'Archimède</b> ?	\(\forall\varepsilon>0,\forall y\in\mathbb{R},\exists n\in\mathbb{N},\ y\le n\varepsilon\). (Pas d'infiniment petit ni grand.)	Ch5_Nombres
+Définition de la <b>partie entière</b> \(E(x)\) ? \(E(\pi)\) ? \(E(-\pi)\) ?	L'unique \(n\in\mathbb{Z}\) avec \(n\le x&lt;n+1\). \(E(\pi)=3\), \(E(-\pi)=-4\).	Ch5_Nombres
+Preuve que \(\sqrt2\notin\mathbb{Q}\) : trame ?	Absurde : \(\sqrt2=a/b\) <b>irréductible</b> ; \(a^2=2b^2\Rightarrow a\) pair ; \(a=2k\Rightarrow b^2=2k^2\Rightarrow b\) pair : contradiction.	Ch5_Nombres
+Si \(r\in\mathbb{Q}^*\), que dire de \(r\sqrt2\) ?	Il est <b>irrationnel</b> (sinon \(\sqrt2=q/r\in\mathbb{Q}\)).	Ch5_Nombres
+Énoncé de la <b>densité</b> de \(\mathbb{Q}\) et \(\mathbb{R}\setminus\mathbb{Q}\) ?	Tout intervalle ouvert non vide \(]a,b[\) contient un rationnel <b>et</b> un irrationnel ; tout réel est limite de rationnels et d'irrationnels.	Ch5_Nombres
+Suite de rationnels qui converge vers \(x\) ?	\(r_n=\dfrac{E(nx)}{n}\) : on a \(0\le x-r_n&lt;\dfrac1n\).	Ch5_Nombres
+Définition d'un <b>nombre décimal</b> ?	Réel de la forme \(\dfrac{p}{10^q}\), \(p\in\mathbb{Z}\), \(q\in\mathbb{N}\) (rationnel, ensemble dense dans \(\mathbb{R}\)).	Ch5_Nombres

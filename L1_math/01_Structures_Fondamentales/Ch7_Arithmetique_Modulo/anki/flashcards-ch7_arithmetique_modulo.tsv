@@ -1,0 +1,31 @@
+#separator:tab
+#html:true
+#tags column:3
+Définition de \(a\mid b\) ?	Il existe \(c\) tel que \(b=ac\).	Ch7_Arithmetique
+Différence entre \(a\mid b\) et \(a/b\) ?	\(a\mid b\) est une <b>affirmation</b> (vraie/fausse) ; \(a/b\) est un <b>nombre</b>.	Ch7_Arithmetique
+Si \(d\mid a\) et \(d\mid b\), alors…	\(d\mid ua+vb\) pour tous entiers \(u,v\).	Ch7_Arithmetique
+Clé de l'algorithme d'Euclide ?	\(\mathrm{Div}(bq+r,\ b)=\mathrm{Div}(b,\ r)\).	Ch7_Arithmetique
+« Premiers dans leur ensemble » vs « deux à deux premiers entre eux » : exemple ?	\(6,10,15\) : premiers dans leur ensemble, mais pas deux à deux (\(6\wedge10=2\)).	Ch7_Arithmetique
+Classe d'équivalence \(\tilde x\) ? Ensemble quotient ?	\(\tilde x=\{y\mid x\,\mathcal R\,y\}\) ; \(E/\mathcal R=\{\tilde x\mid x\in E\}\).	Ch7_Arithmetique
+Propriété fondamentale des classes d'équivalence ?	Elles forment une <b>partition</b> de \(E\), et \(x\,\mathcal R\,y\iff\tilde x=\tilde y\).	Ch7_Arithmetique
+Définition de \(b\equiv c\ [a]\) ?	\(a\mid c-b\).	Ch7_Arithmetique
+Peut-on additionner et multiplier des congruences ?	<b>Oui</b> : \(b\equiv b'\), \(c\equiv c'\ [a]\Rightarrow b+c\equiv b'+c'\) et \(bc\equiv b'c'\ [a]\).	Ch7_Arithmetique
+Reste de \(2^{100}\) modulo 7 ?	\(2^3\equiv1\ [7]\) et \(100=3\cdot33+1\), donc \(2^{100}\equiv2\ [7]\).	Ch7_Arithmetique
+Éléments et cardinal de \(\mathbb{Z}/n\mathbb{Z}\) ?	\(\{\tilde0,\tilde1,\dots,\widetilde{n-1}\}\), cardinal \(n\).	Ch7_Arithmetique
+Énoncé de la <b>division euclidienne</b> ?	\(a\in\mathbb{Z}\), \(b\in\mathbb{N}^*\) : \(\exists!(q,r)\), \(a=bq+r\) et \(0\le r\lt b\).	Ch7_Arithmetique
+Division euclidienne de \(-17\) par \(5\) ?	\(-17=5\times(-4)+3\) : quotient \(-4\), reste \(3\) (le reste est \(\ge0\)).	Ch7_Arithmetique
+Comment l'algorithme d'Euclide donne-t-il le PGCD ?	On remplace \((a,b)\) par \((b,r)\) ; le PGCD est le <b>dernier reste non nul</b>.	Ch7_Arithmetique
+\(252\wedge198\) ?	\(18\) (restes successifs 54, 36, 18, 0).	Ch7_Arithmetique
+Identité de <b>Bézout</b> ?	\(\exists u,v\in\mathbb{Z},\ ua+vb=a\wedge b\).	Ch7_Arithmetique
+Théorème de Bézout (caractérisation) ?	\(a\wedge b=1\iff\exists u,v\in\mathbb{Z},\ ua+vb=1\).	Ch7_Arithmetique
+Comment trouver \(u,v\) de Bézout ?	En <b>remontant</b> l'algorithme d'Euclide depuis le dernier reste non nul.	Ch7_Arithmetique
+Lemme de <b>Gauss</b> ?	Si \(a\mid bc\) et \(a\wedge b=1\), alors \(a\mid c\).	Ch7_Arithmetique
+Décomposition en facteurs premiers de \(360\) ?	\(2^3\cdot3^2\cdot5\).	Ch7_Arithmetique
+Qu'est-ce que \(\mathrm{val}_p(a)\) ?	L'exposant de \(p\) dans la décomposition de \(a\) en facteurs premiers.	Ch7_Arithmetique
+PGCD et PPCM avec les valuations ?	PGCD : <b>min</b> des exposants. PPCM : <b>max</b> des exposants.	Ch7_Arithmetique
+Relation entre \(ab\), \(a\wedge b\) et \(a\vee b\) ?	\(ab=(a\wedge b)(a\vee b)\).	Ch7_Arithmetique
+\(a\mid b\) avec les valuations ?	\(\forall p\in\mathbb{P},\ \mathrm{val}_p(a)\le\mathrm{val}_p(b)\).	Ch7_Arithmetique
+Critère pour \(\sqrt a\in\mathbb{Q}\) ?	Toutes les valuations de \(a\) sont <b>paires</b>.	Ch7_Arithmetique
+Preuve que \(\mathbb{P}\) est infini ?	Si \(p_1,\dots,p_n\) étaient tous les premiers, un facteur premier de \(p_1\cdots p_n+1\) ne serait aucun des \(p_i\).	Ch7_Arithmetique
+Théorème des <b>restes chinois</b> ?	Si \(a_1,\dots,a_N\) sont deux à deux premiers entre eux, le système \(n\equiv b_i\ [a_i]\) a une <b>unique</b> solution dans \(\{0,\dots,a_1\cdots a_N-1\}\).	Ch7_Arithmetique
+Résoudre \(n\equiv2\ [3]\) et \(n\equiv3\ [5]\).	\(n=8\) (solutions : \(8+15k\)).	Ch7_Arithmetique

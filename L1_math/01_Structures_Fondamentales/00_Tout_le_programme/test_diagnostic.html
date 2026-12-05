@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test diagnostic SF : ce qu'il me reste à réviser</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+.q { background:#fff; border:1px solid #bbb; border-left:5px solid #555; border-radius:6px; padding:10px 16px; margin:.9em 0; }
+.q h3 { margin:.1em 0 .4em; font-size:1.05em; }
+.q ol { margin:.2em 0; }
+.q li { margin:.25em 0; }
+.tag { display:inline-block; font-size:.78em; padding:1px 8px; border-radius:10px; margin-left:6px; vertical-align:middle; background:#eee; color:#333; font-weight:normal; }
+.tag.hot { background:#ffe1e1; color:#a00; }
+.tag.new { background:#e1ecff; color:#0748a8; }
+.partA { border-left-color:#c77700; }
+.partB { border-left-color:#0a6; }
+table.perm, table.rep { border-collapse:collapse; margin:.6em auto; }
+table.perm td { border:1px solid #999; padding:4px 10px; text-align:center; }
+table.rep td, table.rep th { border:1px solid #999; padding:4px 12px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Test diagnostic</span></div>
+<div class="page">
+
+<span class="chip">🩺 Test diagnostic · 26 questions · environ 2 × 1 h 30</span>
+<h1>🩺 Test diagnostic SF : ce qu'il me reste à réviser</h1>
+
+<div class="box warn">
+<span class="box-title">⚠️ Comment faire ce test</span>
+1. Ce n'est pas un examen noté : le but est de <strong>trouver ce que tu ne maîtrises pas encore</strong>.<br>
+2. L'examen final aura une seule note : il reprendra beaucoup le <strong>début du cours</strong> (comme le partiel), plus la <strong>deuxième partie</strong>. Le test suit ce découpage : <strong>partie A</strong> (début du cours) puis <strong>partie B</strong> (fin du cours).<br>
+3. Fais la partie A en 1 h 30 environ, puis la partie B (une autre fois si tu veux). Pas de cours ouvert, pas de feuille A4.<br>
+4. Si tu bloques plus de 5 minutes sur une question, écris <strong>« bloqué »</strong> et où tu bloques, puis passe à la suite.<br>
+5. Pour chaque question, note aussi comment tu t'es senti : <strong>😀 sûr</strong>, <strong>😐 j'hésite</strong>, <strong>😵 bloqué</strong>.<br>
+6. Envoie-moi tes réponses (texte ou photos). Je corrige et je te fais la liste de ce qu'il faut réviser à fond. Il n'y a <strong>pas de corrigé sur cette page</strong>, exprès.
+</div>
+
+<div class="box tip">
+<span class="box-title">🏷️ Les étiquettes</span>
+<span class="tag hot">tombé 3 fois</span> = ce type d'exercice est tombé 3 fois dans les partiels et examens 2024, 2025 et 2026.
+<span class="tag new">nouveau</span> = au programme cette année, pas encore dans les annales (les complexes).
+<span class="tag">TD</span> = vient des feuilles de TD.
+</div>
+
+<!-- ===================== PARTIE A ===================== -->
+<h2>🅰️ Partie A — Début du cours (logique, ensembles, applications)</h2>
+
+<div class="q partA">
+<h3>A1. Vrai ou faux ? <span class="tag hot">tombé 4 fois</span></h3>
+<p>Dire si chaque assertion est vraie ou fausse, et justifier (preuve ou contre-exemple).</p>
+<ol type="a">
+<li>\(\forall x \in \mathbb R,\ (x \ge 3 \Rightarrow x > 2)\)</li>
+<li>\(\forall x \in \mathbb R,\ (x > 2 \Rightarrow x \ge 3)\)</li>
+<li>\(\forall x, y \in \mathbb R,\ (xy = 0 \Rightarrow x = 0)\)</li>
+</ol>
+</div>
+
+<div class="q partA">
+<h3>A2. Négations <span class="tag hot">tombé 4 fois</span></h3>
+<p>Écrire la négation de chaque assertion, puis dire laquelle est vraie (l'assertion ou sa négation), en justifiant.</p>
+<ol type="a">
+<li>\(\forall x \in \mathbb R,\ \exists y \in \mathbb R,\ x + y > 0\)</li>
+<li>\(\exists y \in \mathbb R,\ \forall x \in \mathbb R,\ x + y > 0\)</li>
+<li>\(\exists x \in \mathbb R,\ \forall y \in \mathbb R,\ xy = 0\)</li>
+</ol>
+</div>
+
+<div class="q partA">
+<h3>A3. Écrire avec des quantificateurs <span class="tag hot">tombé 2 fois</span></h3>
+<p>Soit \(f : \mathbb R \to \mathbb R\). Écrire avec des quantificateurs, puis écrire la négation :</p>
+<ol type="a">
+<li>\(f\) est majorée ;</li>
+<li>\(f\) n'est pas croissante sur \(\mathbb R\) ;</li>
+<li>\(f\) s'annule exactement une fois.</li>
+</ol>
+</div>
+
+<div class="q partA">
+<h3>A4. Pour quels x ? <span class="tag">partiel 2026</span></h3>
+<p>Déterminer tous les réels \(x\) pour lesquels l'assertion suivante est vraie :</p>
+\[\forall y \in [1, 2],\ \big(y \le x \Rightarrow 2y \le x + 1\big).\]
+</div>
+
+<div class="q partA">
+<h3>A5. Contraposée <span class="tag">partiel 2025</span></h3>
+<p>Soit \(n \in \mathbb N\). On considère : « si \(n^2 - 1\) n'est pas divisible par 8, alors \(n\) est pair ».</p>
+<ol type="a">
+<li>Écrire la contraposée.</li>
+<li>Démontrer la proposition.</li>
+<li>Écrire la réciproque. Est-elle vraie ?</li>
+</ol>
+</div>
+
+<div class="q partA">
+<h3>A6. Récurrence <span class="tag">partiel 2026</span></h3>
+<p>Trouver un entier \(n_0\) et démontrer par récurrence que pour tout \(n \ge n_0\), on a \(2^n \ge n^2\).</p>
+</div>
+
+<div class="q partA">
+<h3>A7. Raisonnement par l'absurde <span class="tag">partiel 2026</span></h3>
+<p>Soient \(a_1, a_2, \dots, a_7\) des entiers naturels dont la somme vaut 50. Montrer que l'un d'eux est supérieur ou égal à 8.</p>
+</div>
+
+<div class="q partA">
+<h3>A8. Inclusion d'ensembles <span class="tag hot">tombé 5 fois</span></h3>
+<p>Soient \(A, B, C\) des parties d'un ensemble \(E\). Montrer que
+\((A \cup B) \setminus C \subset (A \setminus C) \cup B\).
+L'inclusion inverse est-elle vraie ?</p>
+</div>
+
+<div class="q partA">
+<h3>A9. Égalité d'ensembles <span class="tag">examen 2024</span></h3>
+<p>Soient \(A, B, C\) des parties de \(E\). Montrer que si \(A \cup C = B \cup C\) et \(A \cap C = B \cap C\), alors \(A = B\).
+Une seule des deux conditions suffit-elle ?</p>
+</div>
+
+<div class="q partA">
+<h3>A10. Image directe, image réciproque <span class="tag hot">tombé 3 fois</span></h3>
+<p>Soient \(f : E \to F\), \(A \subset E\) et \(B \subset F\).</p>
+<ol type="a">
+<li>Montrer que \(A \subset f^{-1}(f(A))\). Donner un exemple où l'inclusion est stricte.</li>
+<li>Montrer que \(f(A) \cap B = \emptyset \iff A \cap f^{-1}(B) = \emptyset\).</li>
+</ol>
+</div>
+
+<div class="q partA">
+<h3>A11. Composition <span class="tag hot">tombé 3 fois</span></h3>
+<p>Soient \(f : E \to F\) et \(g : F \to G\).</p>
+<ol type="a">
+<li>Montrer que si \(g \circ f\) est injective, alors \(f\) est injective.</li>
+<li>Montrer que si \(g \circ f\) est surjective et \(g\) injective, alors \(f\) est surjective.</li>
+</ol>
+</div>
+
+<div class="q partA">
+<h3>A12. Bijection et réciproque <span class="tag hot">tombé 3 fois</span></h3>
+<ol type="a">
+<li>Montrer que \(f : \mathbb R^2 \to \mathbb R^2,\ (x, y) \mapsto (x + 2y,\ x - y)\) est bijective et donner sa réciproque.</li>
+<li>Montrer que \(h : [1, +\infty[\ \to [0, 1[,\ x \mapsto \dfrac{x - 1}{x + 2}\) est bien définie, bijective, et donner sa réciproque.</li>
+</ol>
+</div>
+
+<div class="q partA">
+<h3>A13. Relations et bornes <span class="tag">TD2</span> <span class="tag">examen 2025</span></h3>
+<ol type="a">
+<li>Sur \(\mathbb R\), on pose \(x \mathcal R y \iff x - y \in \mathbb Z\). Est-ce une relation d'équivalence ? Justifier chaque propriété.</li>
+<li>Soit \(A = \left\{ (-1)^n + \dfrac 1n \ \middle|\ n \in \mathbb N^* \right\}\). Donner, s'ils existent : plus grand élément, plus petit élément, borne supérieure, borne inférieure.</li>
+</ol>
+</div>
+
+<div class="q partA">
+<h3>A14. Cardinaux et dénombrement <span class="tag">partiel 2026</span> <span class="tag">TD2</span></h3>
+<ol type="a">
+<li>Montrer que l'ensemble \(P\) des entiers naturels pairs est dénombrable.</li>
+<li>Soient \(E\) à 3 éléments et \(F\) à 5 éléments. Combien y a-t-il d'applications de \(E\) dans \(F\) ? d'injections de \(E\) dans \(F\) ? de parties de \(E \times F\) ?</li>
+</ol>
+</div>
+
+<div class="q partA">
+<h3>A15. Rationnels et irrationnels <span class="tag hot">tombé 2 fois</span></h3>
+<p>Soit \(\alpha \in \mathbb R \setminus \mathbb Q\). Montrer que si \(p, q \in \mathbb Q\) vérifient \(p + q\alpha = 0\), alors \(p = q = 0\).</p>
+</div>
+
+<!-- ===================== PARTIE B ===================== -->
+<h2>🅱️ Partie B — Deuxième partie (complexes, arithmétique, groupes, permutations)</h2>
+
+<div class="q partB">
+<h3>B1. Forme exponentielle <span class="tag new">nouveau</span></h3>
+<p>Soit \(z = \dfrac{1 + i\sqrt 3}{1 - i}\). Écrire \(1 + i\sqrt 3\) et \(1 - i\) sous forme exponentielle, en déduire la forme exponentielle de \(z\), puis calculer \(z^{12}\).</p>
+</div>
+
+<div class="q partB">
+<h3>B2. Équations dans ℂ <span class="tag new">nouveau</span></h3>
+<p>Résoudre dans \(\mathbb C\) :</p>
+<ol type="a">
+<li>\(z^2 + 2z + 5 = 0\) ;</li>
+<li>\(z^2 = 3 + 4i\) (sous forme algébrique) ;</li>
+<li>\(z^4 = -16\).</li>
+</ol>
+</div>
+
+<div class="q partB">
+<h3>B3. Linéarisation et racines de l'unité <span class="tag new">nouveau</span></h3>
+<ol type="a">
+<li>Linéariser \(\cos^3(x)\).</li>
+<li>Soit \(\omega = e^{2i\pi/5}\). Montrer que \(1 + \omega + \omega^2 + \omega^3 + \omega^4 = 0\).</li>
+</ol>
+</div>
+
+<div class="q partB">
+<h3>B4. Bézout et équation \(ax + by = c\) <span class="tag hot">tombé 2 fois</span></h3>
+<ol type="a">
+<li>Calculer \(\mathrm{pgcd}(63, 25)\) avec l'algorithme d'Euclide, puis trouver \(u, v \in \mathbb Z\) tels que \(63u + 25v = 1\).</li>
+<li>Donner toutes les solutions \((x, y) \in \mathbb Z^2\) de \(63x + 25y = 400\).</li>
+<li>Lesquelles sont dans \(\mathbb N^2\) ?</li>
+</ol>
+</div>
+
+<div class="q partB">
+<h3>B5. Restes et puissances <span class="tag">examen 2024</span> <span class="tag">TD4</span></h3>
+<ol type="a">
+<li>Quel est le reste de la division euclidienne de \(3^{2026}\) par 7 ?</li>
+<li>Quel est le reste de la division euclidienne de \(1\,234\,567\) par 9 ? par 11 ?</li>
+</ol>
+</div>
+
+<div class="q partB">
+<h3>B6. Calculs dans \(\mathbb Z/n\mathbb Z\) <span class="tag">examen 2024</span> <span class="tag">TD4</span></h3>
+<ol type="a">
+<li>Quels sont les éléments inversibles de \(\mathbb Z/10\mathbb Z\) ? Donner l'inverse de chacun.</li>
+<li>Résoudre \(\overline 4 x + \overline 3 = \overline 0\) dans \(\mathbb Z/11\mathbb Z\).</li>
+<li>Résoudre \(\overline 4 x = \overline 2\) dans \(\mathbb Z/12\mathbb Z\).</li>
+<li>Résoudre \(x^2 = \overline 1\) dans \(\mathbb Z/8\mathbb Z\).</li>
+<li>\(\mathbb Z/12\mathbb Z\) est-il un corps ? et \(\mathbb Z/13\mathbb Z\) ? Justifier.</li>
+</ol>
+</div>
+
+<div class="q partB">
+<h3>B7. Applications affines modulo n <span class="tag hot">tombé 2 fois</span></h3>
+<p>Les applications suivantes sont-elles bijectives ? Si oui, donner la réciproque.</p>
+<ol type="a">
+<li>\(f : \mathbb Z/21\mathbb Z \to \mathbb Z/21\mathbb Z,\ x \mapsto \overline 6 x + \overline 5\) ;</li>
+<li>\(g : \mathbb Z/25\mathbb Z \to \mathbb Z/25\mathbb Z,\ x \mapsto \overline 6 x + \overline 5\).</li>
+</ol>
+</div>
+
+<div class="q partB">
+<h3>B8. Nombres premiers et Wilson <span class="tag">examen 2025</span></h3>
+<ol type="a">
+<li>Soit \(p\) premier et \(a \in \{1, \dots, p - 1\}\). Montrer que \(a^2 \equiv 1 \pmod p\) si et seulement si \(a = 1\) ou \(a = p - 1\).</li>
+<li>Quel est le reste de la division euclidienne de \(10!\) par 11 ? (sans calculer \(10!\), en justifiant)</li>
+</ol>
+</div>
+
+<div class="q partB">
+<h3>B9. Groupes <span class="tag">examen 2024</span> <span class="tag">TD4</span></h3>
+<ol type="a">
+<li>Sur \(\mathbb R\), on pose \(x * y = x + y - 3\). Est-ce que \((\mathbb R, *)\) est un groupe ? Est-il commutatif ?</li>
+<li>Soit \(G\) un groupe d'élément neutre \(e\) tel que \(x^2 = e\) pour tout \(x \in G\). Montrer que \(G\) est commutatif.</li>
+<li>Montrer que l'intersection de deux sous-groupes d'un groupe \(G\) est un sous-groupe de \(G\).</li>
+</ol>
+</div>
+
+<div class="q partB">
+<h3>B10. Une permutation de A à Z <span class="tag hot">tombé 2 fois</span></h3>
+<p>Soit \(\sigma\) la permutation de \(\{1, \dots, 10\}\) donnée par :</p>
+<table class="perm">
+<tr><td>\(x\)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><td>\(\sigma(x)\)</td><td>5</td><td>7</td><td>2</td><td>10</td><td>8</td><td>9</td><td>4</td><td>1</td><td>6</td><td>3</td></tr>
+</table>
+<ol type="a">
+<li>Décomposer \(\sigma\) en produit de cycles à supports disjoints.</li>
+<li>Écrire \(\sigma\) comme un produit de transpositions.</li>
+<li>Donner l'ordre et la signature de \(\sigma\).</li>
+<li>Donner \(\sigma^{-1}\).</li>
+<li>Écrire \(\sigma^{2026}\) en produit de cycles disjoints.</li>
+</ol>
+</div>
+
+<div class="q partB">
+<h3>B11. Composer des cycles, ordres possibles <span class="tag">TD4</span> <span class="tag">examen 2024</span></h3>
+<ol type="a">
+<li>Écrire \((1\ 2\ 3) \circ (2\ 4) \circ (1\ 4)\) en produit de cycles disjoints.</li>
+<li>Existe-t-il une permutation de \(\{1, \dots, 9\}\) d'ordre 20 ? d'ordre 18 ? Justifier.</li>
+</ol>
+</div>
+
+<!-- ===================== REPONSES ===================== -->
+<h2>📨 Ta fiche de réponses</h2>
+<p>Recopie ce tableau sur une feuille (ou envoie-le moi en texte), avec tes réponses à côté.</p>
+<table class="rep">
+<tr><th>Question</th><th>😀 sûr</th><th>😐 j'hésite</th><th>😵 bloqué (où ?)</th></tr>
+<tr><td>A1 … A15</td><td></td><td></td><td></td></tr>
+<tr><td>B1 … B11</td><td></td><td></td><td></td></tr>
+</table>
+<p>Exemple de message : « A1 😀 a) vrai car … b) faux, x = 2,5 … / A4 😵 je ne sais pas quoi faire quand y > x ».</p>
+
+<div class="box tip">
+<span class="box-title">➡️ Après le test</span>
+Je classe chaque thème en <strong>🟢 acquis</strong>, <strong>🟠 à consolider</strong> ou <strong>🔴 à réviser à fond</strong>. Les 🔴 deviennent le programme de révision des prochains jours et le contenu de ta feuille A4.
+</div>
+
+</div>
+</body>
+</html>

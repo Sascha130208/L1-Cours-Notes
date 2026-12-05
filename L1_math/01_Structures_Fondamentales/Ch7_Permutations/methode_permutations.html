@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche méthode permutations</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../_commun/fiche-methode.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<div class="topbar"><a href="../../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Fiche méthode</span></div>
+<div class="page">
+
+<p class="fiches-nav noprint">Fiches méthode : <a href="../Ch2_Logique/methode_logique.html">Logique</a> · <a href="../Ch3_Ensembles/methode_ensembles.html">Ensembles</a> · <a href="../Ch4_Relations_Applications/methode_applications.html">Applications</a> · <a href="../Ch5_Nombres_Reels/methode_sup_inf_limites.html">Suites et bornes</a> · <a href="../Ch7_Arithmetique_Modulo/methode_congruences_modulo.html">Modulo</a> · <a href="../Ch7_Groupes_Anneaux/methode_groupes.html">Groupes</a> · <strong>Permutations</strong></p>
+
+<span class="chip">🧭 Les points « faciles » de l'examen : à avoir sous la main</span>
+<h1>🔁 Fiche méthode : les exos de permutations</h1>
+
+<p>Tirée de ton <strong>cours</strong> (poly ch. 7 §3), de la <strong>feuille de TD n°4</strong> (exos 31 à 49), de l'<strong>examen 2024</strong> (exos 5 et 6) et de l'<strong>examen 2025</strong> (exo 7, la σ-dance).</p>
+
+<p class="noprint">Plan : <a href="#recopie">📋 À recopier</a> · <a href="#reflexe">⚡ Le réflexe</a> · <a href="#carte">🗺️ Quel type d'exo ?</a> · <a href="#types">🛠️ Les 12 méthodes</a> · <a href="#pieges">⚠️ Pièges</a> · <a href="#annales">📚 Ce qui est tombé</a></p>
+
+<!-- ============================================================ -->
+<h2 id="recopie">📋 La fiche à recopier (tient sur une page)</h2>
+
+<div class="recopie">
+<ol>
+<li><span class="big">Toujours commencer par décomposer en cycles disjoints.</span><br>
+Part du plus petit élément, suis les flèches \(x \to \sigma(x) \to \sigma^2(x) \to \cdots\) jusqu'à revenir. Ferme. Recommence avec le plus petit non utilisé.</li>
+
+<li><span class="big">Composer :</span> \(\sigma\circ\tau\) = <strong>d'abord \(\tau\)</strong>, puis \(\sigma\) (on lit de droite à gauche).</li>
+
+<li><span class="big">Ordre</span> = \(\mathrm{ppcm}\) des longueurs des cycles. (Pas le produit !)</li>
+
+<li><span class="big">Signature</span> d'un cycle de longueur \(k\) : \((-1)^{k-1}\).<br>
+Cycle de longueur <strong>paire</strong> → \(-1\). Longueur <strong>impaire</strong> → \(+1\).<br>
+Signature de \(\sigma\) = produit des signatures de ses cycles.</li>
+
+<li><span class="big">Transpositions :</span> \((a_1\ a_2\ \cdots\ a_k) = (a_1\ a_2)\circ(a_2\ a_3)\circ\cdots\circ(a_{k-1}\ a_k)\) → \(k-1\) transpositions.</li>
+
+<li><span class="big">Inverse :</span> on écrit chaque cycle <strong>à l'envers</strong>.<br>
+\((a_1\ a_2\ \cdots\ a_k)^{-1} = (a_k\ \cdots\ a_2\ a_1)\).</li>
+
+<li><span class="big">Grande puissance \(\sigma^N\) :</span> remplace \(N\) par son reste modulo l'ordre.<br>
+Pour un seul élément \(x\) : reste modulo la longueur du cycle de \(x\).</li>
+
+<li><span class="big">Points fixes de \(\sigma^m\) :</span> \(x\) est fixe \(\iff\) la longueur de son cycle divise \(m\).</li>
+
+<li><span class="big">« Existe-t-il… ? »</span> La somme des longueurs des cycles est \(\le\) le nombre d'éléments.</li>
+
+<li><span class="big">Compter les éléments !</span> \(\{1,\dots,n\}\) a \(n\) éléments, mais \(\{0,1,\dots,n\}\) en a \(n+1\).</li>
+</ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="reflexe">⚡ Le réflexe face à n'importe quel exo</h2>
+
+<div class="box tip">
+<span class="box-title">💡 Les 4 étapes, toujours dans cet ordre</span>
+<ol class="steps">
+<li>Compte les éléments de l'ensemble (attention s'il commence à 0).</li>
+<li>Décompose \(\sigma\) en cycles disjoints. Vérifie que chaque nombre apparaît <strong>une seule fois</strong>.</li>
+<li>Note à côté : les <strong>longueurs</strong> des cycles.</li>
+<li>Presque toutes les questions se lisent alors sur ces longueurs : ordre, signature, puissances, points fixes.</li>
+</ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="carte">🗺️ Je bloque : c'est quel type d'exo ?</h2>
+
+<p>Cherche dans la colonne de gauche les mots de l'énoncé, puis va à la méthode.</p>
+
+<table class="map">
+<tr><th>L'énoncé dit…</th><th>Méthode</th></tr>
+<tr><td>« décomposer en produit de cycles (à supports) disjoints », un tableau à 2 lignes ou une liste \(L\)</td><td><a href="#t1">M1</a></td></tr>
+<tr><td>un produit de cycles qui <strong>se chevauchent</strong> : \((0,1)\circ(3,2)\circ(1,4)\circ\cdots\)</td><td><a href="#t2">M2</a></td></tr>
+<tr><td>« écrire comme produit de transpositions »</td><td><a href="#t3">M3</a></td></tr>
+<tr><td>« ordre de \(\sigma\) », « combien de fois appliquer pour revenir », « première manche où tous reviennent »</td><td><a href="#t4">M4</a></td></tr>
+<tr><td>« signature », « paire / impaire »</td><td><a href="#t5">M5</a></td></tr>
+<tr><td>« donner \(\sigma^{-1}\) », « inverse de la permutation »</td><td><a href="#t6">M6</a></td></tr>
+<tr><td>\(\sigma^{100}\), \(\sigma^{18723}\), \(\sigma^{4000}(0)\), \(L^{9999}\)</td><td><a href="#t7">M7</a></td></tr>
+<tr><td>« qui retrouve sa place après \(m\) coups », « points fixes de \(\sigma^2\) »</td><td><a href="#t8">M8</a></td></tr>
+<tr><td>« existe-t-il une permutation d'ordre … », « est-ce possible ? »</td><td><a href="#t9">M9</a></td></tr>
+<tr><td>« donner un exemple de \(\sigma\) telle que … »</td><td><a href="#t10">M10</a></td></tr>
+<tr><td>une histoire : cartes, danseurs, chaises…</td><td><a href="#t11">M11</a></td></tr>
+<tr><td>« table de composition », \(K=\{e,u,v,w\}\), « en déduire que c'est un groupe »</td><td><a href="#t12">M12</a></td></tr>
+<tr><td>« prouver que \(\sigma^2\) est paire », « que dire si \(n-1\) points fixes »…</td><td><a href="#t13">Bonus</a></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="types">🛠️ Les méthodes, une par une</h2>
+<p class="see">Chaque méthode : comment la reconnaître → les étapes → un exemple du TD ou des annales (corrigé caché, essaie d'abord).</p>
+
+<!-- M1 -->
+<div class="type" id="t1">
+<h3>M1 · Décomposer en cycles disjoints</h3>
+<p><span class="tag">TD 31, 32, 34</span><span class="tag">Examen 2024 Q1</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Prends le <strong>plus petit</strong> élément pas encore utilisé : \(a\).</li>
+<li>Écris \(a\), puis \(\sigma(a)\), puis \(\sigma(\sigma(a))\)… jusqu'à retomber sur \(a\). Ferme la parenthèse.</li>
+<li>Recommence avec le plus petit élément pas encore utilisé.</li>
+<li>Un élément tel que \(\sigma(x)=x\) est un <strong>point fixe</strong> : on ne l'écrit pas.</li>
+<li>Vérification : chaque élément apparaît une seule fois, et la somme des longueurs + nombre de points fixes = nombre d'éléments.</li>
+</ol>
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Si \(\sigma\) est donnée par une liste</span>
+\(L = (\sigma(1), \sigma(2), \dots, \sigma(n))\) : c'est juste la <strong>ligne du bas</strong> du tableau. Réécris le tableau à deux lignes avant de commencer.
+</div>
+
+<details>
+<summary>✏️ Exemple : examen 2024, \(\sigma\in\mathrm{Perm}(N_{12})\), \(N_{12}=\{0,\dots,12\}\)</summary>
+<table>
+<tr><th>\(x\)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+<tr><th>\(\sigma(x)\)</th><td>12</td><td>4</td><td>0</td><td>11</td><td>6</td><td>5</td><td>10</td><td>9</td><td>7</td><td>3</td><td>1</td><td>8</td><td>2</td></tr>
+</table>
+<p>1. \(0\to12\to2\to0\) : \((0\ 12\ 2)\).<br>
+2. \(1\to4\to6\to10\to1\) : \((1\ 4\ 6\ 10)\).<br>
+3. \(3\to11\to8\to7\to9\to3\) : \((3\ 11\ 8\ 7\ 9)\).<br>
+4. \(5\) est fixe.<br>
+5. Vérif : \(3+4+5+1 = 13\) éléments ✓.</p>
+\[\sigma = (0\ 12\ 2)\circ(1\ 4\ 6\ 10)\circ(3\ 11\ 8\ 7\ 9).\]
+</details>
+</div>
+
+<!-- M2 -->
+<div class="type" id="t2">
+<h3>M2 · Simplifier un produit de cycles qui se chevauchent</h3>
+<p><span class="tag">TD 33, 35, 37(1)</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Prends un élément \(x\).</li>
+<li>Fais-le passer dans les cycles <strong>de droite à gauche</strong>, un par un. Chaque cycle le change ou le laisse.</li>
+<li>Ce qui sort à gauche, c'est \(\sigma(x)\).</li>
+<li>Continue avec \(\sigma(x)\) (comme en M1) jusqu'à fermer le cycle.</li>
+<li>Recommence avec un élément non utilisé.</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemple : TD 35, \(\sigma = (0,1)\circ(3,2)\circ(1,4)\circ(2,0)\circ(3,4)\circ(2,1)\)</summary>
+<p>1. \(0\) : \((2,1)\) le laisse, \((3,4)\) le laisse, \((2,0)\) → 2, \((1,4)\) laisse, \((3,2)\) → 3, \((0,1)\) laisse. Donc \(\sigma(0)=3\).<br>
+2. \(3\) : → 3 → 4 → 4 → 1 → 1 → 0. Donc \(\sigma(3)=0\). Cycle \((0\ 3)\).<br>
+3. \(1\) : → 2 → 2 → 0 → 0 → 0 → 1. Donc \(1\) est fixe.<br>
+4. \(2\) : → 1 → 1 → 1 → 4 → 4 → 4. Donc \(\sigma(2)=4\), et \(\sigma(4)=2\).</p>
+\[\sigma = (0\ 3)\circ(2\ 4).\]
+<p>L'entier \(n\) doit vérifier \(n\ge 4\) (le nombre 4 apparaît).</p>
+</details>
+</div>
+
+<!-- M3 -->
+<div class="type" id="t3">
+<h3>M3 · Écrire en produit de transpositions</h3>
+<p><span class="tag">TD 31</span><span class="tag">Examen 2024 Q2</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Décompose en cycles disjoints (M1).</li>
+<li>Découpe chaque cycle en « dominos » qui se suivent :
+\[(a_1\ a_2\ a_3\ \cdots\ a_k) = (a_1\ a_2)\circ(a_2\ a_3)\circ\cdots\circ(a_{k-1}\ a_k).\]</li>
+<li>Un cycle de longueur \(k\) donne \(k-1\) transpositions.</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemple : examen 2024</summary>
+\[\sigma = (0\ 12)(12\ 2)\ (1\ 4)(4\ 6)(6\ 10)\ (3\ 11)(11\ 8)(8\ 7)(7\ 9).\]
+<p>\(2 + 3 + 4 = 9\) transpositions.</p>
+</details>
+</div>
+
+<!-- M4 -->
+<div class="type" id="t4">
+<h3>M4 · L'ordre</h3>
+<p><span class="tag">TD 31, 32, 34, 49</span><span class="tag">Examen 2024 Q3</span><span class="tag">Examen 2025 Q7-Q8</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Décompose en cycles disjoints (M1).</li>
+<li>Liste les longueurs \(\ell_1, \dots, \ell_r\).</li>
+<li>\(\text{ordre}(\sigma) = \mathrm{ppcm}(\ell_1,\dots,\ell_r)\).</li>
+</ol>
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Calculer un ppcm</span>
+1. Décompose chaque longueur en facteurs premiers.<br>
+2. Pour chaque nombre premier, garde la <strong>plus grande puissance</strong>.<br>
+3. Multiplie. Ex : \(\mathrm{ppcm}(4,6) \) : \(4=2^2\), \(6=2\times3\) → \(2^2\times3 = 12\).
+</div>
+
+<div class="box info">
+<span class="box-title">📌 Si on demande « comment faites-vous » (justification)</span>
+1. \(\sigma^m=\mathrm{id}\) ⟺ chaque élément revient à sa place après \(m\) coups.<br>
+2. Un élément d'un cycle de longueur \(\ell\) revient à sa place exactement quand \(\ell\mid m\).<br>
+3. Donc \(\sigma^m=\mathrm{id}\) ⟺ \(m\) est un multiple commun de toutes les longueurs.<br>
+4. Le plus petit \(m\ge1\) est donc le ppcm.
+</div>
+
+<details>
+<summary>✏️ Exemples</summary>
+<p>1. Examen 2024 : longueurs 3, 4, 5 → \(\mathrm{ppcm}=60\).<br>
+2. TD 49 (cartes) : \(\sigma=(1\ 3)(2\ 6\ 7\ 4\ 8\ 5)\), longueurs 2 et 6 → ordre 6. Il faut faire 6 mélanges pour retrouver le paquet.</p>
+</details>
+</div>
+
+<!-- M5 -->
+<div class="type" id="t5">
+<h3>M5 · La signature</h3>
+<p><span class="tag">TD 31, 32, 34, 35, 38</span><span class="tag">Examen 2024 Q3</span><span class="tag">Examen 2025 Q6</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Décompose en cycles disjoints (M1).</li>
+<li>Pour chaque cycle de longueur \(k\) : signature \((-1)^{k-1}\).</li>
+<li>Multiplie.</li>
+</ol>
+<table>
+<tr><th>longueur</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>signature</th><td>−1</td><td>+1</td><td>−1</td><td>+1</td><td>−1</td></tr>
+</table>
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Deux autres façons (pour vérifier)</span>
+1. \(\varepsilon(\sigma) = (-1)^{\text{nombre de transpositions}}\) (avec M3).<br>
+2. \(\varepsilon(\sigma) = (-1)^{\text{nombre de cycles de longueur paire}}\).
+</div>
+
+<details>
+<summary>✏️ Exemple : examen 2024</summary>
+<p>Longueurs 3, 4, 5 : \((+1)\times(-1)\times(+1) = -1\). Vérif : 9 transpositions, \((-1)^9=-1\) ✓. \(\sigma\) est impaire.</p>
+</details>
+</div>
+
+<!-- M6 -->
+<div class="type" id="t6">
+<h3>M6 · L'inverse \(\sigma^{-1}\)</h3>
+<p><span class="tag">TD 32, 33</span><span class="tag">Examen 2024 Q4</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Trois cas</span>
+<ol class="steps">
+<li><strong>Cycles disjoints</strong> : écris chaque cycle à l'envers. \((1\ 4\ 6\ 10)^{-1} = (10\ 6\ 4\ 1)\).</li>
+<li><strong>Tableau</strong> : échange les deux lignes, puis remets la ligne du haut dans l'ordre. (Si \(\sigma(2)=0\), alors \(\sigma^{-1}(0)=2\).)</li>
+<li><strong>Produit qui se chevauche</strong> : inverse l'ordre <strong>et</strong> chaque cycle :
+\[(c_1\circ c_2\circ c_3)^{-1} = c_3^{-1}\circ c_2^{-1}\circ c_1^{-1}.\]</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemple : examen 2024</summary>
+\[\sigma^{-1} = (2\ 12\ 0)\circ(10\ 6\ 4\ 1)\circ(9\ 7\ 8\ 11\ 3).\]
+</details>
+</div>
+
+<!-- M7 -->
+<div class="type" id="t7">
+<h3>M7 · Une très grande puissance</h3>
+<p><span class="tag">TD 31, 32, 34</span><span class="tag">Examen 2024 Q5</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes pour \(\sigma^N\)</span>
+<ol class="steps">
+<li>Calcule l'ordre \(d\) (M4). On sait que \(\sigma^d=\mathrm{id}\).</li>
+<li>Division euclidienne : \(N = qd + r\), avec \(0\le r\lt d\).</li>
+<li>Alors \(\sigma^N = (\sigma^d)^q\circ\sigma^r = \sigma^r\).</li>
+<li>Calcule \(\sigma^r\) cycle par cycle : dans un cycle, \(\sigma^r\) fait avancer chaque élément de \(r\) cases.</li>
+</ol>
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Pour un seul élément \(\sigma^N(x)\)</span>
+Seul le cycle de \(x\) compte. Si sa longueur est \(\ell\), prends \(N\) modulo \(\ell\), puis avance de ce nombre de cases.
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Astuce</span>
+Si \(r = d-1\), alors \(\sigma^r = \sigma^{-1}\) : écris directement les cycles à l'envers.
+</div>
+
+<details>
+<summary>✏️ Exemples</summary>
+<p>1. Examen 2024 : ordre 60, \(18723 = 312\times60 + 3\), donc \(\sigma^{18723}=\sigma^3\), \(k=3\).<br>
+\((0\ 12\ 2)^3=\mathrm{id}\) ; \((1\ 4\ 6\ 10)^3 = (1\ 10\ 6\ 4)\) ; \((3\ 11\ 8\ 7\ 9)^3 = (3\ 7\ 11\ 9\ 8)\).<br>
+\(\sigma^3 = (1\ 10\ 6\ 4)\circ(3\ 7\ 11\ 9\ 8)\).</p>
+<p>2. TD 31 : \(\sigma_1 = (1\ 3\ 4\ 6)(2\ 5)\), ordre 4. \(100 = 25\times 4\), donc \(\sigma_1^{100}=\mathrm{id}\).</p>
+<p>3. TD 32 : \(0\) est dans un cycle de longueur 4 et \(4\mid 4000\), donc \(\sigma^{4000}(0)=0\).</p>
+</details>
+</div>
+
+<!-- M8 -->
+<div class="type" id="t8">
+<h3>M8 · Qui est revenu à sa place après \(m\) coups ?</h3>
+<p><span class="tag">Examen 2025 Q4-Q5</span></p>
+
+<div class="box info">
+<span class="box-title">📌 La règle</span>
+\[\sigma^m(x) = x \iff \ell \mid m,\]
+où \(\ell\) est la longueur du cycle de \(x\) (\(\ell=1\) pour un point fixe).
+<ol class="steps">
+<li>Décompose \(\sigma\) en cycles disjoints.</li>
+<li>Garde les cycles dont la longueur divise \(m\).</li>
+<li>Les éléments de ces cycles (et les points fixes) sont exactement ceux qui sont revenus.</li>
+</ol>
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Cas \(m=2\)</span>
+Revenus après 2 coups = les points fixes + les éléments des cycles de longueur 2.
+</div>
+</div>
+
+<!-- M9 -->
+<div class="type" id="t9">
+<h3>M9 · « Existe-t-il une permutation… ? »</h3>
+<p><span class="tag">Examen 2024 Q6</span><span class="tag">Examen 2025 Q3</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Compte les éléments disponibles : \(N\).</li>
+<li>Cherche des longueurs de cycles qui donnent ce qu'on veut (ordre = ppcm des longueurs).</li>
+<li>Somme des longueurs \(\le N\) ? <strong>Oui</strong> → donne l'exemple concret et vérifie. <strong>Non pour toutes les possibilités</strong> → impossible.</li>
+</ol>
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Pour un ordre \(d\) donné</span>
+Décompose \(d\) en facteurs premiers. Chaque puissance de premier \(p^a\) de \(d\) doit diviser la longueur d'au moins un cycle. Les longueurs les plus « économes » sont ces puissances \(p^a\) séparément : leur somme est le minimum d'éléments nécessaires.
+</div>
+
+<div class="box danger">
+<span class="box-title">⚠️ Pour prouver que c'est impossible</span>
+Un exemple qui rate ne prouve rien. Il faut un argument général : « tout \(\sigma\) qui convient aurait besoin d'au moins … éléments, or il n'y en a que … ».
+</div>
+
+<details>
+<summary>✏️ Exemple : examen 2024, \(\mathrm{Perm}(N_{12})\), 13 éléments</summary>
+<p><strong>Ordre 30</strong> : \(30 = 2\times3\times5\). Cycles de longueurs 5 et 6 (\(\mathrm{ppcm}=30\)), \(5+6=11\le13\) ✓.<br>
+Exemple : \((0\ 1\ 2\ 3\ 4)\circ(5\ 6\ 7\ 8\ 9\ 10)\).</p>
+<p><strong>Ordre 26</strong> : \(26 = 2\times13\). Il faut un cycle de longueur divisible par 13, donc de longueur 13 (26 est trop long). Il faut aussi un facteur 2, donc un autre cycle de longueur paire, au moins 2. Total \(\ge 13+2 = 15 \gt 13\). Impossible.</p>
+</details>
+</div>
+
+<!-- M10 -->
+<div class="type" id="t10">
+<h3>M10 · « Donner un exemple de \(\sigma\) telle que… »</h3>
+<p><span class="tag">Examen 2025 Q2, Q5, Q6</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Traduis chaque condition en une condition sur les <strong>longueurs</strong> de cycles :
+  <br>– « aucun point fixe » → aucun cycle de longueur 1 ;
+  <br>– « signature 1 » → nombre pair de cycles de longueur paire ;
+  <br>– « revenu après 2 coups » → cycle de longueur 1 ou 2 ;
+  <br>– « ordre \(d\) » → ppcm des longueurs \(= d\).</li>
+<li>Choisis des longueurs qui marchent, avec une somme égale au nombre d'éléments.</li>
+<li>Remplis avec des nombres : \((1\ 2\ 3\ 4)(5\ 6)\dots\) (le plus simple possible).</li>
+<li><strong>Vérifie chaque condition en une ligne.</strong> Sans vérification, tu perds des points.</li>
+</ol>
+</div>
+</div>
+
+<!-- M11 -->
+<div class="type" id="t11">
+<h3>M11 · Exercice « déguisé » (cartes, danseurs, chaises)</h3>
+<p><span class="tag">TD 49</span><span class="tag">Examen 2025 exo 7</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Écris d'abord une ligne de traduction</span>
+<table class="map">
+<tr><th>Histoire</th><th>Maths</th></tr>
+<tr><td>un mélange / une manche</td><td>appliquer \(\sigma\) une fois</td></tr>
+<tr><td>après \(m\) mélanges / manches</td><td>\(\sigma^m\)</td></tr>
+<tr><td>la position de \(i\) après \(m\) manches</td><td>\(\sigma^m(i)\)</td></tr>
+<tr><td>être revenu à sa place</td><td>point fixe de \(\sigma^m\) (M8)</td></tr>
+<tr><td>changer de place à chaque fois</td><td>aucun point fixe</td></tr>
+<tr><td>première fois où <strong>tout</strong> revient</td><td>l'ordre (M4)</td></tr>
+</table>
+Ensuite c'est un exo normal : applique la méthode qui correspond.
+</div>
+</div>
+
+<!-- M12 -->
+<div class="type" id="t12">
+<h3>M12 · Table de composition et groupe \(K=\{e,u,v,w\}\)</h3>
+<p><span class="tag">TD 36, 46, 48</span><span class="tag">Examen 2024 exo 6</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Remplir la table</span>
+<ol class="steps">
+<li>Ligne et colonne de \(e\) : recopie (\(e\circ x = x\circ e = x\)).</li>
+<li>Pour chaque autre case \(x\circ y\) : fais passer \(1,2,3,4\) dans \(y\) <strong>puis</strong> dans \(x\) (M2), et reconnais le résultat parmi \(e,u,v,w\).</li>
+<li>Contrôle : dans chaque ligne et chaque colonne, chaque lettre apparaît <strong>une seule fois</strong>.</li>
+</ol>
+</div>
+
+<div class="box info">
+<span class="box-title">📌 « En déduire que c'est un groupe »</span>
+<ol class="steps">
+<li><strong>Loi interne</strong> : la table ne contient que \(e,u,v,w\).</li>
+<li><strong>Associativité</strong> : la composition des applications est associative.</li>
+<li><strong>Neutre</strong> : \(e=\mathrm{Id}\).</li>
+<li><strong>Inverses</strong> : chaque ligne contient \(e\), donc chaque élément a un inverse (ici, chacun est son propre inverse).</li>
+<li>(Commutatif si la table est symétrique par rapport à la diagonale.)</li>
+</ol>
+</div>
+
+<div class="box tip">
+<span class="box-title">💡 Résoudre \(x\circ a\circ b\circ c = e\)</span>
+Compose à droite par les inverses : \(x = (a\circ b\circ c)^{-1}\). Calcule \(a\circ b\circ c\) avec la table, puis lis son inverse.
+</div>
+
+<details>
+<summary>✏️ Exemple : examen 2024, \(u=(1\ 2)(3\ 4)\), \(v=(1\ 3)(2\ 4)\), \(w=(1\ 4)(2\ 3)\)</summary>
+<table>
+<tr><th>∘</th><th>e</th><th>u</th><th>v</th><th>w</th></tr>
+<tr><th>e</th><td>e</td><td>u</td><td>v</td><td>w</td></tr>
+<tr><th>u</th><td>u</td><td>e</td><td>w</td><td>v</td></tr>
+<tr><th>v</th><td>v</td><td>w</td><td>e</td><td>u</td></tr>
+<tr><th>w</th><td>w</td><td>v</td><td>u</td><td>e</td></tr>
+</table>
+<p>Par exemple \(u\circ v\) : \(1\to3\to4\), \(4\to2\to1\), \(2\to4\to3\), \(3\to1\to2\) : c'est \((1\ 4)(2\ 3)=w\).<br>
+\(u\circ v\circ w = w\circ w = e\), donc \(x\circ e = e\) et \(x = e\).</p>
+</details>
+</div>
+
+<!-- Bonus -->
+<div class="type" id="t13">
+<h3>Bonus · Petites preuves qui reviennent</h3>
+<p><span class="tag">TD 37, 38, 42</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Les arguments à connaître</span>
+<ol class="steps">
+<li><strong>\(\sigma^2\) est paire</strong> : \(\varepsilon(\sigma^2)=\varepsilon(\sigma)^2=(\pm1)^2=1\).</li>
+<li><strong>\(\sigma\) et \(\sigma^{-1}\) ont la même signature</strong> : \(\varepsilon(\sigma)\varepsilon(\sigma^{-1})=\varepsilon(\mathrm{id})=1\).</li>
+<li><strong>\(n-1\) points fixes ⇒ \(\sigma=\mathrm{id}\)</strong> : le dernier élément ne peut aller que sur lui-même (bijection).</li>
+<li><strong>\(s^2=\mathrm{Id}\), \(s\ne\mathrm{Id}\), est-ce forcément une transposition ?</strong> Non : contre-exemple \((1\ 2)(3\ 4)\).</li>
+<li><strong>Permutation « miroir » \(i\mapsto n+1-i\)</strong> : c'est \((1\ n)(2\ n{-}1)\cdots\), soit \(\lfloor n/2\rfloor\) transpositions, donc signature \((-1)^{\lfloor n/2\rfloor}\).</li>
+</ol>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="pieges">⚠️ Les pièges qui coûtent des points</h2>
+
+<div class="box danger">
+<span class="box-title">⚠️ À vérifier avant de rendre la copie</span>
+<ol class="steps">
+<li>Ordre = <strong>ppcm</strong>, pas le produit.</li>
+<li>Signature d'un \(k\)-cycle = \((-1)^{k-1}\), pas \((-1)^k\).</li>
+<li>\(\sigma\circ\tau\) : on applique \(\tau\) en premier (droite → gauche).</li>
+<li>\(\{0,\dots,n\}\) a \(n+1\) éléments (\(N_{12}\) en a 13).</li>
+<li>Un même nombre ne peut pas être dans deux cycles disjoints.</li>
+<li>Un élément revient à sa place après \(\ell\), \(2\ell\), \(3\ell\)… coups, pas seulement après \(\ell\).</li>
+<li>« Donner un exemple » → toujours vérifier chaque condition.</li>
+<li>« Impossible » → argument général, pas un exemple raté.</li>
+</ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="annales">📚 Ce qui est tombé aux examens</h2>
+
+<table class="map">
+<tr><th>Examen</th><th>Questions de permutations</th><th>Méthodes</th></tr>
+<tr><td><strong>2024</strong> exo 5 (8 pts)</td><td>cycles disjoints, transpositions, ordre, signature, \(\sigma^{-1}\), \(\sigma^{18723}\), ordre 30 / 26 possible ?</td><td>M1, M3, M4, M5, M6, M7, M9</td></tr>
+<tr><td><strong>2024</strong> exo 6 (4 pts)</td><td>table de \(K\), groupe, équation \(x\circ u\circ v\circ w=e\)</td><td>M12</td></tr>
+<tr><td><strong>2025</strong> exo 7 (7,5 pts)</td><td>σ-dance : position après \(m\) manches, exemples à construire, cycles 5+3 possibles ?, qui revient après 2 manches, première manche où tout revient</td><td>M11, M10, M9, M8, M4</td></tr>
+</table>
+
+<div class="box tip">
+<span class="box-title">💡 Pour s'entraîner</span>
+1. Refais l'exo 5 de 2024 sans regarder les exemples ci-dessus.<br>
+2. Puis l'exo 7 de 2025 (la σ-dance) avec <a href="fiche_examen_permutations.html">la fiche examen permutations</a>.<br>
+3. Cours complet : <a href="cours_permutations.html">Ch. 7 · Permutations</a>.
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen blanc SF 2026-2027 (avec complexes)</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+.sujet { background:#fff; border:2px solid #333; border-radius:6px; padding:18px 24px; margin:1.2em 0; }
+.sujet h3 { margin-top:1.4em; }
+.sujet ol { margin-top:.3em; }
+.sujet li { margin:.35em 0; }
+.redac { background:#fff; border:2px dashed var(--tip-border); border-radius:8px; padding:14px 18px; margin:1.2em 0; }
+.redac .box-title { color: var(--tip-border); }
+table.perm { border-collapse:collapse; margin:.6em auto; }
+table.perm td { border:1px solid #999; padding:4px 10px; text-align:center; }
+@media print {
+  .topbar, .no-print, details { display:none !important; }
+  .sujet { border:none; padding:0; }
+}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Examen blanc 2026-2027</span></div>
+<div class="page">
+
+<span class="chip">📝 Examen blanc · 2 h · 9 exercices · 31 points (20 suffisent)</span>
+<h1>🧪 Examen blanc SF 2026-2027 (programme de cette année)</h1>
+
+<div class="box warn no-print">
+<span class="box-title">⚠️ À savoir</span>
+1. Ce sujet n'est <strong>pas un vrai examen</strong> : je l'ai fabriqué à partir du poly 2026-2027 de F. Durand, dans le format des examens UPJV 2024 et 2025.<br>
+2. Il couvre tout le programme de cette année, y compris <strong>les nombres complexes</strong> (chapitre 6), absents des annales.<br>
+3. Les suites avec ε ne sont plus un chapitre du poly 2026-27 : il n'y en a donc pas ici.<br>
+4. Le corrigé est caché sous chaque exercice (bouton « Voir le corrigé »). Fais tout l'examen en 2 h <strong>avant</strong> de l'ouvrir.<br>
+5. Pour imprimer le sujet seul : Ctrl+P (les corrigés et cet encadré ne s'impriment pas).
+</div>
+
+<div class="sujet">
+<p style="text-align:center"><strong>Université de Picardie Jules Verne — Année 2026-2027</strong><br>
+Licence 1, semestre 1 — Structures Fondamentales<br>
+<strong>Examen blanc (2 h)</strong></p>
+
+<p>Les réponses à toutes les questions devront être justifiées, soignées et rédigées en français. Le barème est indicatif.
+Cet examen est long : le total des points accessibles est de <strong>31</strong>. Vous devez obtenir 20 points pour avoir la note maximum : choisissez vos exercices.
+Calculatrices et téléphones interdits. Une feuille A4 recto-verso autorisée.</p>
+
+<h3 id="ex1">Exercice 1. (3 points)</h3>
+<p>Pour chacune des propositions suivantes, écrire sa négation, puis dire si la proposition est vraie ou fausse en justifiant.</p>
+<ol>
+<li>\(\exists x \in \mathbb R,\ \forall y \in \mathbb R,\ xy = y\) ;</li>
+<li>\(\forall z \in \mathbb C,\ \exists w \in \mathbb C,\ w^2 = z\) ;</li>
+<li>\(\exists w \in \mathbb C,\ \forall z \in \mathbb C,\ w^2 = z\) ;</li>
+<li>\(\forall z \in \mathbb C,\ \left(z^2 \in \mathbb R \Rightarrow z \in \mathbb R\right)\).</li>
+</ol>
+
+<h3 id="ex2">Exercice 2. (2,5 points)</h3>
+<p>Soient \(E\) un ensemble et \(A, B, C\) des parties de \(E\).</p>
+<ol>
+<li>(1 point) Montrer que \(A \setminus (B \cap C) = (A \setminus B) \cup (A \setminus C)\).</li>
+<li>(1,5 point) Montrer que \(\mathcal P(A \cap B) = \mathcal P(A) \cap \mathcal P(B)\). A-t-on toujours \(\mathcal P(A \cup B) = \mathcal P(A) \cup \mathcal P(B)\) ?</li>
+</ol>
+
+<h3 id="ex3">Exercice 3. (3 points)</h3>
+<p>On définit sur \(\mathbb C\) la relation \(\mathcal R\) par : \(z \,\mathcal R\, w \iff |z| = |w|\).</p>
+<ol>
+<li>(1 point) Montrer que \(\mathcal R\) est une relation d'équivalence.</li>
+<li>(1 point) Décrire la classe de \(0\), puis la classe de \(1+i\). Interpréter géométriquement.</li>
+<li>(1 point) On note \(\mathbb C/\mathcal R\) l'ensemble des classes. Montrer que \(\varphi : \mathbb C/\mathcal R \to \mathbb R_+\), \(\overline{z} \mapsto |z|\) est bien définie et bijective.</li>
+</ol>
+
+<h3 id="ex4">Exercice 4. (3 points)</h3>
+<ol>
+<li>(1,5 point) L'application \(f : \mathbb C \to \mathbb C\), \(z \mapsto z^2\) est-elle injective ? surjective ?</li>
+<li>(1,5 point) Soit \(g : \mathbb R \to \mathbb C\), \(t \mapsto e^{it}\). Est-elle injective ? Déterminer \(g(\mathbb R)\). Montrer que la restriction de \(g\) à \([0, 2\pi[\) est une bijection de \([0,2\pi[\) sur \(\mathbb U = \{z \in \mathbb C : |z| = 1\}\).</li>
+</ol>
+
+<h3 id="ex5">Exercice 5. (7 points) Nombres complexes</h3>
+<ol>
+<li>(1,5 point) Soient \(u = 1+i\) et \(v = 1 - i\sqrt 3\). Donner le module, un argument et la forme exponentielle de \(u\) et de \(v\).</li>
+<li>(1,5 point) Soit \(z = \dfrac{u}{v}\). Écrire \(z\) sous forme exponentielle, puis sous forme algébrique. En déduire les valeurs exactes de \(\cos\frac{7\pi}{12}\) et \(\sin\frac{7\pi}{12}\).</li>
+<li>(0,5 point) Calculer \(z^{12}\).</li>
+<li>(1,5 point) Résoudre dans \(\mathbb C\) l'équation \(z^2 - (3+i)z + 2 + 2i = 0\).</li>
+<li>(1 point) Résoudre dans \(\mathbb C\) l'équation \(z^3 = 8i\). Donner les solutions sous forme algébrique.</li>
+<li>(1 point) Linéariser \(\cos^3 x\), c'est-à-dire l'écrire comme combinaison de \(\cos x\) et \(\cos 3x\).</li>
+</ol>
+
+<h3 id="ex6">Exercice 6. (3,5 points) Groupes de racines de l'unité</h3>
+<p>Pour \(n \ge 1\), on note \(\mathbb U_n = \{z \in \mathbb C : z^n = 1\}\).</p>
+<ol>
+<li>(1,5 point) Montrer que \(\mathbb U_n\) est un sous-groupe de \((\mathbb C^*, \times)\).</li>
+<li>(0,5 point) Donner les éléments de \(\mathbb U_4\) et la table de multiplication de \(\mathbb U_4\).</li>
+<li>(0,5 point) Montrer que si \(m\) divise \(n\), alors \(\mathbb U_m \subset \mathbb U_n\).</li>
+<li>(1 point) \(\mathbb U_3 \cup \mathbb U_4\) est-il un sous-groupe de \((\mathbb C^*, \times)\) ?</li>
+</ol>
+
+<h3 id="ex7">Exercice 7. (3,5 points) Anneaux et corps</h3>
+<ol>
+<li>(0,5 point) \(\mathbb Z/12\mathbb Z\) est-il un corps ?</li>
+<li>(1,5 point) Montrer que \(\overline 7\) est inversible dans \(\mathbb Z/26\mathbb Z\) et calculer son inverse. En déduire les solutions de \(\overline 7 x + \overline 3 = \overline 5\) dans \(\mathbb Z/26\mathbb Z\).</li>
+<li>(1,5 point) Soit \(\mathbb Z[i] = \{a + ib : a, b \in \mathbb Z\}\). Montrer que \(\mathbb Z[i]\) est un sous-anneau de \((\mathbb C, +, \times)\). Est-ce un corps ?</li>
+</ol>
+
+<h3 id="ex8">Exercice 8. (4 points) Permutations</h3>
+<p>Soit \(\sigma \in \mathrm{Perm}(\{1, \dots, 9\})\) définie par :</p>
+<table class="perm">
+<tr><td>\(x\)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+<tr><td>\(\sigma(x)\)</td><td>4</td><td>6</td><td>8</td><td>9</td><td>7</td><td>2</td><td>3</td><td>5</td><td>1</td></tr>
+</table>
+<ol>
+<li>(1 point) Décomposer \(\sigma\) en produit de cycles à supports disjoints.</li>
+<li>(1 point) Donner l'ordre et la signature de \(\sigma\).</li>
+<li>(1 point) Calculer \(\sigma^{2027}\).</li>
+<li>(1 point) Existe-t-il dans \(\mathrm{Perm}(\{1, \dots, 9\})\) une permutation d'ordre 20 ? d'ordre 18 ?</li>
+</ol>
+
+<h3 id="ex9">Exercice 9. (1,5 point) Dénombrabilité</h3>
+<ol>
+<li>(1 point) Montrer que \(\mathbb Q + i\mathbb Q = \{a + ib : a, b \in \mathbb Q\}\) est dénombrable.</li>
+<li>(0,5 point) \(\mathbb C\) est-il dénombrable ?</li>
+</ol>
+</div>
+
+<!-- ======================= CORRIGÉ ======================= -->
+<h2 class="no-print">✅ Corrigé (à ouvrir après les 2 h)</h2>
+
+<div class="box info no-print">
+<span class="box-title">🎯 Stratégie le jour J</span>
+1. 31 points pour une note sur 20 : ne fais pas tout.<br>
+2. Les plus rentables : Ex 5 (complexes, 7 pts de calculs classiques), Ex 8 (permutations, 4 pts), Ex 1 (3 pts), Ex 7 (3,5 pts).<br>
+3. Total de ces quatre-là : 17,5 points. Ensuite Ex 3, Ex 4 ou Ex 6.
+</div>
+
+<!-- Ex 1 -->
+<details>
+<summary>Voir le corrigé — Exercice 1 (quantificateurs)</summary>
+<div class="box tip">
+<span class="box-title">💡 Explication</span>
+1. Négation : \(\forall \leftrightarrow \exists\), on garde l'ordre, on nie la fin.<br>
+2. La négation de « \(P \Rightarrow Q\) » est « \(P\) et non \(Q\) ».<br>
+3. Dans (2), \(w\) peut dépendre de \(z\). Dans (3), un seul \(w\) doit marcher pour tous les \(z\).
+</div>
+<div class="redac">
+<span class="box-title">✍️ Rédaction type</span>
+<strong>(1)</strong> Négation : \(\forall x \in \mathbb R,\ \exists y \in \mathbb R,\ xy \ne y\).<br>
+Avec \(x = 1\) : pour tout \(y \in \mathbb R\), \(1 \cdot y = y\). Donc <strong>(1) est vraie</strong>.<br><br>
+<strong>(2)</strong> Négation : \(\exists z \in \mathbb C,\ \forall w \in \mathbb C,\ w^2 \ne z\).<br>
+Soit \(z \in \mathbb C\). Si \(z = 0\), on prend \(w = 0\). Sinon \(z = re^{i\theta}\) avec \(r &gt; 0\) ; on pose \(w = \sqrt r\, e^{i\theta/2}\), et \(w^2 = r e^{i\theta} = z\). Donc <strong>(2) est vraie</strong>.<br><br>
+<strong>(3)</strong> Négation : \(\forall w \in \mathbb C,\ \exists z \in \mathbb C,\ w^2 \ne z\).<br>
+Soit \(w \in \mathbb C\). Posons \(z = w^2 + 1\). Alors \(w^2 \ne z\). La négation est vraie, donc <strong>(3) est fausse</strong>.<br><br>
+<strong>(4)</strong> Négation : \(\exists z \in \mathbb C,\ z^2 \in \mathbb R \text{ et } z \notin \mathbb R\).<br>
+\(z = i\) : \(i^2 = -1 \in \mathbb R\) mais \(i \notin \mathbb R\). Donc <strong>(4) est fausse</strong>.
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ Pièges</span>
+1. Dans (2), il faut traiter \(z = 0\) à part (pas de forme exponentielle pour 0).<br>
+2. Ne pas écrire « \(\sqrt z\) » pour un complexe : la racine carrée n'est définie que sur \(\mathbb R_+\) (poly, §6.4).
+</div>
+</details>
+
+<!-- Ex 2 -->
+<details>
+<summary>Voir le corrigé — Exercice 2 (ensembles)</summary>
+<div class="box tip">
+<span class="box-title">💡 Explication</span>
+1. Pour une égalité d'ensembles : double inclusion, ou une chaîne d'équivalences sur « \(x \in\) … ».<br>
+2. « Toujours ? » cache souvent un non : on cherche un petit contre-exemple.
+</div>
+<div class="redac">
+<span class="box-title">✍️ Rédaction type</span>
+<strong>(1)</strong> Soit \(x \in E\).<br>
+\(x \in A \setminus (B \cap C) \iff x \in A \text{ et } x \notin B \cap C \iff x \in A \text{ et } (x \notin B \text{ ou } x \notin C)\)<br>
+\(\iff (x \in A \text{ et } x \notin B) \text{ ou } (x \in A \text{ et } x \notin C) \iff x \in (A \setminus B) \cup (A \setminus C)\).<br><br>
+<strong>(2)</strong> Soit \(X\) une partie de \(E\).<br>
+\(X \in \mathcal P(A \cap B) \iff X \subset A \cap B \iff (X \subset A \text{ et } X \subset B) \iff X \in \mathcal P(A) \cap \mathcal P(B)\).<br>
+Non pour la réunion. Contre-exemple : \(A = \{1\}\), \(B = \{2\}\), \(X = \{1, 2\}\).<br>
+\(X \subset A \cup B\), donc \(X \in \mathcal P(A \cup B)\). Mais \(X \not\subset A\) et \(X \not\subset B\), donc \(X \notin \mathcal P(A) \cup \mathcal P(B)\).
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ Pièges</span>
+1. Les éléments de \(\mathcal P(A)\) sont des <em>parties</em> : on écrit \(X \in \mathcal P(A) \iff X \subset A\).<br>
+2. La négation de « \(x \in B\) et \(x \in C\) » est « \(x \notin B\) <strong>ou</strong> \(x \notin C\) ».
+</div>
+</details>
+
+<!-- Ex 3 -->
+<details>
+<summary>Voir le corrigé — Exercice 3 (relation d'équivalence sur C)</summary>
+<div class="redac">
+<span class="box-title">✍️ Rédaction type</span>
+<strong>(1)</strong> Réflexive : pour tout \(z\), \(|z| = |z|\), donc \(z \mathcal R z\).<br>
+Symétrique : si \(|z| = |w|\) alors \(|w| = |z|\).<br>
+Transitive : si \(|z| = |w|\) et \(|w| = |u|\) alors \(|z| = |u|\).<br>
+Donc \(\mathcal R\) est une relation d'équivalence.<br><br>
+<strong>(2)</strong> \(\overline 0 = \{w : |w| = 0\} = \{0\}\) car \(|w| = 0 \iff w = 0\).<br>
+\(|1+i| = \sqrt 2\), donc \(\overline{1+i} = \{w \in \mathbb C : |w| = \sqrt 2\}\) : c'est le <strong>cercle de centre 0 et de rayon \(\sqrt 2\)</strong>.<br>
+En général, les classes sont les cercles centrés en 0 (et le point 0).<br><br>
+<strong>(3)</strong> Bien définie : si \(\overline z = \overline w\), alors \(z \mathcal R w\), donc \(|z| = |w|\) : l'image ne dépend pas du représentant choisi.<br>
+Injective : si \(\varphi(\overline z) = \varphi(\overline w)\), alors \(|z| = |w|\), donc \(z \mathcal R w\), donc \(\overline z = \overline w\).<br>
+Surjective : soit \(r \in \mathbb R_+\). Alors \(r \in \mathbb C\) et \(\varphi(\overline r) = |r| = r\).
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ Pièges</span>
+1. « Bien définie » veut dire : deux représentants de la même classe donnent la même image. Il faut l'écrire.<br>
+2. Ici les trois propriétés viennent du fait que « \(=\) » est elle-même réflexive, symétrique et transitive.
+</div>
+</details>
+
+<!-- Ex 4 -->
+<details>
+<summary>Voir le corrigé — Exercice 4 (applications)</summary>
+<div class="redac">
+<span class="box-title">✍️ Rédaction type</span>
+<strong>(1)</strong> \(f\) n'est pas injective : \(f(1) = f(-1) = 1\) et \(1 \ne -1\).<br>
+\(f\) est surjective : soit \(w \in \mathbb C\). Si \(w = 0\), \(f(0) = w\). Sinon \(w = re^{i\theta}\), \(r &gt; 0\), et \(z = \sqrt r\, e^{i\theta/2}\) vérifie \(f(z) = r e^{i\theta} = w\).<br><br>
+<strong>(2)</strong> \(g\) n'est pas injective : \(g(0) = 1 = e^{2i\pi} = g(2\pi)\).<br>
+\(g(\mathbb R) = \mathbb U\) : pour tout \(t\), \(|e^{it}| = 1\), donc \(g(\mathbb R) \subset \mathbb U\). Si \(|z| = 1\), \(z\) a un argument \(\theta\) et \(z = e^{i\theta} = g(\theta)\), donc \(\mathbb U \subset g(\mathbb R)\).<br>
+Restriction à \([0, 2\pi[\) :<br>
+— injective : si \(e^{it} = e^{is}\) avec \(s, t \in [0, 2\pi[\), alors \(t - s = 2k\pi\), \(k \in \mathbb Z\). Or \(-2\pi &lt; t - s &lt; 2\pi\), donc \(k = 0\) et \(t = s\) ;<br>
+— surjective : tout \(z \in \mathbb U\) a un argument, défini à \(2\pi\) près, donc on peut le choisir dans \([0, 2\pi[\).
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ Pièges</span>
+1. \(e^{it} = e^{is} \iff t - s \in 2\pi\mathbb Z\), et non \(t = s\).<br>
+2. Pour la surjectivité de \(f\), on ne peut pas utiliser \(\sqrt w\) (non défini sur \(\mathbb C\)).
+</div>
+</details>
+
+<!-- Ex 5 -->
+<details>
+<summary>Voir le corrigé — Exercice 5 (nombres complexes)</summary>
+<div class="box tip">
+<span class="box-title">💡 Méthode</span>
+1. Module : \(|a+ib| = \sqrt{a^2+b^2}\).<br>
+2. Argument : on factorise le module, puis on reconnaît \(\cos\theta\) et \(\sin\theta\).<br>
+3. Quotient en forme exponentielle : on divise les modules, on soustrait les arguments.<br>
+4. Quotient en forme algébrique : on multiplie en haut et en bas par le conjugué du dénominateur.
+</div>
+<div class="redac">
+<span class="box-title">✍️ Rédaction type</span>
+<strong>(1)</strong> \(|u| = \sqrt{1+1} = \sqrt 2\) et \(u = \sqrt 2\left(\frac{\sqrt2}{2} + i\frac{\sqrt2}{2}\right)\), donc \(\arg u = \frac\pi4\) et \(u = \sqrt2\, e^{i\pi/4}\).<br>
+\(|v| = \sqrt{1+3} = 2\) et \(v = 2\left(\frac12 - i\frac{\sqrt3}{2}\right)\), donc \(\arg v = -\frac\pi3\) et \(v = 2\, e^{-i\pi/3}\).<br><br>
+<strong>(2)</strong> \(z = \dfrac{\sqrt2\, e^{i\pi/4}}{2\, e^{-i\pi/3}} = \dfrac{\sqrt2}{2}\, e^{i(\pi/4 + \pi/3)} = \dfrac{\sqrt2}{2}\, e^{i\,7\pi/12}\).<br>
+Forme algébrique : \(z = \dfrac{(1+i)(1+i\sqrt3)}{(1-i\sqrt3)(1+i\sqrt3)} = \dfrac{1 + i\sqrt3 + i - \sqrt3}{4} = \dfrac{1-\sqrt3}{4} + i\,\dfrac{1+\sqrt3}{4}\).<br>
+On identifie les parties réelles et imaginaires : \(\frac{\sqrt2}{2}\cos\frac{7\pi}{12} = \frac{1-\sqrt3}{4}\) et \(\frac{\sqrt2}{2}\sin\frac{7\pi}{12} = \frac{1+\sqrt3}{4}\).<br>
+Donc \(\cos\frac{7\pi}{12} = \dfrac{1-\sqrt3}{2\sqrt2} = \dfrac{\sqrt2-\sqrt6}{4}\) et \(\sin\frac{7\pi}{12} = \dfrac{\sqrt2+\sqrt6}{4}\).<br><br>
+<strong>(3)</strong> \(z^{12} = \left(\frac{\sqrt2}{2}\right)^{12} e^{i\,7\pi} = \frac{2^6}{2^{12}} \times (-1) = -\dfrac{1}{64}\).<br><br>
+<strong>(4)</strong> \(\Delta = (3+i)^2 - 4(2+2i) = 9 + 6i - 1 - 8 - 8i = -2i\).<br>
+On cherche \(\delta\) avec \(\delta^2 = -2i\) : \((1-i)^2 = 1 - 2i - 1 = -2i\), donc \(\delta = 1 - i\).<br>
+Solutions : \(z_1 = \dfrac{3+i+1-i}{2} = 2\) et \(z_2 = \dfrac{3+i-1+i}{2} = 1+i\).<br>
+(Vérification : \(z_1 + z_2 = 3+i\) et \(z_1 z_2 = 2+2i\).)<br><br>
+<strong>(5)</strong> On écrit \(z = re^{i\theta}\) et \(8i = 8e^{i\pi/2}\).<br>
+\(z^3 = 8i \iff r^3 = 8 \text{ et } 3\theta = \frac\pi2 + 2k\pi \iff r = 2 \text{ et } \theta = \frac\pi6 + \frac{2k\pi}{3}\), avec \(k = 0, 1, 2\).<br>
+\(z_0 = 2e^{i\pi/6} = \sqrt3 + i\), \(z_1 = 2e^{i5\pi/6} = -\sqrt3 + i\), \(z_2 = 2e^{i3\pi/2} = -2i\).<br><br>
+<strong>(6)</strong> Par Euler, \(\cos x = \frac{e^{ix} + e^{-ix}}{2}\). Donc<br>
+\(\cos^3 x = \dfrac{(e^{ix}+e^{-ix})^3}{8} = \dfrac{e^{3ix} + 3e^{ix} + 3e^{-ix} + e^{-3ix}}{8} = \dfrac{2\cos 3x + 6\cos x}{8} = \dfrac{\cos 3x + 3\cos x}{4}\).
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ Pièges</span>
+1. L'argument de \(v\) est \(-\frac\pi3\) et non \(\frac\pi3\) (partie imaginaire négative).<br>
+2. Pour \(z^3 = 8i\) : il y a <strong>3</strong> solutions (\(k = 0, 1, 2\)). En oublier une coûte la moitié des points.<br>
+3. \(\Delta\) complexe : on ne peut pas écrire \(\sqrt\Delta\). On cherche \(\delta\) tel que \(\delta^2 = \Delta\).<br>
+4. Développement de \((a+b)^3\) : coefficients 1, 3, 3, 1.
+</div>
+</details>
+
+<!-- Ex 6 -->
+<details>
+<summary>Voir le corrigé — Exercice 6 (groupes de racines de l'unité)</summary>
+<div class="redac">
+<span class="box-title">✍️ Rédaction type</span>
+<strong>(1)</strong> \(\mathbb U_n \subset \mathbb C^*\) : si \(z^n = 1\), alors \(z \ne 0\).<br>
+\(1 \in \mathbb U_n\) car \(1^n = 1\).<br>
+Soient \(z, w \in \mathbb U_n\). Alors \((z w^{-1})^n = z^n (w^n)^{-1} = 1 \times 1 = 1\), donc \(z w^{-1} \in \mathbb U_n\).<br>
+Donc \(\mathbb U_n\) est un sous-groupe de \((\mathbb C^*, \times)\).<br><br>
+<strong>(2)</strong> \(\mathbb U_4 = \{e^{2ik\pi/4} : k = 0,1,2,3\} = \{1, i, -1, -i\}\).
+<table class="perm">
+<tr><td>\(\times\)</td><td>1</td><td>\(i\)</td><td>\(-1\)</td><td>\(-i\)</td></tr>
+<tr><td>1</td><td>1</td><td>\(i\)</td><td>\(-1\)</td><td>\(-i\)</td></tr>
+<tr><td>\(i\)</td><td>\(i\)</td><td>\(-1\)</td><td>\(-i\)</td><td>1</td></tr>
+<tr><td>\(-1\)</td><td>\(-1\)</td><td>\(-i\)</td><td>1</td><td>\(i\)</td></tr>
+<tr><td>\(-i\)</td><td>\(-i\)</td><td>1</td><td>\(i\)</td><td>\(-1\)</td></tr>
+</table>
+<strong>(3)</strong> Si \(n = mk\) et \(z^m = 1\), alors \(z^n = (z^m)^k = 1\). Donc \(\mathbb U_m \subset \mathbb U_n\).<br><br>
+<strong>(4)</strong> Non. Soit \(j = e^{2i\pi/3} \in \mathbb U_3\) et \(i \in \mathbb U_4\).<br>
+\((ij)^3 = i^3 j^3 = -i \ne 1\), donc \(ij \notin \mathbb U_3\).<br>
+\((ij)^4 = i^4 j^4 = j \ne 1\), donc \(ij \notin \mathbb U_4\).<br>
+Donc \(ij \notin \mathbb U_3 \cup \mathbb U_4\) : la réunion n'est pas stable par produit, ce n'est pas un sous-groupe.
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ Pièges</span>
+1. Ne pas oublier de dire que \(\mathbb U_n \subset \mathbb C^*\) (0 n'y est pas).<br>
+2. Une réunion de sous-groupes n'est en général pas un sous-groupe : il faut un produit qui « sort ».
+</div>
+</details>
+
+<!-- Ex 7 -->
+<details>
+<summary>Voir le corrigé — Exercice 7 (anneaux et corps)</summary>
+<div class="redac">
+<span class="box-title">✍️ Rédaction type</span>
+<strong>(1)</strong> Non : \(\overline 3 \times \overline 4 = \overline{12} = \overline 0\) avec \(\overline 3 \ne \overline 0\) et \(\overline 4 \ne \overline 0\). Si \(\overline 3\) était inversible, on aurait \(\overline 4 = \overline 3^{-1}\, \overline 3\, \overline 4 = \overline 0\), ce qui est absurde. (Plus généralement, \(\mathbb Z/n\mathbb Z\) est un corps si et seulement si \(n\) est premier.)<br><br>
+<strong>(2)</strong> \(\mathrm{pgcd}(7, 26) = 1\) car 7 est premier et ne divise pas 26. Donc \(\overline 7\) est inversible.<br>
+Euclide : \(26 = 3 \times 7 + 5\), \(7 = 1 \times 5 + 2\), \(5 = 2 \times 2 + 1\).<br>
+Remontée : \(1 = 5 - 2 \times 2 = 5 - 2(7 - 5) = 3 \times 5 - 2 \times 7 = 3(26 - 3 \times 7) - 2 \times 7 = 3 \times 26 - 11 \times 7\).<br>
+Donc \(\overline 7 \times \overline{-11} = \overline 1\) : \(\overline 7^{-1} = \overline{-11} = \overline{15}\). (Vérification : \(7 \times 15 = 105 = 4 \times 26 + 1\).)<br>
+\(\overline 7 x + \overline 3 = \overline 5 \iff \overline 7 x = \overline 2 \iff x = \overline{15} \times \overline 2 = \overline{30} = \overline 4\). Unique solution : \(x = \overline 4\).<br><br>
+<strong>(3)</strong> \(\mathbb Z[i] \subset \mathbb C\) et \(1 = 1 + 0i \in \mathbb Z[i]\).<br>
+Soient \(a+ib,\ c+id \in \mathbb Z[i]\) :<br>
+\((a+ib) - (c+id) = (a-c) + i(b-d) \in \mathbb Z[i]\) ;<br>
+\((a+ib)(c+id) = (ac - bd) + i(ad + bc) \in \mathbb Z[i]\).<br>
+Donc \(\mathbb Z[i]\) est un sous-anneau de \(\mathbb C\).<br>
+Ce n'est pas un corps : \(2 \in \mathbb Z[i]\), son inverse dans \(\mathbb C\) est \(\frac12\), et \(\frac12 \notin \mathbb Z[i]\). Comme l'inverse est unique, 2 n'a pas d'inverse dans \(\mathbb Z[i]\).
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ Pièges</span>
+1. Vérifier l'inverse trouvé (\(7 \times 15 \equiv 1\)) : une erreur de signe dans la remontée d'Euclide est vite arrivée.<br>
+2. Sous-anneau : ne pas oublier \(1 \in \mathbb Z[i]\).
+</div>
+</details>
+
+<!-- Ex 8 -->
+<details>
+<summary>Voir le corrigé — Exercice 8 (permutations)</summary>
+<div class="redac">
+<span class="box-title">✍️ Rédaction type</span>
+<strong>(1)</strong> On suit les flèches : \(1 \to 4 \to 9 \to 1\), \(2 \to 6 \to 2\), \(3 \to 8 \to 5 \to 7 \to 3\).<br>
+\(\sigma = (1\ 4\ 9)(2\ 6)(3\ 8\ 5\ 7)\).<br><br>
+<strong>(2)</strong> Ordre = ppcm des longueurs = \(\mathrm{ppcm}(3, 2, 4) = 12\).<br>
+Signature : un cycle de longueur \(k\) a pour signature \((-1)^{k-1}\), donc \(\varepsilon(\sigma) = (-1)^{2} (-1)^{1} (-1)^{3} = (-1)^6 = 1\).<br><br>
+<strong>(3)</strong> \(2027 = 12 \times 168 + 11\) et \(\sigma^{12} = \mathrm{Id}\), donc \(\sigma^{2027} = \sigma^{11} = \sigma^{-1}\).<br>
+\(\sigma^{-1} = (1\ 9\ 4)(2\ 6)(3\ 7\ 5\ 8)\), c'est-à-dire :
+<table class="perm">
+<tr><td>\(x\)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+<tr><td>\(\sigma^{2027}(x)\)</td><td>9</td><td>6</td><td>7</td><td>1</td><td>8</td><td>2</td><td>5</td><td>3</td><td>4</td></tr>
+</table>
+<strong>(4)</strong> L'ordre d'une permutation est le ppcm des longueurs de ses cycles disjoints, et la somme des longueurs vaut au plus 9.<br>
+Ordre 20 : oui, \((1\ 2\ 3\ 4)(5\ 6\ 7\ 8\ 9)\) a pour ordre \(\mathrm{ppcm}(4,5) = 20\), avec \(4 + 5 = 9\).<br>
+Ordre 18 : il faudrait un cycle de longueur divisible par 9 (donc exactement 9, car la longueur est au plus 9), plus un cycle de longueur paire. Cela fait au moins \(9 + 2 = 11 &gt; 9\) éléments. Impossible : <strong>non</strong>.
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ Pièges</span>
+1. Signature d'un cycle de longueur \(k\) : \((-1)^{k-1}\), et pas \((-1)^k\).<br>
+2. Pour l'inverse : on lit chaque cycle à l'envers.
+</div>
+</details>
+
+<!-- Ex 9 -->
+<details>
+<summary>Voir le corrigé — Exercice 9 (dénombrabilité)</summary>
+<div class="redac">
+<span class="box-title">✍️ Rédaction type</span>
+<strong>(1)</strong> \(\mathbb Q\) est dénombrable, donc \(\mathbb Q \times \mathbb Q\) aussi (un produit de deux ensembles dénombrables est dénombrable).<br>
+L'application \(\psi : \mathbb Q \times \mathbb Q \to \mathbb Q + i\mathbb Q\), \((a, b) \mapsto a + ib\) est surjective par définition, et injective par unicité de la forme algébrique (\(a + ib = a' + ib' \Rightarrow a = a',\ b = b'\)).<br>
+C'est une bijection, donc \(\mathbb Q + i\mathbb Q\) est dénombrable.<br><br>
+<strong>(2)</strong> Non. Par l'absurde : si \(\mathbb C\) était dénombrable, sa partie \(\mathbb R\) serait finie ou dénombrable. Or \(\mathbb R\) n'est pas dénombrable (Cantor). Contradiction.
+</div>
+</details>
+
+</div>
+</body>
+</html>

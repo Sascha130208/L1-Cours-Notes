@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche méthode ensembles</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../_commun/fiche-methode.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<div class="topbar"><a href="../../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Fiche méthode</span></div>
+<div class="page">
+
+<p class="fiches-nav noprint">Fiches méthode : <a href="../Ch2_Logique/methode_logique.html">Logique</a> · <strong>Ensembles</strong> · <a href="../Ch4_Relations_Applications/methode_applications.html">Applications</a> · <a href="../Ch5_Nombres_Reels/methode_sup_inf_limites.html">Suites et bornes</a> · <a href="../Ch7_Arithmetique_Modulo/methode_congruences_modulo.html">Modulo</a> · <a href="../Ch7_Groupes_Anneaux/methode_groupes.html">Groupes</a> · <a href="../Ch7_Permutations/methode_permutations.html">Permutations</a></p>
+
+<span class="chip">🧭 Examen 2024, partiels 2025 et 2026, TD 2</span>
+<h1>🧺 Fiche méthode : les ensembles</h1>
+
+<p class="noprint">Plan : <a href="#recopie">📋 À recopier</a> · <a href="#carte">🗺️ Quel type d'exo ?</a> · <a href="#types">🛠️ Les méthodes</a> · <a href="#pieges">⚠️ Pièges</a> · <a href="#annales">📚 Ce qui est tombé</a></p>
+
+<!-- ============================================================ -->
+<h2 id="recopie">📋 La fiche à recopier</h2>
+
+<div class="recopie">
+<ol>
+<li><span class="big">Montrer \(A\subset B\) :</span> « Soit \(x\in A\). … Donc \(x\in B\). »</li>
+
+<li><span class="big">Montrer \(A=B\) :</span> double inclusion, \(A\subset B\) <strong>et</strong> \(B\subset A\).</li>
+
+<li><span class="big">Traduire :</span><br>
+\(x\in A\cup B\) : \(x\in A\) <strong>ou</strong> \(x\in B\).<br>
+\(x\in A\cap B\) : \(x\in A\) <strong>et</strong> \(x\in B\).<br>
+\(x\in A\setminus B\) : \(x\in A\) <strong>et</strong> \(x\notin B\).<br>
+\(x\in A^c\) : \(x\in E\) et \(x\notin A\).</li>
+
+<li><span class="big">De Morgan :</span> \((A\cup B)^c=A^c\cap B^c\) et \((A\cap B)^c=A^c\cup B^c\).</li>
+
+<li><span class="big">Distributivité :</span> \(A\cap(B\cup C)=(A\cap B)\cup(A\cap C)\), et pareil en échangeant \(\cap\) et \(\cup\).</li>
+
+<li><span class="big">Raisonner par cas :</span> « Si \(x\in C\) … Si \(x\notin C\) … »</li>
+
+<li><span class="big">Montrer que c'est faux :</span> un contre-exemple avec de <strong>petits</strong> ensembles : \(\{1\}\), \(\{1,2\}\), \(\varnothing\).</li>
+
+<li><span class="big">Indicatrices :</span> \(\mathbb 1_{A^c}=1-\mathbb 1_A\), \(\mathbb 1_{A\cap B}=\mathbb 1_A\mathbb 1_B\), \(\mathbb 1_{A\cup B}=\mathbb 1_A+\mathbb 1_B-\mathbb 1_A\mathbb 1_B\).</li>
+
+<li><span class="big">\(\mathcal P(E)\)</span> = l'ensemble des parties de \(E\). Si \(E\) a \(n\) éléments, \(\mathcal P(E)\) en a \(2^n\).</li>
+</ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="carte">🗺️ Je bloque : c'est quel type d'exo ?</h2>
+
+<table class="map">
+<tr><th>L'énoncé dit…</th><th>Méthode</th></tr>
+<tr><td>« montrer que \(\dots\subset\dots\) »</td><td><a href="#t1">E1</a></td></tr>
+<tr><td>« montrer que \(\dots=\dots\) », « prouver que si …, alors \(A=B\) »</td><td><a href="#t2">E2</a></td></tr>
+<tr><td>« l'inclusion inverse est-elle vraie ? », « une seule condition suffit-elle ? », « a-t-on nécessairement … ? »</td><td><a href="#t3">E3</a></td></tr>
+<tr><td>« simplifier », « comparer pour l'inclusion »</td><td><a href="#t4">E4</a></td></tr>
+<tr><td>« fonction indicatrice » \(\mathbb 1_A\)</td><td><a href="#t5">E5</a></td></tr>
+<tr><td>« décrire \(\mathcal P(\dots)\) », « cardinal de … »</td><td><a href="#t6">E6</a></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="types">🛠️ Les méthodes, une par une</h2>
+<p class="see">Corrigés des exemples cachés : essaie d'abord.</p>
+
+<!-- E1 -->
+<div class="type" id="t1">
+<h3>E1 · Montrer une inclusion</h3>
+<p><span class="tag">Partiel 2026 exo 6</span><span class="tag">TD 2 exos 6, 8</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>« Soit \(x\in\) [ensemble de gauche]. »</li>
+<li>Traduis ce que ça veut dire avec « et / ou / \(\notin\) » (règle 3).</li>
+<li>S'il y a un « ou » ou un troisième ensemble : sépare en cas (\(x\in C\) / \(x\notin C\)).</li>
+<li>Dans chaque cas, montre que \(x\) est dans l'ensemble de droite.</li>
+<li>« Donc [gauche] \(\subset\) [droite]. »</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemple : partiel 2026, \(A\setminus B\subset(A\setminus C)\cup(C\setminus B)\)</summary>
+<p>Soit \(x\in A\setminus B\) : \(x\in A\) et \(x\notin B\).<br>
+1. Cas \(x\in C\) : \(x\in C\) et \(x\notin B\), donc \(x\in C\setminus B\).<br>
+2. Cas \(x\notin C\) : \(x\in A\) et \(x\notin C\), donc \(x\in A\setminus C\).<br>
+Dans les deux cas \(x\in(A\setminus C)\cup(C\setminus B)\).</p>
+<p><strong>Inclusion inverse ?</strong> Fausse : \(A=B=\{1\}\), \(C=\varnothing\). Alors \(A\setminus B=\varnothing\) mais \(A\setminus C=\{1\}\).</p>
+</details>
+</div>
+
+<!-- E2 -->
+<div class="type" id="t2">
+<h3>E2 · Montrer une égalité</h3>
+<p><span class="tag">Examen 2024 exo 3</span><span class="tag">TD 2 exos 8, 9</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Annonce : « Montrons \(A\subset B\) puis \(B\subset A\). »</li>
+<li>Fais chaque inclusion avec E1.</li>
+<li>Si la 2ᵉ est « pareille en échangeant les lettres », écris-le : « De la même façon, … ».</li>
+<li>Avec des hypothèses (« si \(A\cup B=A\cap B\) … ») : utilise-les pour passer d'un ensemble à l'autre.</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemple : examen 2024, si \(A\cup B=A\cap B\) alors \(A=B\)</summary>
+<p>1. Soit \(x\in A\). Alors \(x\in A\cup B=A\cap B\), donc \(x\in B\). Ainsi \(A\subset B\).<br>
+2. De la même façon (en échangeant \(A\) et \(B\)), \(B\subset A\).<br>
+3. Donc \(A=B\).</p>
+</details>
+
+<div class="box tip">
+<span class="box-title">💡 L'autre façon : calculer</span>
+Avec les règles (De Morgan, distributivité, \(A\setminus B=A\cap B^c\)), on transforme un côté jusqu'à obtenir l'autre. Utile pour « simplifier ».
+</div>
+</div>
+
+<!-- E3 -->
+<div class="type" id="t3">
+<h3>E3 · « Est-ce toujours vrai ? » → contre-exemple</h3>
+<p><span class="tag">Examen 2024 exo 3 (2)</span><span class="tag">Partiel 2026 exo 6</span><span class="tag">TD 2 exo 7</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Fais un dessin (patates de Venn) pour voir où ça peut rater.</li>
+<li>Choisis des ensembles <strong>concrets et petits</strong> : \(E=\{1,2,3\}\), \(A=\{1\}\)…</li>
+<li>Calcule les deux côtés et montre qu'ils sont différents.</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemple : \(A\cup B=A\cup C\) suffit-il pour avoir \(B=C\) ?</summary>
+<p>Non : \(A=\{1,2\}\), \(B=\{1\}\), \(C=\{2\}\). Alors \(A\cup B=A\cup C=\{1,2\}\), mais \(B\ne C\).<br>
+Pareil pour \(A\cap B=A\cap C\) seul : \(A=\varnothing\), \(B=\{1\}\), \(C=\{2\}\).</p>
+<p>Mais les <strong>deux ensemble</strong> donnent \(B=C\) (examen 2024) : soit \(x\in B\) ; si \(x\in A\), alors \(x\in A\cap B=A\cap C\), donc \(x\in C\) ; si \(x\notin A\), alors \(x\in A\cup B=A\cup C\), donc \(x\in C\).</p>
+</details>
+</div>
+
+<!-- E4 -->
+<div class="type" id="t4">
+<h3>E4 · Simplifier, comparer pour l'inclusion</h3>
+<p><span class="tag">TD 2 exos 4, 6, 12</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Dessine les patates et colorie chaque ensemble : tu vois la réponse.</li>
+<li>Écris la réponse, puis prouve-la (E1/E2 ou par le calcul).</li>
+<li>« Comparer » : prouve l'inclusion qui marche, et donne un contre-exemple pour l'autre (E3).</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemples rapides</summary>
+<p>\(A\cap(A\cup B)=A\) · \(A\cup(A\cap B)=A\) · \(A\setminus(A\cap B)=A\setminus B\) · \(A\cup(B\setminus A)=A\cup B\) · \(A\setminus(B\setminus A)=A\).</p>
+</details>
+</div>
+
+<!-- E5 -->
+<div class="type" id="t5">
+<h3>E5 · Fonctions indicatrices</h3>
+<p><span class="tag">Partiel 2025 exo 8</span><span class="tag">TD 2 exo 24</span></p>
+
+<div class="box info">
+<span class="box-title">📌 Étapes</span>
+<ol class="steps">
+<li>Deux fonctions sont égales si elles ont la même valeur en <strong>chaque</strong> \(x\in E\).</li>
+<li>« Soit \(x\in E\). » Fais les cas : \(x\in A\) ou non (et \(x\in B\) ou non : 4 cas).</li>
+<li>Dans chaque cas, calcule les deux côtés (ils valent 0 ou 1) et compare.</li>
+<li>Un petit tableau à 4 lignes est une très bonne rédaction.</li>
+</ol>
+</div>
+
+<details>
+<summary>✏️ Exemple : \(\mathbb 1_{A\cup B}=\mathbb 1_A+\mathbb 1_B-\mathbb 1_A\mathbb 1_B\)</summary>
+<table>
+<tr><th>cas</th><th>\(\mathbb 1_A\)</th><th>\(\mathbb 1_B\)</th><th>droite</th><th>\(\mathbb 1_{A\cup B}\)</th></tr>
+<tr><td>\(x\in A,\ x\in B\)</td><td>1</td><td>1</td><td>1+1−1 = 1</td><td>1</td></tr>
+<tr><td>\(x\in A,\ x\notin B\)</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>\(x\notin A,\ x\in B\)</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>\(x\notin A,\ x\notin B\)</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</table>
+<p>Aussi : \(\mathbb 1_\varnothing=0\) (la fonction nulle) et \(\mathbb 1_E=1\) (la fonction constante 1).</p>
+</details>
+</div>
+
+<!-- E6 -->
+<div class="type" id="t6">
+<h3>E6 · Parties, produits, cardinaux</h3>
+<p><span class="tag">TD 2 exos 1, 3, 5</span></p>
+
+<div class="box info">
+<span class="box-title">📌 À savoir</span>
+<ol class="steps">
+<li>\(a\in E\) (élément) mais \(\{a\}\subset E\) (partie). \(\varnothing\subset E\) toujours.</li>
+<li>\(\mathcal P(\{a,b\})=\{\varnothing,\{a\},\{b\},\{a,b\}\}\) : 4 parties.</li>
+<li>\(\mathcal P(\varnothing)=\{\varnothing\}\) : 1 élément (pas zéro !).</li>
+<li>Cardinal d'un ensemble de couples : fais un tableau ou dessine les points dans le plan, et compte.</li>
+</ol>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="pieges">⚠️ Les pièges qui coûtent des points</h2>
+
+<div class="box danger">
+<span class="box-title">⚠️ À vérifier</span>
+<ol class="steps">
+<li>Une égalité = <strong>deux</strong> inclusions. Ne pas en oublier une.</li>
+<li>Un dessin de patates n'est pas une preuve (mais il aide à la trouver).</li>
+<li>\(\notin\) dans \(A\setminus B\) : ne pas l'oublier.</li>
+<li>\(\in\) et \(\subset\) : un élément <strong>appartient</strong>, une partie est <strong>incluse</strong>.</li>
+<li>« Est-ce vrai en général ? » : si non, un contre-exemple <strong>concret</strong> avec des nombres.</li>
+</ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="annales">📚 Ce qui est tombé</h2>
+
+<table class="map">
+<tr><th>Sujet</th><th>Questions</th><th>Méthodes</th></tr>
+<tr><td>Examen 2024 exo 3 (4,5 pts)</td><td>\(A\cup B=A\cap B\Rightarrow A=B\) ; deux conditions ⇒ \(B=C\), une seule suffit-elle ?</td><td>E2, E3</td></tr>
+<tr><td>Partiel 2025 exo 8 (4 pts)</td><td>indicatrices de \(\varnothing\), \(E\), \(A^c\), \(A\cap B\), \(A\cup B\)</td><td>E5</td></tr>
+<tr><td>Partiel 2026 exo 6 (2,5 pts)</td><td>\(A\setminus B\subset(A\setminus C)\cup(C\setminus B)\), inclusion inverse ?</td><td>E1, E3</td></tr>
+</table>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+#separator:tab
+#html:true
+#tags column:3
+Qu'est-ce qu'une <b>permutation</b> de \(E\) ?	Une <b>bijection</b> de \(E\) dans \(E\).	Ch7_Permutations
+Dans \(\sigma\circ\tau\), qui agit en premier ?	\(\tau\) (de droite à gauche).	Ch7_Permutations
+\(S_n\) est-il commutatif ?	<b>Non</b> dès \(n\ge3\) : \(\langle1,2\rangle\circ\langle2,3\rangle\neq\langle2,3\rangle\circ\langle1,2\rangle\).	Ch7_Permutations
+Définition du <b>support</b> de \(\sigma\) ?	\(\{x\mid\sigma(x)\neq x\}\) : les éléments qui bougent.	Ch7_Permutations
+Deux permutations à supports disjoints…	…<b>commutent</b>.	Ch7_Permutations
+Que fait le cycle \(\langle a_0,a_1,\dots,a_{p-1}\rangle\) ?	\(a_0\mapsto a_1\mapsto\dots\mapsto a_{p-1}\mapsto a_0\), et fixe tout le reste.	Ch7_Permutations
+Ordre d'un cycle de longueur \(p\) ?	\(p\).	Ch7_Permutations
+Réciproque de \(\langle a_0,\dots,a_{p-1}\rangle\) ?	\(\langle a_{p-1},\dots,a_1,a_0\rangle\) (on lit à l'envers).	Ch7_Permutations
+Qu'est-ce qu'une <b>transposition</b> ?	Un cycle de longueur 2 \(\langle a,b\rangle\) : échange \(a\) et \(b\). Elle est sa propre réciproque.	Ch7_Permutations
+Un cycle de longueur \(p\) en transpositions ?	\(p-1\) transpositions : \(\langle a_0,a_1\rangle\circ\langle a_1,a_2\rangle\circ\dots\circ\langle a_{p-2},a_{p-1}\rangle\).	Ch7_Permutations
+Théorème de décomposition en cycles ?	Toute permutation est un produit de cycles <b>à supports disjoints</b>, unique à l'ordre près.	Ch7_Permutations
+Méthode pour décomposer \(\sigma\) en cycles ?	Partir du plus petit élément non traité, suivre ses images jusqu'à revenir ; recommencer ; ignorer les points fixes.	Ch7_Permutations
+Décomposer \(\sigma=\begin{pmatrix}1&2&3&4&5&6\\3&5&4&1&2&6\end{pmatrix}\).	\(\langle1,3,4\rangle\circ\langle2,5\rangle\) (6 est fixe).	Ch7_Permutations
+Ordre d'une permutation ?	Le <b>PPCM</b> des longueurs de ses cycles disjoints.	Ch7_Permutations
+Ordre de \(\langle1,2\rangle\circ\langle3,4\rangle\) ?	\(\mathrm{PPCM}(2,2)=2\) (pas 4 !).	Ch7_Permutations
+Signature d'une transposition ?	\(-1\).	Ch7_Permutations
+Signature d'un cycle de longueur \(p\) ?	\((-1)^{p-1}\) : un cycle de longueur paire est <b>impair</b>.	Ch7_Permutations
+Signature d'un produit de \(m\) transpositions ?	\((-1)^m\).	Ch7_Permutations
+\(\varepsilon(\sigma\circ\tau)\) ?	\(\varepsilon(\sigma)\varepsilon(\tau)\) : la signature est un morphisme.	Ch7_Permutations
+Formule de la signature avec les orbites ?	\(\varepsilon(\sigma)=(-1)^{\mathrm{card}\,E-\text{nombre d'orbites}}\) (points fixes comptés comme orbites).	Ch7_Permutations
+Signature de \(\langle1,3,4\rangle\circ\langle2,5\rangle\) ?	\((-1)^2(-1)^1=-1\).	Ch7_Permutations
+Permutation paire / impaire ? Groupe alterné ?	Paire si \(\varepsilon=1\), impaire si \(\varepsilon=-1\). Les paires forment le <b>groupe alterné</b> \(\mathcal A(E)\).	Ch7_Permutations

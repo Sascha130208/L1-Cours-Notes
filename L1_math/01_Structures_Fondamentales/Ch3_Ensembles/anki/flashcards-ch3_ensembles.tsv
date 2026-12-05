@@ -1,0 +1,31 @@
+#separator:tab
+#html:true
+#tags column:3
+Définition de \(A \subset B\) (formule) ?	\(\forall x \in A,\ x \in B\).	Ch3_Ensembles
+Définition de \(A = B\) (formule) ? Version pratique ?	\(\forall x,\ (x\in A \Leftrightarrow x \in B)\). Pratique : \((A \subset B\) <b>et</b> \(B \subset A)\) = <b>double inclusion</b>.	Ch3_Ensembles
+Différence entre \(\in\) et \(\subset\) ?	\(\in\) : <b>élément</b> \(\leftrightarrow\) ensemble. \(\subset\) : <b>ensemble</b> \(\leftrightarrow\) ensemble. \(1 \in [0,2]\) mais \(\{1\}\subset[0,2]\).	Ch3_Ensembles
+\(\emptyset\) et \(\{\emptyset\}\) sont-ils égaux ?	<b>Non.</b> \(\emptyset\) a 0 élément, \(\{\emptyset\}\) en a <b>1</b> (l'ensemble vide).	Ch3_Ensembles
+L'ordre et les répétitions comptent-ils dans un ensemble ?	<b>Non</b> : \(\{1,2,3\}=\{3,1,2\}=\{1,3,1,2\}\) (cardinal 3). Mais pour les <b>couples</b>, l'ordre compte.	Ch3_Ensembles
+Pour \(E=\{a,b,c\}\) : \(\emptyset \in E\) ? \(\emptyset \subset E\) ? \(\{\emptyset\}\subset E\) ?	\(\emptyset\in E\) : <b>non</b>. \(\emptyset \subset E\) : <b>oui</b>. \(\{\emptyset\}\subset E\) : <b>non</b> (car \(\emptyset \notin E\)).	Ch3_Ensembles
+Pourquoi \(\emptyset \subset A\) pour tout \(A\) ?	« \(\forall x \in \emptyset, x \in A\) » est <b>vraie à vide</b> (aucun \(x\) à tester).	Ch3_Ensembles
+Les trois propriétés qui font de \(\subset\) un <b>ordre</b> ?	Réflexivité \(A\subset A\) ; transitivité ; antisymétrie (\(A\subset B\) et \(B\subset A \Rightarrow A=B\)).	Ch3_Ensembles
+L'inclusion est-elle un ordre <b>total</b> ?	<b>Non.</b> \(\{0,1\}\) et \(\{1,2\}\) sont incomparables.	Ch3_Ensembles
+Définition de \(A \cap B\) et de \(\bigcap_{i\in I} A_i\) ?	\(A\cap B=\{x \mid x\in A \text{ et } x\in B\}\) ; \(\bigcap_i A_i=\{x\mid \forall i\in I, x\in A_i\}\).	Ch3_Ensembles
+Définition de \(A \cup B\) et de \(\bigcup_{i\in I} A_i\) ?	\(A\cup B=\{x \mid x\in A \text{ ou } x\in B\}\) ; \(\bigcup_i A_i=\{x\mid \exists i\in I, x\in A_i\}\).	Ch3_Ensembles
+Définition de \(A \setminus B\) ? Faut-il \(B\subset A\) ?	\(A\setminus B=\{x\in A \mid x\notin B\}\). <b>Non</b>, pas besoin que \(B \subset A\).	Ch3_Ensembles
+Complémentaire \(\complement_E(A)\) : définition et notation ?	Si \(A\subset E\) : \(\complement_E(A)=E\setminus A\), noté aussi \(A^c\).	Ch3_Ensembles
+Lois de De Morgan pour les ensembles ?	\((A\cup B)^c=A^c\cap B^c\) et \((A\cap B)^c=A^c\cup B^c\).	Ch3_Ensembles
+Distributivité de \(\cap\) sur \(\cup\) ?	\(A\cap(B\cup C)=(A\cap B)\cup(A\cap C)\).	Ch3_Ensembles
+Absorption : \(A\cap(A\cup B)\) et \(A\cup(A\cap B)\) ?	Les deux valent \(A\).	Ch3_Ensembles
+La différence \(\setminus\) est-elle commutative / associative ?	<b>Non</b> dans les deux cas : elle « se comporte moins bien ».	Ch3_Ensembles
+Définition de \(\mathcal{P}(E)\) ?	\(\mathcal{P}(E)=\{A \mid A\subset E\}\) : l'ensemble de <b>toutes les parties</b> de \(E\).	Ch3_Ensembles
+Que valent \(\mathcal{P}(\emptyset)\) et \(\mathcal{P}(\{\emptyset\})\) ?	\(\mathcal{P}(\emptyset)=\{\emptyset\}\) ; \(\mathcal{P}(\{\emptyset\})=\{\emptyset,\{\emptyset\}\}\).	Ch3_Ensembles
+Cardinal de \(\mathcal{P}(E)\) si \(\operatorname{card}E=n\) ?	\(2^n\) (chaque élément est dedans ou dehors).	Ch3_Ensembles
+Définition de la différence symétrique \(A\,\Delta\, B\) ?	\((A\setminus B)\cup(B\setminus A)\) : éléments dans <b>exactement un</b> des deux (« ou exclusif »).	Ch3_Ensembles
+Définition de \(A\times B\) et égalité de deux couples ?	\(A\times B=\{(a,b)\mid a\in A, b\in B\}\) ; \((a,b)=(a',b')\Leftrightarrow a=a'\) <b>et</b> \(b=b'\).	Ch3_Ensembles
+Définition de \(E^n\) ?	\(E\times\dots\times E\) (\(n\) fois) \(=\{(x_1,\dots,x_n)\mid x_1,\dots,x_n\in E\}\).	Ch3_Ensembles
+Énoncé de l'<b>axiome du choix</b> (version du cours) ?	Pour toute famille \((E_i)_{i\in I}\) d'ensembles <b>non vides</b>, le produit \(\prod_{i\in I}E_i\) est <b>non vide</b>.	Ch3_Ensembles
+Comment <b>prouver</b> \(A\subset B\) ?	« <b>Soit \(x\in A\).</b> … Donc \(x\in B\). »	Ch3_Ensembles
+Comment <b>prouver</b> \(A=B\) ?	<b>Double inclusion</b> : \(A\subset B\) puis \(B\subset A\) (ou chaîne d'équivalences si tout est réversible).	Ch3_Ensembles
+Dictionnaire logique ↔ ensembles ?	\(\wedge\leftrightarrow\cap\) ; \(\vee\leftrightarrow\cup\) ; \(\neg\leftrightarrow\) complémentaire ; \(\Rightarrow\leftrightarrow\subset\) ; \(\Leftrightarrow\leftrightarrow =\) ; \(\forall\leftrightarrow\bigcap\) ; \(\exists\leftrightarrow\bigcup\).	Ch3_Ensembles
+\(A\cap B=A\cap C\) implique-t-il \(B=C\) ? Et \(A\cup B=A\cup C\) ? Et les deux ensemble ?	Seul : <b>non</b> (\(A=\emptyset\) pour \(\cap\) ; \(A=E\) pour \(\cup\)). <b>Les deux ensemble : oui.</b>	Ch3_Ensembles

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les relations</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<div class="topbar"><a href="../../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Chapitre 4.1</span></div>
+<div class="page">
+
+<span class="chip">📄 Poly page 19</span>
+<h1>🔗 Chapitre 4 — Les relations</h1>
+
+<p>Jusqu'ici on a manipulé des ensembles. Maintenant on veut dire comment des éléments sont <strong>liés entre eux</strong> : « \(x\) est plus petit que \(y\) », « \(x\) a la même parité que \(y\) », « \(A\) est inclus dans \(B\) »… C'est la notion de <strong>relation</strong>. Elle sert de base aux fonctions (chapitre suivant) et à la construction des nombres (chapitre 5).</p>
+
+<h2>1️⃣ Définition d'une relation binaire</h2>
+<div class="box info">
+<span class="box-title">📌 Définition 2 (relation)</span>
+Une <strong>relation binaire</strong> \(\mathcal R\) d'un ensemble de départ \(E\) vers un ensemble d'arrivée \(F\) est définie par une partie \(\mathrm{Gr}(\mathcal R) \subset E \times F\), appelée <strong>graphe</strong> de \(\mathcal R\).<br>
+Si \((x,y) \in \mathrm{Gr}(\mathcal R)\), on dit que <strong>\(x\) est en relation avec \(y\)</strong> et on note \(x \,\mathcal R\, y\).
+</div>
+<p><strong>En clair :</strong> une relation, c'est juste la <em>liste des couples</em> \((x,y)\) qui « vont ensemble ». Rien de plus.</p>
+<div class="box tip">
+<span class="box-title">💡 Exemple</span>
+Sur \(E = \{1,2,3\}\), la relation « \(x\) divise \(y\) » a pour graphe
+\[\mathrm{Gr} = \{(1,1),(1,2),(1,3),(2,2),(3,3)\}.\]
+On a \(1 \,\mathcal R\, 3\) (car \(1\) divise \(3\)) mais pas \(2 \,\mathcal R\, 3\).
+</div>
+<p>Si \(E = F\), on dit que \(\mathcal R\) est une <strong>relation interne</strong> sur \(E\). C'est le cas qui nous intéresse dans la suite.</p>
+
+<h2>2️⃣ Les 4 propriétés à connaître par cœur</h2>
+<p>Soit \(\mathcal R\) une relation interne sur \(E\). On dit que \(\mathcal R\) est :</p>
+<table>
+<tr><th>Propriété</th><th>Définition formelle</th><th>En français</th></tr>
+<tr><td><strong>réflexive</strong></td><td>\(\forall x \in E,\ x\,\mathcal R\,x\)</td><td>tout élément est en relation avec lui-même</td></tr>
+<tr><td><strong>symétrique</strong></td><td>\(\forall x,y \in E,\ (x\,\mathcal R\,y \Leftrightarrow y\,\mathcal R\,x)\)</td><td>si ça marche dans un sens, ça marche dans l'autre</td></tr>
+<tr><td><strong>antisymétrique</strong></td><td>\(\forall x,y \in E,\ \big((x\,\mathcal R\,y \text{ et } y\,\mathcal R\,x) \Rightarrow x = y\big)\)</td><td>les deux sens à la fois, seulement si \(x=y\)</td></tr>
+<tr><td><strong>transitive</strong></td><td>\(\forall x,y,z \in E,\ \big((x\,\mathcal R\,y \text{ et } y\,\mathcal R\,z) \Rightarrow x\,\mathcal R\,z\big)\)</td><td>on peut « enchaîner » les relations</td></tr>
+</table>
+
+<div class="box warn">
+<span class="box-title">⚠️ Piège classique : antisymétrique ≠ « pas symétrique »</span>
+Une relation peut être <strong>à la fois</strong> symétrique et antisymétrique (l'égalité \(=\) l'est !), ou <strong>ni l'une ni l'autre</strong>. « Antisymétrique » ne veut pas dire « le contraire de symétrique ».
+</div>
+
+<h3>Comment prouver / réfuter chaque propriété</h3>
+<div class="box tip">
+<span class="box-title">💡 Méthode</span>
+• <strong>Prouver</strong> une propriété (c'est un « ∀ ») : <em>« Soit \(x \in E\)… »</em> (ou soient \(x,y\), ou \(x,y,z\)), on suppose l'hypothèse, on démontre la conclusion.<br>
+• <strong>Réfuter</strong> une propriété (sa négation est un « ∃ ») : on exhibe <strong>un contre-exemple</strong> précis.<br>
+Exemple : \(\lt\) sur \(\mathbb R\) n'est pas réflexive car \(1 \lt 1\) est faux.
+</div>
+
+<h2>3️⃣ Relation d'équivalence</h2>
+<div class="box info">
+<span class="box-title">📌 Définition 3</span>
+Une relation interne sur \(E\) est une <strong>relation d'équivalence</strong> si elle est <strong>réflexive, symétrique et transitive</strong>.
+</div>
+<p><strong>Idée :</strong> une relation d'équivalence exprime « \(x\) et \(y\) se ressemblent pour un certain critère ». Exemples :</p>
+<ul>
+<li>l'égalité \(=\) sur n'importe quel ensemble ;</li>
+<li>« avoir la même parité » sur \(\mathbb Z\) ;</li>
+<li>« \(x \equiv y \pmod n\) », c'est-à-dire \(n\) divise \(x-y\) (on le reverra au chapitre 7) ;</li>
+<li>« avoir le même cardinal » entre ensembles (chapitre 4.6).</li>
+</ul>
+<details>
+<summary>✏️ Exemple rédigé : « même parité » est une relation d'équivalence sur \(\mathbb Z\)</summary>
+<p>On pose \(x\,\mathcal R\,y \iff x - y\) est pair, c'est-à-dire \(\exists k\in\mathbb Z,\ x-y = 2k\).</p>
+<p><strong>Réflexive.</strong> Soit \(x \in \mathbb Z\). On a \(x - x = 0 = 2\times 0\), donc \(x\,\mathcal R\,x\).</p>
+<p><strong>Symétrique.</strong> Soient \(x,y\in\mathbb Z\) tels que \(x\,\mathcal R\,y\) : il existe \(k\) tel que \(x-y=2k\). Alors \(y-x = 2(-k)\) avec \(-k\in\mathbb Z\), donc \(y\,\mathcal R\,x\).</p>
+<p><strong>Transitive.</strong> Soient \(x,y,z\) avec \(x-y=2k\) et \(y-z=2k'\). En additionnant : \(x-z = 2(k+k')\), donc \(x\,\mathcal R\,z\).</p>
+<p>Donc \(\mathcal R\) est une relation d'équivalence. ∎</p>
+</details>
+<p>On regroupe les éléments équivalents en <strong>classes d'équivalence</strong> (ici : la classe des pairs et celle des impairs). Cette idée sera centrale au chapitre 5 (construction de \(\mathbb Z\) et \(\mathbb Q\)) et au chapitre 7 (congruences).</p>
+
+<h2>4️⃣ Relation d'ordre</h2>
+<div class="box info">
+<span class="box-title">📌 Définition 4</span>
+\(\mathcal R\) est une <strong>relation d'ordre</strong> sur \(E\) si elle est <strong>réflexive, antisymétrique et transitive</strong>. On dit alors que \((E,\mathcal R)\) est un <strong>ensemble ordonné</strong>.<br>
+• L'ordre est <strong>total</strong> si deux éléments sont toujours comparables : \(\forall x,y\in E,\ (x\,\mathcal R\,y \text{ ou } y\,\mathcal R\,x)\). Sinon il est <strong>partiel</strong>.<br>
+• C'est un <strong>ordre strict</strong> si \(x\,\mathcal R\,y \Rightarrow x \neq y\).
+</div>
+
+<table>
+<tr><th>Relation</th><th>Réfl.</th><th>Sym.</th><th>Antisym.</th><th>Trans.</th><th>Nature</th></tr>
+<tr><td>\(=\)</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>équivalence ET ordre</td></tr>
+<tr><td>\(\le\) sur \(\mathbb R\)</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>ordre total</td></tr>
+<tr><td>\(\lt\) sur \(\mathbb R\)</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>ordre strict</td></tr>
+<tr><td>\(\subset\) sur \(\mathcal P(E)\)</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>ordre <strong>partiel</strong></td></tr>
+<tr><td>« divise » sur \(\mathbb N\)</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>ordre partiel</td></tr>
+<tr><td>même parité sur \(\mathbb Z\)</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>équivalence</td></tr>
+</table>
+
+<div class="box warn">
+<span class="box-title">⚠️ Pourquoi \(\lt\) est quand même antisymétrique ?</span>
+L'hypothèse « \(x \lt y\) et \(y \lt x\) » n'est <strong>jamais</strong> vraie. Une implication dont l'hypothèse est toujours fausse est toujours vraie (revoir la table de \(\Rightarrow\), chapitre 2). Donc l'antisymétrie est vérifiée « par vacuité ».
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ « divise » sur \(\mathbb Z\) n'est PAS antisymétrique</span>
+\(2 \mid -2\) et \(-2 \mid 2\), mais \(2 \neq -2\). C'est pour ça qu'on se place sur \(\mathbb N\) pour en faire un ordre.
+</div>
+
+<p><strong>Notation :</strong> pour une relation d'ordre quelconque, on écrit souvent \(\preceq\) (et \(\prec\) pour l'ordre strict). Pour \(\mathbb R\) on garde \(\le, \ge, \lt, \gt\).</p>
+
+<h2>📝 À retenir</h2>
+<div class="box tip">
+<span class="box-title">🧠 Moyen mnémotechnique</span>
+• <strong>Équivalence = R S T</strong> (Réflexive, Symétrique, Transitive) → « se ressembler ».<br>
+• <strong>Ordre = R A T</strong> (Réflexive, Antisymétrique, Transitive) → « être plus petit que ».<br>
+Seule la lettre du milieu change !
+</div>
+
+<div class="nav-links">
+  <a href="../Ch3_Ensembles/cours_2_operations_ensembles.html">← Opérations sur les ensembles</a>
+  <a href="cours_2_fonctions_applications.html">Fonctions et applications →</a>
+</div>
+
+</div>
+</body>
+</html>

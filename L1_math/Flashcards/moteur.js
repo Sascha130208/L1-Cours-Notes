@@ -21,6 +21,9 @@
 
   /* ---------- état ---------- */
   var sel = new Set(deck.tags.map(function (t) { return t.key; }));
+  /* ?t=Ch6_Calcul,Ch6_Expo : ne cocher que ces thèmes (liens depuis les pages de chapitre) */
+  var wanted = (new URLSearchParams(location.search).get('t') || '').split(',').filter(function (k) { return sel.has(k); });
+  if (wanted.length) sel = new Set(wanted);
   var opt = { shuffle: true, skipKnown: true };
   var screen = 'setup';
   var round = 1, queue = [], missed = [], idx = 0, nOk = 0, nKo = 0, history = [], flipped = false;

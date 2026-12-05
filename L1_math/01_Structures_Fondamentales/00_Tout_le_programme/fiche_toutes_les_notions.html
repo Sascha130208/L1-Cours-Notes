@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toutes les notions SF</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<style>
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg,#fff);padding:10px 0 8px;border-bottom:1px solid rgba(127,127,127,.25);margin-bottom:14px}
+.toolbar input{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid rgba(127,127,127,.4);font-size:15px;background:transparent;color:inherit}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fl button{border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;opacity:.45}
+.fl button.on{opacity:1;border-color:#6d5dfc;background:rgba(109,93,252,.12)}
+.fl .act{opacity:1}
+.count{font-size:13px;opacity:.7;margin-top:6px}
+h2.lvl{margin-top:34px}
+.lvl-desc{opacity:.75;margin-top:-6px}
+.notion{border:1px solid rgba(127,127,127,.28);border-radius:14px;padding:12px 16px;margin:12px 0;background:rgba(127,127,127,.04)}
+.n-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.n-head h3{margin:0;flex:1 1 220px;font-size:1.05em}
+.n-num{min-width:28px;height:28px;border-radius:50%;background:#6d5dfc;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.n-tag{font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(127,127,127,.14)}
+.n-lv{color:#e0a800;font-size:13px;letter-spacing:1px}
+.n-res{margin:8px 0 6px}
+.notion details{margin:6px 0}
+.notion summary{font-size:14px}
+.det{padding:8px 4px 4px 14px;border-left:3px solid #6d5dfc;margin:6px 0 4px}
+.det table{margin:6px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../../../index.html#sf">← Sommaire</a><span>Structures Fondamentales — Toutes les notions</span></div>
+<div class="page">
+
+<span class="chip">📚 Cours + TD1 à TD4 + partiels 2025 et 2026</span><span class="chip">79 notions</span>
+<h1>🗺️ Toutes les notions de Structures fondamentales, de la plus simple à la plus dure</h1>
+<p>Chaque notion tient en quelques lignes. Clique sur les blocs pour <b>déplier</b> : <b>📖 En savoir plus</b> (précisions, pièges), <b>🧮 Démonstration</b> et <b>🎯 En exercice</b> (un vrai exercice de TD ou de partiel : comment reconnaître ce qu'on te demande et comment l'attaquer).</p>
+<div class="box tip"><span class="box-title">💡 Comment l'utiliser</span>
+Lis d'abord uniquement les résumés, niveau par niveau. Pour chaque notion, essaie de faire l'exercice dans ta tête <em>avant</em> de déplier « En exercice ». Les ★ indiquent la difficulté.</div>
+
+<div class="toolbar">
+<input id="q" type="search" placeholder="🔎 Chercher une notion (ex. : bijection, Bézout, signature…)">
+<div class="fl"><button class="f-ch on" data-ch="Logique">🧠 Logique</button><button class="f-ch on" data-ch="Ensembles">🧺 Ensembles</button><button class="f-ch on" data-ch="Relations">🔗 Relations</button><button class="f-ch on" data-ch="Applications">🎯 Applications</button><button class="f-ch on" data-ch="Cardinal">🔢 Cardinal</button><button class="f-ch on" data-ch="Nombres">🏗️ Nombres</button><button class="f-ch on" data-ch="Complexes">🌀 Complexes</button><button class="f-ch on" data-ch="Arithmétique">➗ Arithmétique</button><button class="f-ch on" data-ch="Groupes">⚙️ Groupes</button><button class="f-ch on" data-ch="Permutations">🔀 Permutations</button></div>
+<div class="fl"><button class="act" id="all">Tout déplier</button><button class="act" id="none">Tout replier</button><button class="act" id="ex">Déplier seulement les exercices</button></div>
+<div class="count"><span id="count"></span> · clic sur un chapitre = ne voir que lui, re-clic = tout revoir, Ctrl+clic = en ajouter</div>
+</div>
+
+<h2 class="lvl" id="niv1">★ Niveau 1 — Les bases</h2>
+<p class="lvl-desc">Ce qu'il faut savoir sans réfléchir : vocabulaire et définitions de départ.</p>
+<article class="notion" data-ch="Logique" data-lv="1">
+<div class="n-head"><span class="n-num">1</span><h3>Assertion (proposition)</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★</span></div>
+<p class="n-res">Un énoncé mathématique qui est <b>soit vrai, soit faux</b>. Une question, un ordre, un souhait ou une phrase avec une lettre non fixée ne sont pas des assertions.</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Deux pièges du TD1 : « Soit \(n\) un entier pair » est une <b>consigne</b> (elle fixe \(n\)), pas une assertion. « L'entier \(n\) divise 5 » n'est vrai ou faux qu'une fois \(n\) connu : c'est une assertion <em>dépendant de \(n\)</em>, notée \(P(n)\).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD1 ex.1</b> — « Quand les poules auront des dents. » → pas une assertion (subordonnée sans verbe principal). « Si 6 est impair, alors il existe \(n\) tel que \(6=2n+1\) » → assertion <b>vraie</b> (l'hypothèse est fausse, voir l'implication).<br><b>Réflexe :</b> se demander « puis-je répondre vrai ou faux sans information supplémentaire ? »</div></details>
+</article>
+<article class="notion" data-ch="Logique" data-lv="1">
+<div class="n-head"><span class="n-num">2</span><h3>Négation, « et », « ou »</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★</span></div>
+<p class="n-res">\(\neg P\) est vraie quand \(P\) est fausse. \(P\wedge Q\) est vraie si les <b>deux</b> le sont. \(P\vee Q\) est vraie si <b>au moins une</b> l'est : en maths, le « ou » est <b>inclusif</b>.</p>
+<details><summary>📖 En savoir plus</summary><div class="det"><table><tr><th>P</th><th>Q</th><th>P et Q</th><th>P ou Q</th></tr><tr><td>V</td><td>V</td><td>V</td><td>V</td></tr><tr><td>V</td><td>F</td><td>F</td><td>V</td></tr><tr><td>F</td><td>V</td><td>F</td><td>V</td></tr><tr><td>F</td><td>F</td><td>F</td><td>F</td></tr></table>\(P\vee\neg P\) est toujours vraie (tiers exclu), \(P\wedge\neg P\) toujours fausse.</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD1 ex.4</b> — \(A(x)\) : « \(x\le1\) ou \(x\ge4\) », \(B(x)\) : « \(-1\le x\le2\) ». On traduit chaque assertion en <b>ensemble</b> : \(A = ]-\infty,1]\cup[4,+\infty[\), \(B=[-1,2]\). Alors « ou » = réunion : \(A\cup B = ]-\infty,2]\cup[4,+\infty[\) ; « et » = intersection : \(A\cap B=[-1,1]\).<br><b>Réflexe :</b> et ↔ ∩, ou ↔ ∪, non ↔ complémentaire.</div></details>
+</article>
+<article class="notion" data-ch="Logique" data-lv="1">
+<div class="n-head"><span class="n-num">3</span><h3>Lois de De Morgan</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★</span></div>
+<p class="n-res">Pour nier « et », on met « ou » (et inversement) en niant chaque morceau : \(\neg(P\wedge Q)\iff \neg P\vee\neg Q\) et \(\neg(P\vee Q)\iff\neg P\wedge\neg Q\).</p>
+<details><summary>🧮 Démonstration</summary><div class="det">On compare les tables de vérité : \(\neg(P\wedge Q)\) est fausse uniquement quand \(P\) et \(Q\) sont vraies ; c'est exactement le seul cas où \(\neg P\vee\neg Q\) est fausse. ∎</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD1 ex.2(c)</b> — « Toutes les Anglaises sont rousses et grandes. » Négation : « Il existe une Anglaise qui n'est pas rousse <b>ou</b> qui n'est pas grande. » (Et non « … ni rousse ni grande » : c'est l'erreur classique.)</div></details>
+</article>
+<article class="notion" data-ch="Ensembles" data-lv="1">
+<div class="n-head"><span class="n-num">4</span><h3>Ensembles usuels</h3><span class="n-tag">🧺 Ensembles</span><span class="n-lv" title="difficulté">★</span></div>
+<p class="n-res">\(\mathbb N=\{0,1,2,\dots\}\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\subset\mathbb C\). L'étoile retire 0 : \(\mathbb N^*=\mathbb N\setminus\{0\}\). Intervalles : \([a,b]\), \(]a,b[\)… L'ensemble vide \(\emptyset\) n'a aucun élément.</p>
+<details><summary>📖 En savoir plus</summary><div class="det">\(\{1,2,3\}=\{3,1,2\}=\{1,3,1,2\}\) : l'ordre et les répétitions ne comptent pas. \(\{\emptyset\}\neq\emptyset\) : le premier contient un élément (l'ensemble vide), le second aucun.</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.2</b> — \(E=\{n\in\mathbb N\mid-\pi\lt n\lt\pi\}=\{0,1,2,3\}\). \(H=\{x\mid x\ge0\ \text{et}\ x\le0\}=\{0\}\). \(I=\{x\in\mathbb R\mid x\notin\mathbb R\}=\emptyset\).</div></details>
+</article>
+<article class="notion" data-ch="Ensembles" data-lv="1">
+<div class="n-head"><span class="n-num">5</span><h3>Appartenance \(\in\) et inclusion \(\subset\)</h3><span class="n-tag">🧺 Ensembles</span><span class="n-lv" title="difficulté">★</span></div>
+<p class="n-res">\(x\in A\) : \(x\) est un <b>élément</b> de \(A\). \(A\subset B\) : tout élément de \(A\) est dans \(B\), c'est-à-dire \(\forall x\in A,\ x\in B\). On compare un élément à un ensemble avec \(\in\), deux ensembles avec \(\subset\).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.1</b> — \(E=\{a,b,c\}\). \(a\in E\) ✅ ; \(a\subset E\) ❌ (\(a\) n'est pas un ensemble ici) ; \(\{a\}\subset E\) ✅ ; \(\emptyset\in E\) ❌ (\(\emptyset\) n'est pas un des éléments \(a,b,c\)) ; \(\emptyset\subset E\) ✅ (toujours vrai) ; \(\{\emptyset\}\subset E\) ❌.<br><b>Réflexe :</b> regarder les accolades. Ce qui est entre les accolades de \(E\) s'écrit avec \(\in\).</div></details>
+</article>
+<article class="notion" data-ch="Ensembles" data-lv="1">
+<div class="n-head"><span class="n-num">6</span><h3>Égalité d'ensembles : double inclusion</h3><span class="n-tag">🧺 Ensembles</span><span class="n-lv" title="difficulté">★</span></div>
+<p class="n-res">\(A=B\iff(A\subset B\ \text{et}\ B\subset A)\). C'est <b>la</b> méthode pour prouver que deux ensembles sont égaux.</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Rédaction type : « <em>Soit \(x\in A\). … Donc \(x\in B\). Ainsi \(A\subset B\). Réciproquement, soit \(x\in B\). … Donc \(A=B\).</em> »</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.7(c)</b> — Si \(A\cap B=A\cap C\) et \(A\cup B=A\cup C\), alors \(B=C\). Soit \(x\in B\). Si \(x\in A\), alors \(x\in A\cap B=A\cap C\) donc \(x\in C\). Sinon, \(x\in A\cup B=A\cup C\) et \(x\notin A\), donc \(x\in C\). Ainsi \(B\subset C\), et l'autre inclusion est symétrique. ∎<br>Seule, l'une des deux hypothèses ne suffit pas : \(A=\{1\},\ B=\{1\},\ C=\emptyset\) donnent \(A\cup B=A\cup C\) avec \(B\neq C\).</div></details>
+</article>
+<article class="notion" data-ch="Ensembles" data-lv="1">
+<div class="n-head"><span class="n-num">7</span><h3>Intersection, réunion, différence, complémentaire</h3><span class="n-tag">🧺 Ensembles</span><span class="n-lv" title="difficulté">★</span></div>
+<p class="n-res">\(A\cap B\) : dans \(A\) <b>et</b> dans \(B\). \(A\cup B\) : dans \(A\) <b>ou</b> dans \(B\). \(A\setminus B\) : dans \(A\) mais pas dans \(B\). Complémentaire \(A^c=E\setminus A\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Lois de De Morgan pour les ensembles : \((A\cup B)^c=A^c\cap B^c\) et \((A\cap B)^c=A^c\cup B^c\). Distributivité : \(A\cap(B\cup C)=(A\cap B)\cup(A\cap C)\) et \(A\cup(B\cap C)=(A\cup B)\cap(A\cup C)\).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.4</b> — Simplifier : \(A\cap(A\cup B)=A\) ; \(A\setminus(A\cap B)=A\setminus B\) ; \(A\setminus(A\cup B)=\emptyset\) ; \(A\setminus(B\setminus A)=A\) ; \(A\cup(B\setminus A)=A\cup B\) ; \((A\setminus B)\cap(B\setminus A)=\emptyset\).<br><b>Réflexe :</b> faire un diagramme de Venn au brouillon, puis justifier par la double inclusion.</div></details>
+</article>
+<article class="notion" data-ch="Applications" data-lv="1">
+<div class="n-head"><span class="n-num">8</span><h3>Fonction, application, domaine de définition</h3><span class="n-tag">🎯 Applications</span><span class="n-lv" title="difficulté">★</span></div>
+<p class="n-res">Une <b>fonction</b> \(f:E\to F\) associe à chaque \(x\) <b>au plus une</b> image. Une <b>application</b> en associe <b>exactement une</b> à chaque \(x\in E\). Le domaine \(\mathrm{Dom}(f)\) est l'ensemble des \(x\) qui ont une image.</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Les ensembles de départ et d'arrivée font partie de l'application : \(x\mapsto x^2\) de \(\mathbb R\) dans \(\mathbb R\) et de \(\mathbb R_+\) dans \(\mathbb R_+\) ne sont pas la même application (la seconde est bijective, pas la première).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.18(3)</b> — \(x\mapsto\frac1{x+1}\) de \(\mathbb R\) dans \(\mathbb R\) est une fonction, de domaine \(\mathbb R\setminus\{-1\}\) ; ce n'est pas une application de \(\mathbb R\) dans \(\mathbb R\).</div></details>
+</article>
+<article class="notion" data-ch="Nombres" data-lv="1">
+<div class="n-head"><span class="n-num">9</span><h3>Construction de \(\mathbb N,\mathbb Z,\mathbb Q,\mathbb R\) (culture)</h3><span class="n-tag">🏗️ Nombres</span><span class="n-lv" title="difficulté">★</span></div>
+<p class="n-res">\(\mathbb N\) se construit à partir de \(\emptyset\) (\(0=\emptyset,\ 1=\{0\},\ 2=\{0,1\},\dots\)). \(\mathbb Z\) et \(\mathbb Q\) par <b>passage au quotient</b> (des couples \((n,m)\) pour \(n-m\), \((a,b)\) pour \(a/b\)), \(\mathbb R\) avec les suites de Cauchy. Non exigible.</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Idée clé réutilisable : quand plusieurs écritures représentent le même objet (\(\frac12=\frac24\)), on les regroupe en une <b>classe d'équivalence</b> : \((a,b)\sim(c,d)\iff ad=bc\).</div></details>
+</article>
+<article class="notion" data-ch="Complexes" data-lv="1">
+<div class="n-head"><span class="n-num">10</span><h3>Forme algébrique, \(\mathrm{Re}\), \(\mathrm{Im}\)</h3><span class="n-tag">🌀 Complexes</span><span class="n-lv" title="difficulté">★</span></div>
+<p class="n-res">\(z=x+iy\) avec \(x,y\) réels et \(i^2=-1\). \(\mathrm{Re}(z)=x\), \(\mathrm{Im}(z)=y\) (un <b>réel</b>, sans le \(i\)). On calcule comme dans \(\mathbb R\) en remplaçant \(i^2\) par \(-1\).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD3 ex.1</b> — \((2+3i)(1-4i)=2-8i+3i-12i^2=14-5i\). \((2-i)^3=8-12i+6i^2-i^3=2-11i\) (avec \(i^3=-i\)).<br><b>Réflexe :</b> \(i^2=-1,\ i^3=-i,\ i^4=1\), puis ça recommence.</div></details>
+</article>
+<article class="notion" data-ch="Complexes" data-lv="1">
+<div class="n-head"><span class="n-num">11</span><h3>Conjugué et quotient</h3><span class="n-tag">🌀 Complexes</span><span class="n-lv" title="difficulté">★</span></div>
+<p class="n-res">\(\overline{x+iy}=x-iy\). \(z\overline z=|z|^2\) est un réel positif. Pour un quotient, on multiplie en haut et en bas par le <b>conjugué du dénominateur</b>.</p>
+<details><summary>📖 En savoir plus</summary><div class="det">\(\overline{z+z'}=\overline z+\overline{z'}\), \(\overline{zz'}=\overline z\,\overline{z'}\). \(z\) est réel \(\iff z=\overline z\) ; imaginaire pur \(\iff\overline z=-z\).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD3 ex.1</b> — \(\frac{1-2i}{2+i}=\frac{(1-2i)(2-i)}{5}=\frac{2-i-4i+2i^2}5=-i\).<br><b>TD3 ex.5</b> — \(|a|=|b|=1\) et \(a+b\neq0\) : montrer que \(z=\frac{1+ab}{a+b}\) est réel. Astuce : \(|a|=1\iff\overline a=\frac1a\). Alors \(\overline z=\frac{1+\frac1{ab}}{\frac1a+\frac1b}=\frac{ab+1}{b+a}=z\), donc \(z\in\mathbb R\).<br><b>Interprétation :</b> « montrer qu'un complexe est réel » ⇒ montrer \(\overline z=z\).</div></details>
+</article>
+<article class="notion" data-ch="Arithmétique" data-lv="1">
+<div class="n-head"><span class="n-num">12</span><h3>Divisibilité</h3><span class="n-tag">➗ Arithmétique</span><span class="n-lv" title="difficulté">★</span></div>
+<p class="n-res">\(a\mid b\) si \(b=ac\) pour un entier \(c\). Règle clé : si \(d\mid a\) et \(d\mid b\), alors \(d\mid ua+vb\) pour tous entiers \(u,v\).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD1 ex.13</b> — Deux impairs consécutifs : \(a=2k+1,\ b=2k+3\), \(a+b=4k+4=4(k+1)\) : divisible par 4. Réciproque fausse : \(1+7=8\) est divisible par 4, mais 1 et 7 ne sont pas des impairs consécutifs.</div></details>
+</article>
+<article class="notion" data-ch="Arithmétique" data-lv="1">
+<div class="n-head"><span class="n-num">13</span><h3>Division euclidienne</h3><span class="n-tag">➗ Arithmétique</span><span class="n-lv" title="difficulté">★</span></div>
+<p class="n-res">Pour \(a\in\mathbb Z,\ b\ge1\) : il existe un unique \((q,r)\) avec \(a=bq+r\) et \(0\le r\lt b\). Le reste est <b>toujours positif</b> : \(-17=5\times(-4)+3\).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.1-2</b> — Photos de 2,1 Mo sur 16 Go (= 16 000 Mo) : \(16000=2{,}1\times7619+0{,}1\), donc 7619 photos, 0,1 Mo restant. 10 000 s : \(10000=3600\times2+2800\) et \(2800=60\times46+40\) → 2 h 46 min 40 s.<br><b>Interprétation :</b> un problème de « combien de fois ça rentre, et combien il reste » est une division euclidienne.</div></details>
+</article>
+<h2 class="lvl" id="niv2">★★ Niveau 2 — Le cœur du cours</h2>
+<p class="lvl-desc">Les définitions et méthodes qui tombent dans presque tous les exercices.</p>
+<article class="notion" data-ch="Logique" data-lv="2">
+<div class="n-head"><span class="n-num">14</span><h3>Implication \(P\Rightarrow Q\)</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Par définition \(P\Rightarrow Q\) signifie \(\neg P\vee Q\). Elle n'est fausse que dans <b>un seul cas</b> : \(P\) vraie et \(Q\) fausse. Si \(P\) est fausse, l'implication est vraie quoi que dise \(Q\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det">L'implication n'exprime <b>aucune causalité</b> : \((0=1)\Rightarrow(2\lt5)\) est vraie. Et « \(\Rightarrow\) » n'est pas « donc » : « \(f\) dérivable \(\Rightarrow f\) continue » n'affirme pas que \(f\) est dérivable, alors que « \(f\) est dérivable donc continue » l'affirme. Le prof déconseille d'écrire \(\Rightarrow\) dans une rédaction en français : écrire <em>donc</em>, <em>or</em>, <em>car</em>.<br>Vocabulaire : dans \(P\Rightarrow Q\), \(P\) est une <b>condition suffisante</b> pour \(Q\), et \(Q\) une <b>condition nécessaire</b> pour \(P\). La <b>réciproque</b> est \(Q\Rightarrow P\).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>Partiel 2026 ex.1</b> — « Pour tout \(x\in\mathbb R\), si \(x\ge1\) alors \(x\gt2\) » : <b>faux</b>, contre-exemple \(x=1\). « si \(x\ge2\) alors \(x\gt1\) » : <b>vrai</b>. « Pour tous \(x,y\), si \(x^2=y^2\) alors \(x=y\) » : <b>faux</b> (\(x=1,y=-1\)).<br><b>Réflexe :</b> pour réfuter un « ∀, si… alors… », chercher un \(x\) qui rend l'hypothèse <b>vraie</b> et la conclusion <b>fausse</b>.</div></details>
+</article>
+<article class="notion" data-ch="Logique" data-lv="2">
+<div class="n-head"><span class="n-num">15</span><h3>Négation d'une implication</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(\neg(P\Rightarrow Q)\iff P\wedge\neg Q\). La négation d'une implication <b>n'est pas une implication</b> : c'est « \(P\) et non \(Q\) ».</p>
+<details><summary>🧮 Démonstration</summary><div class="det">\(\neg(P\Rightarrow Q)\iff\neg(\neg P\vee Q)\iff P\wedge\neg Q\) par De Morgan. ∎</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD1 ex.8(a)</b> — Nier \(A\Rightarrow B\) : on écrit « \(A\) et non \(B\) ». <b>Ex.8(c)</b> : \(\neg\big(\forall x,\exists y,\ A(y)\Rightarrow B(y)\big)\) = \(\exists x,\forall y,\ A(y)\wedge\neg B(y)\).</div></details>
+</article>
+<article class="notion" data-ch="Logique" data-lv="2">
+<div class="n-head"><span class="n-num">16</span><h3>Équivalence \(P\iff Q\)</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(P\iff Q\) signifie \((P\Rightarrow Q)\wedge(Q\Rightarrow P)\) : \(P\) est vraie <b>si et seulement si</b> \(Q\) l'est. Pour la prouver : on montre les <b>deux sens</b>.</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Pour trois énoncés, il suffit de prouver un cycle : \(P\Rightarrow Q\), \(Q\Rightarrow R\), \(R\Rightarrow P\). Attention : « On a \(1=2\), c'est-à-dire \(2=4\) » est une phrase fausse, alors que l'assertion \((1=2)\iff(2=4)\) est vraie.</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>Partiel 2026 ex.7</b> — « Montrer que (1) \(\iff\) (2) » : on rédige « <em>Montrons (1) ⇒ (2).</em> … <em>Réciproquement, montrons (2) ⇒ (1).</em> … ». Un seul sens prouvé = la moitié des points.</div></details>
+</article>
+<article class="notion" data-ch="Logique" data-lv="2">
+<div class="n-head"><span class="n-num">17</span><h3>Contraposée</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(P\Rightarrow Q\) est <b>équivalente</b> à \(\neg Q\Rightarrow\neg P\). Prouver l'une, c'est prouver l'autre. À ne pas confondre avec la <b>réciproque</b> \(Q\Rightarrow P\), qui n'a rien à voir.</p>
+<details><summary>🧮 Démonstration</summary><div class="det">\(\neg Q\Rightarrow\neg P\) signifie \(\neg\neg Q\vee\neg P = Q\vee\neg P\), c'est-à-dire \(P\Rightarrow Q\). ∎</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD1 ex.12(b)</b> — « Si \(n^2+n+1\) est pair, alors \(n\) est pair. » La conclusion est difficile à atteindre directement → contraposée : « si \(n\) est impair, alors \(n^2+n+1\) est impair ». Or \(n^2+n=n(n+1)\) est toujours pair (produit de deux entiers consécutifs), donc \(n^2+n+1\) est impair. ∎ (En fait \(n^2+n+1\) n'est jamais pair : l'implication est vraie « par vacuité ».)<br><b>Partiel 2025 ex.3</b> — Contraposée de « si \(a+b\) irrationnel alors \(a\) ou \(b\) irrationnel » : « si \(a\) et \(b\) sont rationnels, alors \(a+b\) est rationnel » (évident). La réciproque est fausse : \(a=\sqrt2,\ b=-\sqrt2\).</div></details>
+</article>
+<article class="notion" data-ch="Logique" data-lv="2">
+<div class="n-head"><span class="n-num">18</span><h3>Quantificateurs \(\forall\) et \(\exists\)</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(\forall x\in E,\ P(x)\) : « pour tout \(x\) de \(E\), \(P(x)\) est vraie ». \(\exists x\in E,\ P(x)\) : « il existe <b>au moins un</b> \(x\) de \(E\) tel que \(P(x)\) ». La lettre \(x\) est <b>muette</b> : on peut la renommer.</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Si \(E=\emptyset\), « \(\forall x\in E,\ P(x)\) » est toujours vraie. \(\exists!\) signifie « il existe un et un seul ». On a \(\forall x,(P\wedge Q)\iff(\forall x,P)\wedge(\forall x,Q)\) et \(\exists x,(P\vee Q)\iff(\exists x,P)\vee(\exists x,Q)\), mais <b>pas</b> l'inverse.</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>Partiel 2025 ex.1</b> — \(\exists x\in\mathbb R,(x+1=0\ \text{et}\ x+2=0)\) : <b>faux</b> (il faudrait le même \(x\) pour les deux). \((\exists x,x+1=0)\) et \((\exists x,x+2=0)\) : <b>vrai</b> (\(x=-1\) puis \(x=-2\), deux \(x\) différents). C'est exactement « \(\exists\) ne se distribue pas sur et ».</div></details>
+</article>
+<article class="notion" data-ch="Logique" data-lv="2">
+<div class="n-head"><span class="n-num">19</span><h3>Nier une phrase quantifiée</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">On échange \(\forall\leftrightarrow\exists\) et on nie la fin : \(\neg(\forall x,P(x))\iff\exists x,\neg P(x)\) et \(\neg(\exists x,P(x))\iff\forall x,\neg P(x)\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det"><b>Méthode</b> : on lit de gauche à droite, on retourne chaque quantificateur, on garde les ensembles (\(x\in\mathbb R\) reste \(x\in\mathbb R\)), puis on nie la propriété finale avec De Morgan et \(\neg(P\Rightarrow Q)=P\wedge\neg Q\).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD1 ex.2(e)</b> — Négation de « \(\forall x\in\mathbb R,\ x^2+1\gt0\) et \(x^2\ge0\) » : « \(\exists x\in\mathbb R,\ x^2+1\le0\) ou \(x^2\lt0\) ».<br><b>Partiel 2025 ex.2</b> — \(f\) constante : \(\exists a\in\mathbb R,\forall x\in\mathbb R,\ f(x)=a\). Négation (\(f\) non constante) : \(\forall a,\exists x,\ f(x)\neq a\). Version plus parlante : \(\exists x,y,\ f(x)\neq f(y)\).</div></details>
+</article>
+<article class="notion" data-ch="Logique" data-lv="2">
+<div class="n-head"><span class="n-num">20</span><h3>Rédiger avec des quantificateurs</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Pour <b>prouver</b> un \(\forall x\) : « <em>Soit \(x\in E\).</em> » puis on raisonne sur ce \(x\) quelconque. Pour <b>prouver</b> un \(\exists x\) : on <b>exhibe</b> un \(x\) qui convient. Pour <b>utiliser</b> un \(\exists\) : « <em>Choisissons \(x\) tel que…</em> ».</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Le prof insiste : ne pas utiliser \(\forall,\exists\) comme abréviations au milieu d'une phrase en français dans une copie. Une solution comporte toujours un sujet et un verbe, et le résultat seul ne vaut rien sans la justification.</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>Partiel 2026 ex.3</b> — Trouver les \(x\) tels que \(\forall y\in[0,1],\ (x\ge y\Rightarrow x\ge2y)\).<br>• Si \(x\lt0\) : l'hypothèse \(x\ge y\) est toujours fausse (\(y\ge0\)), donc l'implication est vraie. ✅<br>• Si \(x=0\) : seul \(y=0\) vérifie \(0\ge y\), et alors \(0\ge0\). ✅<br>• Si \(0\lt x\le1\) : \(y=x\) donne \(x\ge x\) mais \(x\ge2x\) faux. ❌<br>• Si \(1\lt x\lt2\) : \(y=1\) donne \(x\ge1\) mais \(x\ge2\) faux. ❌<br>• Si \(x\ge2\) : \(2y\le2\le x\). ✅<br>Réponse : \(x\in\,]-\infty,0]\cup[2,+\infty[\).<br><b>Interprétation :</b> un « ∀ » se casse avec <b>un seul</b> \(y\) bien choisi ; on découpe selon les valeurs de \(x\).</div></details>
+</article>
+<article class="notion" data-ch="Logique" data-lv="2">
+<div class="n-head"><span class="n-num">21</span><h3>Raisonnement par l'absurde</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Pour prouver \(P\) : on suppose \(\neg P\) et on en déduit une <b>contradiction</b> (une assertion et sa négation). Donc \(P\) est vraie.</p>
+<details><summary>🧮 Démonstration</summary><div class="det">Justification logique : \(\big(\neg P\Rightarrow(Q\wedge\neg Q)\big)\Rightarrow P\). Comme \(Q\wedge\neg Q\) est toujours fausse, \(\neg P\) ne peut pas être vraie. ∎</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD1 ex.11</b> — Si \(\forall\varepsilon\gt0,\ 0\le a\lt\varepsilon\), alors \(a=0\). <em>Par l'absurde</em> : si \(a\neq0\), alors \(a\gt0\) ; on choisit \(\varepsilon=a\) et on obtient \(a\lt a\). Contradiction.<br><b>Signal :</b> on utilise l'absurde quand la conclusion est « négative » (\(\sqrt2\) n'est <em>pas</em> rationnel, il n'existe <em>pas</em>…) ou quand le « ∀ε » invite à choisir un ε malin.</div></details>
+</article>
+<article class="notion" data-ch="Logique" data-lv="2">
+<div class="n-head"><span class="n-num">22</span><h3>Contre-exemple</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Pour montrer qu'un « \(\forall x,\ P(x)\) » est <b>faux</b>, il suffit d'un seul \(x_0\) tel que \(P(x_0)\) soit fausse. Un exemple ne prouve jamais un « ∀ ».</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD1 ex.5(c)</b> — \(A\) : \(|x+y|\gt x+y\), \(B\) : \(xy\lt0\). \(A\Rightarrow B\) ? \(A\) signifie \(x+y\lt0\). Contre-exemple : \(x=y=-1\) : \(A\) vraie, mais \(xy=1\gt0\). Donc l'implication est fausse.</div></details>
+</article>
+<article class="notion" data-ch="Logique" data-lv="2">
+<div class="n-head"><span class="n-num">23</span><h3>Récurrence</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Pour prouver \(\forall n\ge n_0,\ P(n)\) : <b>initialisation</b> \(P(n_0)\), puis <b>hérédité</b> : pour \(n\ge n_0\), \(P(n)\Rightarrow P(n+1)\). Variante <b>forte</b> : on suppose \(P(n_0),\dots,P(n)\) pour prouver \(P(n+1)\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Elle repose sur le fait que \(\mathbb N\) est <b>bien ordonné</b> : toute partie non vide de \(\mathbb N\) a un plus petit élément. (Si \(P\) échouait, il y aurait un premier rang d'échec, et l'hérédité donnerait une contradiction.)</div></details><details><summary>🧮 Démonstration</summary><div class="det"><b>Exemple du cours</b> : \(\sum_{k=0}^N k^2=\frac{N(N+1)(2N+1)}6\). Initialisation \(N=0\) : \(0=0\). Hérédité : \(\sum_{k=0}^{N+1}k^2 = \frac{N(N+1)(2N+1)}6+(N+1)^2 = \frac{(N+1)(2N^2+7N+6)}6 = \frac{(N+1)(N+2)(2N+3)}6\). ∎</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>Partiel 2026 ex.5</b> — Trouver \(n_0\) tel que \(3^n\le n!\) pour \(n\ge n_0\). On teste : \(3^6=729\gt720=6!\) mais \(3^7=2187\le5040=7!\). Donc \(n_0=7\). Hérédité : si \(3^n\le n!\) avec \(n\ge7\), alors \(3^{n+1}=3\cdot3^n\le3\cdot n!\le(n+1)\cdot n!=(n+1)!\) car \(n+1\ge3\). ∎<br><b>TD1 ex.15</b> (Bernoulli \((1+x)^n\ge1+nx\)) : la récurrence porte sur \(n\) seulement, \(x\gt0\) est fixé au début.</div></details>
+</article>
+<article class="notion" data-ch="Ensembles" data-lv="2">
+<div class="n-head"><span class="n-num">24</span><h3>Prouver une inclusion « élément par élément »</h3><span class="n-tag">🧺 Ensembles</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Pour \(A\subset B\) : on prend \(x\in A\), on traduit cette appartenance avec les définitions (et, ou, non), et on aboutit à \(x\in B\). Quand il y a un « ou », on fait une <b>disjonction de cas</b>.</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>Partiel 2026 ex.6</b> — Montrer \(A\setminus B\subset(A\setminus C)\cup(C\setminus B)\). Soit \(x\in A\setminus B\) : \(x\in A\) et \(x\notin B\). <em>Cas 1</em> : \(x\in C\), alors \(x\in C\setminus B\). <em>Cas 2</em> : \(x\notin C\), alors \(x\in A\setminus C\). Dans les deux cas, \(x\) est dans la réunion. ∎<br>L'inclusion inverse est fausse : \(A=B=\emptyset,\ C=\{1\}\) donne \(C\setminus B=\{1\}\not\subset\emptyset\).</div></details>
+</article>
+<article class="notion" data-ch="Ensembles" data-lv="2">
+<div class="n-head"><span class="n-num">25</span><h3>Ensemble des parties \(\mathcal P(E)\)</h3><span class="n-tag">🧺 Ensembles</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(\mathcal P(E)\) est l'ensemble de <b>tous les sous-ensembles</b> de \(E\), y compris \(\emptyset\) et \(E\). Si \(\mathrm{card}\,E=n\), alors \(\mathrm{card}\,\mathcal P(E)=2^n\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det">\(X\in\mathcal P(E)\iff X\subset E\). Pourquoi \(2^n\) ? Pour construire une partie, on décide pour chacun des \(n\) éléments s'il est dedans ou non : \(2\times2\times\dots\times2\).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.3</b> — \(\mathcal P(\{a,b\})=\{\emptyset,\{a\},\{b\},\{a,b\}\}\). \(\mathcal P(\emptyset)=\{\emptyset\}\) (1 élément !). \(\mathcal P(\{\emptyset\})=\{\emptyset,\{\emptyset\}\}\). \(\mathcal P(\mathcal P(\{a\}))=\mathcal P(\{\emptyset,\{a\}\})=\{\emptyset,\{\emptyset\},\{\{a\}\},\{\emptyset,\{a\}\}\}\).</div></details>
+</article>
+<article class="notion" data-ch="Ensembles" data-lv="2">
+<div class="n-head"><span class="n-num">26</span><h3>Produit cartésien</h3><span class="n-tag">🧺 Ensembles</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(A\times B=\{(a,b)\mid a\in A,\ b\in B\}\) : l'ensemble des <b>couples</b>. L'ordre compte : \((a,b)=(a',b')\iff a=a'\ \text{et}\ b=b'\). \(\mathrm{card}(A\times B)=\mathrm{card}\,A\times\mathrm{card}\,B\).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.5</b> — \(\mathrm{card}\{(a,b)\in\mathbb N^2\mid a^2+b^2\le9\}\) : on liste par valeur de \(a\) : \(a=0\) : \(b\in\{0,1,2,3\}\) (4) ; \(a=1\) : \(b\le2\) (3) ; \(a=2\) : \(b\le2\) (3) ; \(a=3\) : \(b=0\) (1). Total : 11.<br><b>Réflexe :</b> pour compter des couples, on fixe la première coordonnée et on compte les secondes.</div></details>
+</article>
+<article class="notion" data-ch="Relations" data-lv="2">
+<div class="n-head"><span class="n-num">27</span><h3>Relation binaire et ses 4 propriétés</h3><span class="n-tag">🔗 Relations</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Une relation sur \(E\) est une partie de \(E\times E\) : \(x\,\mathcal R\,y\) si le couple est dedans. Elle peut être <b>réflexive</b> (\(x\mathcal Rx\)), <b>symétrique</b> (\(x\mathcal Ry\Rightarrow y\mathcal Rx\)), <b>antisymétrique</b> (\(x\mathcal Ry\) et \(y\mathcal Rx\Rightarrow x=y\)), <b>transitive</b> (\(x\mathcal Ry\) et \(y\mathcal Rz\Rightarrow x\mathcal Rz\)).</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Antisymétrique n'est <b>pas</b> le contraire de symétrique : l'égalité est les deux à la fois. Pour réfuter une propriété : <b>un</b> contre-exemple ; pour la prouver : « <em>Soient \(x,y\in E\)…</em> ».</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.15</b> — Sur \(\mathbb R\), \(x\mathcal R_+y\iff xy\ge0\) : réflexive (\(x^2\ge0\)), symétrique, <b>pas transitive</b> : \(1\mathcal R_+0\) et \(0\mathcal R_+(-1)\), mais \(1\cdot(-1)\lt0\). Le 0 est le « pont » qui casse la transitivité.<br>\(x\mathcal Ry\iff\sin x=\sin y\) : réflexive, symétrique, transitive → <b>relation d'équivalence</b>.</div></details>
+</article>
+<article class="notion" data-ch="Relations" data-lv="2">
+<div class="n-head"><span class="n-num">28</span><h3>Relation d'équivalence</h3><span class="n-tag">🔗 Relations</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Réflexive + <b>symétrique</b> + transitive (RST). Elle exprime « se ressembler selon un critère » (même parité, même reste modulo \(n\), même image par \(f\)…).</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Exemples : égalité ; \(x\equiv y\ [n]\) ; « avoir même cardinal » ; \(x\sim y\iff f(x)=f(y)\) pour une application \(f\) (toujours une équivalence).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.40</b> — Pour \(\sigma\) permutation, \(a\simeq b\iff\exists n\in\mathbb Z,\ b=\sigma^n(a)\) est une équivalence. Réflexive : \(n=0\). Symétrique : si \(b=\sigma^n(a)\), alors \(a=\sigma^{-n}(b)\). Transitive : \(c=\sigma^m(b)=\sigma^{m+n}(a)\). ∎ Ses classes sont les <b>orbites</b>.</div></details>
+</article>
+<article class="notion" data-ch="Relations" data-lv="2">
+<div class="n-head"><span class="n-num">29</span><h3>Relation d'ordre (totale ou partielle)</h3><span class="n-tag">🔗 Relations</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Réflexive + <b>antisymétrique</b> + transitive (RAT). <b>Totale</b> si deux éléments sont toujours comparables (\(\le\) sur \(\mathbb R\)), sinon <b>partielle</b> (\(\subset\) sur \(\mathcal P(E)\), « divise » sur \(\mathbb N\)).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.17</b> — \((\mathcal P(E),\subset)\) n'est pas totalement ordonné : \(\{a\}\) et \(\{b\}\) sont incomparables.</div></details>
+</article>
+<article class="notion" data-ch="Applications" data-lv="2">
+<div class="n-head"><span class="n-num">30</span><h3>Injective (au plus un antécédent)</h3><span class="n-tag">🎯 Applications</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(f\) est injective si deux éléments distincts ont des images distinctes : \(\forall x,x',\ f(x)=f(x')\Rightarrow x=x'\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det"><b>Prouver</b> : « <em>Soient \(x,x'\) tels que \(f(x)=f(x')\)</em> », on calcule jusqu'à \(x=x'\). <b>Réfuter</b> : trouver \(x\neq x'\) avec \(f(x)=f(x')\). Une fonction strictement monotone sur un intervalle est injective.</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.23</b> — \(f:n\mapsto2n+1\) sur \(\mathbb N\) : si \(2n+1=2n'+1\) alors \(n=n'\) : injective. Pas surjective : \(0\) n'a pas d'antécédent (\(2n+1=0\) n'a pas de solution dans \(\mathbb N\)).<br><b>TD2 ex.18(7)</b> — \(\cos\) n'est pas injective : \(\cos0=\cos2\pi\).</div></details>
+</article>
+<article class="notion" data-ch="Applications" data-lv="2">
+<div class="n-head"><span class="n-num">31</span><h3>Surjective (au moins un antécédent)</h3><span class="n-tag">🎯 Applications</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(f\) est surjective si tout \(y\) de l'arrivée est atteint : \(\forall y\in F,\exists x\in E,\ f(x)=y\). Autrement dit \(f(E)=F\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det"><b>Prouver</b> : « <em>Soit \(y\in F\)</em> », on résout \(f(x)=y\) <b>au brouillon</b>, puis on écrit « <em>posons \(x=\dots\)</em> », on vérifie que \(x\in E\) et que \(f(x)=y\). <b>Réfuter</b> : trouver un \(y\) sans antécédent.</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.18(8)</b> — \(\cos:\mathbb R\to[-1,1]\) est surjective (toute valeur entre \(-1\) et \(1\) est un cosinus), alors que \(\cos:\mathbb R\to\mathbb R\) ne l'est pas (\(2\) n'est pas atteint). On change l'arrivée, la surjectivité change.</div></details>
+</article>
+<article class="notion" data-ch="Applications" data-lv="2">
+<div class="n-head"><span class="n-num">32</span><h3>Bijective et réciproque</h3><span class="n-tag">🎯 Applications</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Bijective = injective <b>et</b> surjective = chaque \(y\) a <b>exactement un</b> antécédent \(f^{-1}(y)\). On calcule la réciproque en résolvant \(y=f(x)\) en \(x\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Critère pratique : si on trouve \(g:F\to E\) avec \(g\circ f=\mathrm{Id}_E\) et \(f\circ g=\mathrm{Id}_F\), alors \(f\) est bijective et \(f^{-1}=g\).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>Partiel 2025 ex.4</b> — \(f(x,y)=(x+3y,\ x+y)\) sur \(\mathbb R^2\). On résout \(u=x+3y,\ v=x+y\) : en soustrayant, \(u-v=2y\), donc \(y=\frac{u-v}2\) et \(x=v-y=\frac{3v-u}2\). Pour tout \((u,v)\), il y a <b>une unique</b> solution : \(f\) est bijective et \(f^{-1}(u,v)=\left(\frac{3v-u}2,\frac{u-v}2\right)\).<br><b>Partiel 2026 ex.8</b> — \(g(x)=\frac x{x+1}\) de \([0,+\infty[\) dans \([0,1[\) : \(y=\frac x{x+1}\iff x=\frac y{1-y}\), qui est bien \(\ge0\) pour \(y\in[0,1[\). Donc \(g^{-1}(y)=\frac y{1-y}\).<br><b>TD2 ex.19</b> — si l'on trouve \(f\circ f=\mathrm{Id}\), alors \(f\) est bijective et \(f^{-1}=f\).</div></details>
+</article>
+<article class="notion" data-ch="Applications" data-lv="2">
+<div class="n-head"><span class="n-num">33</span><h3>Composition</h3><span class="n-tag">🎯 Applications</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(g\circ f(x)=g(f(x))\) : on applique <b>d'abord \(f\)</b>. Composée d'injections = injection, de surjections = surjection, de bijections = bijection, avec \((g\circ f)^{-1}=f^{-1}\circ g^{-1}\).</p>
+<details><summary>🧮 Démonstration</summary><div class="det">Injectivité : si \(g(f(x))=g(f(x'))\), alors \(f(x)=f(x')\) (\(g\) injective), puis \(x=x'\) (\(f\) injective). Surjectivité : soit \(z\in G\), on prend \(y\) avec \(g(y)=z\), puis \(x\) avec \(f(x)=y\) ; alors \(g\circ f(x)=z\). ∎</div></details>
+</article>
+<article class="notion" data-ch="Applications" data-lv="2">
+<div class="n-head"><span class="n-num">34</span><h3>Image directe \(f(A)\)</h3><span class="n-tag">🎯 Applications</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(f(A)=\{f(a)\mid a\in A\}\) : l'ensemble des images des éléments de \(A\). Écrire « \(y\in f(A)\) » revient à écrire « \(\exists a\in A,\ y=f(a)\) ».</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.25</b> — \(\sin(\mathbb R)=[-1,1]\), \(\sin([0,\pi/2])=[0,1]\), \(\sin([0,\pi])=[0,1]\).<br><b>TD2 ex.26</b> — \(f(A_1\cap A_2)\subset f(A_1)\cap f(A_2)\), mais pas l'égalité : avec \(f(x)=x^2\), \(A_1=\{-1\},A_2=\{1\}\) : \(f(A_1\cap A_2)=\emptyset\) et \(f(A_1)\cap f(A_2)=\{1\}\).</div></details>
+</article>
+<article class="notion" data-ch="Applications" data-lv="2">
+<div class="n-head"><span class="n-num">35</span><h3>Image réciproque \(f^{-1}(B)\)</h3><span class="n-tag">🎯 Applications</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(f^{-1}(B)=\{x\in E\mid f(x)\in B\}\) : les éléments qui <b>tombent dans</b> \(B\). Elle existe toujours, même si \(f\) n'est pas bijective. « \(x\in f^{-1}(B)\) » se traduit par « \(f(x)\in B\) ».</p>
+<details><summary>📖 En savoir plus</summary><div class="det">L'image réciproque se comporte bien avec toutes les opérations : \(f^{-1}(B_1\cup B_2)=f^{-1}(B_1)\cup f^{-1}(B_2)\), même chose avec \(\cap\), et \(f^{-1}(B^c)=(f^{-1}(B))^c\).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.25</b> — \(\sin^{-1}([-3,-2])=\emptyset\), \(\sin^{-1}([-1,1])=\mathbb R\), \(\sin^{-1}([0,1])=\bigcup_{k\in\mathbb Z}[2k\pi,(2k+1)\pi]\).<br><b>TD2 ex.23</b> — \(f(n)=2n+1\) : \(f^{-1}(P)=\emptyset\) (une image n'est jamais paire), \(f^{-1}(I)=\mathbb N\).</div></details>
+</article>
+<article class="notion" data-ch="Cardinal" data-lv="2">
+<div class="n-head"><span class="n-num">36</span><h3>Cardinal d'un ensemble fini</h3><span class="n-tag">🔢 Cardinal</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(\mathrm{card}\,E=n\) s'il existe une bijection \(\{1,\dots,n\}\to E\) (on numérote les éléments). Compter, c'est construire une bijection.</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Entre ensembles finis : injection \(E\to F\Rightarrow\mathrm{card}\,E\le\mathrm{card}\,F\), surjection ⇒ \(\ge\). Et si les cardinaux sont <b>égaux</b> : injective ⇔ surjective ⇔ bijective (une seule propriété à prouver !).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.7</b> — Dans \(\mathbb Z/101\mathbb Z\) (ensemble fini), pour montrer que \(x\mapsto34x+91\) est bijective, il suffit de montrer qu'elle est <b>injective</b> : départ et arrivée ont 101 éléments.</div></details>
+</article>
+<article class="notion" data-ch="Cardinal" data-lv="2">
+<div class="n-head"><span class="n-num">37</span><h3>Cardinal d'une réunion</h3><span class="n-tag">🔢 Cardinal</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Disjoints : \(\mathrm{card}(A\cup B)=\mathrm{card}\,A+\mathrm{card}\,B\). En général : \(\mathrm{card}(A\cup B)=\mathrm{card}\,A+\mathrm{card}\,B-\mathrm{card}(A\cap B)\) (on retire ce qui est compté deux fois).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det">Dans une classe de 30, 18 font anglais, 15 font espagnol, 7 font les deux : \(18+15-7=26\) font au moins une langue, donc 4 n'en font aucune.</div></details>
+</article>
+<article class="notion" data-ch="Cardinal" data-lv="2">
+<div class="n-head"><span class="n-num">38</span><h3>Dénombrement : \(n^p\), \(A_n^p\), \(n!\), \(\binom np\)</h3><span class="n-tag">🔢 Cardinal</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Avec \(\mathrm{card}\,E=n\) : \(p\)-uplets avec répétitions : \(n^p\) ; sans répétition (arrangements) : \(A_n^p=\frac{n!}{(n-p)!}\) ; permutations : \(n!\) ; parties à \(p\) éléments : \(\binom np=\frac{n!}{p!(n-p)!}\) ; applications \(E\to F\) : \(m^n\) si \(\mathrm{card}\,F=m\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Deux questions pour choisir la formule : <b>l'ordre compte-t-il ?</b> (podium : oui ; main de cartes : non) et <b>les répétitions sont-elles possibles ?</b> (code : oui ; tirage sans remise : non).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.34</b> — Nombre de couples \((A,B)\) de parties de \(E\) avec \(A\subset B\) : pour chaque élément, 3 choix (dans \(A\) ; dans \(B\) mais pas \(A\) ; hors de \(B\)), donc \(3^n\).<br><b>Interprétation :</b> quand on compte des objets « construits élément par élément », on se demande combien de choix a chaque élément, puis on multiplie.</div></details>
+</article>
+<article class="notion" data-ch="Nombres" data-lv="2">
+<div class="n-head"><span class="n-num">39</span><h3>Partie entière</h3><span class="n-tag">🏗️ Nombres</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(E(x)=\lfloor x\rfloor\) est l'unique entier \(n\) tel que \(n\le x\lt n+1\). Exemples : \(E(\pi)=3\), <b>\(E(-\pi)=-4\)</b>.</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Pour les négatifs, on arrondit vers le bas : \(E(-0{,}5)=-1\). Le quotient de la division euclidienne de \(a\) par \(b\gt0\) est \(E(a/b)\).</div></details>
+</article>
+<article class="notion" data-ch="Nombres" data-lv="2">
+<div class="n-head"><span class="n-num">40</span><h3>\(\sqrt2\) est irrationnel</h3><span class="n-tag">🏗️ Nombres</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(\sqrt2\notin\mathbb Q\). Plus généralement \(\sqrt a\in\mathbb Q\) (\(a\in\mathbb Q_+^*\)) seulement si tous les exposants de sa décomposition en facteurs premiers sont pairs.</p>
+<details><summary>🧮 Démonstration</summary><div class="det">Si \(\sqrt2=p/q\) irréductible, \(p^2=2q^2\), donc \(p\) pair, \(p=2k\), donc \(q^2=2k^2\), donc \(q\) pair : contradiction avec « irréductible ». ∎</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD1 ex.10(c)</b> — à rédiger par l'absurde exactement comme ci-dessus. Point délicat à justifier : « \(p^2\) pair ⇒ \(p\) pair », par contraposée (si \(p=2k+1\), \(p^2=2(2k^2+2k)+1\) est impair).</div></details>
+</article>
+<article class="notion" data-ch="Complexes" data-lv="2">
+<div class="n-head"><span class="n-num">41</span><h3>Module</h3><span class="n-tag">🌀 Complexes</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(|z|=\sqrt{x^2+y^2}=\sqrt{z\overline z}\) : distance de \(0\) au point \(z\). \(|zz'|=|z||z'|\), \(|z/z'|=|z|/|z'|\), mais \(|z+z'|\le|z|+|z'|\) seulement (inégalité triangulaire).</p>
+<details><summary>🧮 Démonstration</summary><div class="det">\(|zz'|^2=zz'\overline{zz'}=z\overline z\,z'\overline{z'}=|z|^2|z'|^2\), puis racine. ∎</div></details>
+</article>
+<article class="notion" data-ch="Complexes" data-lv="2">
+<div class="n-head"><span class="n-num">42</span><h3>Forme exponentielle \(re^{i\theta}\)</h3><span class="n-tag">🌀 Complexes</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(z=re^{i\theta}=r(\cos\theta+i\sin\theta)\) avec \(r=|z|\) et \(\theta=\arg z\) (à \(2\pi\) près). Méthode : calculer \(r\), factoriser par \(r\), reconnaître \(\cos\theta\) et \(\sin\theta\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Valeurs à connaître : \(\pi/6\) : \((\frac{\sqrt3}2,\frac12)\) ; \(\pi/4\) : \((\frac{\sqrt2}2,\frac{\sqrt2}2)\) ; \(\pi/3\) : \((\frac12,\frac{\sqrt3}2)\) (cos, sin). En forme exponentielle, les produits sont faciles : on multiplie les modules et on <b>additionne les arguments</b>.</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD3 ex.3</b> — \(1+\sqrt3i\) : \(r=2\), \(z=2(\frac12+i\frac{\sqrt3}2)=2e^{i\pi/3}\). \(\frac{-1+3\sqrt3i}{10-2\sqrt3i}=\frac{-28+28\sqrt3i}{112}=\frac12e^{2i\pi/3}\).<br><b>SF 13 octobre ex.4</b> — Pour \(\frac{(1+i)^4+(1-i)^5}{(1+i)^7}\), on passe d'abord \(1\pm i=\sqrt2e^{\pm i\pi/4}\) en exponentielle : les puissances deviennent faciles.<br><b>Réflexe :</b> sommes → forme algébrique ; produits, quotients, puissances → forme exponentielle.</div></details>
+</article>
+<article class="notion" data-ch="Complexes" data-lv="2">
+<div class="n-head"><span class="n-num">43</span><h3>Formules d'Euler et De Moivre</h3><span class="n-tag">🌀 Complexes</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2\), \(\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}\). De Moivre : \((\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta\).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD3 ex.11</b> — Exprimer \(\cos3a\) avec \(\cos a\) et \(\sin a\) : on développe \((\cos a+i\sin a)^3\) (binôme) et on prend la partie réelle : \(\cos3a=\cos^3a-3\cos a\sin^2a\). La partie imaginaire donne \(\sin3a=3\cos^2a\sin a-\sin^3a\).<br><b>TD3 ex.10</b> — \(z+\frac1z=2\cos x\) ⇔ \(z^2-2\cos x\,z+1=0\), \(\Delta=-4\sin^2x=(2i\sin x)^2\), d'où \(z=e^{\pm ix}\).</div></details>
+</article>
+<article class="notion" data-ch="Complexes" data-lv="2">
+<div class="n-head"><span class="n-num">44</span><h3>Théorème de d'Alembert-Gauss</h3><span class="n-tag">🌀 Complexes</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Tout polynôme non constant à coefficients complexes a au moins une racine dans \(\mathbb C\) ; un polynôme de degré \(n\) a exactement \(n\) racines comptées avec multiplicité.</p>
+
+</article>
+<article class="notion" data-ch="Arithmétique" data-lv="2">
+<div class="n-head"><span class="n-num">45</span><h3>Congruences modulo \(n\)</h3><span class="n-tag">➗ Arithmétique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(a\equiv b\ [n]\iff n\mid a-b\) (même reste dans la division par \(n\)). On peut <b>additionner, multiplier et élever à une puissance</b> des congruences, donc remplacer un nombre par son reste à tout moment.</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.4</b> — \(2^{147}+1\) divisible par 3 ? \(2\equiv-1\ [3]\), donc \(2^{147}\equiv(-1)^{147}=-1\) et \(2^{147}+1\equiv0\ [3]\) : oui.<br><b>TD4 ex.17</b> — \(40071235\bmod13\) : \(10^3=1000\equiv-1\ [13]\), donc on alterne les tranches de 3 chiffres : \(235-071+40=204\equiv9\ [13]\).<br><b>Réflexe :</b> chercher une puissance qui vaut \(\pm1\) modulo \(n\).</div></details>
+</article>
+<article class="notion" data-ch="Arithmétique" data-lv="2">
+<div class="n-head"><span class="n-num">46</span><h3>Critères de divisibilité</h3><span class="n-tag">➗ Arithmétique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Par 9 (ou 3) : la somme des chiffres a le même reste, car \(10\equiv1\ [9]\). Par 11 : on alterne les signes depuis les unités, car \(10\equiv-1\ [11]\).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.16</b> — \(1\,234\,567\,890\) : somme des chiffres 45, divisible par 9, donc reste 0 par 9 et par 3. Par 11 : \(0-9+8-7+6-5+4-3+2-1=-5\equiv6\ [11]\).<br><b>TD4 ex.14</b> — Critère par 39 : \(10\times4=40\equiv1\ [39]\), d'où \(N\equiv10(D+4c_0)\ [39]\) (\(D\) : nombre de dizaines, \(c_0\) : chiffre des unités). Donc \(39\mid N\iff39\mid D+4c_0\). Exemple : \(48048\to4804+32=4836\to483+24=507\to50+28=78=2\times39\). Divisible ✅.</div></details>
+</article>
+<article class="notion" data-ch="Arithmétique" data-lv="2">
+<div class="n-head"><span class="n-num">47</span><h3>Récurrence + divisibilité</h3><span class="n-tag">➗ Arithmétique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Pour montrer que \(f(n)\) est divisible par \(k\) pour tout \(n\) : on montre que \(f(0)\) l'est et que \(f(n+1)-f(n)\) l'est (ou on travaille directement modulo \(k\)).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.5</b> — \(f(n)=10^n+3\cdot4^{n+2}+5\). \(f(n+1)-f(n)=9\cdot10^n+9\cdot4^{n+2}=9(10^n+4^{n+2})\). Et \(f(0)=1+48+5=54=9\times6\). Par récurrence, \(9\mid f(n)\) pour tout \(n\). ∎</div></details>
+</article>
+<article class="notion" data-ch="Arithmétique" data-lv="2">
+<div class="n-head"><span class="n-num">48</span><h3>PGCD et algorithme d'Euclide</h3><span class="n-tag">➗ Arithmétique</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(a\wedge b\) est le plus grand diviseur commun. Euclide : \(\mathrm{Div}(a,b)=\mathrm{Div}(b,r)\) (\(r\) reste de \(a\) par \(b\)), on itère : le PGCD est le <b>dernier reste non nul</b>.</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det">\(252=1\times198+54\), \(198=3\times54+36\), \(54=1\times36+18\), \(36=2\times18+0\) : \(252\wedge198=18\).</div></details>
+</article>
+<article class="notion" data-ch="Groupes" data-lv="2">
+<div class="n-head"><span class="n-num">49</span><h3>Loi de composition interne et ses propriétés</h3><span class="n-tag">⚙️ Groupes</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Une loi \(\star\) sur \(E\) envoie deux éléments de \(E\) sur un élément <b>de \(E\)</b>. Elle peut être associative, commutative, avoir un <b>neutre</b> \(e\) (\(e\star x=x\star e=x\)) ; un <b>symétrique</b> de \(x\) vérifie \(x\star y=y\star x=e\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Le neutre est unique. Si la loi est associative, le symétrique est unique.</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.29</b> — \(x*y=x+y+xy\) sur \(\mathbb R\). Astuce : \(x*y=(1+x)(1+y)-1\). Associative ✅ ; neutre : \(x*e=x\iff e(1+x)=0\), donc \(e=0\) ; symétrique : \(x+y+xy=0\iff y=\frac{-x}{1+x}\), qui existe ssi \(x\neq-1\). Donc \((\mathbb R\setminus\{-1\},*)\) est un groupe.<br><b>Méthode :</b> neutre → résoudre \(x\star e=x\) pour <b>tout</b> \(x\) ; symétrique → résoudre \(x\star y=e\) en \(y\).</div></details>
+</article>
+<article class="notion" data-ch="Groupes" data-lv="2">
+<div class="n-head"><span class="n-num">50</span><h3>Groupe</h3><span class="n-tag">⚙️ Groupes</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\((G,\star)\) : loi interne, associative, avec neutre, et tout élément a un symétrique. <b>Commutatif</b> si en plus \(x\star y=y\star x\). Règles : simplification, \((xy)^{-1}=y^{-1}x^{-1}\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Exemples : \((\mathbb Z,+)\), \((\mathbb R^*,\times)\), \((\mathbb U,\times)\), \((\mathbb Z/n\mathbb Z,+)\), \((S_n,\circ)\) (non commutatif dès \(n\ge3\)). Contre-exemples : \((\mathbb N,+)\), \((\mathbb R,\times)\).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.24</b> — Si \(x^2=e\) pour tout \(x\), alors \(G\) est commutatif. On a \(x=x^{-1}\) pour tout \(x\). Donc \(xy=(xy)^{-1}=y^{-1}x^{-1}=yx\). ∎<br><b>TD4 ex.23</b> — vérifier qu'une table \(4\times4\) est celle d'un groupe : neutre = la ligne qui recopie l'en-tête ; symétrique = chercher le \(e\) dans chaque ligne ; commutatif ⇔ table symétrique par rapport à la diagonale.</div></details>
+</article>
+<article class="notion" data-ch="Permutations" data-lv="2">
+<div class="n-head"><span class="n-num">51</span><h3>Permutation, notation à deux lignes</h3><span class="n-tag">🔀 Permutations</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">Une permutation de \(E\) est une bijection \(E\to E\). On l'écrit sur deux lignes : en haut \(x\), en bas \(\sigma(x)\). \(\mathrm{card}\,S_n=n!\). Dans \(\sigma\circ\tau\), on applique <b>\(\tau\) d'abord</b>.</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.49</b> — Un mélange de cartes est une permutation. Le nombre de mélanges pour revenir à l'ordre initial est l'<b>ordre</b> de la permutation.</div></details>
+</article>
+<article class="notion" data-ch="Permutations" data-lv="2">
+<div class="n-head"><span class="n-num">52</span><h3>Cycles et décomposition en cycles disjoints</h3><span class="n-tag">🔀 Permutations</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">\(\langle a_0,\dots,a_{p-1}\rangle\) envoie \(a_0\to a_1\to\dots\to a_{p-1}\to a_0\). Toute permutation est un produit de cycles <b>à supports disjoints</b> (qui commutent), unique à l'ordre près.</p>
+<details><summary>📖 En savoir plus</summary><div class="det"><b>Méthode</b> : partir du plus petit élément pas encore vu, suivre \(x\to\sigma(x)\to\sigma^2(x)\dots\) jusqu'à revenir ; recommencer ; oublier les points fixes.</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.31</b> — \(\sigma_1=\begin{pmatrix}1&2&3&4&5&6\\3&5&4&6&2&1\end{pmatrix}\) : \(1\to3\to4\to6\to1\) et \(2\to5\to2\). Donc \(\sigma_1=\langle1,3,4,6\rangle\langle2,5\rangle\).<br><b>TD4 ex.47</b> (examen) — \(\sigma=\langle0,12,2\rangle\langle1,4,6,10\rangle\langle3,11,8,7,9\rangle\), et 5 est fixe.</div></details>
+</article>
+<article class="notion" data-ch="Permutations" data-lv="2">
+<div class="n-head"><span class="n-num">53</span><h3>Ordre d'une permutation</h3><span class="n-tag">🔀 Permutations</span><span class="n-lv" title="difficulté">★★</span></div>
+<p class="n-res">L'ordre est le <b>PPCM</b> des longueurs des cycles disjoints (et non leur produit). Pour calculer \(\sigma^N\), on réduit \(N\) modulo l'ordre.</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.31</b> — \(\sigma_1\) a des cycles de longueurs 4 et 2 : ordre 4. Donc \(\sigma_1^{100}=\sigma_1^{0}=\mathrm{Id}\) (car \(100=4\times25\)).<br><b>TD4 ex.47</b> — longueurs 3, 4, 5 : ordre 60 ; \(18723=60\times312+3\), donc \(\sigma^{18723}=\sigma^3\). Une permutation d'ordre 26 de 13 éléments est impossible : il faudrait un cycle de longueur 13 et un de longueur 2, soit 15 éléments.<br><b>TD4 ex.49</b> — cartes : cycles de longueurs 2 et 6, ordre 6 : 6 mélanges et on retrouve le paquet.</div></details>
+</article>
+<h2 class="lvl" id="niv3">★★★ Niveau 3 — Pour bien réussir</h2>
+<p class="lvl-desc">Les raisonnements plus fins : caractérisations, équations, structures.</p>
+<article class="notion" data-ch="Logique" data-lv="3">
+<div class="n-head"><span class="n-num">54</span><h3>L'ordre des quantificateurs compte</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">\(\forall x,\exists y\) : le \(y\) <b>peut dépendre</b> de \(x\). \(\exists y,\forall x\) : un <b>même</b> \(y\) pour tous les \(x\) (beaucoup plus fort). On ne peut pas les échanger.</p>
+<details><summary>📖 En savoir plus</summary><div class="det">« \(\forall x\in\mathbb R,\exists y\in\mathbb R,\ y\gt x\) » est vrai (prendre \(y=x+1\)). « \(\exists y\in\mathbb R,\forall x\in\mathbb R,\ y\gt x\) » est faux (aucun réel n'est plus grand que tous les réels).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD1 ex.9(ii)</b> — « \(\forall x,\exists a,\ f(x)=a\) » est vraie pour <b>toute</b> fonction (prendre \(a=f(x)\)), tandis que « \(\exists a,\forall x,\ f(x)=a\) » dit que \(f\) est constante. Même mots, sens complètement différent.</div></details>
+</article>
+<article class="notion" data-ch="Logique" data-lv="3">
+<div class="n-head"><span class="n-num">55</span><h3>Principe des tiroirs (pigeonhole)</h3><span class="n-tag">🧠 Logique</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">Si on range plus d'objets que de tiroirs, un tiroir contient au moins deux objets. Version « moyenne » : si \(k\) nombres ont une somme \(S\), l'un d'eux est \(\ge S/k\).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>Partiel 2026 ex.4</b> — \(a_1,\dots,a_9\in\mathbb N\) de somme 90 : il existe 3 termes de somme \(\ge30\). On répartit les 9 termes en 3 paquets de 3. Si chaque paquet avait une somme \(\lt30\), le total serait \(\lt90\). Absurde. ∎<br><b>TD2 ex.35</b> (pays voisins) : \(n\) pays, nombre de voisins dans \(\{0,\dots,n-1\}\), mais 0 et \(n-1\) ne peuvent pas coexister → \(n\) pays pour \(n-1\) valeurs → deux pays ont le même nombre de voisins.</div></details>
+</article>
+<article class="notion" data-ch="Ensembles" data-lv="3">
+<div class="n-head"><span class="n-num">56</span><h3>Fonction indicatrice</h3><span class="n-tag">🧺 Ensembles</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">\(\mathbb 1_A(x)=1\) si \(x\in A\), \(0\) sinon. Elle transforme les opérations sur les ensembles en calculs : \(\mathbb 1_{A\cap B}=\mathbb 1_A\mathbb 1_B\), \(\mathbb 1_{A^c}=1-\mathbb 1_A\), \(\mathbb 1_{A\cup B}=\mathbb 1_A+\mathbb 1_B-\mathbb 1_A\mathbb 1_B\).</p>
+<details><summary>🧮 Démonstration</summary><div class="det">Pour \(\mathbb 1_{A\cap B}=\mathbb 1_A\mathbb 1_B\) : soit \(x\in E\). Si \(x\in A\cap B\), les deux membres valent \(1\times1=1\). Sinon, \(x\notin A\) ou \(x\notin B\), donc un des facteurs vaut 0 et les deux membres valent 0. ∎ (On vérifie toujours une égalité de fonctions <b>point par point</b>, par disjonction de cas.)</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>Partiel 2025 ex.8 / TD2 ex.24</b> — \(\mathbb 1_\emptyset=0\) (fonction nulle) et \(\mathbb 1_E=1\). Pour \(\mathbb 1_{A\cup B}\) : on utilise \(A\cup B=(A^c\cap B^c)^c\), donc \(\mathbb 1_{A\cup B}=1-(1-\mathbb 1_A)(1-\mathbb 1_B)=\mathbb 1_A+\mathbb 1_B-\mathbb 1_A\mathbb 1_B\).</div></details>
+</article>
+<article class="notion" data-ch="Relations" data-lv="3">
+<div class="n-head"><span class="n-num">57</span><h3>Majorant, plus grand élément, borne supérieure</h3><span class="n-tag">🔗 Relations</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res"><b>Majorant</b> de \(A\) : \(M\) avec \(\forall a\in A,\ a\le M\). <b>Plus grand élément</b> : un majorant qui est <b>dans</b> \(A\). <b>Borne supérieure</b> : le plus petit des majorants (pas forcément dans \(A\)). Idem pour minorant / plus petit élément / borne inférieure.</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.16</b> — \(A=[0,1[\) : majorants \([1,+\infty[\), <b>pas</b> de plus grand élément, \(\sup A=1\notin A\) ; plus petit élément \(0=\inf A\). \(C=]0,+\infty[\) : pas de majorant, \(\inf C=0\) mais pas de plus petit élément. \(\mathbb Z\) : ni majoré, ni minoré.<br><b>Piège :</b> le sup existe sans être atteint ; le max, lui, appartient à l'ensemble.</div></details>
+</article>
+<article class="notion" data-ch="Applications" data-lv="3">
+<div class="n-head"><span class="n-num">58</span><h3>Composition : remonter les hypothèses</h3><span class="n-tag">🎯 Applications</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">Si \(g\circ f\) est <b>injective</b>, alors \(f\) est injective. Si \(g\circ f\) est <b>surjective</b>, alors \(g\) est surjective. Avec une hypothèse de plus, on obtient aussi l'autre application.</p>
+<details><summary>🧮 Démonstration</summary><div class="det">Si \(f(x)=f(x')\), alors \(g(f(x))=g(f(x'))\), donc \(x=x'\) par injectivité de \(g\circ f\). Pour \(g\) surjective : tout \(z\) s'écrit \(g(f(x))\), donc \(z=g(y)\) avec \(y=f(x)\). ∎</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>Partiel 2026 ex.9 = TD2 ex.20</b> — \(h=g\circ f\) injective et \(f\) surjective ⇒ \(g\) injective. Soient \(y,y'\in F\) avec \(g(y)=g(y')\). Comme \(f\) est surjective, \(y=f(x)\) et \(y'=f(x')\). Alors \(h(x)=h(x')\), donc \(x=x'\), donc \(y=y'\). ∎<br>(2) \(h\) surjective et \(g\) injective ⇒ \(f\) surjective. Soit \(y\in F\). \(g(y)\in G\) a un antécédent \(x\) par \(h\) : \(g(f(x))=g(y)\). \(g\) injective ⇒ \(f(x)=y\). ∎<br><b>Interprétation :</b> on part d'un objet de l'ensemble où l'on veut conclure, et on fait passer l'hypothèse « surjective » pour l'écrire comme une image.</div></details>
+</article>
+<article class="notion" data-ch="Applications" data-lv="3">
+<div class="n-head"><span class="n-num">59</span><h3>\(A\subset f^{-1}(f(A))\) et \(f(f^{-1}(B))\subset B\)</h3><span class="n-tag">🎯 Applications</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">On a toujours ces deux inclusions. L'égalité pour tout \(A\) caractérise l'<b>injectivité</b>, l'égalité pour tout \(B\) caractérise la <b>surjectivité</b>.</p>
+<details><summary>🧮 Démonstration</summary><div class="det">Soit \(a\in A\). Alors \(f(a)\in f(A)\), donc \(a\in f^{-1}(f(A))\). Soit \(y\in f(f^{-1}(B))\) : \(y=f(x)\) avec \(x\in f^{-1}(B)\), c'est-à-dire \(f(x)\in B\), donc \(y\in B\). ∎</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>Partiel 2025 ex.5</b> — Contre-exemples à l'égalité : \(f(x)=x^2\) sur \(\mathbb R\). \(A=[0,1]\) : \(f^{-1}(f(A))=f^{-1}([0,1])=[-1,1]\neq A\). \(B=[-1,1]\) : \(f(f^{-1}(B))=f([-1,1])=[0,1]\neq B\).</div></details>
+</article>
+<article class="notion" data-ch="Applications" data-lv="3">
+<div class="n-head"><span class="n-num">60</span><h3>Caractériser l'injectivité par les images</h3><span class="n-tag">🎯 Applications</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">\(f\) est injective \(\iff\) des parties disjointes ont des images disjointes \(\iff f(A\cap B)=f(A)\cap f(B)\) pour toutes parties.</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>Partiel 2025 ex.6</b> — (A) : \(A\cap B=\emptyset\Rightarrow f(A)\cap f(B)=\emptyset\). (B) : \(f\) injective.<br>(B)⇒(A) : par contraposée, si \(y\in f(A)\cap f(B)\), alors \(y=f(a)=f(b)\) avec \(a\in A,b\in B\) ; l'injectivité donne \(a=b\in A\cap B\neq\emptyset\).<br>(A)⇒(B) : si \(f(x)=f(x')\) avec \(x\neq x'\), on prend \(A=\{x\},B=\{x'\}\) : disjoints mais d'images égales. Contradiction.<br><b>Partiel 2026 ex.7</b> — \(f(A)\cap B=\emptyset\iff A\cap f^{-1}(B)=\emptyset\) : on prouve les contraposées. \(x\in A\cap f^{-1}(B)\Rightarrow f(x)\in f(A)\cap B\), et réciproquement \(y=f(x)\in f(A)\cap B\Rightarrow x\in A\cap f^{-1}(B)\).</div></details>
+</article>
+<article class="notion" data-ch="Cardinal" data-lv="3">
+<div class="n-head"><span class="n-num">61</span><h3>Coefficients binomiaux : symétrie, Pascal, Newton</h3><span class="n-tag">🔢 Cardinal</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">\(\binom nk=\binom n{n-k}\) ; Pascal : \(\binom nk=\binom{n-1}{k-1}+\binom{n-1}k\) ; binôme de Newton : \((a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k}\).</p>
+<details><summary>🧮 Démonstration</summary><div class="det"><b>Pascal</b> (preuve par comptage, TD2 ex.33) : parmi les parties à \(k\) éléments de \(\{1,\dots,n\}\), celles qui contiennent \(n\) sont \(\binom{n-1}{k-1}\) (on choisit les \(k-1\) autres parmi \(n-1\)), celles qui ne le contiennent pas sont \(\binom{n-1}k\). ∎<br><b>Symétrie</b> : choisir les \(k\) éléments qu'on prend revient à choisir les \(n-k\) qu'on laisse (bijection \(A\mapsto A^c\)).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.31</b> — En développant \((a+b)^n=(a+b)\cdots(a+b)\), le terme \(a^kb^{n-k}\) apparaît autant de fois qu'il y a de façons de choisir les \(k\) facteurs qui donnent \(a\), soit \(\binom nk\).</div></details>
+</article>
+<article class="notion" data-ch="Cardinal" data-lv="3">
+<div class="n-head"><span class="n-num">62</span><h3>Dénombrable</h3><span class="n-tag">🔢 Cardinal</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">\(E\) est <b>dénombrable</b> s'il est fini ou en bijection avec \(\mathbb N\) (on peut numéroter ses éléments). \(\mathbb N,\mathbb Z,\mathbb N^2,\mathbb Q\) sont dénombrables. Toute partie de \(\mathbb N\) aussi.</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Astuce : s'il existe une <b>injection</b> de \(E\) dans un ensemble dénombrable, alors \(E\) est dénombrable (il est en bijection avec son image, partie d'un dénombrable).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.28</b> — \(\mathbb Z\) : on numérote \(0,1,-1,2,-2,\dots\). \(\mathbb N^2\) : la bijection de Cantor \(\pi(m,n)=\frac{(m+n)(m+n+1)}2+n\) (TD2 ex.22) parcourt le tableau en diagonales.<br><b>Partiel 2026 ex.10</b> — \(\alpha\notin\mathbb Q\). (1) Si \(m+\alpha n=0\) avec \(n\neq0\), alors \(\alpha=-m/n\in\mathbb Q\) : absurde ; donc \(n=0\), puis \(m=0\). (2) Si \(\frac1{m+\alpha n}=\frac1{m'+\alpha n'}\), alors \((m-m')+\alpha(n-n')=0\), donc \(m=m'\) et \(n=n'\) : injective. (3) \(E\) est l'image d'une injection définie sur un ensemble dénombrable infini, donc \(E\) est infini et dénombrable.</div></details>
+</article>
+<article class="notion" data-ch="Nombres" data-lv="3">
+<div class="n-head"><span class="n-num">63</span><h3>Archimède et densité de \(\mathbb Q\)</h3><span class="n-tag">🏗️ Nombres</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">Tout réel est majoré par un entier (Archimède). Conséquence : entre deux réels \(a\lt b\), il y a toujours un <b>rationnel</b> et un <b>irrationnel</b> ; tout réel est limite d'une suite de rationnels, par exemple \(r_n=\frac{E(nx)}n\).</p>
+<details><summary>🧮 Démonstration</summary><div class="det">\(E(nx)\le nx\lt E(nx)+1\) donne \(0\le x-r_n\lt\frac1n\to0\). Pour les irrationnels : appliquer cela à \(x/\sqrt2\) puis multiplier par \(\sqrt2\). ∎</div></details>
+</article>
+<article class="notion" data-ch="Complexes" data-lv="3">
+<div class="n-head"><span class="n-num">64</span><h3>Linéarisation</h3><span class="n-tag">🌀 Complexes</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">Transformer \(\cos^px\sin^qx\) en somme de \(\cos(kx),\sin(kx)\) : Euler, développer, regrouper \(e^{ikx}+e^{-ikx}=2\cos kx\) et \(e^{ikx}-e^{-ikx}=2i\sin kx\).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD3 ex.12</b> — \(\cos^3x=\frac{(e^{ix}+e^{-ix})^3}8=\frac{e^{3ix}+3e^{ix}+3e^{-ix}+e^{-3ix}}8=\frac14\cos3x+\frac34\cos x\). Et \(\sin^3x=\frac34\sin x-\frac14\sin3x\).<br><b>Interprétation :</b> « linéariser » = faire disparaître les puissances (utile pour intégrer en analyse).</div></details>
+</article>
+<article class="notion" data-ch="Complexes" data-lv="3">
+<div class="n-head"><span class="n-num">65</span><h3>Équation du second degré dans \(\mathbb C\)</h3><span class="n-tag">🌀 Complexes</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">\(az^2+bz+c=0\), \(\Delta=b^2-4ac\). On cherche \(\delta\) tel que \(\delta^2=\Delta\) ; solutions \(\frac{-b\pm\delta}{2a}\). Il y a <b>toujours</b> des solutions dans \(\mathbb C\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Si \(\Delta\lt0\) réel : \(\delta=i\sqrt{-\Delta}\). Si \(\Delta\) complexe : on résout \((u+iv)^2=\Delta\) avec \(u^2-v^2=\mathrm{Re}\,\Delta,\ 2uv=\mathrm{Im}\,\Delta,\ u^2+v^2=|\Delta|\). Ne jamais écrire \(\sqrt\Delta\) si \(\Delta\) n'est pas un réel positif.</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det">\(z^2+2z+5=0\) : \(\Delta=-16=(4i)^2\), \(z=-1\pm2i\). Vérification : somme \(=-b/a=-2\) ✅, produit \(=c/a=5\) ✅.</div></details>
+</article>
+<article class="notion" data-ch="Complexes" data-lv="3">
+<div class="n-head"><span class="n-num">66</span><h3>Racines \(n\)-ièmes de l'unité</h3><span class="n-tag">🌀 Complexes</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">Les solutions de \(z^n=1\) sont \(\omega_k=e^{2ik\pi/n}\), \(k=0,\dots,n-1\) : les sommets d'un polygone régulier inscrit dans le cercle unité. Leur somme vaut 0 (\(n\ge2\)).</p>
+<details><summary>🧮 Démonstration</summary><div class="det">\(z=re^{i\theta}\) : \(r^n=1\Rightarrow r=1\) ; \(e^{in\theta}=1\Rightarrow n\theta=2k\pi\). Somme : série géométrique \(\frac{1-\omega^n}{1-\omega}=0\). ∎</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det">Résoudre \(z^3=8i\) : \(8i=8e^{i\pi/2}\), donc \(z=2e^{i(\pi/6+2k\pi/3)}\), \(k=0,1,2\) : \(\sqrt3+i,\ -\sqrt3+i,\ -2i\).<br><b>Méthode :</b> écrire le second membre en exponentielle, puis égaliser modules et arguments (à \(2k\pi\) près).</div></details>
+</article>
+<article class="notion" data-ch="Arithmétique" data-lv="3">
+<div class="n-head"><span class="n-num">67</span><h3>Bézout et lemme de Gauss</h3><span class="n-tag">➗ Arithmétique</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">Bézout : il existe \(u,v\) avec \(ua+vb=a\wedge b\), et \(a\wedge b=1\iff\exists u,v,\ ua+vb=1\). Gauss : si \(a\mid bc\) et \(a\wedge b=1\), alors \(a\mid c\).</p>
+<details><summary>🧮 Démonstration</summary><div class="det">Gauss : \(ua+vb=1\) donne \(uac+vbc=c\) ; \(a\) divise \(uac\) et \(bc\), donc \(a\mid c\). ∎</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det">Coefficients de Bézout de 252 et 198 : on remonte Euclide : \(18=54-36=54-(198-3\times54)=4\times54-198=4\times252-5\times198\).</div></details>
+</article>
+<article class="notion" data-ch="Arithmétique" data-lv="3">
+<div class="n-head"><span class="n-num">68</span><h3>Inverse modulo \(n\) et équations \(ax\equiv b\ [n]\)</h3><span class="n-tag">➗ Arithmétique</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">\(a\) est inversible modulo \(n\iff a\wedge n=1\). Alors \(ax\equiv b\iff x\equiv a^{-1}b\). Si \(a\wedge n=d\neq1\) : pas de solution si \(d\nmid b\), sinon \(d\) solutions modulo \(n\).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.10</b> — \(3m\equiv2\ [7]\) : \(3\times5=15\equiv1\), donc \(3^{-1}=5\) et \(m\equiv10\equiv3\ [7]\).<br><b>TD4 ex.8</b> — Inversibles de \(\mathbb Z/12\mathbb Z\) : ceux premiers avec 12 : \(\bar1,\bar5,\bar7,\bar{11}\).<br><b>TD4 ex.13</b> — Dans \(\mathbb Z/8\mathbb Z\) : \(6x+17=0\iff6x\equiv7\) : \(6x\) est pair et \(7\) impair → aucune solution. \(6x+2=0\iff6x\equiv6\) : \(x\in\{\bar1,\bar5\}\).<br><b>TD4 ex.7</b> — \(x\mapsto34x+91\) sur \(\mathbb Z/101\mathbb Z\) est bijective (101 premier, 34 inversible) ; \(x\mapsto18x+15\) sur \(\mathbb Z/51\mathbb Z\) ne l'est pas (\(18\wedge51=3\) : \(x\) et \(x+17\) ont même image).</div></details>
+</article>
+<article class="notion" data-ch="Arithmétique" data-lv="3">
+<div class="n-head"><span class="n-num">69</span><h3>\(\mathbb Z/n\mathbb Z\) : corps si et seulement si \(n\) premier</h3><span class="n-tag">➗ Arithmétique</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">Dans \(\mathbb Z/p\mathbb Z\) avec \(p\) premier, tout élément non nul est inversible et \(xy=0\Rightarrow x=0\) ou \(y=0\). Si \(n\) n'est pas premier, c'est faux (\(\bar3\times\bar4=\bar0\) dans \(\mathbb Z/12\mathbb Z\)).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.15</b> — \(x^3=x\iff x(x-1)(x+1)=0\). Dans \(\mathbb Z/11\mathbb Z\) (corps) : \(x\in\{0,1,10\}\). Dans \(\mathbb Z/12\mathbb Z\), on teste tout : \(x\in\{0,1,3,4,5,7,8,9,11\}\). Beaucoup plus de solutions, car le produit peut être nul sans facteur nul.</div></details>
+</article>
+<article class="notion" data-ch="Arithmétique" data-lv="3">
+<div class="n-head"><span class="n-num">70</span><h3>Ordre d'une puissance modulo \(n\)</h3><span class="n-tag">➗ Arithmétique</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">Les puissances \(a^k\bmod n\) sont <b>périodiques</b>. On cherche le premier \(k\) tel que \(a^k\equiv1\), puis on réduit l'exposant modulo cette période.</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.11</b> — \(5^{2m}+5^m\equiv0\ [13]\). \(5^2=25\equiv-1\), donc les puissances de 5 font \(5,-1,-5,1\) (période 4). L'équation devient \((-1)^m+5^m\equiv0\). On teste \(m\equiv0,1,2,3\ [4]\) : seul \(m\equiv2\ [4]\) marche (\(1+(-1)=0\)).</div></details>
+</article>
+<article class="notion" data-ch="Arithmétique" data-lv="3">
+<div class="n-head"><span class="n-num">71</span><h3>Nombres premiers et valuations</h3><span class="n-tag">➗ Arithmétique</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">Tout entier \(\ge2\) se décompose de manière unique en produit de premiers. Avec les exposants (valuations) : PGCD = min, PPCM = max, et \(ab=(a\wedge b)(a\vee b)\). Il y a une infinité de nombres premiers.</p>
+<details><summary>🧮 Démonstration</summary><div class="det">Infinité (Euclide) : si \(p_1,\dots,p_n\) étaient tous les premiers, un facteur premier de \(p_1\cdots p_n+1\) ne serait aucun des \(p_i\) (le reste vaut 1). ∎</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det">\(360=2^3\cdot3^2\cdot5\), \(84=2^2\cdot3\cdot7\) : PGCD \(=2^2\cdot3=12\), PPCM \(=2^3\cdot3^2\cdot5\cdot7=2520\).</div></details>
+</article>
+<article class="notion" data-ch="Groupes" data-lv="3">
+<div class="n-head"><span class="n-num">72</span><h3>Sous-groupe</h3><span class="n-tag">⚙️ Groupes</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">\(H\subset G\) est un sous-groupe s'il contient \(e\), est stable par la loi et par passage au symétrique. C'est alors un groupe (l'associativité est héritée).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.26</b> — L'intersection de deux sous-groupes \(H,K\) est un sous-groupe : \(e\in H\cap K\) ; si \(x,y\in H\cap K\), alors \(xy\) et \(x^{-1}\) sont dans \(H\) et dans \(K\). ∎<br><b>TD4 ex.30</b> — \(G=\{a+b\sqrt2\}\) : on montre la stabilité par \(\times\), que \(1\in G\), et que l'inverse \(\frac{a-b\sqrt2}{a^2-2b^2}\) est dans \(G\) (on multiplie par la « quantité conjuguée »).<br><b>TD4 ex.18</b> — Les sous-groupes de \((\mathbb Z,+)\) sont exactement les \(n\mathbb Z\).</div></details>
+</article>
+<article class="notion" data-ch="Groupes" data-lv="3">
+<div class="n-head"><span class="n-num">73</span><h3>Ordre d'un élément, Lagrange</h3><span class="n-tag">⚙️ Groupes</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">L'ordre de \(x\) est le plus petit \(p\ge1\) avec \(x^p=e\). Alors \(x^k=e\iff p\mid k\). Lagrange : dans un groupe fini, le cardinal d'un sous-groupe divise celui du groupe.</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.6</b> — Dans \((\mathbb Z/7\mathbb Z,+)\) : \(\bar0\) est d'ordre 1, tous les autres d'ordre 7 (7 est premier). Opposés : \(-\bar3=\bar4\), etc.<br><b>TD4 ex.28</b> — preuve de Lagrange : les classes \(aH\) ont toutes \(\mathrm{card}\,H\) éléments et forment une partition de \(G\).</div></details>
+</article>
+<article class="notion" data-ch="Groupes" data-lv="3">
+<div class="n-head"><span class="n-num">74</span><h3>Anneau et corps</h3><span class="n-tag">⚙️ Groupes</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">Anneau : \((A,+)\) groupe commutatif, \(\times\) associative, distributive, avec un \(1\). Corps : en plus, tout élément non nul est inversible. \(\mathbb Z\) est un anneau, \(\mathbb Q,\mathbb R,\mathbb C,\mathbb Z/p\mathbb Z\) (\(p\) premier) sont des corps.</p>
+
+</article>
+<article class="notion" data-ch="Permutations" data-lv="3">
+<div class="n-head"><span class="n-num">75</span><h3>Transpositions et signature</h3><span class="n-tag">🔀 Permutations</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">Une transposition échange deux éléments, et tout cycle de longueur \(p\) est un produit de \(p-1\) transpositions. Signature : \(\varepsilon(\sigma)=(-1)^m\) si \(\sigma\) est un produit de \(m\) transpositions, et \(\varepsilon(\sigma\circ\tau)=\varepsilon(\sigma)\varepsilon(\tau)\).</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Un cycle de longueur \(p\) a pour signature \((-1)^{p-1}\) : un cycle de longueur <b>paire</b> est <b>impair</b>. Autre formule : \(\varepsilon=(-1)^{n-\text{nombre d'orbites}}\).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.31</b> — \(\sigma_2=\langle1,4,7,8\rangle\langle2,6,5\rangle\langle3,9\rangle\) : \(\varepsilon=(-1)^3(-1)^2(-1)^1=+1\), ordre \(\mathrm{PPCM}(4,3,2)=12\), et \(\sigma_2^{100}=\sigma_2^{4}=\langle2,6,5\rangle\).<br><b>TD4 ex.42</b> — \(\varepsilon(\sigma^2)=\varepsilon(\sigma)^2=1\) : un carré est toujours pair.<br><b>TD4 ex.38</b> — \(1\,2\dots n\mapsto n\dots2\,1\) : c'est \(\lfloor n/2\rfloor\) transpositions, donc \(\varepsilon=(-1)^{\lfloor n/2\rfloor}\).</div></details>
+</article>
+<article class="notion" data-ch="Permutations" data-lv="3">
+<div class="n-head"><span class="n-num">76</span><h3>Inverse d'une permutation</h3><span class="n-tag">🔀 Permutations</span><span class="n-lv" title="difficulté">★★★</span></div>
+<p class="n-res">Pour un cycle, on lit à l'envers : \(\langle a_0,\dots,a_{p-1}\rangle^{-1}=\langle a_{p-1},\dots,a_0\rangle\). Pour un produit : \((\sigma\tau)^{-1}=\tau^{-1}\sigma^{-1}\) (l'ordre s'inverse).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.33</b> — \(\big(\langle1,2\rangle\langle4,2,9\rangle\langle7,5,3,9\rangle\big)^{-1}=\langle9,3,5,7\rangle\langle9,2,4\rangle\langle1,2\rangle\). Sur deux lignes, il suffit d'échanger les deux lignes et de les remettre dans l'ordre.</div></details>
+</article>
+<h2 class="lvl" id="niv4">★★★★ Niveau 4 — Les notions avancées</h2>
+<p class="lvl-desc">Les résultats les plus abstraits ou les plus techniques.</p>
+<article class="notion" data-ch="Cardinal" data-lv="4">
+<div class="n-head"><span class="n-num">77</span><h3>Théorème de Cantor et indénombrabilité de \(\mathbb R\)</h3><span class="n-tag">🔢 Cardinal</span><span class="n-lv" title="difficulté">★★★★</span></div>
+<p class="n-res">Il n'existe <b>aucune surjection</b> \(E\to\mathcal P(E)\). Conséquence : \(\mathbb R\) (et même \([0,1]\)) n'est <b>pas</b> dénombrable : il y a « plus » de réels que d'entiers.</p>
+<details><summary>🧮 Démonstration</summary><div class="det">Si \(f:E\to\mathcal P(E)\) était surjective, on pose \(P=\{x\in E\mid x\notin f(x)\}\) et on prend \(a\) avec \(f(a)=P\). Alors \(a\in P\iff a\notin f(a)=P\) : absurde. ∎<br><b>Diagonale</b> : si \(f(0),f(1),\dots\) listait tous les réels de \([0,1[\), on fabrique \(x\) dont la \((n+1)\)-ième décimale diffère de celle de \(f(n)\) : \(x\) n'est pas dans la liste.</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD2 ex.30</b> — \(\{0,1\}^{\mathbb N}\) (suites de 0 et de 1) n'est pas dénombrable : même argument diagonal, ou bijection avec \(\mathcal P(\mathbb N)\) (\(A\mapsto\) la suite \(\mathbb 1_A(0),\mathbb 1_A(1),\dots\)) et Cantor.</div></details>
+</article>
+<article class="notion" data-ch="Arithmétique" data-lv="4">
+<div class="n-head"><span class="n-num">78</span><h3>Théorème des restes chinois</h3><span class="n-tag">➗ Arithmétique</span><span class="n-lv" title="difficulté">★★★★</span></div>
+<p class="n-res">Si \(a_1,\dots,a_N\) sont deux à deux premiers entre eux, le système \(n\equiv b_i\ [a_i]\) a une <b>unique</b> solution entre 0 et \(a_1\cdots a_N-1\).</p>
+<details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det">\(n\equiv2\ [3]\) et \(n\equiv3\ [5]\) : on liste les \(n\equiv3\ [5]\) : \(3,8,13\) ; \(8\equiv2\ [3]\) ✅. Donc \(n\equiv8\ [15]\).</div></details>
+</article>
+<article class="notion" data-ch="Groupes" data-lv="4">
+<div class="n-head"><span class="n-num">79</span><h3>Morphisme de groupes</h3><span class="n-tag">⚙️ Groupes</span><span class="n-lv" title="difficulté">★★★★</span></div>
+<p class="n-res">\(\varphi(x\star y)=\varphi(x)\cdot\varphi(y)\). Il envoie le neutre sur le neutre et un symétrique sur le symétrique. Noyau \(\ker\varphi=\varphi^{-1}(\{e'\})\). Isomorphisme = morphisme bijectif.</p>
+<details><summary>📖 En savoir plus</summary><div class="det">Exemples : \(\exp:(\mathbb R,+)\to(\mathbb R_+^*,\times)\) ; \(t\mapsto e^{it}\) ; la signature \(\varepsilon:S_n\to\{\pm1\}\).</div></details><details><summary>🎯 En exercice : comment le reconnaître et l'attaquer</summary><div class="det"><b>TD4 ex.36</b> — Le groupe de Klein \(K=\{e,u,v,w\}\subset S_4\) a la même table que \(\mathbb Z/2\times\mathbb Z/2\) : ils sont isomorphes. Chaque élément est son propre inverse et le produit de deux éléments non neutres distincts donne le troisième.</div></details>
+</article>
+
+
+<div class="nav-links">
+  <a href="../Ch7_Arithmetique_Modulo/cours_arithmetique.html">← Arithmétique dans Z</a>
+  <a href="../../../index.html#sf">Retour au sommaire →</a>
+</div>
+</div>
+<script>
+(function(){
+  const arts=[...document.querySelectorAll('.notion')], q=document.getElementById('q');
+  const chs=[...document.querySelectorAll('.f-ch')];
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  function upd(){
+    const t=norm(q.value.trim()), on=new Set(chs.filter(b=>b.classList.contains('on')).map(b=>b.dataset.ch));
+    let n=0;
+    arts.forEach(a=>{const ok=on.has(a.dataset.ch)&&(!t||norm(a.textContent).includes(t)); a.classList.toggle('hide',!ok); if(ok)n++;});
+    document.querySelectorAll('h2.lvl').forEach(h=>{let e=h.nextElementSibling, any=false; while(e&&!e.matches('h2.lvl,.nav-links')){if(e.matches('.notion:not(.hide)'))any=true; e=e.nextElementSibling;} h.classList.toggle('hide',!any); h.nextElementSibling.classList.toggle('hide',!any);});
+    document.getElementById('count').textContent=n+' notion'+(n>1?'s':'')+' affichée'+(n>1?'s':'');
+  }
+  q.addEventListener('input',upd);
+  chs.forEach(b=>b.addEventListener('click',e=>{
+    if(e.shiftKey||e.ctrlKey){b.classList.toggle('on');}
+    else{const solo=chs.every(x=>x===b?x.classList.contains('on'):!x.classList.contains('on')); chs.forEach(x=>x.classList.toggle('on',solo||x===b));}
+    upd();}));
+  document.getElementById('all').onclick=()=>document.querySelectorAll('.notion:not(.hide) details').forEach(d=>d.open=true);
+  document.getElementById('none').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=false);
+  document.getElementById('ex').onclick=()=>document.querySelectorAll('.notion:not(.hide) details').forEach(d=>d.open=d.querySelector('summary').textContent.includes('En exercice'));
+  upd();
+})();
+</script>
+</body>
+</html>

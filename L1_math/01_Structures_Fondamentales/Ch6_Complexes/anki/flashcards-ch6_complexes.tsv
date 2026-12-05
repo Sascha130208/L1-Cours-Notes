@@ -1,0 +1,63 @@
+#separator:tab
+#html:true
+#tags column:3
+Comment est défini \(\mathbb{C}\) dans le cours ?	Comme l'ensemble des <b>couples de réels</b> \((x,y)\), avec \((x,y)+(x',y')=(x+x',y+y')\) et \((x,y)(x',y')=(xx'-yy',\ xy'+yx')\).	Ch6_Calcul
+Qui est \(i\) ? Pourquoi \(i^2=-1\) ?	\(i=(0,1)\). Avec la règle de multiplication : \((0,1)(0,1)=(0-1,\ 0+0)=(-1,0)=-1\).	Ch6_Calcul
+Forme algébrique de \(z\) ?	\(z=x+iy\) avec \(x,y\in\mathbb{R}\) (uniques).	Ch6_Calcul
+\(\mathrm{Re}(z)\) et \(\mathrm{Im}(z)\) pour \(z=3+4i\) ?	\(\mathrm{Re}=3\), \(\mathrm{Im}=4\) (<b>pas \(4i\)</b> : la partie imaginaire est un <b>réel</b>).	Ch6_Calcul
+Quand dit-on que \(z\) est <b>imaginaire pur</b> ? <b>réel</b> ?	Imaginaire pur : \(\mathrm{Re}(z)=0\). Réel : \(\mathrm{Im}(z)=0\).	Ch6_Calcul
+Calculer \((1+2i)(3+4i)\).	\(3+4i+6i+8i^2=-5+10i\).	Ch6_Calcul
+Inverse de \(z=x+iy\neq0\) ?	\(\dfrac1z=\dfrac{\overline z}{|z|^2}=\dfrac{x-iy}{x^2+y^2}\).	Ch6_Calcul
+Définition du <b>conjugué</b> de \(z=x+iy\) ?	\(\overline z=x-iy\) (symétrique par rapport à l'axe réel).	Ch6_Calcul
+Propriétés du conjugué : \(\overline{z+z'}\), \(\overline{zz'}\), \(\overline{z^n}\), \(\overline{\overline z}\) ?	\(\overline z+\overline{z'}\), \(\ \overline z\,\overline{z'}\), \(\ \overline z^{\,n}\), \(\ z\).	Ch6_Calcul
+\(\mathrm{Re}(z)\) et \(\mathrm{Im}(z)\) en fonction de \(z\) et \(\overline z\) ?	\(\mathrm{Re}(z)=\dfrac{z+\overline z}{2}\), \(\ \mathrm{Im}(z)=\dfrac{z-\overline z}{2i}\).	Ch6_Calcul
+Que vaut \(z\overline z\) ?	\(x^2+y^2=|z|^2\), un <b>réel positif</b>.	Ch6_Calcul
+Définition du <b>module</b> \(|z|\) ? Interprétation ?	\(|z|=\sqrt{x^2+y^2}=\sqrt{z\overline z}\) : la <b>distance</b> de l'origine au point \((x,y)\).	Ch6_Calcul
+Méthode pour calculer \(\dfrac{2+i}{1-i}\) ?	Multiplier haut et bas par le <b>conjugué du dénominateur</b> \(1+i\) : \(\dfrac{(2+i)(1+i)}{2}=\dfrac{1+3i}{2}\).	Ch6_Calcul
+\(|zz'|\) ? \(\left|\dfrac z{z'}\right|\) ? \(|z^n|\) ?	\(|z||z'|\), \(\ \dfrac{|z|}{|z'|}\), \(\ |z|^n\).	Ch6_Calcul
+\(|z+z'|=|z|+|z'|\) ?	<b>Faux</b> en général (ex. \(|1+(-1)|=0\neq2\)). On a seulement l'inégalité triangulaire.	Ch6_Calcul
+Inégalité triangulaire (deux côtés) ?	\(\big||z|-|z'|\big|\le|z-z'|\le|z|+|z'|\).	Ch6_Calcul
+Comparer \(|\mathrm{Re}(z)|\), \(|\mathrm{Im}(z)|\) et \(|z|\).	\(|\mathrm{Re}(z)|\le|z|\) et \(|\mathrm{Im}(z)|\le|z|\).	Ch6_Calcul
+\(|z|=0\iff\ ?\)	\(z=0\).	Ch6_Calcul
+Quelle structure a \((\mathbb{C},+,\times)\) ?	Un <b>corps commutatif</b> : on calcule comme dans \(\mathbb{R}\), avec en plus \(i^2=-1\).	Ch6_Calcul
+Forme trigonométrique de \(z\neq0\) ?	\(z=|z|(\cos\theta+i\sin\theta)\) avec \(\cos\theta=\dfrac x{|z|}\), \(\sin\theta=\dfrac y{|z|}\).	Ch6_Expo
+L'argument \(\arg(z)\) est défini à quoi près ?	À \(2\pi\) près. (Et il n'est pas défini pour \(z=0\).)	Ch6_Expo
+Définition de \(e^{i\theta}\) ?	\(e^{i\theta}=\cos\theta+i\sin\theta\).	Ch6_Expo
+Définition de \(e^{a+ib}\) ?	\(e^ae^{ib}=e^a(\cos b+i\sin b)\).	Ch6_Expo
+Formules d'<b>Euler</b> ?	\(\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}2\), \(\ \sin\theta=\dfrac{e^{i\theta}-e^{-i\theta}}{2i}\).	Ch6_Expo
+\(\overline{e^{i\theta}}\) ? \(|e^{i\theta}|\) ?	\(e^{-i\theta}\) et \(1\).	Ch6_Expo
+Forme exponentielle de \(2+2i\) ?	\(|z|=2\sqrt2\), \(\cos\theta=\sin\theta=\frac{\sqrt2}2\) donc \(z=2\sqrt2\,e^{i\pi/4}\).	Ch6_Expo
+Méthode pour mettre \(z\) sous forme \(re^{i\theta}\) ?	1) calculer \(r=|z|\) ; 2) factoriser \(z=r\left(\frac xr+i\frac yr\right)\) ; 3) reconnaître \(\cos\theta\) et \(\sin\theta\) dans le tableau des valeurs.	Ch6_Expo
+\(\cos\) et \(\sin\) de \(\pi/6\), \(\pi/4\), \(\pi/3\) ?	\(\pi/6\) : \(\frac{\sqrt3}2,\frac12\) ; \(\pi/4\) : \(\frac{\sqrt2}2,\frac{\sqrt2}2\) ; \(\pi/3\) : \(\frac12,\frac{\sqrt3}2\) (cos, sin).	Ch6_Expo
+Produit et quotient en forme exponentielle ?	\(re^{i\theta}\cdot r'e^{i\theta'}=rr'e^{i(\theta+\theta')}\), \(\ \dfrac{re^{i\theta}}{r'e^{i\theta'}}=\dfrac r{r'}e^{i(\theta-\theta')}\).	Ch6_Expo
+\(\arg(zz')\) et \(\arg(z/z')\) ?	\(\arg z+\arg z'\) et \(\arg z-\arg z'\) (modulo \(2\pi\)).	Ch6_Expo
+Formule de <b>De Moivre</b> ?	\((\cos\theta+i\sin\theta)^n=\cos(n\theta)+i\sin(n\theta)\), pour \(n\in\mathbb{Z}\).	Ch6_Expo
+Comment retrouver \(\cos(a+b)\) et \(\sin(a+b)\) ?	Développer \(e^{i(a+b)}=e^{ia}e^{ib}\) et identifier : \(\cos a\cos b-\sin a\sin b\) et \(\sin a\cos b+\cos a\sin b\).	Ch6_Expo
+\(\cos a+\cos b\) = ?	\(2\cos\dfrac{a+b}2\cos\dfrac{a-b}2\).	Ch6_Expo
+But de la <b>linéarisation</b> ?	Écrire \(\cos^px\sin^qx\) comme une <b>somme</b> de \(\cos(nx)\), \(\sin(mx)\) et de constantes (utile pour intégrer).	Ch6_Expo
+Les 4 étapes de la linéarisation ?	1) Euler ; 2) développer (binôme) ; 3) \(e^{ikx}e^{i\ell x}=e^{i(k+\ell)x}\) ; 4) regrouper \(e^{inx}\pm e^{-inx}=2\cos(nx)\) ou \(2i\sin(nx)\).	Ch6_Expo
+Linéariser \(\cos^2x\).	\(\dfrac{1+\cos(2x)}2\).	Ch6_Expo
+Linéariser \(\sin^3x\).	\(\dfrac34\sin x-\dfrac14\sin(3x)\).	Ch6_Expo
+Énoncé du théorème de <b>d'Alembert-Gauss</b> ?	Tout polynôme non constant à coefficients complexes admet <b>au moins une racine</b> dans \(\mathbb{C}\).	Ch6_Equations
+Nombre de racines d'un polynôme de degré \(n\) dans \(\mathbb{C}\) ?	Au plus \(n\) ; <b>exactement \(n\)</b> comptées avec multiplicité.	Ch6_Equations
+d'Alembert-Gauss donne-t-il une formule pour les racines ?	<b>Non</b>, seulement leur existence.	Ch6_Equations
+Résultat de Galois sur les équations polynomiales ?	À partir du <b>degré 5</b>, pas de formule générale des solutions avec \(+,\times\) et des racines \(x^{1/n}\).	Ch6_Equations
+Discriminant de \(az^2+bz+c\) ? Est-il réel ?	\(\Delta=b^2-4ac\), un complexe <b>pas forcément réel</b> si \(a,b,c\in\mathbb{C}\).	Ch6_Equations
+Solutions de \(az^2+bz+c=0\) dans \(\mathbb{C}\) (\(\Delta\neq0\)) ?	\(\dfrac{-b\pm\delta}{2a}\) où \(\delta\) vérifie \(\delta^2=\Delta\).	Ch6_Equations
+Solution si \(\Delta=0\) ?	Une racine double \(-\dfrac b{2a}\).	Ch6_Equations
+Peut-on écrire \(\sqrt{-4}\) ou \(\sqrt{3+4i}\) ?	<b>Non</b> : \(\sqrt{\cdot}\) n'est défini que sur \(\mathbb{R}_+\). On cherche un \(\delta\) avec \(\delta^2=\Delta\).	Ch6_Equations
+Si \(\Delta\) est réel négatif, quel \(\delta\) prendre ?	\(\delta=i\sqrt{-\Delta}\).	Ch6_Equations
+Si \(\Delta=re^{i\theta}\), quel \(\delta\) prendre ?	\(\delta=\sqrt r\,e^{i\theta/2}\).	Ch6_Equations
+Résoudre \(z^2+2z+5=0\).	\(\Delta=-16=(4i)^2\) : \(z=-1\pm2i\).	Ch6_Equations
+Système pour trouver \(\delta=u+iv\) avec \(\delta^2=\alpha+i\beta\) ?	\(u^2-v^2=\alpha\), \(\ 2uv=\beta\), \(\ u^2+v^2=|\Delta|\).	Ch6_Equations
+Une équation du 2ᵈ degré a-t-elle toujours des solutions dans \(\mathbb{C}\) ?	<b>Oui</b> : deux distinctes si \(\Delta\neq0\), une double sinon.	Ch6_Equations
+Définition d'une <b>racine \(n\)-ième de l'unité</b> ?	Un complexe \(z\) tel que \(z^n=1\).	Ch6_Equations
+Les racines \(n\)-ièmes de l'unité ?	\(\omega_k=e^{2ik\pi/n}\), \(k=0,1,\dots,n-1\) : il y en a exactement \(n\).	Ch6_Equations
+Pourquoi une racine de l'unité a-t-elle un module 1 ?	\(|z|^n=|z^n|=1\) et \(|z|\ge0\), donc \(|z|=1\).	Ch6_Equations
+Interprétation géométrique des racines \(n\)-ièmes de l'unité ?	Sommets d'un <b>polygone régulier à \(n\) côtés</b> inscrit dans le cercle unité, dont un sommet est \(1\).	Ch6_Equations
+Racines 4-ièmes de l'unité ?	\(1,\ i,\ -1,\ -i\).	Ch6_Equations
+Racines cubiques de l'unité ?	\(1,\ j=-\frac12+i\frac{\sqrt3}2,\ j^2=\overline j=-\frac12-i\frac{\sqrt3}2\).	Ch6_Equations
+Somme des racines \(n\)-ièmes de l'unité (\(n\ge2\)) ? Preuve ?	\(0\) : somme géométrique \(\dfrac{1-\omega^n}{1-\omega}=0\) car \(\omega^n=1\) et \(\omega\neq1\).	Ch6_Equations
+Produit des racines \(n\)-ièmes de l'unité ?	\((-1)^{n+1}\).	Ch6_Equations
+Factorisation de \(X^n-1\) ?	\(X^n-1=\displaystyle\prod_{k=0}^{n-1}(X-\omega^k)\).	Ch6_Equations
+Résoudre \(z^n=a\) avec \(a=Re^{i\alpha}\) ?	\(z_k=R^{1/n}e^{i(\alpha/n+2k\pi/n)}\), \(k=0,\dots,n-1\).	Ch6_Equations
