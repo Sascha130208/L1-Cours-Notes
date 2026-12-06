@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphes : feuille A4 de l'examen (à recopier)</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+.sheet {
+  width: 210mm; min-height: 297mm; box-sizing: border-box; margin: 1.5em auto; padding: 7mm 7mm;
+  background-color: #fff;
+  background-image: linear-gradient(#e8eef7 1px, transparent 1px), linear-gradient(90deg, #e8eef7 1px, transparent 1px);
+  background-size: 5mm 5mm;
+  box-shadow: 0 2px 10px rgba(0,0,0,.18); border-radius: 2px;
+  column-count: 2; column-gap: 6mm; column-rule: 1px solid #c9d3e3;
+  font-size: 8.8pt; line-height: 1.33; color: #1a1a2e;
+}
+.sheet .tag { column-span: all; display: flex; justify-content: space-between; font-weight: 700; font-size: 10pt;
+  border-bottom: 2px solid #1a1a2e; margin-bottom: 2mm; padding-bottom: 1mm; }
+.bk { break-inside: avoid; margin: 0 0 2.3mm; }
+.bk h3 { font-size: 9.4pt; margin: 0 0 .6mm; padding: .3mm 1.5mm; border-radius: 2px; color: #fff; display: inline-block; }
+.c1 h3 { background: #c0392b; } .c2 h3 { background: #2471a3; } .c3 h3 { background: #1e8449; }
+.c4 h3 { background: #7d3c98; } .c5 h3 { background: #b9770e; }
+.demo { border: 1.5px dashed #1a1a2e; border-radius: 3px; padding: 1mm 1.6mm; }
+.demo h3 { background: #1a1a2e; }
+.bk p, .bk ul { margin: 0 0 .5mm; }
+.bk ul { padding-left: 3.5mm; }
+.bk li { margin: 0; }
+.star { color: #c0392b; font-weight: 700; }
+.ex { color: #555; font-style: italic; }
+.sheet .katex { font-size: 1em; }
+table.mini { border-collapse: collapse; width: 100%; font-size: .95em; margin: .3mm 0 .6mm; }
+table.mini td, table.mini th { border: 1px solid #c9d3e3; padding: .2mm 1mm; text-align: left; vertical-align: top; }
+table.mini th { background: #f2f5fa; color: #1a1a2e; }
+table.freq { border-collapse: collapse; font-size: .92em; margin: .6em 0; }
+table.freq th, table.freq td { border: 1px solid #c9d3e3; padding: .25em .5em; text-align: center; }
+table.freq td:first-child, table.freq th:first-child { text-align: left; }
+table.freq tr.hot td { background: #fdecea; font-weight: 600; }
+@media print {
+  .topbar, .intro { display: none; }
+  .page { padding: 0; max-width: none; }
+  .sheet { margin: 0; box-shadow: none; page-break-after: always; }
+}
+@media (max-width: 820px) { .sheet { width: 100%; min-height: 0; column-count: 1; font-size: 10.5pt; } table.freq { font-size: .8em; } }
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../../index.html#graphes">← Sommaire</a><span>Graphes — Feuille A4 de l'examen</span></div>
+<div class="page">
+
+<div class="intro">
+<span class="chip">🎓 Cours L2</span><span class="chip">✍️ Feuille A4 autorisée</span>
+<h1>📄 Graphes : feuille A4 de l'examen (modèle à recopier)</h1>
+
+<p>Construite à partir du <strong>cours</strong> (poly de F. Durand, 57 p.), des <strong>TD 1 et 2</strong> (63 exercices) et du <strong>partiel de novembre 2025</strong>, qui autorise « une feuille A4 sur laquelle figure ce que vous souhaitez ». On n'a pas d'examen final de graphes dans les fichiers : la fiche couvre donc aussi les chapitres d'après le partiel (planarité, Euler, Hamilton, arbres) que les TD travaillent beaucoup.</p>
+
+<h2>🔎 Ce qui tombe le plus</h2>
+<table class="freq">
+<tr><th>Thème</th><th>TD 1</th><th>TD 2</th><th>Partiel 2025</th></tr>
+<tr class="hot"><td>Coloration des sommets, glouton, nombre chromatique \(\chi\)</td><td>1</td><td>14 exos</td><td>ex 4 + 5 (12,75 pts / 22,75)</td></tr>
+<tr class="hot"><td>Degrés, poignées de mains, compter les arêtes</td><td>8 exos</td><td>1</td><td>ex 1, 2, 3 (10 pts)</td></tr>
+<tr class="hot"><td>Planarité (Euler \(s-a+f=2\), \(K_5\), \(K_{3,3}\))</td><td></td><td>11 exos</td><td>après le partiel</td></tr>
+<tr><td>Connexité, arbres</td><td></td><td>8 exos</td><td></td></tr>
+<tr><td>Suites graphiques, isomorphisme, complémentaire</td><td>6 exos</td><td>1</td><td></td></tr>
+<tr><td>Polynôme chromatique</td><td></td><td>5 exos</td><td></td></tr>
+<tr><td>Coloration des arêtes (indice chromatique)</td><td></td><td>5 exos</td><td></td></tr>
+<tr><td>Biparti</td><td>1</td><td>3</td><td>ex 4</td></tr>
+<tr><td>Matrice d'adjacence</td><td>2</td><td>1</td><td></td></tr>
+<tr><td>Eulérien / hamiltonien</td><td></td><td>2</td><td></td></tr>
+<tr><td>Hall, Kruskal, Prim, Dijkstra</td><td colspan="3">seulement dans le cours (aucun exo de TD) → juste l'essentiel</td></tr>
+</table>
+
+<div class="box info">
+<span class="box-title">Les exos durs repérés</span>
+<ul>
+<li><strong>Graphes critiques</strong> (partiel ex 5, 6 pts) → démo 4.</li>
+<li><strong>Pigeons sur les degrés</strong> (partiel ex 2 = TD1 ex 3, mot pour mot) → démo 1.</li>
+<li><strong>Modéliser un énoncé</strong> (logiciels/langages, examens, aquariums, PC…) → tableau « traduire l'énoncé ».</li>
+<li><strong>Prouver qu'un graphe n'est pas planaire</strong>, \(\mathrm{Cr}(K_n)\) → démo 2.</li>
+<li>Autocomplémentaire, suites graphiques, \(\chi(G)\chi(\overline G)\ge n\), polynôme de \(C_n\) → formules du verso.</li>
+</ul>
+</div>
+<p><strong>Recto</strong> = degrés, modélisation, coloration (le gros du partiel). <strong>Verso</strong> = planarité, Euler/Hamilton, arbres, connexité, algos. Les blocs en pointillés sont les <strong>démos</strong>. Recopie d'abord les <span class="star">★</span>.</p>
+</div>
+
+<!-- ===================== RECTO ===================== -->
+<div class="sheet">
+<div class="tag"><span>RECTO : degrés · modéliser · colorier</span><span>Graphes L2</span></div>
+
+<div class="bk c1"><h3>1. Degrés, arêtes</h3>
+<ul>
+<li><span class="star">★</span> <b>Poignées de mains</b> : \(\sum_x d(x)=2m\). Orienté : \(\sum d^+=\sum d^-=m\).</li>
+<li>⇒ le nombre de sommets de degré impair est <b>pair</b>. <span class="ex">9 personnes de degré 5 : somme 45 impaire → impossible.</span></li>
+<li><span class="star">★</span> \(K_n\) : \(m=\frac{n(n-1)}2\), tous de degré \(n-1\). <span class="ex">91 poignées : \(n(n-1)=182\) → \(n=14\).</span></li>
+<li>\(r\)-régulier : \(m=\frac{nr}2\). \(K_{p,q}\) : \(m=pq\). \(C_n\) : \(m=n\).</li>
+<li>Simple : \(0\le d(x)\le n-1\). Biparti régulier ⇒ \(|V_1|=|V_2|\) (car \(m=r|V_1|=r|V_2|\)).</li>
+<li><b>Suite graphique</b> (Havel-Hakimi) : enlever le plus grand \(d\), retirer 1 aux \(d\) termes suivants, retrier, recommencer. On finit sur des 0 ⇒ graphique. Somme impaire ou \(d&gt;n-1\) ⇒ non.</li>
+<li>Matrice d'adjacence \(A\) : symétrique si non orienté, somme d'une ligne = degré, \((A^k)_{ij}\) = nb de chemins de longueur \(k\) de \(i\) à \(j\).</li>
+</ul>
+</div>
+
+<div class="bk c2"><h3>2. Traduire l'énoncé</h3>
+<table class="mini">
+<tr><th>Énoncé</th><th>Graphe</th></tr>
+<tr><td>« se connaissent », « se sont rencontrés »</td><td>arête</td></tr>
+<tr><td>nb d'amis, de poignées, de langages…</td><td>degré</td></tr>
+<tr><td>incompatibles → pas ensemble (aquariums, créneaux, PC, tables)</td><td><span class="star">★</span> \(\chi(G)\), arête = conflit</td></tr>
+<tr><td>plus grand groupe tous compatibles</td><td>plus grande clique</td></tr>
+<tr><td>matchs / oraux en parallèle, nb de jours</td><td>indice chromatique \(\chi'\)</td></tr>
+<tr><td>tracer sans lever le crayon, chaque route 1 fois</td><td>eulérien</td></tr>
+<tr><td>chaque ville 1 fois, retour au départ</td><td>hamiltonien</td></tr>
+<tr><td>relier sans croisement</td><td>planaire</td></tr>
+<tr><td>réseau le moins cher</td><td>arbre couvrant min</td></tr>
+<tr><td>« 2 quelconques ont exactement un … en commun »</td><td>souvent \(K_n\)</td></tr>
+</table>
+<p class="ex">Partiel : logiciels, 1 langage = 1 arête ⇒ \(G=K_n\), \(s=\frac{n(n-1)}2\), degré = nb de langages = \(n-1\) ; 5 langages ⇒ \(n=6\), \(s=15\).</p>
+</div>
+
+<div class="bk demo"><h3>DÉMO 1 · 2 personnes ont le même nb d'amis</h3>
+<p>Graphe simple à \(n\ge2\) sommets ⇒ deux sommets ont le même degré.</p>
+<p>Les degrés sont dans \(\{0,\dots,n-1\}\) (\(n\) valeurs). Mais 0 et \(n-1\) ne peuvent pas exister ensemble (celui de degré \(n-1\) est relié à tous, y compris à celui de degré 0). Donc au plus \(n-1\) valeurs pour \(n\) sommets : par les <b>tiroirs</b>, deux sommets ont le même degré.</p>
+</div>
+
+<div class="bk c3"><h3>3. Coloration des sommets</h3>
+<ul>
+<li><span class="star">★</span> <b>Glouton</b> (ordre imposé) : chaque sommet prend la <b>plus petite couleur</b> qu'aucun voisin <b>déjà colorié</b> n'a. Faire un tableau sommet | voisins déjà coloriés | couleur.</li>
+<li><b>Welsh-Powell</b> : trier par degré décroissant ; couleur 1 au premier, puis à chaque sommet suivant non adjacent à ceux déjà en couleur 1 ; recommencer avec la couleur 2…</li>
+<li><span class="star">★</span> <b>Trouver \(\chi\)</b> : borne inf + coloration = même nombre.<br>Borne inf : clique \(K_k\) ⇒ \(\chi\ge k\) ; cycle impair ⇒ \(\chi\ge3\).<br>Borne sup : une coloration à \(k\) couleurs (glouton).</li>
+<li>\(\omega(G)\le\chi(G)\le\Delta+1\). Brooks : \(\chi\le\Delta\) sauf \(K_n\) et cycle impair.</li>
+<li>\(\chi(K_n)=n\) ; \(\chi(C_n)=2\) si \(n\) pair, 3 si impair ; \(\chi=2\iff\) biparti avec une arête \(\iff\) pas de cycle impair.</li>
+<li>Sous-graphe \(H\subset G\) ⇒ \(\chi(H)\le\chi(G)\). Planaire ⇒ \(\chi\le4\).</li>
+<li>\(\chi(G)\cdot\chi(\overline G)\ge n\) (une couleur de \(G\) = une clique de \(\overline G\)).</li>
+</ul>
+</div>
+
+<div class="bk c4"><h3>4. Polynôme chromatique \(P_G(k)\)</h3>
+<ul>
+<li>\(P_G(k)=P_{G-e}(k)-P_{G/e}(k)\) (supprimer / contracter l'arête \(e\)).</li>
+<li>\(K_n\) : \(k(k-1)\cdots(k-n+1)\) ; arbre : \(k(k-1)^{n-1}\) ; sans arête : \(k^n\).</li>
+<li>\(C_n\) : \((k-1)^n+(-1)^n(k-1)\). Sommet isolé ajouté : \(\times k\). Sommet de degré 2 dans un triangle : \(\times(k-2)\).</li>
+<li>Unitaire de degré \(n\), coeff. de \(k^{n-1}\) = \(-m\). \(\chi\) = plus petit \(k\) avec \(P_G(k)&gt;0\).</li>
+</ul>
+</div>
+
+<div class="bk c5"><h3>5. Coloration des arêtes</h3>
+<ul>
+<li>Vizing : \(\Delta\le\chi'\le\Delta+1\). König : biparti ⇒ \(\chi'=\Delta\).</li>
+<li>\(\chi'(K_n)=n-1\) si \(n\) pair, \(n\) si impair. <span class="ex">31 équipes : 31 jours ; 32 équipes : 31 jours.</span></li>
+</ul>
+</div>
+</div>
+
+<!-- ===================== VERSO ===================== -->
+<div class="sheet">
+<div class="tag"><span>VERSO : planarité · Euler/Hamilton · arbres · algos</span><span>Graphes L2</span></div>
+
+<div class="bk c1"><h3>6. Planarité</h3>
+<ul>
+<li><span class="star">★</span> <b>Euler</b> (planaire connexe) : \(s-a+f=2\). Somme des degrés des faces \(=2a\).</li>
+<li><span class="star">★</span> Simple connexe, \(s\ge3\) : \(a\le3s-6\). Sans triangle (ex : biparti) : \(a\le2s-4\).</li>
+<li><b>Non planaire</b> : montrer \(a&gt;3s-6\) (ou \(&gt;2s-4\)), ou trouver \(K_5\) / \(K_{3,3}\) caché (Kuratowski).</li>
+<li><b>Planaire</b> : un dessin sans croisement suffit.</li>
+<li>\(K_n\) planaire ⇔ \(n\le4\). \(K_{p,q}\) planaire ⇔ \(p\le2\) ou \(q\le2\).</li>
+<li>Sous-graphe d'un planaire : planaire. Contient un non planaire : non planaire.</li>
+<li>Planaire simple : un sommet de degré \(\le5\) ; \(\chi\le4\).</li>
+<li>\(\mathrm{Cr}(K_n)\) : chaque croisement → 1 sommet + 2 arêtes en plus, puis \(a\le3s-6\). \(\mathrm{Cr}(K_5)=\mathrm{Cr}(K_{3,3})=1\), \(\mathrm{Cr}(K_6)=3\).</li>
+</ul>
+</div>
+
+<div class="bk demo"><h3>DÉMO 2 · \(K_5\) et \(K_{3,3}\) non planaires</h3>
+<p><b>\(a\le3s-6\)</b> : chaque face a un degré \(\ge3\), donc \(3f\le2a\). Avec \(f=2-s+a\) : \(3(2-s+a)\le2a\), d'où \(a\le3s-6\).</p>
+<p><b>\(K_5\)</b> : \(a=10&gt;3\cdot5-6=9\) ⇒ non planaire.</p>
+<p><b>\(K_{3,3}\)</b> : biparti donc faces de degré \(\ge4\) : \(4f\le2a\) ⇒ \(a\le2s-4=8\). Or \(a=9\) ⇒ non planaire.</p>
+</div>
+
+<div class="bk demo"><h3>DÉMO 3 · biparti ⇒ pas de cycle impair</h3>
+<p>\(V=U\cup W\), chaque arête va de \(U\) à \(W\). Le long d'un cycle, on change de côté à chaque arête. Pour revenir au départ, il faut un nombre <b>pair</b> de changements : le cycle est de longueur paire.</p>
+</div>
+
+<div class="bk c2"><h3>7. Euler, Hamilton</h3>
+<ul>
+<li><span class="star">★</span> Connexe : <b>cycle eulérien</b> ⇔ tous les degrés pairs ; <b>chaîne eulérienne</b> ⇔ exactement 2 sommets impairs (départ et arrivée). Orienté : \(d^+=d^-\) partout.</li>
+<li><b>Hamiltonien</b> : pas de critère simple. Ore : \(d(v)+d(w)\ge n\) pour tous \(v,w\) non adjacents ⇒ hamiltonien. Dirac : \(d(v)\ge\frac n2\) partout ⇒ hamiltonien.</li>
+<li>Non hamiltonien : un sommet de degré 1, non connexe, ou biparti avec \(n\) impair (ou \(|U|\neq|W|\)).</li>
+</ul>
+</div>
+
+<div class="bk c3"><h3>8. Arbres, connexité</h3>
+<ul>
+<li><span class="star">★</span> Arbre = connexe sans cycle ⇔ connexe à \(n-1\) arêtes ⇔ sans cycle à \(n-1\) arêtes. Au moins 2 feuilles si \(n\ge2\).</li>
+<li>Arbre avec des degrés 1 et 3 : \(n_1+3n_3=2(n_1+n_3-1)\) ⇒ \(n_1=n_3+2\).</li>
+<li>Tous les degrés \(\ge\frac{n-1}2\) ⇒ connexe. Tous les degrés \(\ge2\) ⇒ il y a un cycle.</li>
+<li>Complémentaire : \(d_{\overline G}(v)=n-1-d(v)\), \(m+\overline m=\frac{n(n-1)}2\). Autocomplémentaire ⇒ \(m=\frac{n(n-1)}4\) ⇒ \(n\equiv0\) ou \(1\ [4]\).</li>
+<li>Isomorphes ⇒ mêmes \(n\), \(m\), suite des degrés, cycles. Non iso : <b>un invariant différent</b>. Iso : donner la bijection.</li>
+<li>Ramsey : 6 personnes ⇒ 3 qui se connaissent ou 3 inconnus.</li>
+</ul>
+</div>
+
+<div class="bk c4"><h3>9. Algos (cours)</h3>
+<ul>
+<li><b>Kruskal</b> (min) : arêtes par poids croissant, garder si pas de cycle, jusqu'à \(n-1\) arêtes.</li>
+<li><b>Prim</b> : partir d'un sommet, ajouter l'arête la moins chère qui sort de l'arbre.</li>
+<li><b>Dijkstra</b> : distance 0 au départ, \(\infty\) ailleurs ; fixer le sommet non fixé le plus proche, mettre à jour ses voisins. Tableau une ligne par étape.</li>
+<li><b>Hall</b> : biparti \(|A|=|B|\), couplage parfait ⇔ \(|N(S)|\ge|S|\) pour tout \(S\subset A\).</li>
+</ul>
+</div>
+
+<div class="bk demo"><h3>DÉMO 4 · graphes critiques (partiel)</h3>
+<p><i>Critique</i> : tout sous-graphe \(H\neq G\) vérifie \(\chi(H)&lt;\chi(G)\).</p>
+<p><b>\(K_n\) critique.</b> \(K_n\) moins l'arête \(xy\) : donner la même couleur à \(x\) et \(y\) ⇒ \(n-1\) couleurs. Un sous-graphe \(H\neq K_n\) perd une arête ou un sommet, donc est dans \(K_n-xy\) ou \(K_{n-1}\) : \(\chi(H)\le n-1\).</p>
+<p><b>Non critique</b> : le chemin \(a-b-c\) (\(\chi=2\), l'arête \(ab\) seule a aussi \(\chi=2\)).</p>
+<p><b>Critique ⇒ connexe.</b> Sinon \(G=G_1\cup G_2\) disjoints et \(\chi(G)=\max(\chi(G_1),\chi(G_2))=\chi(G_1)\) par ex. : \(G_1\neq G\) a le même \(\chi\), contradiction.</p>
+<p><b>Sous-graphe critique.</b> Parmi les sous-graphes \(H\) avec \(\chi(H)=\chi(G)\) (il y a \(G\)), prendre celui qui a le moins de sommets + arêtes. Tout sous-graphe strict de \(H\) a un \(\chi\) plus petit (sinon \(H\) ne serait pas minimal) : \(H\) est critique.</p>
+</div>
+
+<div class="bk c5"><h3>Le jour J</h3>
+<ul>
+<li>~23 pts, 20 suffisent. Toujours <b>dessiner le graphe</b> et dire : simple ? orienté ? biparti ? connexe ?</li>
+<li>\(\chi\) : toujours donner la borne inf <b>et</b> la coloration.</li>
+</ul>
+</div>
+</div>
+
+</div>
+</body>
+</html>
