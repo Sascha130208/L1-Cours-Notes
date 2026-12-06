@@ -55,7 +55,7 @@ table.freq tr.hot td { background: #fdecea; font-weight: 600; }
 <span class="chip">🎓 Cours L2</span><span class="chip">✍️ Feuille A4 autorisée</span>
 <h1>📄 Graphes : feuille A4 de l'examen (modèle à recopier)</h1>
 
-<p>Construite à partir du <strong>cours</strong> (poly de F. Durand, 57 p.), des <strong>TD 1 et 2</strong> (63 exercices) et du <strong>partiel de novembre 2025</strong>, qui autorise « une feuille A4 sur laquelle figure ce que vous souhaitez ». On n'a pas d'examen final de graphes dans les fichiers : la fiche couvre donc aussi les chapitres d'après le partiel (planarité, Euler, Hamilton, arbres) que les TD travaillent beaucoup.</p>
+<p>Construite à partir du <strong>cours</strong> (poly de F. Durand, 57 p.), des <strong>TD 1 et 2</strong> (63 exercices) et du <strong>partiel de novembre 2025</strong>, qui autorise « une feuille A4 sur laquelle figure ce que vous souhaitez ». L'examen final porte sur <strong>tout le cours</strong> : la fiche couvre les 7 chapitres du poly, y compris la fin (parcours, plus courts chemins, ordonnancement PERT) qui n'a pas de TD.</p>
 
 <h2>🔎 Ce qui tombe le plus</h2>
 <table class="freq">
@@ -70,7 +70,7 @@ table.freq tr.hot td { background: #fdecea; font-weight: 600; }
 <tr><td>Biparti</td><td>1</td><td>3</td><td>ex 4</td></tr>
 <tr><td>Matrice d'adjacence</td><td>2</td><td>1</td><td></td></tr>
 <tr><td>Eulérien / hamiltonien</td><td></td><td>2</td><td></td></tr>
-<tr><td>Hall, Kruskal, Prim, Dijkstra</td><td colspan="3">seulement dans le cours (aucun exo de TD) → juste l'essentiel</td></tr>
+<tr><td>Parcours, plus courts chemins (Dijkstra, Bellman, Floyd), PERT, Kruskal/Prim, Hall</td><td colspan="3">fin du cours, pas de TD dessus → méthodes pas à pas sur la fiche</td></tr>
 </table>
 
 <div class="box info">
@@ -98,7 +98,20 @@ table.freq tr.hot td { background: #fdecea; font-weight: 600; }
 <li>\(r\)-régulier : \(m=\frac{nr}2\). \(K_{p,q}\) : \(m=pq\). \(C_n\) : \(m=n\).</li>
 <li>Simple : \(0\le d(x)\le n-1\). Biparti régulier ⇒ \(|V_1|=|V_2|\) (car \(m=r|V_1|=r|V_2|\)).</li>
 <li><b>Suite graphique</b> (Havel-Hakimi) : enlever le plus grand \(d\), retirer 1 aux \(d\) termes suivants, retrier, recommencer. On finit sur des 0 ⇒ graphique. Somme impaire ou \(d&gt;n-1\) ⇒ non.</li>
-<li>Matrice d'adjacence \(A\) : symétrique si non orienté, somme d'une ligne = degré, \((A^k)_{ij}\) = nb de chemins de longueur \(k\) de \(i\) à \(j\).</li>
+</ul>
+</div>
+
+<div class="bk c4"><h3>1 bis. Matrices, orienté, chemins, isomorphisme</h3>
+<ul>
+<li>Matrice d'adjacence \(A\) : symétrique si non orienté, somme d'une ligne = degré.</li>
+<li><span class="star">★</span> \((A^k)_{ij}\) = nb de chemins de longueur \(k\) de \(i\) à \(j\). Connexe ⇔ tous les coeff. <b>hors diagonale</b> de \(A+A^2+\dots+A^{n-1}\) sont \(&gt;0\).</li>
+<li>Orienté, matrice \(M\) : réflexif ⇔ \(M_{xx}=1\) partout ; symétrique ⇔ \(M={}^tM\) ; antisymétrique ⇔ \(M_{xy}M_{yx}=0\) si \(x\neq y\) ; transitif ⇔ \(M_{xy}=M_{yz}=1\Rightarrow M_{xz}=1\).</li>
+<li>Orienté : <b>fortement connexe</b> = un chemin de \(x\) vers \(y\) pour tous \(x,y\).</li>
+<li>Lemme de König : un chemin de \(x\) à \(y\) ⇒ un chemin <b>élémentaire</b> (on coupe les boucles).</li>
+<li>Clique : tous reliés. Stable : aucun relié.</li>
+<li>Complémentaire : \(d_{\overline G}(v)=n-1-d(v)\), \(m+\overline m=\frac{n(n-1)}2\). Autocomplémentaire ⇒ \(m=\frac{n(n-1)}4\) ⇒ \(n\equiv0\) ou \(1\ [4]\).</li>
+<li>Isomorphes ⇒ mêmes \(n\), \(m\), suite des degrés, cycles. Non iso : <b>un invariant différent</b>. Iso : donner la bijection et vérifier les arêtes.</li>
+<li>Ramsey : 6 personnes ⇒ 3 qui se connaissent ou 3 inconnus.</li>
 </ul>
 </div>
 
@@ -184,6 +197,7 @@ table.freq tr.hot td { background: #fdecea; font-weight: 600; }
 <ul>
 <li><span class="star">★</span> Connexe : <b>cycle eulérien</b> ⇔ tous les degrés pairs ; <b>chaîne eulérienne</b> ⇔ exactement 2 sommets impairs (départ et arrivée). Orienté : \(d^+=d^-\) partout.</li>
 <li><b>Hamiltonien</b> : pas de critère simple. Ore : \(d(v)+d(w)\ge n\) pour tous \(v,w\) non adjacents ⇒ hamiltonien. Dirac : \(d(v)\ge\frac n2\) partout ⇒ hamiltonien.</li>
+<li>Non eulérien ? On le rend eulérien en reliant les sommets impairs deux par deux (ou via un nouveau sommet).</li>
 <li>Non hamiltonien : un sommet de degré 1, non connexe, ou biparti avec \(n\) impair (ou \(|U|\neq|W|\)).</li>
 </ul>
 </div>
@@ -192,19 +206,36 @@ table.freq tr.hot td { background: #fdecea; font-weight: 600; }
 <ul>
 <li><span class="star">★</span> Arbre = connexe sans cycle ⇔ connexe à \(n-1\) arêtes ⇔ sans cycle à \(n-1\) arêtes. Au moins 2 feuilles si \(n\ge2\).</li>
 <li>Arbre avec des degrés 1 et 3 : \(n_1+3n_3=2(n_1+n_3-1)\) ⇒ \(n_1=n_3+2\).</li>
+<li>Arbre ⇔ exactement un chemin élémentaire entre deux sommets. Forêt = sans cycle (ses composantes sont des arbres).</li>
+<li>Cayley : \(n^{n-2}\) arbres sur \(n\) sommets numérotés.</li>
 <li>Tous les degrés \(\ge\frac{n-1}2\) ⇒ connexe. Tous les degrés \(\ge2\) ⇒ il y a un cycle.</li>
-<li>Complémentaire : \(d_{\overline G}(v)=n-1-d(v)\), \(m+\overline m=\frac{n(n-1)}2\). Autocomplémentaire ⇒ \(m=\frac{n(n-1)}4\) ⇒ \(n\equiv0\) ou \(1\ [4]\).</li>
-<li>Isomorphes ⇒ mêmes \(n\), \(m\), suite des degrés, cycles. Non iso : <b>un invariant différent</b>. Iso : donner la bijection.</li>
-<li>Ramsey : 6 personnes ⇒ 3 qui se connaissent ou 3 inconnus.</li>
+<li><b>Arbre couvrant</b> min : <b>Kruskal</b> (arêtes par poids croissant, garder si pas de cycle, jusqu'à \(n-1\) arêtes ; décroissant pour le max) ou <b>Prim</b> (partir d'un sommet, ajouter l'arête la moins chère qui sort de l'arbre).</li>
+<li><b>Hall</b> : biparti \(|A|=|B|\), couplage parfait ⇔ \(|N(S)|\ge|S|\) pour tout \(S\subset A\).</li>
 </ul>
 </div>
 
-<div class="bk c4"><h3>9. Algos (cours)</h3>
+<div class="bk c4"><h3>9. Parcours, plus courts chemins</h3>
 <ul>
-<li><b>Kruskal</b> (min) : arêtes par poids croissant, garder si pas de cycle, jusqu'à \(n-1\) arêtes.</li>
-<li><b>Prim</b> : partir d'un sommet, ajouter l'arête la moins chère qui sort de l'arbre.</li>
-<li><b>Dijkstra</b> : distance 0 au départ, \(\infty\) ailleurs ; fixer le sommet non fixé le plus proche, mettre à jour ses voisins. Tableau une ligne par étape.</li>
-<li><b>Hall</b> : biparti \(|A|=|B|\), couplage parfait ⇔ \(|N(S)|\ge|S|\) pour tout \(S\subset A\).</li>
+<li><b>Parcours en largeur</b> depuis \(x\) (file : on traite les sommets dans l'ordre d'arrivée) : le niveau de chaque sommet = sa <b>distance</b> à \(x\). Diamètre = plus grande distance.</li>
+<li><b>Niveaux</b> (sans circuit) : sources = niveau 0 ; niveau\((x)=\max\) niveau(prédécesseurs) + 1.</li>
+<li>Plus court chemin existe ⇔ pas de circuit de poids <b>négatif</b>.</li>
+</ul>
+<table class="mini">
+<tr><th>Situation</th><th>Algo</th></tr>
+<tr><td>poids \(\ge0\), depuis un sommet</td><td><span class="star">★</span> Dijkstra</td></tr>
+<tr><td>pas de circuit (ex : PERT)</td><td>Bellman simplifié : sommets par niveaux, \(\mathrm{Dist}(x)=\min_{y\to x}(\mathrm{Dist}(y)+f(y,x))\) (max pour le plus long)</td></tr>
+<tr><td>poids négatifs possibles</td><td>Bellman-Ford : mettre à jour tous les arcs, au plus \(n-1\) tours</td></tr>
+<tr><td>toutes les paires</td><td>Floyd-Warshall (\(n^3\)) ; diagonale \(&lt;0\) ⇒ circuit négatif</td></tr>
+</table>
+<p><b>Dijkstra</b> : \(\mathrm{Dist}(s)=0\), \(\infty\) ailleurs. À chaque étape, <b>fixer</b> le sommet non fixé de plus petite distance, puis pour chaque voisin \(y\) : si \(\mathrm{Dist}(x)+f(x,y)&lt;\mathrm{Dist}(y)\), mettre à jour \(\mathrm{Dist}(y)\) et \(\mathrm{Pred}(y)=x\). Tableau : une ligne par étape, chemin retrouvé avec Pred.</p>
+</div>
+
+<div class="bk c1"><h3>10. Ordonnancement (PERT)</h3>
+<ul>
+<li>Sommet = tâche ; arc \(i\to j\) de poids \(d_i\) si \(j\) commence après la fin de \(i\) (\(t_j-t_i\ge d_i\)). Ajouter « début » (durée 0) et « fin ».</li>
+<li><span class="star">★</span> <b>Au plus tôt</b> : \(t_i\) = plus <b>long</b> chemin du début à \(i\) (Bellman simplifié avec max). Durée minimale du projet = \(t_{\text{fin}}\).</li>
+<li><b>Au plus tard</b> (durée \(T\)) : graphe des arcs inversés, plus long chemin depuis la fin : \(t'_i=T-\mathrm{dist}(i)\).</li>
+<li><b>Marge</b> = date au plus tard − date au plus tôt. <b>Chemin critique</b> = plus long chemin début → fin : ses tâches ont une marge nulle, tout retard retarde le projet.</li>
 </ul>
 </div>
 
