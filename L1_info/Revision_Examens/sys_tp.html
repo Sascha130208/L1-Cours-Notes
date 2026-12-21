@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP corrigés — Systèmes d'exploitation</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Révisions examens</a><span>TP corrigés — Systèmes d'exploitation</span></div>
+<div class="page">
+<span class="chip">⌨️ TP corrigés</span><span class="chip">Systèmes d'exploitation</span>
+<h1>⌨️ Systèmes d'exploitation — TP2, TP3 et TP4 corrigés</h1>
+<p>Les trois TP mis en ligne en décembre. Toutes les commandes ont été exécutées sur les fichiers des sujets. Essaie de <strong>prévoir le résultat</strong> avant d'ouvrir la correction. L'ordre d'affichage des fichiers et des ex æquo peut changer un peu selon ta machine.</p>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#tp2">TP2 — Redirections, cut, paste, sort, uniq, tubes</a></li>
+<li><a href="#tp3">TP3 — Composition et jokers</a></li>
+<li><a href="#tp4">TP4 — Expressions régulières et sed</a></li>
+</ul></details></nav>
+<h2 id="tp2">TP2 — Redirections, cut, paste, sort, uniq, tubes</h2>
+<p>Fichier : <code>etudiants.txt</code>, 10 lignes <code>prenom:nom:formation:note</code>.</p>
+<h3>Ex 2 — Rediriger</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>echo Bonjour &gt; message.txt      # rien à l'écran : tout part dans le fichier
+echo Alice &gt;&gt; message.txt
+echo Bob &gt;&gt; message.txt         # Bonjour / Alice / Bob
+echo Nouveau &gt; message.txt      # il ne reste que Nouveau
+
+echo rouge &gt; couleurs.txt       # &gt; crée ou remplace
+echo vert &gt;&gt; couleurs.txt       # &gt;&gt; ajoute à la fin
+echo bleu &gt;&gt; couleurs.txt</code></pre></details>
+
+<h3>Ex 3 et 4 — cut et paste</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>cut -d ':' -f 1 etudiants.txt            # prénoms
+cut -d ':' -f 1,4 etudiants.txt          # prénom et note
+cut -d ':' -f 2-4 etudiants.txt          # champs 2 à 4
+cut -d ':' -f 1 etudiants.txt &gt; prenoms.txt
+cut -d ':' -f 4 etudiants.txt &gt; notes.txt
+cut -d ':' -f 3 etudiants.txt &gt; formations.txt
+paste -d ':' prenoms.txt notes.txt &gt; resultats.txt                  # Alice:14 …
+paste -d ':' prenoms.txt formations.txt notes.txt &gt; synthese.txt    # Alice:L1:14 …</code></pre><p>Oui, <code>synthese.txt</code> est identique à <code>cut -d ':' -f 1,3,4 etudiants.txt</code>.</p></details>
+
+<h3>Ex 5 — sort</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>sort notes.txt        # 11 11 13 13 14 15 16 16 9 9
+sort -n notes.txt     # 9 9 11 11 13 13 14 15 16 16
+sort -n -r notes.txt  # décroissant
+sort -t ':' -k 2,2 etudiants.txt      # par nom : Bernard, Dupont, Durand…
+sort -t ':' -k 4,4 -n etudiants.txt &gt; classement-croissant.txt</code></pre><p>Sans <code>-n</code>, 9 passe après 16 : on compare les caractères, et « 9 » vient après « 1 ». <code>sort</code> ne modifie jamais <code>etudiants.txt</code>, il affiche seulement le résultat.</p></details>
+
+<h3>Ex 6 et 7 — uniq et le tube</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>uniq formations.txt          # L1 L2 L1 L2 L1 L3 L2 : il reste des doublons !
+cut -d ':' -f 3 etudiants.txt | sort | uniq
+cut -d ':' -f 3 etudiants.txt | sort | uniq -c
+#   4 L1
+#   4 L2
+#   2 L3</code></pre><p><code>uniq</code> ne voit que les lignes identiques <strong>qui se suivent</strong> : il faut trier avant. Avec le tube, la sortie de <code>sort</code> devient l'entrée de <code>uniq</code>.</p></details>
+
+<h3>Ex 8 — Composer</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>cut -d ':' -f 2 etudiants.txt | sort                      # 1. noms triés
+cut -d ':' -f 4 etudiants.txt | sort -n                   # 2. notes croissantes
+cut -d ':' -f 4 etudiants.txt | sort -n | uniq            # 3. 9 11 13 14 15 16
+cut -d ':' -f 4 etudiants.txt | sort -n | uniq | wc -l    # 4. 6 notes différentes
+cut -d ':' -f 4 etudiants.txt | sort -n | uniq -c         # 5. occurrences
+cut -d ':' -f 1 etudiants.txt | sort -r                   # 6. prénoms inversés
+cut -d ':' -f 1 etudiants.txt | wc -l                     # 7. 10
+cut -d ':' -f 2 etudiants.txt | sort &gt; noms-tries.txt     # 8.</code></pre></details>
+
+<h3>Ex 9 — Lire une chaîne</h3>
+<div class="enonce"><code>cut -d ':' -f 3 etudiants.txt | sort | uniq -c | sort -n -r</code></div>
+<details class="corr"><summary>Correction</summary>
+<p><code>cut</code> garde les formations, <code>sort</code> regroupe les identiques, <code>uniq -c</code> les compte, <code>sort -n -r</code> classe les effectifs du plus grand au plus petit. Le premier tri sert à <code>uniq</code>, le deuxième sert au classement.</p></details>
+
+<h3>Ex 10 — ventes.txt (produit:vendeur:prix)</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>cut -d ':' -f 1 ventes.txt | sort                 # 1
+cut -d ':' -f 1 ventes.txt | sort | uniq          # 2. clavier ecran ordinateur souris
+cut -d ':' -f 1 ventes.txt | sort | uniq -c       # 3. 3 2 3 2
+cut -d ':' -f 3 ventes.txt | sort -n              # 4
+cut -d ':' -f 3 ventes.txt | sort -n -r           # 5
+cut -d ':' -f 2 ventes.txt | sort | uniq          # 6
+cut -d ':' -f 2 ventes.txt | sort | uniq | wc -l  # 7. 6 vendeurs
+sort -t ':' -k 3,3 -n ventes.txt                  # 8. de souris:Farid:20 à ordinateur:David:900
+sort -t ':' -k 3,3 -n ventes.txt &gt; ventes-par-prix.txt   # 9</code></pre></details>
+
+<h3>Ex 11 — Défi final</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>cut -d ':' -f 2 etudiants.txt | sort &gt; liste-noms.txt
+cut -d ':' -f 3 etudiants.txt | sort | uniq -c &gt; bilan-formations.txt
+cut -d ':' -f 4 etudiants.txt | sort -n -r &gt; notes-decroissantes.txt
+cut -d ':' -f 4 etudiants.txt | sort -n | uniq -c &gt; bilan-notes.txt</code></pre></details>
+
+<h2 id="tp3">TP3 — Composition et jokers</h2>
+<h3>Partie 1 — Quels fichiers ?</h3>
+<details class="corr"><summary>Correction</summary>
+<table>
+<tr><th>Motif</th><th>Résultat</th><th>Remarque</th></tr>
+<tr><td><code>*.txt</code></td><td>a ab abc b notes1 notes2 notes10 (.txt)</td><td>pas <code>.secret.txt</code> : <code>*</code> ignore les fichiers cachés</td></tr>
+<tr><td><code>a?.txt</code></td><td>ab.txt</td><td><code>?</code> = exactement un caractère</td></tr>
+<tr><td><code>notes?.txt</code></td><td>notes1.txt notes2.txt</td><td>notes10 a deux caractères après « notes »</td></tr>
+<tr><td><code>notes[12].txt</code></td><td>notes1.txt notes2.txt</td><td></td></tr>
+<tr><td><code>notes*.txt</code></td><td>notes1.txt notes10.txt notes2.txt</td><td><code>*</code> accepte n'importe quelle longueur</td></tr>
+<tr><td><code>*.[ch]</code></td><td>programme.c programme.h</td><td></td></tr>
+<tr><td><code>groupe?/notes.txt</code></td><td>groupe1 et groupe2</td><td>pas groupe10</td></tr>
+<tr><td><code>*/notes.txt</code></td><td>groupe1, groupe2, groupe10</td><td>commun/ n'a pas de notes.txt</td></tr>
+</table>
+<p>Entre apostrophes, <code>'notes?.txt'</code> reste tel quel : c'est <strong>Bash</strong> qui développe le joker, pas <code>printf</code>.</p><pre><code>mkdir sauvegarde
+echo programme.[ch]            # on vérifie avant
+cp programme.[ch] sauvegarde/</code></pre></details>
+
+<h3>Partie 2 — Le classement</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>paste -d ':' prenoms.txt notes.txt | sort -t ':' -k 2,2 -nr | tee classement.txt | head -n 3
+# Charlie:16
+# Alice:14
+# Emma:13</code></pre><p><code>tee</code> se place <strong>après le tri et avant head</strong> : il enregistre les 5 lignes, l'écran n'en montre que 3. Sans <code>-n</code>, David:9 serait premier. Si on extrait les notes avant de trier, on ne sait plus à qui elles sont.</p></details>
+
+<h3>Partie 3 — Normaliser avant de compter</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>tr '[:upper:]' '[:lower:]' &lt; villes.txt | sort | uniq -c | sort -nr
+#   3 paris
+#   2 lille
+#   2 amiens      total : 7</code></pre><p>Pour <code>uniq</code>, PARIS et Paris sont deux textes différents. On met donc tout en minuscules <strong>avant</strong> de trier et de compter.</p></details>
+
+<h3>Partie 4 — Les ventes de 2026</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>printf '%s\n' ventes/ventes-2026-*.txt      # les 3 fichiers de 2026
+cat ventes/ventes-2026-*.txt | wc -l         # 12
+cat ventes/ventes-2026-*.txt | cut -d ':' -f 2 | sort | uniq -c | sort -nr &gt; bilan-produits.txt
+#   4 clavier
+#   3 souris
+#   3 ecran
+#   2 ordinateur</code></pre><p>Le clavier est le plus vendu. Ce sont des <strong>nombres de ventes</strong> (des lignes), pas des euros.</p></details>
+
+<h3>Partie 5 — Les trois plus chères</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>cat ventes/ventes-2026-*.txt | sort -t ':' -k 3,3 -nr | tee classement-ventes.txt | head -n 3
+# David:ordinateur:900
+# Alice:ordinateur:850
+# Bob:ecran:300</code></pre></details>
+
+<h3>Partie 6 — Dépannage</h3>
+<details class="corr"><summary>Correction</summary>
+<ul><li><code>cat 'ventes/ventes-2026-*.txt' | wc -l</code> : les apostrophes bloquent le joker, <code>cat</code> cherche un fichier qui s'appelle vraiment « ventes-2026-*.txt » et on obtient 0. Correction : enlever les apostrophes.</li><li><code>… | cut -d ':' -f 2 | uniq -c</code> : il manque <code>sort</code> avant <code>uniq</code>, donc on obtient 12 lignes à « 1 ».</li><li>Bonus : avec <code>head -n 3</code> avant <code>sort</code>, on trie seulement les 3 premières lignes du premier fichier (250, 40, 25), pas les 3 ventes les plus chères.</li></ul></details>
+
+<h2 id="tp4">TP4 — Expressions régulières et sed</h2>
+<p>Fichier : <code>catalogue-brut.txt</code>, avec des lignes <code>code;titre;quantité</code> plus ou moins propres.</p>
+<h3>Ex 1 — Lire un motif</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>sed -nE '/^#/p' catalogue-brut.txt                # 1 ligne : # Export du catalogue
+sed -nE '/^[[:blank:]]*#/p' catalogue-brut.txt    # 2 lignes : avec « rayon informatique »
+sed -nE '/^[[:blank:]]*$/p' catalogue-brut.txt    # la ligne de blancs : 1</code></pre><ul><li>a. <code>^</code> = début de ligne ; <code>[[:blank:]]*</code> = zéro ou plusieurs espaces ou tabulations ; puis un <code>#</code>.</li><li>b. Sans <code>-n</code>, sed affiche déjà toutes les lignes ; <code>p</code> affiche en plus celles qui correspondent, donc en double.</li><li>c. <code>^$</code> veut une ligne totalement vide. Ici elle contient 3 espaces.</li></ul></details>
+
+<h3>Ex 2 — Nettoyer ⭐</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>sed -E -e '/^[[:blank:]]*#/d' \
+       -e '/^[[:blank:]]*$/d' \
+       -e 's/^[[:blank:]]+//' \
+       -e 's/[[:blank:]]+$//' \
+       -e 's/[[:blank:]]*;[[:blank:]]*/;/g' \
+       catalogue-brut.txt &gt; catalogue-nettoye.txt</code></pre><p>Dans l'ordre : enlever les commentaires, les lignes vides, les blancs du début, ceux de la fin, puis ceux autour de chaque <code>;</code>. Résultat : 12 lignes.</p><p>c. Sans <code>g</code>, seul le premier <code>;</code> de la ligne est nettoyé : <code>INF-0123;Le shell en pratique ; 4</code>. Même chose pour SYS-0345 et INF-0567.</p></details>
+
+<h3>Ex 3 — Valider la forme ⭐</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>sed -nE '/^(INF|SYS|RES)-[0-9]{4};[^;]+;[0-9]+$/p'  catalogue-nettoye.txt &gt; catalogue-ok.txt
+sed -nE '/^(INF|SYS|RES)-[0-9]{4};[^;]+;[0-9]+$/!p' catalogue-nettoye.txt &gt; catalogue-rejets.txt</code></pre><table>
+<tr><th>Rejet</th><th>Pourquoi</th></tr>
+<tr><td>INF-123</td><td>3 chiffres au lieu de 4</td></tr>
+<tr><td>RES-0789</td><td>quantité vide, <code>+</code> veut au moins un chiffre</td></tr>
+<tr><td>MAT-0999</td><td>MAT n'est pas dans INF|SYS|RES</td></tr>
+<tr><td>SYS-2222</td><td>le signe <code>-</code> n'est pas un chiffre</td></tr>
+<tr><td>INF-1357</td><td>un 4<sup>e</sup> champ, et <code>$</code> impose la fin après la quantité</td></tr>
+<tr><td>RES-2468</td><td>titre vide, <code>[^;]+</code> veut au moins un caractère</td></tr>
+</table>
+<p>On a 6 lignes valides et 6 rejets. C'est une validation de la <strong>forme</strong> : rien ne dit que le livre existe ou que le stock est juste.</p></details>
+
+<h3>Ex 4 — Réorganiser avec des captures</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>sed -E 's/^([^;]+);([^;]+);([0-9]+)$/\2 | \1 | stock=\3/' catalogue-ok.txt &gt; catalogue-affichage.txt
+# Le shell en pratique | INF-0123 | stock=4</code></pre><p><code>\1</code> = code, <code>\2</code> = titre, <code>\3</code> = quantité. On garde 6 lignes.</p></details>
+
+<h3>Ex 5 — Réapprovisionnement</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>sed -nE 's/^[^;]+;([^;]+);([0-3])$/\1 | stock=\2/p' catalogue-ok.txt &gt; reappro.txt
+# Fichiers et processus | stock=0
+# Introduction aux réseaux | stock=2</code></pre><p>Chercher seulement <code>[0-3]</code> garderait les 6 lignes : tous les codes contiennent un 0. Le <code>;</code> devant et le <code>$</code> derrière obligent le champ entier à valoir 0, 1, 2 ou 3.</p></details>
+<details class="corr"><summary>Bonus</summary>
+<p>Remplacer <code>([0-3])</code> par <code>(0*[0-3])</code> : 0, 00 et 003 passent. 012 est rejeté, car il vaut 12.</p></details>
+
+<div class="nav-links"><span><a href="sys_exos.html">← TD1 à TD5 corrigés</a></span><span><a href="flashcards_sys.html">Flashcards →</a></span></div>
+</div>
+</body>
+</html>

@@ -13,7 +13,7 @@
 <span class="chip">📝 Annales corrigées</span><span class="chip">Algorithmique 1</span>
 <h1>📝 Algorithmique 1 — annales corrigées</h1>
 
-<p>Les 4 sujets déposés sur MesCoursJV, avec une correction rédigée comme on l'attend en examen (langage algorithmique, indenté). <strong>Essaie d'abord seul, chrono en main</strong> (1 h par partiel), puis ouvre la correction.</p>
+<p>Les 7 sujets déposés sur MesCoursJV, avec une correction rédigée comme on l'attend en examen (langage algorithmique, indenté). <strong>Essaie d'abord seul, chrono en main</strong> (1 h par sujet, sauf les examens 2020 à 2022 prévus pour 2 h), puis ouvre la correction.</p>
 
 <div class="box tip"><span class="box-title">💡 Comment s'en servir</span>
 Fais un sujet par séance. Rédige au propre sur papier (c'est noté à la main). Compare ensuite ligne par ligne avec la correction : regarde surtout les <strong>initialisations</strong>, les <strong>conditions de boucle</strong> et l'<strong>indentation</strong>. Les PDF originaux sont dans <a href="../Cours_ENT/index.html#algo">Cours_ENT</a>.</div>
@@ -23,6 +23,9 @@ Fais un sujet par séance. Rédige au propre sur papier (c'est noté à la main)
 <li><a href="#p2024">Partiel 2024-2025</a></li>
 <li><a href="#p2023">Partiel 2023-2024</a></li>
 <li><a href="#e2024">⭐ Examen terminal 2024-2025 (fonctions + tableaux)</a></li>
+<li><a href="#e2022">⭐ Examen 2022-2023 (palindrome, histogramme)</a></li>
+<li><a href="#e2021">⭐ Examen 2021-2022 (dessins d'étoiles, chiffres dans un tableau)</a></li>
+<li><a href="#e2020">⭐ Examen 2020-2021 (QCM, polynômes)</a></li>
 </ul></details></nav>
 
 <!-- ===================================================== 2025 -->
@@ -598,6 +601,317 @@ début
     v2 ← Nombre(Prem2, Puiss2) ;
     écrire "PGCD : " ;
     g ← PGCD(Prem1, Puiss1, Prem2, Puiss2) ;
+fin</code></pre></details>
+
+<!-- ===================================================== 2022 -->
+<h2 id="e2022">⭐ Examen 2022-2023 (2 h)</h2>
+<div class="box info"><span class="box-title">Avant de commencer</span>
+Ces trois examens s'appelaient « Bases de Programmation » et duraient 2 h. Le tien dure 1 h : fais-en la moitié par séance. En vrai/faux, une mauvaise réponse enlevait 0,5 point : ne réponds pas au hasard.</div>
+<h3>Exercice 1 — vrai ou faux <span class="pts">3 pts</span></h3>
+<details class="corr"><summary>Correction</summary>
+<table>
+<tr><th>Proposition</th><th>Réponse</th><th>Pourquoi</th></tr>
+<tr><td>1. Un <code>si … alors</code> doit être suivi d'un <code>sinon</code></td><td>Faux</td><td>le <code>sinon</code> est facultatif</td></tr>
+<tr><td>2. Une fonction peut retourner plusieurs valeurs avec <code>retourne</code></td><td>Faux</td><td>une seule valeur. Pour en donner plusieurs, on remplit un tableau passé en paramètre</td></tr>
+<tr><td>3. Un tableau en paramètre : c'est son adresse qui est copiée</td><td>Vrai</td><td>c'est pour ça que la fonction peut le modifier</td></tr>
+<tr><td>4. Impossible de faire une boucle infinie avec <code>pour</code></td><td>Vrai</td><td>le nombre de tours est fixé au départ, si on respecte la règle « ne pas modifier le compteur ». En C, ce serait faux</td></tr>
+<tr><td>5. Une fonction ne peut pas appeler une autre fonction</td><td>Faux</td><td><code>triSelMax</code> appelle <code>posMax</code></td></tr>
+<tr><td>6. Les indices peuvent être égaux aux valeurs des cases</td><td>Vrai</td><td>par exemple <code>t[i] ← i</code></td></tr>
+</table>
+</details>
+
+<h3>Exercice 2 — palindrome <span class="pts">8 pts</span></h3>
+<div class="enonce">T contient au plus 20 entiers. Est-il symétrique ? <code>2 3 7 10 7 3 2</code> oui, <code>2 3 7 2</code> non.</div>
+<details class="corr"><summary>2.1 SaisieEntierIntervalle</summary>
+<pre><code>fonction avec retour entier SaisieEntierIntervalle(entier a, entier b)
+variables
+    entier n ;
+début
+    écrire "Entier entre ", a, " et ", b, " ?" ;
+    lire n ;
+    tantque ((n &lt; a) ou (n &gt; b)) faire
+        écrire "Erreur, recommencez" ;
+        lire n ;
+    fintantque
+    retourne n ;
+fin</code></pre></details>
+<details class="corr"><summary>2.2 SaisTab</summary>
+<pre><code>procédure SaisTab(entier T[], entier lg)
+variables
+    entier i ;
+début
+    pour (i allant de 0 à lg-1 pas 1) faire
+        écrire "Case ", i, " ?" ;
+        lire T[i] ;
+    finpour
+fin</code></pre></details>
+<details class="corr"><summary>2.3 EstPalindrome</summary>
+<pre><code>fonction avec retour booléen EstPalindrome(entier T[], entier lg)
+variables
+    entier i ;
+    booléen ok ;
+début
+    ok ← vrai ;
+    i ← 0 ;
+    tantque ((i &lt; lg div 2) et (ok)) faire
+        si (T[i] ≠ T[lg-1-i]) alors
+            ok ← faux ;
+        finsi
+        i ← i + 1 ;
+    fintantque
+    retourne ok ;
+fin</code></pre><p>Trace sur <code>2 3 7 2</code> : i = 0 → 2 = 2 ; i = 1 → 3 ≠ 7 → ok ← faux, fin.</p></details>
+<details class="corr"><summary>2.4 Programme</summary>
+<pre><code>constantes
+    entier N ← 20 ;
+variables
+    entier T[N] ;
+    entier lg ;
+début
+    écrire "Combien de valeurs ?" ;
+    lg ← SaisieEntierIntervalle(1, N) ;
+    SaisTab(T, lg) ;
+    si (EstPalindrome(T, lg)) alors
+        écrire "T est un palindrome" ;
+    sinon
+        écrire "T n'est pas un palindrome" ;
+    finsi
+fin</code></pre></details>
+
+<h3>Exercice 3 — histogramme <span class="pts">9 pts</span></h3>
+<div class="enonce">TabVal contient N = 1000 valeurs entre 0 et Val = 20. TabHist, TabPos et TabCumul ont Val+1 cases.</div>
+<details class="corr"><summary>3.1 Histo</summary>
+<pre><code>procédure Histo(entier TabHist[], entier TabVal[], entier N, entier Val)
+variables
+    entier i ;
+début
+    pour (i allant de 0 à Val pas 1) faire
+        TabHist[i] ← 0 ;                     // Val+1 compteurs à zéro
+    finpour
+    pour (i allant de 0 à N-1 pas 1) faire
+        TabHist[TabVal[i]] ← TabHist[TabVal[i]] + 1 ;
+    finpour
+fin</code></pre><p>L'idée clé : la <strong>valeur</strong> lue sert d'<strong>indice</strong>. Si on lit 12, on ajoute 1 au compteur n° 12.</p></details>
+<details class="corr"><summary>3.2 ClassHisto (la plus difficile)</summary>
+<p>L'énoncé se contredit : il dit « ordre croissant », mais son exemple met la valeur la plus représentée en premier. Je suis l'exemple. Pour l'autre sens, remplace <code>&gt;</code> par <code>&lt;</code>.</p><pre><code>procédure ClassHisto(entier TabHist[], entier TabPos[], entier Val)
+variables
+    entier i, k, iMax, tmp ;
+début
+    pour (i allant de 0 à Val pas 1) faire
+        TabPos[i] ← i ;                      // au départ : 0, 1, 2, ..., Val
+    finpour
+    pour (i allant de 0 à Val-1 pas 1) faire // tri par sélection de TabPos
+        iMax ← i ;
+        pour (k allant de i+1 à Val pas 1) faire
+            si (TabHist[TabPos[k]] &gt; TabHist[TabPos[iMax]]) alors
+                iMax ← k ;
+            finsi
+        finpour
+        tmp ← TabPos[i] ;
+        TabPos[i] ← TabPos[iMax] ;
+        TabPos[iMax] ← tmp ;
+    finpour
+fin</code></pre><p>On ne trie pas TabHist lui-même : le programme l'affiche et <code>CumulHisto</code> s'en sert ensuite.</p></details>
+<details class="corr"><summary>3.3 CumulHisto</summary>
+<pre><code>procédure CumulHisto(entier TabHist[], entier TabCumul[], entier Val)
+variables
+    entier i ;
+début
+    TabCumul[0] ← TabHist[0] ;
+    pour (i allant de 1 à Val pas 1) faire
+        TabCumul[i] ← TabCumul[i-1] + TabHist[i] ;
+    finpour
+fin</code></pre><p>Vérification : la dernière case de TabCumul vaut N (toutes les valeurs sont comptées).</p></details>
+
+<!-- ===================================================== 2021 -->
+<h2 id="e2021">⭐ Examen 2021-2022 (2 h)</h2>
+<h3>Exercice 1 — vrai ou faux <span class="pts">3 pts</span></h3>
+<p>Exactement les mêmes propositions qu'en 2020-2021.</p>
+<details class="corr"><summary>Correction</summary>
+<table>
+<tr><th>Proposition</th><th>Réponse</th><th>Pourquoi</th></tr>
+<tr><td>1. Une fonction peut retourner plusieurs résultats avec <code>retourne</code></td><td>Faux</td><td>un seul</td></tr>
+<tr><td>2. Une variable réelle peut recevoir un résultat entier</td><td>Vrai</td><td>l'inverse est interdit</td></tr>
+<tr><td>3. Un tableau 2D peut avoir des entiers sur une dimension et des réels sur l'autre</td><td>Faux</td><td>toutes les cases ont le même type</td></tr>
+<tr><td>4. Une chaîne est en fait un tableau de caractères</td><td>Vrai</td><td>cours 6, en C elle se termine par 0</td></tr>
+<tr><td>5. Un tableau modifié dans une fonction l'est aussi dans le programme appelant</td><td>Vrai</td><td>on passe son adresse</td></tr>
+<tr><td>6. Une fonction peut s'appeler elle-même</td><td>Vrai</td><td>c'est la récursivité</td></tr>
+</table>
+</details>
+
+<h3>Exercice 2 — quel dessin ? <span class="pts">4 pts</span></h3>
+<div class="enonce">Huit algorithmes à deux boucles imbriquées (i = ligne, j = colonne, de 1 à n). Associer chacun à un dessin A à J du sujet.</div>
+<details class="corr"><summary>Correction</summary>
+<p>Méthode : prends n = 5 et cherche ce qui s'affiche à la ligne 1, puis à la ligne 2, puis à la dernière.</p><table>
+<tr><th>Algo</th><th>Règle</th><th>Ce qu'on voit</th><th>Dessin</th></tr>
+<tr><td>1</td><td><code>pour j de n-i+1 à 1 pas -1</code> : <code>*</code></td><td>ligne i : n-i+1 étoiles, collées à gauche</td><td><strong>J</strong></td></tr>
+<tr><td>2</td><td><code>*</code> si j ≤ i, sinon rien</td><td>ligne i : i étoiles</td><td><strong>B</strong></td></tr>
+<tr><td>3</td><td><code>*</code> si j ≤ i, sinon espace</td><td>pareil, les espaces à droite ne se voient pas</td><td><strong>B</strong></td></tr>
+<tr><td>4</td><td><code>*</code> si i mod 2 = 1, sinon rien</td><td>lignes 1, 3, 5 pleines, 2 et 4 vides</td><td><strong>H</strong></td></tr>
+<tr><td>5</td><td><code>*</code> si j ≥ i, sinon espace</td><td>triangle collé à droite</td><td><strong>F</strong></td></tr>
+<tr><td>6</td><td><code>*</code> si j = 1 ou i = n, sinon rien</td><td>colonne de gauche + ligne du bas : L</td><td><strong>E</strong></td></tr>
+<tr><td>7</td><td><code>*</code> si j = n-i+1 ou i = 1 ou j = 1, sinon espace</td><td>ligne du haut, colonne de gauche, diagonale montante</td><td><strong>D</strong></td></tr>
+<tr><td>8</td><td><code>*</code> si j = i ou j = n-i+1, sinon espace</td><td>les deux diagonales : croix</td><td><strong>C</strong></td></tr>
+</table>
+</details>
+
+<h3>Exercice 3 — un entier rangé chiffre par chiffre <span class="pts">13 pts</span></h3>
+<div class="enonce">T contient les chiffres de N en commençant par les unités, 10 cases, complété par des 0. Pour N = 3125 : <code>5 2 1 3 0 0 0 0 0 0</code>.</div>
+<details class="corr"><summary>Q1 <span class="pts">1 pt</span></summary>
+<p>N = 542 → <code>2 4 5 0 0 0 0 0 0 0</code></p><p>N = 1700 → <code>0 0 7 1 0 0 0 0 0 0</code> (les deux premiers 0 sont de vrais chiffres).</p></details>
+<details class="corr"><summary>Q2 saisirEntre <span class="pts">1 pt</span></summary>
+<pre><code>fonction avec retour entier saisirEntre(entier a, entier b)
+variables
+    entier n ;
+début
+    écrire "Entier entre ", a, " et ", b, " ?" ;
+    lire n ;
+    tantque ((n &lt; a) ou (n &gt; b)) faire
+        écrire "Erreur, recommencez" ;
+        lire n ;
+    fintantque
+    retourne n ;
+fin</code></pre></details>
+<details class="corr"><summary>Q3 remplirTparChiffres <span class="pts">2 pts</span></summary>
+<pre><code>procédure remplirTparChiffres(entier T[])
+variables
+    entier i, nb ;
+début
+    pour (i allant de 0 à 9 pas 1) faire
+        T[i] ← 0 ;                           // les cases inutilisées valent 0
+    finpour
+    écrire "Combien de chiffres ?" ;
+    nb ← saisirEntre(1, 10) ;                // jamais plus de 10 chiffres
+    pour (i allant de 0 à nb-1 pas 1) faire
+        T[i] ← saisirEntre(0, 9) ;           // unités d'abord
+    finpour
+fin</code></pre></details>
+<details class="corr"><summary>Q4 TailleT <span class="pts">3 pts</span></summary>
+<pre><code>fonction avec retour entier TailleT(entier T[])
+variables
+    entier i ;
+début
+    i ← 9 ;
+    tantque ((i &gt; 0) et (T[i] = 0)) faire    // on part de la fin
+        i ← i - 1 ;
+    fintantque
+    retourne i + 1 ;
+fin</code></pre><p>Le piège : compter les cases non nulles donnerait 2 pour N = 1700. Il faut partir de la <strong>fin</strong>. Avec <code>i &gt; 0</code>, le nombre 0 a bien 1 chiffre.</p></details>
+<details class="corr"><summary>Q5 afficher N <span class="pts">3 pts</span></summary>
+<pre><code>procédure afficheN(entier T[])
+variables
+    entier i ;
+début
+    écrire "N=" ;
+    pour (i allant de TailleT(T)-1 à 0 pas -1) faire
+        écrire T[i] ;                        // du plus grand rang aux unités
+    finpour
+fin</code></pre><p>Autre solution : calculer N avec <code>N ← N * 10 + T[i]</code> dans la même boucle.</p></details>
+<details class="corr"><summary>Q6 programme <span class="pts">2 pts</span></summary>
+<pre><code>variables
+    entier T[10] ;
+début
+    remplirTparChiffres(T) ;
+    afficheN(T) ;
+fin</code></pre><p>Avec 4 chiffres saisis 7, 8, 0, 1 : affiche N=1087.</p></details>
+<details class="corr"><summary>Q7 QCM <span class="pts">1 pt</span></summary>
+<p>Réponses <strong>2 et 3</strong>. Le programme découpe n avec <code>mod 10</code> et <code>div 10</code> et range les chiffres dans T. <code>i</code> compte les chiffres (pour n &gt; 0). La 4 est fausse : à la fin, <code>nb</code> vaut 0. La 1 est fausse : aucune somme n'est calculée.</p></details>
+
+<!-- ===================================================== 2020 -->
+<h2 id="e2020">⭐ Examen 2020-2021 (2 h)</h2>
+<h3>Exercice 1 — vrai ou faux</h3>
+<p>Mêmes propositions qu'en <a href="#e2021">2021-2022</a> : F, V, F, V, V, V.</p>
+<h3>Exercice 2 — QCM</h3>
+<details class="corr"><summary>Correction</summary>
+<p><strong>2.1 : a et b.</strong> (a) range la comparaison dans un booléen : correct. (b) <code>n div p = 0</code> quand n &lt; p : correct pour des entiers positifs. (c) met un réel (<code>n / p</code>) dans un entier. (d) met un booléen dans un entier.</p><p><strong>2.2 : b et d.</strong> tab a les cases 0 à 5 et x va de 1 à 6. (a) écrit dans <code>tab[6]</code>, qui n'existe pas. (c) modifie x, le compteur de la boucle <code>pour</code> : interdit.</p><p><strong>2.3 : b.</strong> 5 mod 2 = 1, 3 mod 2 = 1, et 1 × 1 = 1. UneAutreFonction est appelée 2 fois, UneFonction 1 fois. Le x du programme vaut toujours 5.</p><p><strong>2.4 : a et d.</strong> <code>Tab[100 - i] ← i mod 2</code> remplit les cases 99 à 0, sans erreur. Une case d'indice pair correspond à un i pair, donc contient 0. On affiche les indices 0, 2, …, 98 : 50 cases sur 100.</p></details>
+
+<h3>Exercice 3 — polynômes</h3>
+<div class="enonce">Le coefficient de degré i est dans la case i. Degré 5 au maximum, donc <strong>6 cases</strong>.</div>
+<details class="corr"><summary>3.1</summary>
+<p>P(x) = 2x⁵ + 3x² − 6,3x + 12,3 → <code>12.3 | -6.3 | 3 | 0 | 0 | 2</code>. Les degrés absents valent 0.</p></details>
+<details class="corr"><summary>3.2 SaisirPolynome</summary>
+<pre><code>procédure SaisirPolynome(réel P[], entier lg)
+variables
+    entier i ;
+début
+    pour (i allant de 0 à lg-1 pas 1) faire
+        écrire "Coefficient de degré ", i, " ?" ;
+        lire P[i] ;
+    finpour
+fin</code></pre></details>
+<details class="corr"><summary>3.3 ModifPolynome</summary>
+<pre><code>procédure ModifPolynome(réel P[], entier deg)
+/* deg = plus grande puissance, comme dans l'appel ModifPolynome(P1, 5) */
+variables
+    entier i, rep ;
+début
+    rep ← 1 ;
+    tantque (rep = 1) faire
+        écrire "Quel coefficient voulez-vous modifier entre les puissances de 0 à ", deg, " ?" ;
+        lire i ;
+        tantque ((i &lt; 0) ou (i &gt; deg)) faire
+            écrire "Erreur de saisie. Quel coefficient entre 0 et ", deg, " ?" ;
+            lire i ;
+        fintantque
+        écrire "Quelle valeur souhaitez-vous lui affecter ?" ;
+        lire P[i] ;
+        écrire "Voulez-vous modifier un autre coefficient (1 pour Oui) ?" ;
+        lire rep ;
+    fintantque
+fin</code></pre><p>Deux boucles imbriquées : celle du dehors pour « encore un ? », celle du dedans pour la saisie contrôlée.</p></details>
+<details class="corr"><summary>3.4 EvalPolynome</summary>
+<pre><code>fonction avec retour réel EvalPolynome(réel P[], entier lg, réel x)
+variables
+    entier i ;
+    réel res, xi ;
+début
+    res ← 0 ;
+    xi ← 1 ;                                 // x puissance 0
+    pour (i allant de 0 à lg-1 pas 1) faire
+        res ← res + P[i] * xi ;
+        xi ← xi * x ;                        // x puissance i+1
+    finpour
+    retourne res ;
+fin</code></pre><p>On met la puissance de x à jour à chaque tour, sans fonction puissance.</p></details>
+<details class="corr"><summary>3.5 SommePolynome</summary>
+<pre><code>procédure SommePolynome(réel P1[], réel P2[], réel PS[], entier lg)
+variables
+    entier i ;
+début
+    pour (i allant de 0 à lg-1 pas 1) faire
+        PS[i] ← P1[i] + P2[i] ;
+    finpour
+fin</code></pre></details>
+<details class="corr"><summary>3.6 ProduitPolynome</summary>
+<pre><code>procédure ProduitPolynome(réel P1[], réel P2[], réel PP[], entier lg)
+/* P1 et P2 ont lg cases, PP en a 2*lg-1 */
+variables
+    entier i, j ;
+début
+    pour (i allant de 0 à 2*lg-2 pas 1) faire
+        PP[i] ← 0 ;                          // obligatoire : on va accumuler
+    finpour
+    pour (i allant de 0 à lg-1 pas 1) faire
+        pour (j allant de 0 à lg-1 pas 1) faire
+            PP[i+j] ← PP[i+j] + P1[i] * P2[j] ;
+        finpour
+    finpour
+fin</code></pre><p>aᵢxⁱ × bⱼxʲ = aᵢbⱼxⁱ⁺ʲ : le produit va dans la case i+j. Degré 5 + 5 = 10, donc <strong>11 cases</strong>.</p></details>
+<details class="corr"><summary>3.7 Programme</summary>
+<p>L'énoncé écrit deux fois « Faire la somme » : la deuxième ligne, avec PProd, est le produit.</p><pre><code>variables
+    réel P1[6], P2[6], PSomme[6], PProd[11] ;
+    réel x ;
+début
+    SaisirPolynome(P1, 6) ;
+    SaisirPolynome(P2, 6) ;
+    écrire "Valeur de x ?" ;
+    lire x ;
+    écrire "P1(x) = ", EvalPolynome(P1, 6, x) ;
+    écrire "P2(x) = ", EvalPolynome(P2, 6, x) ;
+    SommePolynome(P1, P2, PSomme, 6) ;
+    écrire "PSomme(x) = ", EvalPolynome(PSomme, 6, x) ;
+    ProduitPolynome(P1, P2, PProd, 6) ;
+    écrire "PProd(x) = ", EvalPolynome(PProd, 11, x) ;
 fin</code></pre></details>
 
 <div class="nav-links"><span><a href="algo_fiche.html">← Fiche Algorithmique</a></span><span><a href="algo_exos.html">Exos de TD/TP corrigés →</a></span></div>

@@ -12,13 +12,16 @@
 <div class="page">
 <span class="chip">✍️ Exercices corrigés</span><span class="chip">Séries 1 à 3 + TP4</span>
 <h1>✍️ Algorithmique 1 — exercices de TD et TP corrigés</h1>
-<p>Les exercices des séries de TD (et du TP4 sur les fonctions) qui ressemblent le plus aux questions d'examen. Le numéro entre crochets renvoie au sujet sur MesCoursJV.</p>
+<p>Les exercices des séries 1 à 3 et du TP4 qui ressemblent le plus aux questions d'examen, puis <strong>toute la Série 4, toute la Série 5 et le TP5</strong> (fonctions et tableaux). Le numéro entre crochets renvoie au sujet sur MesCoursJV.</p>
 
 <nav class="toc"><details><summary>📑 Sommaire</summary><ul>
 <li><a href="#s1">Série 1 — Premières notions (types, traces, expressions)</a></li>
 <li><a href="#s2">Série 2 — Conditionnelles</a></li>
 <li><a href="#s3">Série 3 — Boucles</a></li>
 <li><a href="#tp4">TP4 — Fonctions et procédures</a></li>
+<li><a href="#s4">Série 4 — Fonctions et procédures (tout corrigé)</a></li>
+<li><a href="#s5">Série 5 — Tableaux (tout corrigé)</a></li>
+<li><a href="#tp5">TP5 — Tableaux à une et deux dimensions</a></li>
 </ul></details></nav>
 
 <h2 id="s1">Série 1 — Premières notions</h2>
@@ -518,6 +521,653 @@ début
         écrire "\n" ;
     finpour
 fin</code></pre></details>
+
+<h2 id="s4">Série 4 — Fonctions et procédures</h2>
+<p>Tous ces corrigés ont été exécutés et testés. À l'examen, ton algorithme peut être différent et juste quand même.</p>
+<h3>[S4 Ex1 et Ex3] Longueur de la diagonale</h3>
+<div class="enonce">Avec <code>fonction avec retour réel longueurDiagonale(réel lon, réel lar)</code> déjà écrite : saisir un rectangle, afficher sa diagonale, puis faire la trace avec 0.4 et 0.3.</div>
+<details class="corr"><summary>Correction</summary>
+<pre><code>variables
+    réel longueur, largeur, diag ;
+début
+    écrire "Longueur et largeur ?" ;
+    lire longueur, largeur ;
+    diag ← longueurDiagonale(longueur, largeur) ;
+    écrire "Diagonale : ", diag ;
+fin</code></pre><table>
+<tr><th>programme</th><th>longueur</th><th>largeur</th><th>diag</th><th>dans la fonction (lon = 0.4, lar = 0.3)</th><th>affichage</th></tr>
+<tr><td><code>lire</code></td><td>0.4</td><td>0.3</td><td>?</td><td></td><td></td></tr>
+<tr><td>appel <code>longueurDiagonale(0.4, 0.3)</code></td><td></td><td></td><td></td><td><code>d ← lon*lon + lar*lar</code> → 0.25</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td><code>d ← racineCarrée(d)</code> → 0.5, <code>retourne 0.5</code></td><td></td></tr>
+<tr><td><code>diag ← …</code></td><td></td><td></td><td>0.5</td><td></td><td></td></tr>
+<tr><td><code>écrire</code></td><td></td><td></td><td></td><td></td><td>Diagonale : 0.5</td></tr>
+</table>
+</details>
+
+<h3>[S4 Ex2] Appels corrects ?</h3>
+<div class="enonce"><code>fonction avec retour entier devine(entier x, entier y, réel z)</code> ; a et b entiers, c réel, initialisés.</div>
+<details class="corr"><summary>Correction</summary>
+<table>
+<tr><th>Appel</th><th></th><th>Pourquoi</th></tr>
+<tr><td>1) <code>a ← devine(3+2, b)</code></td><td>✘</td><td>il manque le 3<sup>e</sup> paramètre</td></tr>
+<tr><td>2) <code>b ← devine(a, a, c)</code></td><td>✔</td><td>la même variable peut servir deux fois</td></tr>
+<tr><td>3) <code>b ← devine(a, c, c)</code></td><td>✘</td><td>c est réel, y doit être entier</td></tr>
+<tr><td>4) <code>b ← devine(a, b, a)</code></td><td>✔</td><td>un entier peut aller dans un réel. Une lecture stricte du cours (« mêmes types ») dirait ✘ : précise ta raison</td></tr>
+<tr><td>5) <code>devine(2, 3, a)</code></td><td>✘</td><td>le résultat est perdu</td></tr>
+<tr><td>6) <code>a ← a + devine(1, 2, c)</code></td><td>✔</td><td>l'appel est dans une expression entière</td></tr>
+<tr><td>7) <code>écrire devine(1, 2, b+0.5)</code></td><td>✔</td><td>b+0.5 est réel, on affiche le résultat</td></tr>
+<tr><td>8) <code>lire devine(1, 2, c)</code></td><td>✘</td><td>on ne lit que dans une variable</td></tr>
+<tr><td>9) <code>a ← devine(2.3, c)</code></td><td>✘</td><td>2 paramètres au lieu de 3, et 2.3 n'est pas entier</td></tr>
+<tr><td>10) <code>c ← devine(1, 2+3, b+1.5)</code></td><td>✔</td><td>un résultat entier peut aller dans un réel</td></tr>
+</table>
+</details>
+
+<h3>[S4 Ex4] Maximum de deux, puis de trois</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour entier maximum(entier x, entier y)
+variables
+    entier max ;
+début
+    si (x ≤ y) alors
+        max ← y ;
+    sinon
+        max ← x ;
+    finsi
+    retourne max ;
+fin
+
+variables
+    entier a, b, c ;
+début
+    écrire "Donner trois entiers" ;
+    lire a, b, c ;
+    écrire "le plus grand des trois entiers est ", maximum(maximum(a, b), c) ;
+fin</code></pre><p>L'idée à retenir : <code>maximum(maximum(a, b), c)</code> remplace tous les <code>si</code> imbriqués.</p></details>
+
+<h3>[S4 Ex5] Factorielle et coefficient du binôme</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour entier factorielle(entier n)
+variables
+    entier i, res ;
+début
+    res ← 1 ;                                // 0! = 1
+    pour (i allant de 2 à n pas 1) faire
+        res ← res * i ;
+    finpour
+    retourne res ;
+fin
+
+fonction avec retour entier binome(entier n, entier p)
+/* précondition : 0 ≤ p ≤ n */
+début
+    retourne factorielle(n) div (factorielle(p) * factorielle(n - p)) ;
+fin
+
+variables
+    entier n, p ;
+début
+    écrire "Donner n puis p, avec p ≤ n" ;
+    lire n, p ;
+    tantque ((p &lt; 0) ou (n &lt; p)) faire
+        écrire "Erreur, il faut 0 ≤ p ≤ n" ;
+        lire n, p ;
+    fintantque
+    écrire "Résultat : ", binome(n, p) ;
+fin</code></pre><p>On utilise <code>div</code> et pas <code>/</code> : le résultat est toujours entier, et la fonction doit renvoyer un entier.</p></details>
+
+<h3>[S4 Ex6] Les dates ⭐</h3>
+<div class="enonce">Format entier : 14 septembre 1958 = 19580914. Format chaîne : "14/09/1958".</div>
+<details class="corr"><summary>a) enDateEntier</summary>
+<pre><code>fonction avec retour entier enDateEntier(entier j, entier m, entier a)
+début
+    retourne a * 10000 + m * 100 + j ;
+fin</code></pre><p>19580914 = 1958×10000 + 9×100 + 14.</p></details>
+<details class="corr"><summary>b) afficheDate</summary>
+<pre><code>fonction avec retour chaîne deuxChiffres(entier n)
+variables
+    chaîne ch ;
+début
+    ch ← entierEnChaine(n) ;
+    si (n &lt; 10) alors
+        ch ← "0" + ch ;                      // 9 devient "09"
+    finsi
+    retourne ch ;
+fin
+
+procédure afficheDate(entier j, entier m, entier a)
+début
+    écrire deuxChiffres(j) + "/" + deuxChiffres(m) + "/" + entierEnChaine(a) ;
+fin</code></pre><p>Le piège : sans <code>deuxChiffres</code>, on afficherait 14/9/1958.</p></details>
+<details class="corr"><summary>c) et d) jour, mois, annee, afficheDateEntier</summary>
+<pre><code>fonction avec retour entier jour(entier d)
+début
+    retourne d mod 100 ;                     // 19580914 → 14
+fin
+
+fonction avec retour entier mois(entier d)
+début
+    retourne (d div 100) mod 100 ;           // 195809 → 9
+fin
+
+fonction avec retour entier annee(entier d)
+début
+    retourne d div 10000 ;                   // 1958
+fin
+
+procédure afficheDateEntier(entier d)
+début
+    afficheDate(jour(d), mois(d), annee(d)) ;
+fin</code></pre></details>
+<details class="corr"><summary>e), f) et g) estBissextile, nbJoursMois, estDateValide</summary>
+<pre><code>fonction avec retour booléen estBissextile(entier a)
+début
+    retourne ((a mod 4 = 0) et (a mod 100 ≠ 0)) ou (a mod 400 = 0) ;
+fin
+
+fonction avec retour entier nbJoursMois(entier m, entier a)
+variables
+    entier nb ;
+début
+    si (m = 2) alors
+        si (estBissextile(a)) alors
+            nb ← 29 ;
+        sinon
+            nb ← 28 ;
+        finsi
+    sinon
+        si ((m = 4) ou (m = 6) ou (m = 9) ou (m = 11)) alors
+            nb ← 30 ;
+        sinon
+            nb ← 31 ;
+        finsi
+    finsi
+    retourne nb ;
+fin
+
+fonction avec retour booléen estDateValide(entier j, entier m, entier a)
+variables
+    booléen ok ;
+début
+    ok ← faux ;
+    si ((a ≥ 0) et (a ≤ 9999) et (m ≥ 1) et (m ≤ 12)) alors
+        ok ← (j ≥ 1) et (j ≤ nbJoursMois(m, a)) ;
+    finsi
+    retourne ok ;
+fin</code></pre><p>Dans <code>estDateValide</code>, on vérifie le mois <strong>avant</strong> d'appeler <code>nbJoursMois</code>, qui n'a pas de sens pour un mois 13.</p></details>
+
+<h3>[S4 Ex7] Le lendemain</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour entier lendemain(entier d)
+variables
+    entier j, m, a, res ;
+début
+    j ← jour(d) ;
+    m ← mois(d) ;
+    a ← annee(d) ;
+    si (j &lt; nbJoursMois(m, a)) alors
+        res ← enDateEntier(j + 1, m, a) ;
+    sinon
+        si (m &lt; 12) alors
+            res ← enDateEntier(1, m + 1, a) ;
+        sinon
+            res ← enDateEntier(1, 1, a + 1) ;     // 31 décembre
+        finsi
+    finsi
+    retourne res ;
+fin</code></pre></details>
+
+<h3>[S4 Ex8] Saisir une date valide</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour entier saisieEntierIntervalle(entier a, entier b)
+variables
+    entier n ;
+début
+    écrire "Entier entre ", a, " et ", b, " ?" ;
+    lire n ;
+    tantque ((n &lt; a) ou (n &gt; b)) faire
+        écrire "Erreur, recommencez" ;
+        lire n ;
+    fintantque
+    retourne n ;
+fin
+
+fonction avec retour entier saisirDate()
+variables
+    entier j, m, a ;
+début
+    a ← saisieEntierIntervalle(0, 9999) ;
+    m ← saisieEntierIntervalle(1, 12) ;
+    j ← saisieEntierIntervalle(1, nbJoursMois(m, a)) ;
+    retourne enDateEntier(j, m, a) ;
+fin</code></pre><p>On demande l'année, puis le mois, puis le jour : le nombre de jours dépend des deux premiers.</p></details>
+
+<h3>[S4 Ex9] Compter des jours</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour entier nbJoursPremiersMois(entier n, entier a)
+variables
+    entier m, total ;
+début
+    total ← 0 ;
+    pour (m allant de 1 à n pas 1) faire
+        total ← total + nbJoursMois(m, a) ;
+    finpour
+    retourne total ;
+fin
+
+fonction avec retour entier rangDansAnnee(entier d)
+début
+    retourne nbJoursPremiersMois(mois(d) - 1, annee(d)) + jour(d) ;
+fin
+
+fonction avec retour entier nbJoursAnnees(entier a1, entier a2)
+variables
+    entier a, total ;
+début
+    total ← 0 ;
+    pour (a allant de a1 à a2 pas 1) faire
+        total ← total + nbJoursPremiersMois(12, a) ;
+    finpour
+    retourne total ;
+fin
+
+fonction avec retour entier nbJoursEntre(entier d1, entier d2)
+/* précondition : d1 est avant d2 (ou égale) */
+variables
+    entier total ;
+début
+    total ← nbJoursAnnees(annee(d1), annee(d2)) ;
+    total ← total - (rangDansAnnee(d1) - 1) ;                          // avant d1
+    total ← total - (nbJoursPremiersMois(12, annee(d2)) - rangDansAnnee(d2)) ;  // après d2
+    retourne total ;
+fin</code></pre><p>Exemple pour comprendre d) : on compte toutes les années entières, puis on enlève les jours avant d1 et les jours après d2.</p></details>
+
+<h2 id="s5">Série 5 — Tableaux</h2>
+<h3>[S5 Ex1] Remplir et afficher</h3>
+<details class="corr"><summary>a) Valeurs imposées</summary>
+<pre><code>variables
+    entier t[7] ;
+    entier i ;
+début
+    t[0] ← 3 ;  t[1] ← 12 ;  t[2] ← 4 ;  t[3] ← -5 ;
+    t[4] ← 1 ;  t[5] ← 4 ;   t[6] ← 8 ;
+    pour (i allant de 0 à 6 pas 1) faire
+        écrire t[i] ;
+    finpour
+fin</code></pre></details>
+<details class="corr"><summary>b) Valeurs saisies</summary>
+<pre><code>variables
+    entier t[7] ;
+    entier i ;
+début
+    pour (i allant de 0 à 6 pas 1) faire
+        écrire "Valeur de la case ", i, " ?" ;
+        lire t[i] ;
+    finpour
+    pour (i allant de 0 à 6 pas 1) faire
+        écrire t[i] ;
+    finpour
+fin</code></pre></details>
+
+<h3>[S5 Ex2] Les carrés</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>procédure afficheTab(entier t[], entier lg)
+variables
+    entier i ;
+début
+    pour (i allant de 0 à lg-1 pas 1) faire
+        écrire t[i] ;
+    finpour
+fin
+
+variables
+    entier carres[100] ;
+    entier i ;
+début
+    pour (i allant de 0 à 99 pas 1) faire
+        carres[i] ← i * i ;
+    finpour
+    afficheTab(carres, 100) ;                // question c
+fin</code></pre><p>À l'appel, on écrit <code>afficheTab(carres, 100)</code> : ni type, ni crochets.</p></details>
+
+<h3>[S5 Ex3] Chiffre d'affaires ⭐</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>procédure remplirMois(chaîne nom[])
+début
+    nom[0] ← "janvier" ;    nom[1] ← "février" ;   nom[2] ← "mars" ;
+    nom[3] ← "avril" ;      nom[4] ← "mai" ;       nom[5] ← "juin" ;
+    nom[6] ← "juillet" ;    nom[7] ← "août" ;      nom[8] ← "septembre" ;
+    nom[9] ← "octobre" ;    nom[10] ← "novembre" ; nom[11] ← "décembre" ;
+fin
+
+procédure saisirCA(réel ca[])
+variables
+    entier i ;
+début
+    pour (i allant de 0 à 11 pas 1) faire
+        écrire "Chiffre d'affaires du mois ", i + 1, " ?" ;
+        lire ca[i] ;
+    finpour
+fin
+
+procédure afficheBonsMois(réel ca[])
+variables
+    chaîne nom[12] ;
+    entier i ;
+début
+    remplirMois(nom) ;
+    pour (i allant de 0 à 11 pas 1) faire
+        si (ca[i] &gt; 20000) alors
+            écrire i + 1, " ", nom[i], " : ", ca[i] ;
+        finsi
+    finpour
+fin
+
+fonction avec retour réel moyenne(réel t[], entier lg)
+variables
+    entier i ;
+    réel somme ;
+début
+    somme ← 0 ;
+    pour (i allant de 0 à lg-1 pas 1) faire
+        somme ← somme + t[i] ;
+    finpour
+    retourne somme / lg ;
+fin
+
+variables
+    réel ca[12] ;
+début
+    saisirCA(ca) ;
+    afficheBonsMois(ca) ;
+    écrire "Moyenne : ", moyenne(ca, 12) ;
+fin</code></pre><p>L'indice va de 0 à 11 mais le numéro du mois de 1 à 12 : d'où <code>i + 1</code> à l'affichage.</p></details>
+
+<h3>[S5 Ex4] Nombre d'occurrences</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour entier nbOccurrences(réel t[], entier lg, réel x)
+variables
+    entier i, nb ;
+début
+    nb ← 0 ;
+    pour (i allant de 0 à lg-1 pas 1) faire
+        si (t[i] = x) alors
+            nb ← nb + 1 ;
+        finsi
+    finpour
+    retourne nb ;
+fin</code></pre></details>
+
+<h3>[S5 Ex5] Le tableau est-il trié ?</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour booléen estTrie(entier t[], entier lg)
+variables
+    entier i ;
+    booléen ok ;
+début
+    ok ← vrai ;
+    i ← 0 ;
+    tantque ((i + 1 &lt; lg) et (ok)) faire      // i+1 doit rester dans le tableau
+        si (t[i] &gt; t[i+1]) alors
+            ok ← faux ;
+        finsi
+        i ← i + 1 ;
+    fintantque
+    retourne ok ;
+fin</code></pre></details>
+
+<h3>[S5 Ex6] Présent dans un tableau trié</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour booléen estPresent(entier t[], entier lg, entier x)
+/* précondition : t est trié dans l'ordre croissant */
+variables
+    entier i ;
+    booléen trouve, fini ;
+début
+    trouve ← faux ;
+    fini ← faux ;
+    i ← 0 ;
+    tantque ((i &lt; lg) et (non fini)) faire
+        si (t[i] ≥ x) alors                   // trouvé, ou dépassé : on s'arrête
+            fini ← vrai ;
+            trouve ← (t[i] = x) ;
+        finsi
+        i ← i + 1 ;
+    fintantque
+    retourne trouve ;
+fin</code></pre><p>Encore plus rapide : la <a href="algo_fiche.html#dicho">recherche dichotomique</a>.</p></details>
+
+<h3>[S5 Ex7] Tri par sélection du minimum ⭐</h3>
+<details class="corr"><summary>a) À la main</summary>
+<table>
+<tr><th>i</th><th>indice du min</th><th>tableau après l'échange</th></tr>
+<tr><td>départ</td><td></td><td>7 10 9 40 4 35</td></tr>
+<tr><td>0</td><td>4 (valeur 4)</td><td><strong>4</strong> 10 9 40 7 35</td></tr>
+<tr><td>1</td><td>4 (valeur 7)</td><td><strong>4 7</strong> 9 40 10 35</td></tr>
+<tr><td>2</td><td>2 (valeur 9)</td><td><strong>4 7 9</strong> 40 10 35</td></tr>
+<tr><td>3</td><td>4 (valeur 10)</td><td><strong>4 7 9 10</strong> 40 35</td></tr>
+<tr><td>4</td><td>5 (valeur 35)</td><td><strong>4 7 9 10 35 40</strong></td></tr>
+</table>
+</details>
+<details class="corr"><summary>b), c) et d)</summary>
+<pre><code>fonction avec retour entier posMin(entier t[], entier lg, entier i)
+variables
+    entier k, iMin ;
+début
+    iMin ← i ;
+    pour (k allant de i+1 à lg-1 pas 1) faire
+        si (t[k] &lt; t[iMin]) alors
+            iMin ← k ;
+        finsi
+    finpour
+    retourne iMin ;
+fin
+
+procédure échange(entier t[], entier i, entier j)
+variables
+    entier tmp ;
+début
+    tmp ← t[i] ;
+    t[i] ← t[j] ;
+    t[j] ← tmp ;
+fin
+
+procédure triSelMin(entier t[], entier lg)
+variables
+    entier i ;
+début
+    pour (i allant de 0 à lg-2 pas 1) faire
+        échange(t, i, posMin(t, lg, i)) ;
+    finpour
+fin</code></pre><p>On s'arrête à <code>lg-2</code> : quand il ne reste qu'une case, elle est forcément à sa place.</p></details>
+
+<h3>[S5 Ex8] Tableau symétrique (tombé à l'examen 2022)</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour booléen estSymetrique(entier t[], entier lg)
+variables
+    entier i ;
+    booléen ok ;
+début
+    ok ← vrai ;
+    i ← 0 ;
+    tantque ((i &lt; lg div 2) et (ok)) faire
+        si (t[i] ≠ t[lg-1-i]) alors           // la case en face de i
+            ok ← faux ;
+        finsi
+        i ← i + 1 ;
+    fintantque
+    retourne ok ;
+fin</code></pre><p>La case en face de <code>i</code> est <code>lg-1-i</code>. On s'arrête au milieu.</p></details>
+
+<h2 id="tp5">TP5 — Tableaux</h2>
+<p>Le TP se fait en C, mais l'examen est en langage algorithmique : les corrigés sont donc en algo. L'exercice 1 est la <a href="#s5">Série 5 Ex 2</a>, et l'exercice 6 est la Série 5 Ex 7.</p>
+<h3>[TP5 Ex2] Les n premiers nombres pairs</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>variables
+    entier t[50] ;
+    entier n, i ;
+début
+    n ← saisieEntierIntervalle(1, 50) ;
+    pour (i allant de 0 à n-1 pas 1) faire
+        t[i] ← 2 * i ;                       // 0, 2, 4, 6...
+    finpour
+    pour (i allant de 0 à n-1 pas 1) faire
+        écrire t[i] ;
+    finpour
+fin</code></pre><p><code>saisieEntierIntervalle</code> : voir Série 4 Ex 8. On déclare 50 cases (le maximum) et on n'en utilise que n.</p></details>
+
+<h3>[TP5 Ex3] Les notes</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>procédure saisirTab(entier t[], entier lg, entier a, entier b)
+variables
+    entier i ;
+début
+    pour (i allant de 0 à lg-1 pas 1) faire
+        t[i] ← saisieEntierIntervalle(a, b) ;
+    finpour
+fin
+
+fonction avec retour entier nbOccurrences(entier t[], entier lg, entier x)
+variables
+    entier i, nb ;
+début
+    nb ← 0 ;
+    pour (i allant de 0 à lg-1 pas 1) faire
+        si (t[i] = x) alors
+            nb ← nb + 1 ;
+        finsi
+    finpour
+    retourne nb ;
+fin
+
+variables
+    entier notes[10] ;
+    entier v, nb ;
+début
+    saisirTab(notes, 10, 0, 20) ;
+    écrire "Meilleure note : ", notes[posMax(notes, 9)] ;
+    pour (v allant de 0 à 20 pas 1) faire
+        nb ← nbOccurrences(notes, 10, v) ;
+        si (nb &gt; 0) alors
+            écrire v, " : ", nb, " fois" ;
+        finsi
+    finpour
+    écrire "Moyenne : ", moyenne(notes, 10) ;
+fin</code></pre><p>On réutilise <code>posMax</code> (<a href="algo_fiche.html#tri">fiche</a>), <code>saisieEntierIntervalle</code> et <code>moyenne</code> (Série 5 Ex 3, avec <code>entier t[]</code> à la place de <code>réel t[]</code>).</p></details>
+
+<h3>[TP5 Ex4] Tableau à deux dimensions</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>procédure affiche2D(entier t[][5], entier nbL, entier nbC)
+variables
+    entier i, j ;
+début
+    pour (i allant de 0 à nbL-1 pas 1) faire
+        pour (j allant de 0 à nbC-1 pas 1) faire
+            écrire t[i][j], " " ;
+        finpour
+        écrire "\n" ;                        // fin de ligne APRÈS la boucle sur j
+    finpour
+fin
+
+fonction avec retour entier nbOcc2D(entier t[][5], entier nbL, entier nbC, entier x)
+variables
+    entier i, j, nb ;
+début
+    nb ← 0 ;
+    pour (i allant de 0 à nbL-1 pas 1) faire
+        pour (j allant de 0 à nbC-1 pas 1) faire
+            si (t[i][j] = x) alors
+                nb ← nb + 1 ;
+            finsi
+        finpour
+    finpour
+    retourne nb ;
+fin</code></pre><p>La valeur 4 apparaît 3 fois dans le tableau de l'énoncé.</p></details>
+
+<h3>[TP5 Ex5] Cadre et diagonales</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>procédure cadre(entier t[][5], entier nbL, entier nbC)
+variables
+    entier i, j ;
+début
+    pour (i allant de 0 à nbL-1 pas 1) faire
+        pour (j allant de 0 à nbC-1 pas 1) faire
+            si ((i = 0) ou (i = nbL-1) ou (j = 0) ou (j = nbC-1)) alors
+                t[i][j] ← 1 ;
+            sinon
+                t[i][j] ← 0 ;
+            finsi
+        finpour
+    finpour
+fin
+
+procédure diagonales(entier t[][5], entier n)
+variables
+    entier i, j ;
+début
+    pour (i allant de 0 à n-1 pas 1) faire
+        pour (j allant de 0 à n-1 pas 1) faire
+            si ((i = j) ou (i + j = n-1)) alors
+                t[i][j] ← 1 ;
+            sinon
+                t[i][j] ← 0 ;
+            finsi
+        finpour
+    finpour
+fin</code></pre><p>Les deux diagonales : <code>i = j</code> et <code>i + j = n-1</code>. À connaître, c'est tombé en 2021.</p></details>
+
+<h3>[TP5 Ex7] Triangle et sapin</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>procédure triangle(entier t[][19], entier n)
+/* n lignes, 2n-1 colonnes ; le milieu est la colonne n-1 */
+variables
+    entier i, j ;
+début
+    pour (i allant de 0 à n-1 pas 1) faire
+        pour (j allant de 0 à 2*n-2 pas 1) faire
+            si ((j ≥ n-1-i) et (j ≤ n-1+i)) alors
+                t[i][j] ← 1 ;
+            sinon
+                t[i][j] ← 0 ;
+            finsi
+        finpour
+    finpour
+fin
+
+procédure afficheCar(entier t[][19], entier nbL, entier nbC, caractère c0, caractère c1)
+variables
+    entier i, j ;
+début
+    pour (i allant de 0 à nbL-1 pas 1) faire
+        pour (j allant de 0 à nbC-1 pas 1) faire
+            si (t[i][j] = 1) alors
+                écrire c1 ;
+            sinon
+                écrire c0 ;
+            finsi
+        finpour
+        écrire "\n" ;
+    finpour
+fin
+
+variables
+    entier t[10][19] ;
+    entier n, h, i ;
+début
+    n ← 4 ;
+    triangle(t, n) ;                         // un seul tableau, un seul remplissage
+    pour (h allant de 1 à n pas 1) faire
+        afficheCar(t, h, 2*n-1, ' ', '*') ;  // les h premières lignes du grand triangle
+    finpour
+fin</code></pre><pre><code>   *
+   *
+  ***
+   *
+  ***
+ *****
+   *
+  ***
+ *****
+*******</code></pre><p>L'astuce : un triangle de hauteur h, c'est les h premières lignes du grand triangle. Un seul tableau suffit.</p></details>
 
 <div class="nav-links"><span><a href="algo_annales.html">← Annales corrigées</a></span><span><a href="flashcards_algo.html">Flashcards algo →</a></span></div>
 </div>

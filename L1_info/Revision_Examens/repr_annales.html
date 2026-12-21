@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annales corrigées — Représentation de l'information</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Révisions examens</a><span>Annales corrigées — Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">📝 Annales corrigées</span><span class="chip">Représentation de l'information</span>
+<h1>📝 Représentation de l'information — annales corrigées</h1>
+<p>Les 3 partiels déposés sur MesCoursJV. Fais-les <strong>à la main, sans calculatrice</strong>, puis ouvre la correction. Toutes les réponses ont été recalculées : les erreurs trouvées dans les corrigés de l'ENT sont signalées.</p>
+<div class="box tip"><span class="box-title">⭐ Ce qui tombe à chaque fois</span>Conversions entre bases (dont 3, 5 et 12), nombres à virgule, complément à 2 sur 8 bits, opérations en binaire et en hexa, format (S,3,4) et la boucle en C qui ne finit pas à cause d'un float.</div>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#p2025">Partiel 2025</a></li>
+<li><a href="#p2024">Partiel 2024 (QCM)</a></li>
+<li><a href="#p2023">Partiel 2023</a></li>
+</ul></details></nav>
+<h2 id="p2025">Partiel 2025</h2>
+<h3>Exercice 1 — conversions d'entiers <span class="pts">2 pts</span></h3>
+<div class="enonce">(10010110)₂ → 10 ; (1010101)₂ → 8 ; (1012)₁₀ → 16 ; (1011)₃ → 10 ; (3BE)₁₆ → 8 ; (9A)₁₂ → 10 ; (442)₁₀ → 8 ; (309)₁₀ → 2</div>
+<details class="corr"><summary>Correction</summary>
+<table>
+<tr><th>Question</th><th>Calcul</th><th>Réponse</th></tr>
+<tr><td>(10010110)₂</td><td>128 + 16 + 4 + 2</td><td><strong>150</strong></td></tr>
+<tr><td>(1010101)₂ → base 8</td><td>paquets de 3 depuis la droite : 1 010 101</td><td><strong>125</strong></td></tr>
+<tr><td>(1012)₁₀ → base 16</td><td>1012 = 3×256 + 15×16 + 4</td><td><strong>3F4</strong></td></tr>
+<tr><td>(1011)₃</td><td>27 + 0 + 3 + 1</td><td><strong>31</strong></td></tr>
+<tr><td>(3BE)₁₆ → base 8</td><td>0011 1011 1110 → 1 110 111 110</td><td><strong>1676</strong></td></tr>
+<tr><td>(9A)₁₂</td><td>9×12 + 10</td><td><strong>118</strong></td></tr>
+<tr><td>(442)₁₀ → base 8</td><td>442 = 6×64 + 7×8 + 2</td><td><strong>672</strong></td></tr>
+<tr><td>(309)₁₀ → base 2</td><td>256 + 32 + 16 + 4 + 1</td><td><strong>100110101</strong></td></tr>
+</table>
+</details>
+
+<h3>Exercice 2 — nombres à virgule <span class="pts">2 pts</span></h3>
+<div class="enonce">(128,125)₁₀ → 2 ; (82,25)₁₀ → 16 ; (11011,011)₂ → 10 ; (11100110110,01100101)₂ → 16</div>
+<details class="corr"><summary>Correction</summary>
+<table>
+<tr><th>Question</th><th>Calcul</th><th>Réponse</th></tr>
+<tr><td>(128,125)₁₀</td><td>0,125 = 2⁻³</td><td><strong>10000000,001</strong></td></tr>
+<tr><td>(82,25)₁₀</td><td>82 = 5×16 + 2 ; 0,25×16 = 4</td><td><strong>52,4</strong></td></tr>
+<tr><td>(11011,011)₂</td><td>27 + 0,25 + 0,125</td><td><strong>27,375</strong></td></tr>
+<tr><td>(11100110110,01100101)₂</td><td>0111 0011 0110 , 0110 0101</td><td><strong>736,65</strong></td></tr>
+</table>
+</details>
+
+<h3>Exercice 3 — entiers signés sur un octet <span class="pts">2 pts</span></h3>
+<div class="enonce">(-97)₁₀ → 2 ; (69)₁₀ → 2 ; (10000001)₂ → 10 ; (01011010)₂ → 10</div>
+<details class="corr"><summary>Correction</summary>
+<ul><li>-97 : 97 = 01100001 → on inverse : 10011110 → +1 : <strong>10011111</strong></li><li>69 = 64 + 4 + 1 → <strong>01000101</strong> (8 bits !)</li><li>10000001 : négatif, -128 + 1 = <strong>-127</strong></li><li>01011010 : positif, 64 + 16 + 8 + 2 = <strong>90</strong></li></ul><div class="box warn"><span class="box-title">⚠️ Erreur dans le corrigé de l'ENT</span>Il donne 11000001 pour -97, mais 11000001 vaut -128 + 64 + 1 = -63. La bonne réponse est 10011111 (-128 + 31 = -97).</div></details>
+
+<h3>Exercice 4 — opérations <span class="pts">2 pts</span></h3>
+<div class="enonce">101101110110 + 1010010011 + 1011101 ; 110010011 − 1101101 ; (FC07 − B37A)₁₆ ; (23 × B3)₁₆</div>
+<details class="corr"><summary>Correction</summary>
+<ul><li><strong>111001100110</strong> (2934 + 659 + 93 = 3686)</li><li><strong>100100110</strong> (403 − 109 = 294)</li><li><strong>488D</strong></li><li><strong>1879</strong> : 23×3 = 69 ; 23×B = 181, décalé → 1810 ; 69 + 1810 = 1879</li></ul></details>
+
+<h3>Exercice 5 — signé ou non signé <span class="pts">2 pts</span></h3>
+<details class="corr"><summary>Correction</summary>
+<table>
+<tr><th>Octet</th><th>Non signé</th><th>Signé</th></tr>
+<tr><td>11010011</td><td>128+64+16+2+1 = <strong>211</strong></td><td>211 − 256 = <strong>-45</strong></td></tr>
+<tr><td>00111101</td><td><strong>61</strong></td><td><strong>61</strong> (commence par 0 : pareil)</td></tr>
+</table>
+</details>
+
+<h3>Exercice 6 — addition signée <span class="pts">2 pts</span></h3>
+<div class="enonce">(11011110)₂ + (10100011)₂, résultat sur un octet puis sur deux octets. Valide ?</div>
+<details class="corr"><summary>Correction</summary>
+<p>-34 + (-93) = -127.</p><ul><li>Un octet : <strong>10000001</strong>, valide car -127 ≥ -128.</li><li>Deux octets : on recopie le bit de signe devant → <strong>11111111 10000001</strong>, valide.</li></ul><p>La retenue qui sort à gauche ne veut pas dire « erreur ». Ce qui compte : le résultat tient-il entre -128 et 127 ?</p></details>
+
+<h3>Exercice 7 — format (S,3,4) <span class="pts">3 pts</span></h3>
+<div class="enonce">1 bit de signe, 3 d'exposant (biais 3), 4 de mantisse. Coder 31 et 4, puis donner le nombre immédiatement inférieur.</div>
+<details class="corr"><summary>Correction</summary>
+<table>
+<tr><th>Nombre</th><th>Écriture</th><th>Codage</th><th>Juste en dessous</th><th>Valeur</th></tr>
+<tr><td>31</td><td>1,1111 × 2⁴ → exposant 4+3 = 7</td><td><strong>0 111 1111</strong></td><td>0 111 1110</td><td><strong>30</strong></td></tr>
+<tr><td>4</td><td>1,0000 × 2² → exposant 2+3 = 5</td><td><strong>0 101 0000</strong></td><td>0 100 1111</td><td>1,1111 × 2¹ = <strong>3,875</strong></td></tr>
+</table>
+<p>Astuce : le nombre juste en dessous (pour un positif) s'obtient en enlevant 1 au codage, comme si c'était un entier.</p></details>
+
+<h3>Exercice 8 — IEEE 754 simple précision <span class="pts">2 pts</span></h3>
+<div class="enonce">a) Coder -56,75 en hexadécimal. b) Décoder C2810000.</div>
+<details class="corr"><summary>Correction</summary>
+<p><strong>a)</strong> 56,75 = 111000,11 = 1,1100011 × 2⁵. Signe 1 ; exposant 5 + 127 = 132 = 10000100 ; mantisse 1100011000…</p><p>1100 0010 0110 0011 0000… → <strong>C2630000</strong> (le corrigé de l'ENT a oublié un 0 : il faut toujours 8 chiffres).</p><p><strong>b)</strong> 1100 0010 1000 0001 0… : signe −, exposant 10000101 = 133 → 133 − 127 = 6, mantisse 0000001 → 1,0000001 × 2⁶ = 64,5 → <strong>-64,5</strong>.</p></details>
+
+<h3>Exercice 9 — un float en C <span class="pts">3 pts</span></h3>
+<pre><code>float x, y;
+x = 100000000000000;
+printf("x vaut %f\n", x);
+y = x - 1;
+printf("y vaut %f\n", y);
+while (x &gt; 0)
+    x = x - 1;
+printf("x vaut %f\n", x);</code></pre>
+<details class="corr"><summary>Correction</summary>
+<ol><li>Affiche <code>x vaut 100000000376832.000000</code> : un float n'a que 24 bits significatifs, donc 10¹⁴ est arrondi au float le plus proche.</li><li>Affiche <strong>la même valeur</strong> pour y : à cette taille, deux floats voisins sont à plus de 8 millions l'un de l'autre, enlever 1 ne change rien.</li><li><strong>Rien</strong> : x ne diminue jamais, la boucle est infinie.</li></ol></details>
+
+<h2 id="p2024">Partiel 2024 (QCM)</h2>
+<p>Le sujet de l'ENT n'a pas de corrigé : celui-ci est le mien, vérifié par calcul. Coche seulement ce qui est vrai.</p>
+<details class="corr"><summary>Q1 — entiers non signés</summary>
+<table>
+<tr><th>Proposition</th><th></th><th>Pourquoi</th></tr>
+<tr><td>(111)₁₀ = (6F)₁₆</td><td><strong>Vrai</strong></td><td>6×16 + 15</td></tr>
+<tr><td>(164)₁₀ = (10100110)₂</td><td>Faux</td><td>164 = 10100100</td></tr>
+<tr><td>(D10)₁₆ = (110100010000)₂</td><td><strong>Vrai</strong></td><td>D = 1101, 1 = 0001, 0 = 0000</td></tr>
+<tr><td>(3E5)₁₆ = (1745)₈</td><td><strong>Vrai</strong></td><td>1 111 100 101</td></tr>
+<tr><td>(202)₁₀ = (21111)₃</td><td><strong>Vrai</strong></td><td>162 + 27 + 9 + 3 + 1</td></tr>
+<tr><td>(435)₅ = (119)₁₀</td><td>Faux</td><td>le chiffre 5 n'existe pas en base 5</td></tr>
+<tr><td>(164)₈ = (1110010)₂</td><td>Faux</td><td>1 110 100</td></tr>
+<tr><td>(AA)₁₆ = (170)₁₀</td><td><strong>Vrai</strong></td><td>10×16 + 10</td></tr>
+</table>
+</details>
+<details class="corr"><summary>Q2 — nombres à virgule</summary>
+<table>
+<tr><th>Proposition</th><th></th><th>Pourquoi</th></tr>
+<tr><td>(3A,2)₁₆ = (58,125)₁₀</td><td><strong>Vrai</strong></td><td>2/16 = 0,125</td></tr>
+<tr><td>(110101,01)₂ = (35,25)₁₆</td><td>Faux</td><td>0011 0101 , 0100 = 35,4 en base 16</td></tr>
+<tr><td>(3B,2)₁₆ = (111011,01)₂</td><td>Faux</td><td>2 = 0010 → 111011,001</td></tr>
+<tr><td>(10000,01)₂ = (16,25)₁₀</td><td><strong>Vrai</strong></td><td></td></tr>
+<tr><td>(24,35)₁₀ = (11000,01011)₂</td><td>Faux</td><td>0,35 n'a pas d'écriture finie en base 2</td></tr>
+<tr><td>(73,44)₁₀ = (49,7)₁₆</td><td>Faux</td><td>7/16 = 0,4375, pas 0,44</td></tr>
+</table>
+</details>
+<details class="corr"><summary>Q3 — non signés sur 8 bits</summary>
+<table>
+<tr><th>Proposition</th><th></th><th>Pourquoi</th></tr>
+<tr><td>(F2)₁₆ = (251)₁₀</td><td>Faux</td><td>242</td></tr>
+<tr><td>(11010101)₂ = (D5)₁₆</td><td><strong>Vrai</strong></td><td></td></tr>
+<tr><td>La valeur maximale est 256</td><td>Faux</td><td>255 = 2⁸ − 1</td></tr>
+<tr><td>(10000000)₂ = (1×10⁷)₁₀</td><td>Faux</td><td>2⁷ = 128</td></tr>
+</table>
+</details>
+<details class="corr"><summary>Q4 — signés sur 8 bits</summary>
+<table>
+<tr><th>Proposition</th><th></th><th>Pourquoi</th></tr>
+<tr><td>La valeur minimale est -127</td><td>Faux</td><td>-128 en complément à 2</td></tr>
+<tr><td>Le complément à 1 de 11010101 est 00101010</td><td><strong>Vrai</strong></td><td>on inverse chaque bit</td></tr>
+<tr><td>(F2)₁₆ = (-14)₁₀</td><td><strong>Vrai</strong></td><td>242 − 256</td></tr>
+<tr><td>0 a une double représentation</td><td>Faux</td><td>vrai en signe + valeur absolue et en C1, pas en C2</td></tr>
+</table>
+</details>
+<details class="corr"><summary>Q5 — virgule fixe [5,3] non signée</summary>
+<table>
+<tr><th>Proposition</th><th></th><th>Pourquoi</th></tr>
+<tr><td>L'écart entre deux valeurs est constant</td><td><strong>Vrai</strong></td><td>toujours 2⁻³ = 0,125</td></tr>
+<tr><td>11010101 − 11001101 vaut 1</td><td><strong>Vrai</strong></td><td>8 pas de 0,125</td></tr>
+<tr><td>Le maximum est 31,875</td><td><strong>Vrai</strong></td><td>255 / 8</td></tr>
+<tr><td>11010101 = 26,625</td><td><strong>Vrai</strong></td><td>213 / 8</td></tr>
+</table>
+</details>
+<details class="corr"><summary>Q6 — virgule fixe [5,3] signée</summary>
+<table>
+<tr><th>Proposition</th><th></th><th>Pourquoi</th></tr>
+<tr><td>L'écart est constant</td><td><strong>Vrai</strong></td><td></td></tr>
+<tr><td>11010000 − 11001000 vaut 1</td><td><strong>Vrai</strong></td><td>8 pas de 0,125</td></tr>
+<tr><td>11010101 = 26,625</td><td>Faux</td><td>(213 − 256) / 8 = -5,375</td></tr>
+<tr><td>Le minimum est 10000000</td><td><strong>Vrai</strong></td><td>-128 / 8 = -16</td></tr>
+</table>
+</details>
+<details class="corr"><summary>Q7 — opérations signées sur 8 bits</summary>
+<table>
+<tr><th>Proposition</th><th></th><th>Pourquoi</th></tr>
+<tr><td>Additionner deux signes opposés peut déborder</td><td>Faux</td><td>le résultat est toujours entre les deux</td></tr>
+<tr><td>11000000 + 11000000 est correct</td><td><strong>Vrai</strong></td><td>-64 + -64 = -128, ça tient</td></tr>
+<tr><td>Soustraire = ajouter le complément à 2</td><td><strong>Vrai</strong></td><td></td></tr>
+<tr><td>11000000 − 11000000 est correct</td><td><strong>Vrai</strong></td><td>0</td></tr>
+</table>
+</details>
+<details class="corr"><summary>Q8 — codes</summary>
+<table>
+<tr><th>Proposition</th><th></th><th>Pourquoi</th></tr>
+<tr><td>Gray : un seul bit change entre deux valeurs</td><td><strong>Vrai</strong></td><td></td></tr>
+<tr><td>L'ASCII ne contient que des caractères imprimables</td><td>Faux</td><td>0 à 31 et 127 sont des caractères de contrôle</td></tr>
+<tr><td>(90)DCB + (25)DCB = (B5)DCB est valable</td><td>Faux</td><td>B n'est pas un chiffre DCB. 115 s'écrit 0001 0001 0101</td></tr>
+<tr><td>Gray : 0110 vient juste après 0010</td><td><strong>Vrai</strong></td><td>0000, 0001, 0011, 0010, 0110</td></tr>
+</table>
+</details>
+<details class="corr"><summary>Q9 — entiers signés sans format</summary>
+<table>
+<tr><th>Proposition</th><th></th><th>Pourquoi</th></tr>
+<tr><td>(111…1)₂ = -1 quel que soit le nombre de 1</td><td><strong>Vrai</strong></td><td>en complément à 2</td></tr>
+<tr><td>110110011 − 1111101 = 100110110</td><td><strong>Vrai</strong></td><td>435 − 125 = 310</td></tr>
+<tr><td>(25 × B3)₁₆ = 19DE</td><td>Faux</td><td>19DF</td></tr>
+<tr><td>(BC07 + F37A)₁₆ = 1AF80</td><td>Faux</td><td>1AF81</td></tr>
+</table>
+</details>
+<details class="corr"><summary>Q10 — format (S,3,4)</summary>
+<table>
+<tr><th>Proposition</th><th></th><th>Pourquoi</th></tr>
+<tr><td>Le biais de la mantisse vaut 3</td><td>Faux</td><td>piège de vocabulaire : le biais 3 est celui de l'<strong>exposant</strong></td></tr>
+<tr><td>Juste en dessous de 01110000 : 01101111</td><td><strong>Vrai</strong></td><td>16 puis 15,5</td></tr>
+<tr><td>L'écart est constant</td><td>Faux</td><td>il grandit avec l'exposant</td></tr>
+<tr><td>16 = 01110000</td><td><strong>Vrai</strong></td><td>1,0 × 2⁴, exposant 7</td></tr>
+</table>
+</details>
+<details class="corr"><summary>Q11 — boucle avec un float</summary>
+<p>Le programme part de y = 0 et ajoute 0,1 tant que <code>y != 10</code>.</p><table>
+<tr><th>Proposition</th><th></th><th>Pourquoi</th></tr>
+<tr><td>Le compilateur va détecter des erreurs</td><td>Faux</td><td>le programme est correct pour le compilateur</td></tr>
+<tr><td>0,1 n'est pas représentable exactement en binaire</td><td><strong>Vrai</strong></td><td></td></tr>
+<tr><td>Il affichera « Terminé »</td><td>Faux</td><td>y passe de 9,900002 à 10,000002 sans valoir 10 : boucle infinie</td></tr>
+<tr><td>La déclaration en float n'est pas adaptée</td><td><strong>Vrai</strong></td><td>question discutable : avec double, y rate 10 aussi. Le vrai problème est le test <code>!=</code> sur des nombres à virgule</td></tr>
+</table>
+</details>
+<details class="corr"><summary>Q12 — comparer un float</summary>
+<p>Le programme fait <code>float x = 1.0/5.0</code> puis teste <code>x == 0.2</code>.</p><table>
+<tr><th>Proposition</th><th></th><th>Pourquoi</th></tr>
+<tr><td>Affiche « 0.2 vaut 0.2 »</td><td>Faux</td><td></td></tr>
+<tr><td>La représentation de 0,2 est exacte</td><td>Faux</td><td>0,2 est infini en binaire</td></tr>
+<tr><td>Affiche « 0.2 ne vaut pas 0.2 »</td><td><strong>Vrai</strong></td><td>x est un float, 0.2 est un double : les arrondis sont différents</td></tr>
+<tr><td><code>x=1.0/5.0</code> provoque une erreur</td><td>Faux</td><td></td></tr>
+</table>
+</details>
+
+<h2 id="p2023">Partiel 2023</h2>
+<h3>Exercices 1 et 2 — conversions <span class="pts">4 pts</span></h3>
+<div class="enonce">(1011010)₂ → 10 ; (11010101)₂ → 8 ; (1110)₁₀ → 16 ; (1101)₃ → 10 ; (BF08)₁₆ → 8 ; (AA)₁₂ → 10 ; (442)₁₀ → 5 ; (616)₁₀ → 2 ; (43,625)₁₀ → 2 ; (282,6875)₁₀ → 16 ; (11011,011)₂ → 10 ; (F36,65)₁₆ → 2</div>
+<details class="corr"><summary>Correction</summary>
+<p>90 ; 325 ; <strong>456</strong> ; 37 ; 137410 ; 130 ; 3232 ; 1001101000 ; 101011,101 ; 11A,B ; 27,375 ; 111100110110,01100101</p><div class="box warn"><span class="box-title">⚠️ Erreur dans le corrigé de l'ENT</span>Pour (1110)₁₀, il donne 1AE1E, qui vaut 110110. Or 1110 = 4×256 + 5×16 + 6 → 456.</div></details>
+
+<h3>Exercices 3 et 4 — signés, opérations <span class="pts">4 pts</span></h3>
+<div class="enonce">-43 ; 127 ; 11011011 ; 00011110 sur un octet signé. Puis 101101110101 + 1010010011 + 1010101 ; 110110011 − 1111101 ; (BC07 + F37A)₁₆ ; (25 × B3)₁₆</div>
+<details class="corr"><summary>Correction</summary>
+<p>11010101 ; 01111111 ; -37 ; 30.</p><p>111001011101 ; 100110110 ; 1AF81 ; 19DF.</p></details>
+
+<h3>Exercice 5 — format (S,3,4) <span class="pts">5 pts</span></h3>
+<details class="corr"><summary>Correction</summary>
+<table>
+<tr><th>Nombre</th><th>Codage</th><th>Nombre immédiatement inférieur</th></tr>
+<tr><td>31</td><td>01111111</td><td>30</td></tr>
+<tr><td>30</td><td>01111110</td><td>29</td></tr>
+<tr><td>16</td><td>01110000</td><td>15,5</td></tr>
+<tr><td>8</td><td>01100000</td><td>7,75</td></tr>
+<tr><td>4</td><td>01010000</td><td>3,875</td></tr>
+</table>
+<p>L'écart entre voisins : 1 entre 16 et 31, puis 0,5 entre 8 et 16, puis 0,25 entre 4 et 8. Il est divisé par 2 à chaque fois que l'exposant baisse de 1.</p></details>
+
+<h3>Exercices 6 et 7 <span class="pts">1,5 pt</span></h3>
+<details class="corr"><summary>Correction</summary>
+<p>(1111…111)₂ en signé vaut toujours <strong>-1</strong>.</p><p>La boucle <code>while (y != 10)</code> qui ajoute 1/10 ne finit pas : 0,1 n'est pas représentable exactement, donc y n'est jamais exactement 10. Il faut écrire <code>y &lt; 10</code>.</p></details>
+
+<div class="box info"><span class="box-title">Exercices 8 et 9 : algèbre de Boole</span>
+Ils portent sur la partie « Architecture » de l'ancien cours. Elle n'est dans aucun des CM ni des TD déposés cette année, donc je ne les ai pas corrigés. Les réponses du prof sont dans le PDF.</div>
+
+<div class="nav-links"><span><a href="repr_fiche.html">← Fiche Représentation</a></span><span><a href="repr_exos.html">Exos corrigés →</a></span></div>
+</div>
+</body>
+</html>

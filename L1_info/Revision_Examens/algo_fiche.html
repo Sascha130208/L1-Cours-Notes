@@ -25,7 +25,7 @@
 <li><a href="#pour">8. La boucle pour</a></li>
 <li><a href="#tantque">9. La boucle tantque</a></li>
 <li><a href="#fonctions">10. Fonctions et procédures</a></li>
-<li><a href="#tableaux">11. Tableaux</a></li>
+<li><a href="#tableaux">11. Tableaux</a> : <a href="#tri">tri</a>, <a href="#dicho">dichotomie</a></li>
 <li><a href="#patrons">12. ⭐ Les 12 patrons à connaître par cœur</a></li>
 <li><a href="#c">13. Traduction en C (TP)</a></li>
 <li><a href="#pieges">14. Pièges classiques</a></li>
@@ -37,7 +37,8 @@
 
 <h2 id="exam">0. L'examen : ce qu'on attend de toi</h2>
 <ul>
-<li><strong>Note finale</strong> = 30 % QCM (2 QCM en TP) + 35 % partiel + 35 % <strong>examen terminal (1 h)</strong>.</li>
+<li><strong>Vendredi 8 janvier 2027 à 13 h, durée 1 h.</strong> Les QCM et le partiel ont été annulés : l'examen compte donc énormément (le prof attend encore de savoir si ce sera la seule note).</li>
+<li><strong>Programme : tout le cours</strong> — syntaxe, types, conditionnelles, boucles, fonctions, procédures et tableaux de types simples (annonce du 6 décembre sur MesCoursJV).</li>
 <li><strong>Langage algorithmique uniquement</strong> : « Le langage C n'est pas accepté ».</li>
 <li><strong>Indentation obligatoire</strong> : en 2023 « les algorithmes non indentés obtiendront une note nulle ».</li>
 <li>Les sujets reviennent toujours aux mêmes types de questions : <mark>trace d'exécution</mark>, <mark>arbre de décision</mark>, <mark>saisie contrôlée</mark>, <mark>découper un nombre en chiffres</mark> (<code>mod 10</code> / <code>div 10</code>), <mark>compter / sommer / multiplier dans une boucle</mark>, et à l'examen de fin de semestre : <mark>fonctions</mark> et <mark>tableaux</mark>.</li>
@@ -266,48 +267,197 @@ fintantque</code></pre>
 <h3>Méthode pour écrire une boucle</h3>
 <ol><li>faire le calcul à la main sur un exemple ;</li><li>repérer ce qui se répète ;</li><li>choisir pour / tantque ;</li><li>initialiser les variables <strong>avant</strong> la boucle ;</li><li>écrire la condition d'arrêt et l'évolution de la variable de contrôle ;</li><li>tester sur un cas limite (0 tour, 1 tour) et un cas normal.</li></ol>
 
-<h2 id="fonctions">10. Fonctions et procédures (TP4, examen)</h2>
-<pre><code>fonction avec retour entier Puissance(entier a, entier b)
+<h2 id="fonctions">10. Fonctions et procédures (cours 5)</h2>
+<table>
+<tr><th></th><th>Fonction</th><th>Procédure</th></tr>
+<tr><td><strong>Rôle</strong></td><td>calcule et <strong>renvoie un résultat</strong></td><td>fait une action, <strong>ne renvoie rien</strong></td></tr>
+<tr><td><strong>En-tête</strong></td><td><code>fonction avec retour entier f(entier a, réel b)</code></td><td><code>procédure p(entier a)</code> (ou <code>fonction sans retour p(entier a)</code>)</td></tr>
+<tr><td><strong>Fin du corps</strong></td><td><code>retourne res ;</code> une seule fois, en dernière instruction</td><td>pas de <code>retourne</code></td></tr>
+<tr><td><strong>Appel</strong></td><td>dans une expression : <code>x ← f(2, 1.5) ;</code></td><td>seul sur sa ligne : <code>p(2) ;</code></td></tr>
+</table>
+<pre><code>fonction avec retour réel solutionAXPlusB(réel a, réel b)
+/* solution de ax + b = 0. Précondition : a ≠ 0 */
 variables
-    entier i, res ;
+    réel x ;                      // variable LOCALE : n'existe que dans la fonction
 début
-    res ← 1 ;
-    pour (i allant de 1 à b pas 1) faire
-        res ← res * a ;
-    finpour
-    retourne res ;
+    x ← -b / a ;
+    retourne x ;
 fin
 
-fonction sans retour afficheLigne(chaîne s, entier nb)     // = procédure
 variables
-    entier i ;
+    réel val1, val2, sol ;
 début
-    pour (i allant de 1 à nb pas 1) faire
-        écrire s ;
-    finpour
+    lire val1, val2 ;
+    sol ← solutionAXPlusB(val1, val2) ;     // les noms peuvent être différents
+    écrire "x = ", sol ;
+fin</code></pre>
+
+<h3>Appels corrects ou incorrects ? (question classique)</h3>
+<p>Avec <code>fonction avec retour réel puissance(réel a, entier b)</code>, <code>réel a, x, z</code> et <code>entier b, y</code> :</p>
+<table>
+<tr><th>Appel</th><th>Verdict</th></tr>
+<tr><td><code>z ← puissance(a, b) ;</code> <code>z ← puissance(x, y) ;</code> <code>z ← puissance(y-0.5, b) ;</code></td><td>✔ bon nombre, bon ordre, bons types ; une expression est permise</td></tr>
+<tr><td><code>z ← puissance ;</code> <code>z ← puissance() ;</code> <code>z ← puissance(b) ;</code></td><td>✘ il manque des paramètres</td></tr>
+<tr><td><code>puissance(a, b) ;</code></td><td>✘ le résultat est perdu : il faut l'affecter ou l'écrire</td></tr>
+<tr><td><code>z ← puissance(b-0.5, x+0.5) ;</code></td><td>✘ le 2<sup>e</sup> paramètre doit être un entier</td></tr>
+<tr><td><code>z ← puissance(2,5, 3) ;</code></td><td>✘ virgule au lieu du point : ça fait 3 paramètres</td></tr>
+<tr><td><code>z ← puissance(réel a, entier b) ;</code></td><td>✘ on ne remet pas les types dans l'appel</td></tr>
+</table>
+
+<h3>Ce que voit une fonction : portée des variables</h3>
+<pre><code>procédure affecter2()
+variables
+    entier x ;          // ce x-là est une AUTRE boîte
+début
+    x ← 2 ;
+fin
+
+variables
+    entier x ;
+début
+    x ← 1 ;
+    affecter2() ;
+    écrire x ;          // affiche 1, pas 2
 fin</code></pre>
 <ul>
-<li><strong>Avec retour</strong> : renvoie une valeur (<code>retourne</code>) qu'on utilise dans une expression : <code>p ← Puissance(2, 10) ;</code></li>
-<li><strong>Sans retour</strong> (procédure) : fait une action (afficher, remplir un tableau) ; on l'appelle comme une instruction : <code>afficheLigne("+", 5) ;</code></li>
-<li>Les <strong>paramètres</strong> sont des copies des valeurs passées (sauf les tableaux, voir après) ; les variables déclarées dans la fonction sont <strong>locales</strong>.</li>
-<li>« Toute fonction déclarée peut être utilisée dans les questions suivantes » → <strong>réutilise</strong> tes fonctions précédentes (c'est le but !).</li>
-<li>Fonctions prédéfinies : <code>racineCarrée(x)</code>, <code>nombreAléatoire()</code>, <code>entierEnChaine(n)</code>, <code>chaineEnEntier(c)</code>.</li>
+<li>Les paramètres simples (entier, réel, booléen, caractère) sont des <strong>copies</strong> : les modifier dans la fonction ne change rien dehors.</li>
+<li>Une fonction peut en appeler une autre, et réutiliser les fonctions des questions précédentes : <strong>c'est le but à l'examen</strong>.</li>
+<li>Fonctions prédéfinies : <code>racineCarrée(x)</code>, <code>cos(x)</code>, <code>puissance(a, b)</code>, <code>entierEnChaine(n)</code>.</li>
 </ul>
+<div class="box danger"><span class="box-title">❌ Les 5 erreurs du cours 5</span>
+1) Confondre <code>écrire</code> et <code>retourne</code>. 2) Redéclarer les paramètres dans les variables ou les <code>lire</code> dans la fonction : ils ont déjà une valeur. 3) Écrire <code>f(entier a, b)</code> au lieu de <code>f(entier a, entier b)</code>. 4) Retourner un type différent de celui de l'en-tête. 5) Utiliser dans le programme une variable déclarée dans la fonction.</div>
+<div class="box tip"><span class="box-title">💡 Méthode pour écrire une fonction</span>
+« Quelles sont les données ? » → paramètres et leurs types. « Quel est le résultat ? » → type de retour (rien → procédure). Écris l'en-tête, puis les variables locales, puis le calcul, puis <code>retourne</code>.</div>
 
-<h2 id="tableaux">11. Tableaux</h2>
-<pre><code>entier Tableau T[10] ;            // 10 cases : T[0] ... T[9]
-entier Tableau M[3][4] ;          // 3 lignes, 4 colonnes : M[i][j]
-
-pour (i allant de 0 à 9 pas 1) faire     // parcours complet
-    T[i] ← 0 ;
-finpour
-
-fonction sans retour afficheTab(entier Tableau T, entier longueur)</code></pre>
+<h2 id="tableaux">11. Tableaux (cours 6)</h2>
+<pre><code>entier t[5] ;                 // 5 cases : t[0], t[1], t[2], t[3], t[4]
+t[0] ← 2 ;
+t[1] ← 2 * t[0] ;
+lire t[3] ;</code></pre>
 <ul>
-<li>Indices de <strong>0 à longueur−1</strong> (comme en C). Accéder à <code>T[10]</code> dans un tableau de 10 cases = erreur.</li>
-<li>Un tableau passé en paramètre est <strong>modifiable</strong> par la fonction (c'est comme ça qu'on « remplit » deux tableaux dans <code>SaisieNombre</code> à l'examen 2024).</li>
-<li>On passe toujours la <strong>longueur</strong> avec le tableau.</li>
+<li>Toutes les cases ont le <strong>même type</strong>. Indices de <strong>0 à longueur − 1</strong> : <code>t[5]</code> n'existe pas ici.</li>
+<li>Après la déclaration, les cases n'ont <strong>aucune valeur</strong> : on les remplit avant de les lire.</li>
+<li>Certaines annales écrivent <code>entier Tableau T[10]</code> : c'est la même chose.</li>
 </ul>
+
+<h3>Parcourir : pour ou tantque ?</h3>
+<div class="cols"><div>
+<p><strong>Toutes les cases</strong> (afficher, sommer, compter, max) → <code>pour</code></p>
+<pre><code>pour (i allant de 0 à lg-1 pas 1) faire
+    écrire t[i] ;
+finpour</code></pre></div><div>
+<p><strong>S'arrêter dès qu'on sait</strong> (chercher, vérifier) → <code>tantque</code> + drapeau</p>
+<pre><code>trouve ← faux ;
+i ← 0 ;
+tantque ((i &lt; lg) et (non trouve)) faire
+    si (t[i] = x) alors
+        trouve ← vrai ;
+    sinon
+        i ← i + 1 ;
+    finsi
+fintantque</code></pre></div></div>
+<p>Pour <strong>vérifier</strong> une propriété (« tout est positif », « trié », « symétrique »), on part de <code>ok ← vrai</code> et on passe à <code>faux</code> au premier contre-exemple.</p>
+<div class="box warn"><span class="box-title">⚠️ Si tu compares t[i] et t[i+1]</span>
+La condition doit être <code>i + 1 &lt; lg</code>, sinon tu lis une case qui n'existe pas au dernier tour.</div>
+
+<h3>Tableau en paramètre : il est modifié pour de vrai</h3>
+<p>Une variable tableau contient l'<strong>adresse</strong> des cases. La fonction reçoit cette adresse, donc elle travaille sur le <strong>même</strong> tableau.</p>
+<table>
+<tr><th>Appel</th><th>Dans la fonction</th><th>Après l'appel</th></tr>
+<tr><td><code>exempleEntier(a)</code>, a = -1</td><td><code>a ← 9</code></td><td>a vaut toujours <strong>-1</strong></td></tr>
+<tr><td><code>exempleTableau(t)</code>, t[0] = -1</td><td><code>t[0] ← 9</code></td><td>t[0] vaut <strong>9</strong></td></tr>
+</table>
+<p>On passe toujours la longueur avec : <code>afficheTab(entier t[], entier lg)</code>. À l'appel, on n'écrit que le nom : <code>afficheTab(monTab, 4) ;</code></p>
+
+<h3 id="tri">⭐ Tri par sélection du maximum</h3>
+<p>Idée : chercher le plus grand, l'envoyer à la fin, recommencer sur ce qui reste. Trois petites fonctions à savoir réécrire :</p>
+<pre><code>fonction avec retour entier posMax(entier t[], entier n)
+/* indice de la plus grande valeur entre les cases 0 et n */
+variables
+    entier i, iMax ;
+début
+    iMax ← 0 ;                               // on suppose que c'est la première
+    pour (i allant de 1 à n pas 1) faire
+        si (t[i] &gt; t[iMax]) alors
+            iMax ← i ;                       // on garde l'INDICE, pas la valeur
+        finsi
+    finpour
+    retourne iMax ;
+fin
+
+procédure échange(entier t[], entier i, entier j)
+variables
+    entier tmp ;
+début
+    tmp ← t[i] ;
+    t[i] ← t[j] ;
+    t[j] ← tmp ;
+fin
+
+procédure triSelMax(entier t[], entier lg)
+variables
+    entier imax, ifin ;
+début
+    pour (ifin allant de lg-1 à 1 pas -1) faire
+        imax ← posMax(t, ifin) ;             // le plus grand entre 0 et ifin
+        échange(t, imax, ifin) ;             // va à sa place définitive
+    finpour
+fin</code></pre>
+<table>
+<tr><th>ifin</th><th>imax</th><th>échange</th><th>tableau après</th></tr>
+<tr><td>départ</td><td></td><td></td><td>35 40 4 21 10 20</td></tr>
+<tr><td>5</td><td>1</td><td>1 et 5</td><td>35 20 4 21 10 <strong>40</strong></td></tr>
+<tr><td>4</td><td>0</td><td>0 et 4</td><td>10 20 4 21 <strong>35 40</strong></td></tr>
+<tr><td>3</td><td>3</td><td>3 et 3</td><td>10 20 4 <strong>21 35 40</strong></td></tr>
+<tr><td>2</td><td>1</td><td>1 et 2</td><td>10 4 <strong>20 21 35 40</strong></td></tr>
+<tr><td>1</td><td>0</td><td>0 et 1</td><td><strong>4 10 20 21 35 40</strong></td></tr>
+</table>
+<p>La version « du minimum » (Série 5 Ex 7) est <a href="algo_exos.html#s5">corrigée ici</a>.</p>
+
+<h3 id="dicho">⭐ Recherche dichotomique (tableau trié seulement)</h3>
+<p>On regarde la case du milieu et on jette la moitié où x ne peut pas être. Pour 13 cases, il suffit de 4 tests au maximum.</p>
+<pre><code>fonction avec retour booléen dichotomie(entier t[], entier lg, entier x)
+/* précondition : t est trié dans l'ordre croissant */
+variables
+    entier deb, der, milieu ;
+    booléen trouve ;
+début
+    deb ← 0 ;
+    der ← lg - 1 ;
+    trouve ← faux ;
+    tantque ((deb ≤ der) et (non trouve)) faire
+        milieu ← (deb + der) div 2 ;
+        si (t[milieu] = x) alors
+            trouve ← vrai ;
+        sinon
+            si (x &lt; t[milieu]) alors
+                der ← milieu - 1 ;           // moitié gauche
+            sinon
+                deb ← milieu + 1 ;           // moitié droite
+            finsi
+        finsi
+    fintantque
+    retourne trouve ;
+fin</code></pre>
+<p>Exemple du cours, <code>4 10 20 21 35 40 40 55 71 80 82 97 98</code>, on cherche <strong>35</strong> :</p>
+<table>
+<tr><th>deb</th><th>der</th><th>milieu</th><th>t[milieu]</th><th>décision</th></tr>
+<tr><td>0</td><td>12</td><td>6</td><td>40</td><td>35 &lt; 40 → à gauche</td></tr>
+<tr><td>0</td><td>5</td><td>2</td><td>20</td><td>35 &gt; 20 → à droite</td></tr>
+<tr><td>3</td><td>5</td><td>4</td><td>35</td><td>trouvé</td></tr>
+</table>
+<p>Si x est absent, <code>deb</code> finit par dépasser <code>der</code> et la boucle s'arrête.</p>
+
+<h3>Tableaux à deux dimensions</h3>
+<pre><code>entier M[3][5] ;              // 3 lignes, 5 colonnes : M[ligne][colonne]
+M[1][2] ← 4 ;                 // ligne 1, colonne 2
+
+pour (i allant de 0 à 2 pas 1) faire          // chaque ligne
+    pour (j allant de 0 à 4 pas 1) faire      // chaque colonne de cette ligne
+        écrire M[i][j] ;
+    finpour
+finpour</code></pre>
+<p>L'annonce de l'examen parle de « tableaux de types simples ». Révise d'abord les tableaux à une dimension, puis garde un peu de temps pour ceux-ci.</p>
 
 <h2 id="patrons">12. ⭐ Les 12 patrons à connaître par cœur</h2>
 <p>90 % des exercices sont une combinaison de ces briques.</p>
