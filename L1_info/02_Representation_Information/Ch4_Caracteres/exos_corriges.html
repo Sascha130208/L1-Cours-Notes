@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos corrigés — Codage des caractères</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">✍️ TD / TP corrigés</span><span class="chip">Représentation de l'information</span>
+<h1>✍️ Codage des caractères — TD et TP corrigés</h1>
+<p>Cherche d'abord sur papier, puis ouvre la correction.</p>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#s4">Série 4 — Codage des caractères</a></li>
+</ul></details></nav>
+<h2 id="s4">Série 4 — Codage des caractères</h2>
+<h3>Ex 1 — Programmes C sur les caractères</h3>
+<details class="corr"><summary>Correction Q1, Q2, Q5</summary>
+<pre><code>char c;
+scanf(" %c", &amp;c);
+printf("Code ASCII de %c : %d\n", c, c);          /* Q1 : un char EST un nombre */
+
+if (c &gt;= '0' &amp;&amp; c &lt;= '9')      printf("chiffre\n");      /* Q2 */
+else if (c &gt;= 'a' &amp;&amp; c &lt;= 'z') printf("minuscule\n");
+else if (c &gt;= 'A' &amp;&amp; c &lt;= 'Z') printf("majuscule\n");
+else                           printf("autre\n");
+
+/* Q5 : minuscules → majuscules */
+char ch[51];
+int i = 0;
+scanf("%50s", ch);
+while (ch[i] != '\0') {
+    if (ch[i] &gt;= 'a' &amp;&amp; ch[i] &lt;= 'z')
+        ch[i] = ch[i] - 32;          /* 'a' = 97, 'A' = 65 */
+    i++;
+}
+printf("%s\n", ch);</code></pre></details>
+<details class="corr"><summary>Correction Q3 — chiffres saisis → entier</summary>
+<pre><code>int n, i, val = 0;
+char c;
+scanf("%d", &amp;n);
+for (i = 1; i &lt;= n; i++) {
+    printf("Donnez le caractère %d : ", i);
+    scanf(" %c", &amp;c);
+    val = val * 10 + (c - '0');      /* '7' - '0' = 55 - 48 = 7 */
+}
+printf("La valeur entière correspondante est %d\n", val);</code></pre>
+<p>7, 0, 2 → 7 → 70 → 702 (schéma de Horner).</p></details>
+<h3>Ex 2 — Décoder de l'UTF-8 à la main</h3>
+<details class="corr"><summary>Correction</summary>
+<ul>
+<li>Version 1 : français. <code>c3 a9</code> = 110<strong>00011</strong> 10<strong>101001</strong> → 00011101001 = U+00E9 = <strong>é</strong> (233) ; <code>e2 80 99</code> = 1110<strong>0010</strong> 10<strong>000000</strong> 10<strong>011001</strong> → U+2019 = <strong>’</strong> (apostrophe typographique, 8217). Le reste est de l'ASCII (1 octet commençant par 0).</li>
+<li>Version 2 : octets <code>d8</code>/<code>d9</code> = 2 octets → U+062F, U+0648… : <strong>arabe</strong>.</li>
+<li>Version 3 : <code>e8 b3 87</code> = 3 octets → U+8CC7 (資) … : <strong>chinois</strong> (traditionnel).</li>
+<li>Version 4 : U+C815 (정) … : <strong>coréen</strong>.</li>
+<li>Version 5 : U+60C5 (情), puis U+30B3 (コ, katakana) … : <strong>japonais</strong>.</li>
+</ul>
+<p>Le programme qui affiche octet par octet avec <code>%c</code> casse les caractères multi-octets : il faut regrouper les octets selon leur en-tête.</p></details>
+<details class="corr"><summary>Algorithme de décodage UTF-8 (fin de l'Ex 2)</summary>
+<pre><code>while (i &lt; taille) {
+    unsigned char o = TabChar[i];
+    int code, nb;
+    if (o &lt; 0x80)      { code = o;        nb = 0; }   /* 0xxxxxxx */
+    else if (o &lt; 0xE0) { code = o &amp; 0x1F; nb = 1; }   /* 110xxxxx : garde 5 bits */
+    else if (o &lt; 0xF0) { code = o &amp; 0x0F; nb = 2; }   /* 1110xxxx : garde 4 bits */
+    else               { code = o &amp; 0x07; nb = 3; }   /* 11110xxx : garde 3 bits */
+    i++;
+    while (nb &gt; 0) {                     /* octets de suite 10xxxxxx */
+        code = code * 64 + (TabChar[i] &amp; 0x3F);    /* décale de 6 bits, ajoute 6 bits */
+        i++; nb--;
+    }
+    printf("%d ", code);
+}</code></pre></details>
+
+
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours — Détection et correction d'erreurs</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">📖 Cours</span><span class="chip">Représentation de l'information</span>
+<h1>🛡️ Détection et correction d'erreurs</h1>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#erreurs">Détection et correction d'erreurs (CM6)</a></li>
+</ul></details></nav>
+<h2 id="erreurs">Détection et correction d'erreurs (CM6)</h2>
+<p>Pendant une transmission, un bit peut changer (bruit) : 'A' = 01000001 devient 01000101 = 'E'. Idée clé : la <strong>redondance</strong> (envoyer plus de bits que le message).</p>
+<ul><li><strong>Détecter</strong> = savoir qu'il y a une erreur ; <strong>corriger</strong> = savoir quel bit est faux et le réparer.</li>
+<li><strong>Rendement</strong> = bits du message / bits transmis. Doubler le message : rendement 50 % (mauvais).</li></ul>
+<h3>Distance de Hamming</h3>
+<p>Nombre de bits qui diffèrent entre deux mots : d(1011101, 1001001) = 2. Si les mots du code sont à distance ≥ 2 les uns des autres, une erreur sur 1 bit donne un mot inconnu → détectée.</p>
+<h3>Bit de parité</h3>
+<ul><li>Parité <strong>paire</strong> : on ajoute un bit pour que le nombre total de 1 soit pair. 1010001 (3 uns) → 1010001<strong>1</strong>. (Ce bit = XOR de tous les bits.)</li>
+<li>Détecte un nombre <strong>impair</strong> d'erreurs ; deux erreurs passent inaperçues. Ne corrige pas.</li></ul>
+<h3>Parité bidimensionnelle</h3>
+<p>On range les bits en tableau, bit de parité par ligne <strong>et</strong> par colonne. Une erreur → une ligne et une colonne fausses → leur <strong>croisement</strong> localise le bit → on peut le corriger.</p>
+<h3>Somme de contrôle (checksum) et formule de Luhn</h3>
+<p>On envoie aussi une valeur calculée à partir des données (ex. somme 12+25+17+8 = 62). Utilisé par ISBN, IMEI, cartes bancaires…</p>
+<p><strong>Luhn</strong> (modulo 10) : de droite à gauche, poids 1, 2, 1, 2… ; on multiplie ; si un produit dépasse 9 on retire 9 ; on additionne ; valide si la somme est un multiple de 10.</p>
+<pre><code>Code      9  7  2  4  8  7  0  8  6
+Poids     1  2  1  2  1  2  1  2  1      (en partant de la droite)
+Produits  9 14  2  8  8 14  0 16  6
+Chiffres  9  5  2  8  8  5  0  7  6     somme = 50 → multiple de 10 → valide</code></pre>
+<h3>CRC (contrôle de redondance cyclique)</h3>
+<ul><li>Le message est vu comme un polynôme : 1101 → x³ + x² + 1. Émetteur et récepteur se mettent d'accord sur un <strong>polynôme générateur G</strong> (ex. x³+1 = 1001 ; CRC-32 pour Ethernet, ZIP…).</li>
+<li>On ajoute des 0 au message, on fait la <strong>division polynomiale avec des XOR</strong>, on envoie message + <strong>reste</strong>. Le récepteur divise à son tour : reste nul ⇒ pas d'erreur détectée.</li>
+<li>Exemple du cours : m = 1001101011, G = 1001, le cours ajoute 4 zéros et trouve R = 0101 → on transmet 1001101011 0101.</li></ul>
+<pre><code>Division par XOR : on aligne G sous le premier 1, on fait XOR, on recommence.
+1001101011 0000
+1001
+----
+0000101011 0000
+    1001
+    ----
+0000001111 0000   ... (on continue jusqu'au bout ; ce qui reste à droite = R)</code></pre>
+<div class="box info"><span class="box-title">ℹ️ Nombre de zéros</span>
+La convention habituelle est d'ajouter <strong>autant de zéros que le degré de G</strong> (3 ici, reste sur 3 bits = 110). Le cours en ajoute 4 et obtient 0101 ; les deux fonctionnent pour la vérification. En examen, applique la convention de ton enseignant.</div>
+<h3>⭐ Code de Hamming 7-4 (détecte ET corrige 1 erreur)</h3>
+<p>Mot de 7 bits = 4 bits de message D + 3 bits de contrôle C placés aux positions <strong>puissances de 2</strong> (1, 2, 4) :</p>
+<table>
+<tr><th>position</th><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+<tr><th>bit</th><td>D3</td><td>D2</td><td>D1</td><td>C2</td><td>D0</td><td>C1</td><td>C0</td></tr>
+</table>
+<ul><li><strong>C2</strong> rend pair le groupe des positions <strong>7, 6, 5, 4</strong>.</li>
+<li><strong>C1</strong> rend pair le groupe <strong>7, 6, 3, 2</strong>.</li>
+<li><strong>C0</strong> rend pair le groupe <strong>7, 5, 3, 1</strong>.</li></ul>
+<p>(Chaque position est contrôlée par les C dont le numéro apparaît dans son écriture binaire : 7 = 111 → C2, C1, C0 ; 5 = 101 → C2, C0.)</p>
+<pre><code>Coder 1010 : D3=1 D2=0 D1=1 D0=0
+C2 = parité(1,0,1) = 0   C1 = parité(1,0,0) = 1   C0 = parité(1,1,0) = 0
+→ mot de Hamming : 1 0 1 0 0 1 0 = 1010010
+
+Recevoir 0010010 : on recalcule les 3 groupes
+groupe 7,6,5,4 : 0+0+1+0 impair → erreur (1)
+groupe 7,6,3,2 : 0+0+0+1 impair → erreur (1)
+groupe 7,5,3,1 : 0+1+0+0 impair → erreur (1)
+syndrome C2C1C0 = 111 = 7 → le bit n°7 est faux → on corrige : 1010010</code></pre>
+<p>Rendements : 7-4 → 57 % ; 15-11 → 73 % ; 31-26 → 83 %. Longueur totale 2ⁿ − 1 avec n bits de contrôle.</p>
+
+<div class="box tip"><span class="box-title">📝 Pour t'entraîner</span>Les <a href="../00_Tout_le_programme/annales_corrigees.html">partiels 2023, 2024 et 2025 corrigés</a>.</div>
+
+<div class="nav-links"><span><a href="index.html">← Chapitre 6</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

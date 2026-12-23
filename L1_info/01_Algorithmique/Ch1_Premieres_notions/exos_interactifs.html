@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos interactifs — Premières notions</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+<link rel="stylesheet" href="../../_commun/exos.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Algorithmique</span></div>
+<div class="page">
+<span class="chip">🕹️ Exos interactifs</span><span class="chip">Algorithmique</span>
+<h1>🕹️ Premières notions</h1>
+<p>Ta progression est gardée dans ce navigateur. Bloqué ? <a href="cours.html">Relis le cours</a>.</p>
+<noscript><p>Active JavaScript pour faire les exercices.</p></noscript>
+<div id="exos"></div>
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="../Ch2_Conditionnelles/index.html">Chapitre 2 · Instructions conditionnelles →</a></span></div>
+<script src="../../_commun/algo.js"></script>
+<script src="../../_commun/exos.js"></script>
+<script>
+Exos.page('algo-ch1', [
+{ titre: 'Variables, types, expressions', exos: [
+ { t:'qcm', q:'Quels noms de variables sont <strong>valides</strong> ?', c:['<code>solution1</code>','<code>1variable</code>','<code>ma solution</code>','<code>unReel</code>','<code>reel</code>','<code>a/b</code>'], r:[0,3], e:'Un nom commence par une lettre et contient des lettres, des chiffres ou _. Pas d\'espace, pas de /, pas de mot-clé (<code>reel</code> est un type).' },
+ { t:'trou', l:'algo', titre:'Le type de chaque valeur', q:'Écris <code>entier</code>, <code>réel</code>, <code>booléen</code>, <code>caractère</code> ou <code>chaîne</code>.', code:`2          {{entier}}
+2.5        {{réel}}
+"faux"     {{chaîne}}
+faux       {{booléen}}
+'a'        {{caractère}}
+"1.3"      {{chaîne}}
+4.0        {{réel}}`, e:'Ce sont les guillemets et le point qui décident : <code>"faux"</code> est un texte, <code>faux</code> est un booléen, <code>4.0</code> est un réel.' },
+ { t:'qcm', q:'Avec <code>entier e ;</code> et <code>chaîne c ;</code>, quelles instructions sont <strong>correctes</strong> ? (Série 1, Ex 1)', c:['<code>e ← 3 ;</code>','<code>e ← 3.5 ;</code>','<code>c ← bonjour ;</code>','<code>c ← "bonjour" ;</code>','<code>c ← \'bonjour\' ;</code>'], r:[0,3], e:'3.5 est un réel : il ne rentre pas dans un entier. Sans guillemets, <code>bonjour</code> est un nom de variable. Entre apostrophes, on met un seul caractère.' },
+ { t:'trou', l:'algo', titre:'Calcule, puis donne le type', q:'Attention aux priorités, et à la différence entre <code>/</code> et <code>div</code>.', code:`3 + 4 * 5          =  {{23}}    type : {{entier}}
+14 div 4           =  {{3}}     type : {{entier}}
+14 mod 4           =  {{2}}     type : {{entier}}
+7 / 2              =  {{3.5}}   type : {{réel}}
+5 * 4 div 3        =  {{6}}     type : {{entier}}
+5 mod 2 + 1        =  {{2}}     type : {{entier}}
+(entier) 2.5 + 1   =  {{3}}     type : {{entier}}
+3 < 5              =  {{vrai}}  type : {{booléen}}`, e:'<code>div</code> et <code>mod</code> donnent toujours un entier, <code>/</code> donne toujours un réel. À priorité égale, on calcule de gauche à droite : 5*4 = 20, puis 20 div 3 = 6.' },
+ { t:'qcm', q:'<code>réel a ; entier b ;</code> avec a = 7.5 et b = 2. Laquelle provoque une <strong>erreur</strong> ?', c:['<code>a ← b ;</code>','<code>b ← a ;</code>','<code>a ← a + b ;</code>','<code>b ← (entier) a ;</code>'], r:1, e:'Un entier entre sans problème dans un réel (2 devient 2.0). Dans l\'autre sens, il faut une conversion forcée <code>(entier)</code>, qui coupe la partie décimale.' }
+]},
+{ titre: 'Traces d\'exécution', intro:'Ça tombe à <strong>chaque</strong> partiel. Note seulement ce qui change à chaque ligne, sans sauter d\'étape.', exos: [
+ { t:'trace', titre:'Suivre un calcul', code:`variables
+    entier x, y, z ;
+début
+    x ← 2 ;
+    y ← 3 * x + 4 ;
+    z ← y mod x ;
+    x ← y div 3 ;
+    y ← x + z ;
+    écrire y ;
+fin`, i:'À droite de ←, prends toujours la <strong>dernière</strong> valeur connue de chaque variable.' },
+ { t:'trace', titre:'La trace du cours', q:'Que calcule cet algorithme ? Remplis la trace pour x = 2.', entrees:[2], code:`variables
+    entier p, xn, x ;
+début
+    lire x ;
+    p ← 7 ;
+    xn ← x * x ;
+    p ← p + 4 * xn ;
+    xn ← xn * x ;
+    p ← p + xn ;
+    écrire p ;
+fin`, e:'Il calcule x³ + 4x² + 7. Pour x = 2 : 8 + 16 + 7 = 31.' },
+ { t:'trace', titre:'Avec des chaînes', q:'<code>+</code> colle deux chaînes bout à bout (concaténation).', code:`variables
+    chaîne a, b, c ;
+début
+    a ← "br" ;
+    b ← "a" ;
+    c ← b + a + b ;
+    c ← c + "c" + b ;
+    écrire c ;
+fin` },
+ { t:'qcm', q:'Après <code>x ← 2 ; y ← 3 ; x ← y ; y ← x ;</code>, que valent x et y ?', c:['x = 3 et y = 2','x = 3 et y = 3','x = 2 et y = 2','x = 2 et y = 3'], r:1, e:'Dès <code>x ← y</code>, l\'ancienne valeur 2 est perdue. Pour échanger, il faut une variable temporaire.' }
+]},
+{ titre: 'Écrire de petits algorithmes', intro:'Tape <code>&lt;-</code> pour obtenir ← et <code>&lt;=</code> pour ≤. « Vérifier » lance ton algorithme sur plusieurs cas.', exos: [
+ { t:'ordre', l:'algo', titre:'Échanger deux variables', q:'Remets les lignes dans l\'ordre pour échanger x et y.', lignes:['variables','entier x, y, tmp ;','début','lire x, y ;','tmp ← x ;','x ← y ;','y ← tmp ;','écrire x, " ", y ;','fin'], tests:[{e:[3,8],vals:[8,3]},{e:[5,1],vals:[1,5]}], i:'On met d\'abord x à l\'abri dans tmp.' },
+ { t:'code', titre:'Périmètre et aire', q:'Lis la largeur et la longueur (entiers) d\'un rectangle, puis affiche son <strong>périmètre</strong> et son <strong>aire</strong>, dans cet ordre.', entrees:[3,5], depart:`Algorithme Rectangle
+variables
+    entier larg, long, perimetre, aire ;
+début
+    écrire "Largeur et longueur : " ;
+    lire larg, long ;
+
+fin`, tests:[{e:[3,5],vals:[16,15]},{e:[10,2],vals:[24,20]}], sol:`Algorithme Rectangle
+variables
+    entier larg, long, perimetre, aire ;
+début
+    écrire "Largeur et longueur : " ;
+    lire larg, long ;
+    perimetre ← 2 * (larg + long) ;
+    aire ← larg * long ;
+    écrire "Périmètre : ", perimetre ;
+    écrire "Aire : ", aire ;
+fin` },
+ { t:'code', titre:'Durée en heures, minutes, secondes (Série 1, Ex 15)', q:'Lis une durée en secondes, puis affiche les heures, les minutes et les secondes. Exemple : 3725 → 1 h 2 min 5 s.', entrees:[3725], i:'<code>div</code> donne combien d\'heures entières, <code>mod</code> donne ce qui reste.', depart:`Algorithme EnHMS
+variables
+    entier total, h, m, s, reste ;
+début
+    écrire "Durée en secondes : " ;
+    lire total ;
+
+fin`, tests:[{e:[3725],vals:[1,2,5]},{e:[59],vals:[0,0,59]},{e:[7200],vals:[2,0,0]}], sol:`Algorithme EnHMS
+variables
+    entier total, h, m, s, reste ;
+début
+    écrire "Durée en secondes : " ;
+    lire total ;
+    h ← total div 3600 ;
+    reste ← total mod 3600 ;
+    m ← reste div 60 ;
+    s ← reste mod 60 ;
+    écrire h, " h ", m, " min ", s, " s" ;
+fin` },
+ { t:'code', titre:'Trouve et corrige les erreurs', q:'Cet algorithme calcule le prix TTC, mais il contient <strong>4 erreurs</strong>. Lance-le et corrige-les une par une. Exemple : 100 → 120.', entrees:[100], depart:`Algorithme PrixTTC
+constantes
+    réel TVA ← 0.20 ;
+variables
+    entier ttc ;
+début
+    écrire "Prix HT : " ;
+    lire ht ;
+    ttc = ht + ht * TVA
+    écrire "Prix TTC : " + ttc ;
+fin`, tests:[{e:[100],vals:[120]},{e:[50],vals:[60]},{e:[12.5],vals:[15]}], e:'Les erreurs : <code>ht</code> n\'est pas déclaré, <code>ttc</code> doit être un réel, <code>=</code> au lieu de ← (et ; oublié), <code>+</code> entre un texte et un nombre au lieu d\'une virgule.', sol:`Algorithme PrixTTC
+constantes
+    réel TVA ← 0.20 ;
+variables
+    réel ht, ttc ;
+début
+    écrire "Prix HT : " ;
+    lire ht ;
+    ttc ← ht + ht * TVA ;
+    écrire "Prix TTC : ", ttc ;
+fin` }
+]}
+]);
+</script>
+</div>
+</body>
+</html>

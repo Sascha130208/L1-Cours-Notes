@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos interactifs — Bases et conversions</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+<link rel="stylesheet" href="../../_commun/exos.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">🕹️ Exos interactifs</span><span class="chip">Représentation de l'information</span>
+<h1>🕹️ Bases et conversions</h1>
+<p>Ta progression est gardée dans ce navigateur. Bloqué ? <a href="cours.html">Relis le cours</a>.</p>
+<noscript><p>Active JavaScript pour faire les exercices.</p></noscript>
+<div id="exos"></div>
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="../Ch2_Entiers/index.html">Chapitre 2 · Codes et entiers →</a></span></div>
+<script src="../../_commun/repr.js"></script>
+<script src="../../_commun/exos.js"></script>
+<script>
+Exos.page('repr-ch1', [
+{ titre: 'Les bases', exos: [
+ { t:'qcm', q:'<code>(5783)</code> en base 8 : quelle est sa valeur ?', c:['3059','Ce nombre n\'existe pas','5783'], r:1, e:'En base 8 les chiffres vont de 0 à 7 : le 8 est interdit.' },
+ { t:'trou', l:'texte', titre:'Table à connaître', q:'Sur 4 bits.', code:`hexa 5 = {{0101}}     hexa A = {{1010}}
+hexa 9 = {{1001}}     hexa C = {{1100}}
+hexa F = {{1111}}     hexa E = {{1110}}
+2 puissance 10 = {{1024}}     2 puissance 8 = {{256}}` },
+ { t:'ordre', titre:'Convertir 13 en binaire par divisions', q:'Remets les étapes dans l\'ordre.', lignes:['13 / 2 = 6 reste 1','6 / 2 = 3 reste 0','3 / 2 = 1 reste 1','1 / 2 = 0 reste 1','On lit les restes de bas en haut : 1101'] }
+]},
+{ titre: 'Conversions entre bases', intro:'Les questions sont tirées au hasard, sans fin. La correction montre toutes les étapes.', exos: [
+ { t:'gen', titre:'Binaire ↔ décimal', g:['bin_dec','dec_bin'], but:4 },
+ { t:'gen', titre:'Binaire ↔ hexadécimal ↔ octal', g:['bin_hex','hex_bin','bin_oct','hex_oct'], but:4 },
+ { t:'gen', titre:'Hexadécimal ↔ décimal', g:['hex_dec','dec_hex'], but:4 },
+ { t:'gen', titre:'Bases bizarres (3, 5, 12…)', q:'Comme au partiel 2025 : (1011)<sub>3</sub>, (9A)<sub>12</sub>.', g:['base_dec'], but:2 }
+]},
+{ titre: 'Nombres à virgule', exos: [
+ { t:'gen', titre:'Avec une virgule', g:['frac_dec','dec_frac'], but:4 },
+ { t:'qcm', q:'Lequel de ces nombres a une écriture binaire <strong>finie</strong> ?', c:['0,1','0,3','0,375','0,15'], r:2, e:'0,375 = 3/8 = 0,011 en binaire. Un nombre s\'écrit avec un nombre fini de bits seulement si son dénominateur est une puissance de 2.' }
+]},
+{ titre: 'Opérations', exos: [
+ { t:'gen', titre:'Additions et soustractions binaires', g:['add_bin','sub_bin'], but:4 },
+ { t:'gen', titre:'Hexadécimal', g:['op_hex'], but:3 },
+ { t:'gen', titre:'Multiplication binaire', g:['mul_bin'], but:2 }
+]}
+]);
+</script>
+</div>
+</body>
+</html>

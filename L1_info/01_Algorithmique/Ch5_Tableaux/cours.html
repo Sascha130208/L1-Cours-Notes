@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours — Tableaux</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Algorithmique</span></div>
+<div class="page">
+<span class="chip">📖 Cours</span><span class="chip">Algorithmique</span>
+<h1>📊 Tableaux</h1>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#tableaux">Tableaux (cours 6)</a></li>
+</ul></details></nav>
+<h2 id="tableaux">Tableaux (cours 6)</h2>
+<pre><code>entier t[5] ;                 // 5 cases : t[0], t[1], t[2], t[3], t[4]
+t[0] ← 2 ;
+t[1] ← 2 * t[0] ;
+lire t[3] ;</code></pre>
+<ul>
+<li>Toutes les cases ont le <strong>même type</strong>. Indices de <strong>0 à longueur − 1</strong> : <code>t[5]</code> n'existe pas ici.</li>
+<li>Après la déclaration, les cases n'ont <strong>aucune valeur</strong> : on les remplit avant de les lire.</li>
+<li>Certaines annales écrivent <code>entier Tableau T[10]</code> : c'est la même chose.</li>
+</ul>
+
+<h3>Parcourir : pour ou tantque ?</h3>
+<div class="cols"><div>
+<p><strong>Toutes les cases</strong> (afficher, sommer, compter, max) → <code>pour</code></p>
+<pre><code>pour (i allant de 0 à lg-1 pas 1) faire
+    écrire t[i] ;
+finpour</code></pre></div><div>
+<p><strong>S'arrêter dès qu'on sait</strong> (chercher, vérifier) → <code>tantque</code> + drapeau</p>
+<pre><code>trouve ← faux ;
+i ← 0 ;
+tantque ((i &lt; lg) et (non trouve)) faire
+    si (t[i] = x) alors
+        trouve ← vrai ;
+    sinon
+        i ← i + 1 ;
+    finsi
+fintantque</code></pre></div></div>
+<p>Pour <strong>vérifier</strong> une propriété (« tout est positif », « trié », « symétrique »), on part de <code>ok ← vrai</code> et on passe à <code>faux</code> au premier contre-exemple.</p>
+<div class="box warn"><span class="box-title">⚠️ Si tu compares t[i] et t[i+1]</span>
+La condition doit être <code>i + 1 &lt; lg</code>, sinon tu lis une case qui n'existe pas au dernier tour.</div>
+
+<h3>Tableau en paramètre : il est modifié pour de vrai</h3>
+<p>Une variable tableau contient l'<strong>adresse</strong> des cases. La fonction reçoit cette adresse, donc elle travaille sur le <strong>même</strong> tableau.</p>
+<table>
+<tr><th>Appel</th><th>Dans la fonction</th><th>Après l'appel</th></tr>
+<tr><td><code>exempleEntier(a)</code>, a = -1</td><td><code>a ← 9</code></td><td>a vaut toujours <strong>-1</strong></td></tr>
+<tr><td><code>exempleTableau(t)</code>, t[0] = -1</td><td><code>t[0] ← 9</code></td><td>t[0] vaut <strong>9</strong></td></tr>
+</table>
+<p>On passe toujours la longueur avec : <code>afficheTab(entier t[], entier lg)</code>. À l'appel, on n'écrit que le nom : <code>afficheTab(monTab, 4) ;</code></p>
+
+<h3 id="tri">⭐ Tri par sélection du maximum</h3>
+<p>Idée : chercher le plus grand, l'envoyer à la fin, recommencer sur ce qui reste. Trois petites fonctions à savoir réécrire :</p>
+<pre><code>fonction avec retour entier posMax(entier t[], entier n)
+/* indice de la plus grande valeur entre les cases 0 et n */
+variables
+    entier i, iMax ;
+début
+    iMax ← 0 ;                               // on suppose que c'est la première
+    pour (i allant de 1 à n pas 1) faire
+        si (t[i] &gt; t[iMax]) alors
+            iMax ← i ;                       // on garde l'INDICE, pas la valeur
+        finsi
+    finpour
+    retourne iMax ;
+fin
+
+procédure échange(entier t[], entier i, entier j)
+variables
+    entier tmp ;
+début
+    tmp ← t[i] ;
+    t[i] ← t[j] ;
+    t[j] ← tmp ;
+fin
+
+procédure triSelMax(entier t[], entier lg)
+variables
+    entier imax, ifin ;
+début
+    pour (ifin allant de lg-1 à 1 pas -1) faire
+        imax ← posMax(t, ifin) ;             // le plus grand entre 0 et ifin
+        échange(t, imax, ifin) ;             // va à sa place définitive
+    finpour
+fin</code></pre>
+<table>
+<tr><th>ifin</th><th>imax</th><th>échange</th><th>tableau après</th></tr>
+<tr><td>départ</td><td></td><td></td><td>35 40 4 21 10 20</td></tr>
+<tr><td>5</td><td>1</td><td>1 et 5</td><td>35 20 4 21 10 <strong>40</strong></td></tr>
+<tr><td>4</td><td>0</td><td>0 et 4</td><td>10 20 4 21 <strong>35 40</strong></td></tr>
+<tr><td>3</td><td>3</td><td>3 et 3</td><td>10 20 4 <strong>21 35 40</strong></td></tr>
+<tr><td>2</td><td>1</td><td>1 et 2</td><td>10 4 <strong>20 21 35 40</strong></td></tr>
+<tr><td>1</td><td>0</td><td>0 et 1</td><td><strong>4 10 20 21 35 40</strong></td></tr>
+</table>
+<p>La version « du minimum » (Série 5 Ex 7) est <a href="exos_corriges.html#s5">corrigée ici</a>.</p>
+
+<h3 id="dicho">⭐ Recherche dichotomique (tableau trié seulement)</h3>
+<p>On regarde la case du milieu et on jette la moitié où x ne peut pas être. Pour 13 cases, il suffit de 4 tests au maximum.</p>
+<pre><code>fonction avec retour booléen dichotomie(entier t[], entier lg, entier x)
+/* précondition : t est trié dans l'ordre croissant */
+variables
+    entier deb, der, milieu ;
+    booléen trouve ;
+début
+    deb ← 0 ;
+    der ← lg - 1 ;
+    trouve ← faux ;
+    tantque ((deb ≤ der) et (non trouve)) faire
+        milieu ← (deb + der) div 2 ;
+        si (t[milieu] = x) alors
+            trouve ← vrai ;
+        sinon
+            si (x &lt; t[milieu]) alors
+                der ← milieu - 1 ;           // moitié gauche
+            sinon
+                deb ← milieu + 1 ;           // moitié droite
+            finsi
+        finsi
+    fintantque
+    retourne trouve ;
+fin</code></pre>
+<p>Exemple du cours, <code>4 10 20 21 35 40 40 55 71 80 82 97 98</code>, on cherche <strong>35</strong> :</p>
+<table>
+<tr><th>deb</th><th>der</th><th>milieu</th><th>t[milieu]</th><th>décision</th></tr>
+<tr><td>0</td><td>12</td><td>6</td><td>40</td><td>35 &lt; 40 → à gauche</td></tr>
+<tr><td>0</td><td>5</td><td>2</td><td>20</td><td>35 &gt; 20 → à droite</td></tr>
+<tr><td>3</td><td>5</td><td>4</td><td>35</td><td>trouvé</td></tr>
+</table>
+<p>Si x est absent, <code>deb</code> finit par dépasser <code>der</code> et la boucle s'arrête.</p>
+
+<h3>Tableaux à deux dimensions</h3>
+<pre><code>entier M[3][5] ;              // 3 lignes, 5 colonnes : M[ligne][colonne]
+M[1][2] ← 4 ;                 // ligne 1, colonne 2
+
+pour (i allant de 0 à 2 pas 1) faire          // chaque ligne
+    pour (j allant de 0 à 4 pas 1) faire      // chaque colonne de cette ligne
+        écrire M[i][j] ;
+    finpour
+finpour</code></pre>
+<p>L'annonce de l'examen parle de « tableaux de types simples ». Révise d'abord les tableaux à une dimension, puis garde un peu de temps pour ceux-ci.</p>
+
+
+<div class="nav-links"><span><a href="index.html">← Chapitre 5</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

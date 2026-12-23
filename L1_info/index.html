@@ -2,61 +2,65 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L1 Info — Sommaire</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="topbar"><span>📚 L1 Info</span><span>Sommaire</span></div>
+<div class="topbar"><a href="../index.html#info">← Accueil</a><span>L1 Info</span></div>
 <div class="page">
 
-<h1>🏠 L1 Info — Sommaire</h1>
+<h1>💻 L1 Info — Sommaire</h1>
+<p>Un dossier par matière, puis un dossier par chapitre : cours, exercices interactifs, TD corrigés, flashcards et PDF du prof ensemble. En tout, <strong>244 exercices interactifs</strong>.</p>
+<div class="box warn"><span class="box-title">📅 Examen d'algorithmique : vendredi 8 janvier 2027 à 13 h</span><a href="planning_revisions.html"><strong>Voir le planning de révision</strong></a></div>
 
-<p>Bienvenue dans tes notes de cours réécrites, complétées et mises en couleur. Clique sur une carte pour ouvrir un chapitre.</p>
-
-<div class="box warn">
-  <span class="box-title">🎯 Examens de janvier</span>
-  Toutes les révisions d'Algo, Représentation de l'information et Systèmes (fiches, annales corrigées, flashcards) : <a href="Revision_Examens/index.html"><strong>Révisions examens</strong></a> · <a href="Cours_ENT/index.html">Documents de l'ENT</a>
+<div class="section" id="algo">
+  <div class="section-head"><h3>🧮 Algorithmique</h3><small>par chapitre</small></div>
+  <div class="grid-cards">
+    <div class="card"><a href="01_Algorithmique/00_Tout_le_programme/index.html">🎯 Tout le programme (examen)</a><p>Fiche complète · annales · 8 exos interactifs <span class="chip" data-exo="algo-tout"></span></p></div>
+    <div class="card"><a href="01_Algorithmique/Ch1_Premieres_notions/index.html">🔤 Chapitre 1 · Premières notions</a><p>cours · 13 exos interactifs · corrigés · 11 flashcards <span class="chip" data-exo="algo-ch1"></span></p></div>
+    <div class="card"><a href="01_Algorithmique/Ch2_Conditionnelles/index.html">🔀 Chapitre 2 · Instructions conditionnelles</a><p>cours · 14 exos interactifs · corrigés · 6 flashcards <span class="chip" data-exo="algo-ch2"></span></p></div>
+    <div class="card"><a href="01_Algorithmique/Ch3_Boucles/index.html">🔁 Chapitre 3 · Boucles</a><p>cours · 17 exos interactifs · corrigés · 8 flashcards <span class="chip" data-exo="algo-ch3"></span></p></div>
+    <div class="card"><a href="01_Algorithmique/Ch4_Fonctions_Procedures/index.html">🧩 Chapitre 4 · Fonctions et procédures</a><p>cours · 13 exos interactifs · corrigés · 9 flashcards <span class="chip" data-exo="algo-ch4"></span></p></div>
+    <div class="card"><a href="01_Algorithmique/Ch5_Tableaux/index.html">📊 Chapitre 5 · Tableaux</a><p>cours · 14 exos interactifs · corrigés · 11 flashcards <span class="chip" data-exo="algo-ch5"></span></p></div>
+  </div>
 </div>
 
-<h2>🐧 Unix / Linux</h2>
-<div class="grid-cards">
-  <div class="card"><a href="01_Unix_Linux/01_navigation_systeme_fichiers.html">1. Navigation & système de fichiers</a><p>pwd, ls, cd, chemins absolus/relatifs</p></div>
-  <div class="card"><a href="01_Unix_Linux/02_commandes_fichiers.html">2. Manipuler les fichiers</a><p>cp, mv, rm, rmdir, man, apropos</p></div>
-  <div class="card"><a href="01_Unix_Linux/03_traitement_texte.html">3. Traitement de texte</a><p>cut, paste, sort, uniq, les pipes</p></div>
-  <div class="card"><a href="01_Unix_Linux/04_creation_fichiers_repertoires.html">4. Créer & modifier</a><p>mkdir, touch, cat, redirections, nano, head/tail</p></div>
+<div class="section" id="repr">
+  <div class="section-head"><h3>🔢 Représentation de l'information</h3><small>par chapitre</small></div>
+  <div class="grid-cards">
+    <div class="card"><a href="02_Representation_Information/00_Tout_le_programme/index.html">🎯 Tout le programme (examen)</a><p>Fiche complète · annales · 3 exos interactifs <span class="chip" data-exo="repr-tout"></span></p></div>
+    <div class="card"><a href="02_Representation_Information/Ch1_Bases_Conversions/index.html">🔢 Chapitre 1 · Bases et conversions</a><p>cours · 12 exos interactifs · corrigés · 6 flashcards <span class="chip" data-exo="repr-ch1"></span></p></div>
+    <div class="card"><a href="02_Representation_Information/Ch2_Entiers/index.html">➖ Chapitre 2 · Codes et entiers</a><p>cours · 11 exos interactifs · corrigés · 9 flashcards <span class="chip" data-exo="repr-ch2"></span></p></div>
+    <div class="card"><a href="02_Representation_Information/Ch3_Virgule_Flottants/index.html">🌊 Chapitre 3 · Virgule fixe et flottante</a><p>cours · 11 exos interactifs · corrigés · 5 flashcards <span class="chip" data-exo="repr-ch3"></span></p></div>
+    <div class="card"><a href="02_Representation_Information/Ch4_Caracteres/index.html">🔡 Chapitre 4 · Codage des caractères</a><p>cours · 10 exos interactifs · corrigés · 3 flashcards <span class="chip" data-exo="repr-ch4"></span></p></div>
+    <div class="card"><a href="02_Representation_Information/Ch5_Fichiers_C/index.html">📁 Chapitre 5 · Les fichiers en C</a><p>cours · 12 exos interactifs · corrigés · 4 flashcards <span class="chip" data-exo="repr-ch5"></span></p></div>
+    <div class="card"><a href="02_Representation_Information/Ch6_Detection_Erreurs/index.html">🛡️ Chapitre 6 · Détection et correction d'erreurs</a><p>cours · 11 exos interactifs · corrigés · 7 flashcards <span class="chip" data-exo="repr-ch6"></span></p></div>
+  </div>
 </div>
 
-<h2>🧮 Algorithmique</h2>
-<div class="grid-cards">
-  <div class="card"><a href="02_Algorithmique/01_introduction_variables.html">1. Introduction & variables</a><p>Définition d'un algorithme, identificateurs, types, affectation</p></div>
+<div class="section" id="sys">
+  <div class="section-head"><h3>🐧 Systèmes d'exploitation</h3><small>par chapitre</small></div>
+  <div class="grid-cards">
+    <div class="card"><a href="03_Systemes_Exploitation/00_Tout_le_programme/index.html">🎯 Tout le programme (examen)</a><p>Fiche complète · 7 exos interactifs <span class="chip" data-exo="sys-tout"></span></p></div>
+    <div class="card"><a href="03_Systemes_Exploitation/Ch1_Fichiers_Chemins/index.html">🗂️ Chapitre 1 · Fichiers et chemins</a><p>cours · 15 exos interactifs · corrigés · 8 flashcards <span class="chip" data-exo="sys-ch1"></span></p></div>
+    <div class="card"><a href="03_Systemes_Exploitation/Ch2_Texte_Tubes_Jokers/index.html">🔗 Chapitre 2 · Texte, tubes et jokers</a><p>cours · 22 exos interactifs · corrigés · 19 flashcards <span class="chip" data-exo="sys-ch2"></span></p></div>
+    <div class="card"><a href="03_Systemes_Exploitation/Ch3_Regex_grep/index.html">🔍 Chapitre 3 · Expressions régulières et grep</a><p>cours · 19 exos interactifs · corrigés · 5 flashcards <span class="chip" data-exo="sys-ch3"></span></p></div>
+    <div class="card"><a href="03_Systemes_Exploitation/Ch4_sed_awk/index.html">✂️ Chapitre 4 · sed et awk</a><p>cours · 17 exos interactifs · corrigés · 6 flashcards <span class="chip" data-exo="sys-ch4"></span></p></div>
+    <div class="card"><a href="03_Systemes_Exploitation/Ch5_Droits_Scripts/index.html">📜 Chapitre 5 · Droits et scripts Bash</a><p>cours · 15 exos interactifs · corrigés · 7 flashcards <span class="chip" data-exo="sys-ch5"></span></p></div>
+  </div>
 </div>
 
-<h2>🔢 Représentation de l'information</h2>
-<div class="grid-cards">
-  <div class="card"><a href="03_Representation_Information/01_bases_numeration.html">1. Bases et systèmes de numération</a><p>Système de numération, table binaire/octal/hexa, les 4 méthodes de conversion entre bases</p></div>
+<div class="section">
+  <div class="section-head"><h3>🔗 Autres</h3></div>
+  <div class="grid-cards">
+    <div class="card"><a href="planning_revisions.html">🗓️ Planning jusqu'au 8 janvier</a><p>Quoi faire chaque jour</p></div>
+    <div class="card"><a href="documents_ENT.html">📂 Tous les documents du prof</a><p>La liste des PDF de MesCoursJV</p></div>
+    <div class="card"><a href="methodes_revision.html">💡 Méthodes de révision</a><p>Idées actives pour retenir</p></div>
+  </div>
 </div>
 
-<h2>✏️ Exercices</h2>
-<div class="grid-cards">
-  <div class="card"><a href="Exercices/exercices_unix.html">Exercices Unix</a><p>Du facile à l'avancé, corrections repliables</p></div>
-  <div class="card"><a href="Exercices/exercices_algo.html">Exercices Algorithmique</a><p>Noms de variables, tracer un algorithme, trouver l'erreur</p></div>
-</div>
-
-<h2>🎯 Révisions</h2>
-<div class="grid-cards">
-  <div class="card"><a href="Revisions/methodes_revision.html">Méthodes de révision</a><p>Idées ludiques et actives pour retenir sans s'ennuyer</p></div>
-</div>
-
-<div class="box info">
-  <span class="box-title">💡 Comment utiliser ce dossier</span>
-  Ouvre <code>index.html</code> (ce fichier) en double-cliquant dessus — il s'ouvrira dans ton navigateur. Ensuite navigue simplement en cliquant sur les liens, comme un mini site web perso.
-</div>
-
-<div class="box tip">
-  <span class="box-title">📝 Fichiers .md</span>
-  Les versions <code>.md</code> (texte brut) sont toujours dans les mêmes dossiers si tu préfères un format simple à copier/coller. Les fichiers <code>.html</code> sont les versions "jolies" à lire.
-</div>
-
+<script src="_commun/exos.js"></script>
 </div>
 </body>
 </html>

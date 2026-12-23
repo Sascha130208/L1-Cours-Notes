@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos interactifs — Détection et correction d'erreurs</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+<link rel="stylesheet" href="../../_commun/exos.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">🕹️ Exos interactifs</span><span class="chip">Représentation de l'information</span>
+<h1>🕹️ Détection et correction d'erreurs</h1>
+<p>Ta progression est gardée dans ce navigateur. Bloqué ? <a href="cours.html">Relis le cours</a>.</p>
+<noscript><p>Active JavaScript pour faire les exercices.</p></noscript>
+<div id="exos"></div>
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="../00_Tout_le_programme/index.html">🎯 Tout le programme →</a></span></div>
+<script src="../../_commun/repr.js"></script>
+<script src="../../_commun/exos.js"></script>
+<script>
+Exos.page('repr-ch6', [
+{ titre: 'Distance et parité', exos: [
+ { t:'gen', titre:'Distance de Hamming', g:['distance'], but:2 },
+ { t:'gen', titre:'Bit de parité', g:['parite'], but:3 },
+ { t:'qcm', q:'Avec un bit de parité, <strong>deux</strong> bits sont inversés pendant la transmission. Que voit le récepteur ?', c:['Une erreur, qu\'il corrige','Une erreur, sans savoir où','Aucune erreur'], r:2, e:'La parité redevient correcte. Le bit de parité ne détecte que les nombres <strong>impairs</strong> d\'erreurs, et ne corrige jamais.' },
+ { t:'gen', titre:'Parité en deux dimensions', g:['parite2d'], but:2 }
+]},
+{ titre: 'Luhn et CRC', exos: [
+ { t:'gen', titre:'Formule de Luhn', q:'De droite à gauche, poids 1, 2, 1, 2… Si un produit dépasse 9, on retire 9.', g:['luhn'], but:3 },
+ { t:'gen', titre:'CRC', q:'Convention habituelle : autant de zéros que le degré de G. Ton cours en ajoute parfois un de plus : le jour de l\'examen, suis l\'énoncé.', g:['crc'], but:3 },
+ { t:'qcm', q:'Le récepteur divise le message reçu par G et trouve un reste nul. Il en conclut…', c:['qu\'il n\'y a pas d\'erreur détectée','qu\'il y a une erreur','que le message est vide'], r:0, e:'« Pas d\'erreur détectée » : certaines erreurs rares passent quand même.' }
+]},
+{ titre: 'Hamming 7-4', exos: [
+ { t:'outil', o:'hamming', titre:'Casser un bit et le retrouver' },
+ { t:'trou', l:'texte', titre:'Construction', code:`Positions des bits de contrôle C0, C1, C2 : {{1}}, {{2}}, {{4}}
+C2 contrôle les positions 7, 6, 5 et {{4}}
+C1 contrôle les positions 7, 6, 3 et {{2}}
+C0 contrôle les positions 7, 5, 3 et {{1}}
+Rendement : {{4}} bits utiles sur {{7}}` },
+ { t:'gen', titre:'Coder un message', g:['ham_code'], but:3 },
+ { t:'gen', titre:'Trouver et corriger l\'erreur', g:['ham_corr'], but:3 },
+ { t:'qcm', q:'Les 3 contrôles donnent C2 C1 C0 = 1 1 0. Quel bit est faux ?', c:['Le bit 3','Le bit 6','Aucun','Le bit 7'], r:1, e:'110 en binaire = 6. Le syndrome donne directement la position.' }
+]}
+]);
+</script>
+</div>
+</body>
+</html>

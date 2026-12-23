@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours — Boucles</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Algorithmique</span></div>
+<div class="page">
+<span class="chip">📖 Cours</span><span class="chip">Algorithmique</span>
+<h1>🔁 Boucles</h1>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#pour">La boucle pour (nombre de tours CONNU)</a></li>
+<li><a href="#tantque">La boucle tantque (nombre de tours INCONNU)</a></li>
+</ul></details></nav>
+<h2 id="pour">La boucle <code>pour</code> (nombre de tours CONNU)</h2>
+<pre><code>pour (i allant de valInit à valFinale pas valPas) faire
+    instructions ;
+finpour</code></pre>
+<ul>
+<li>i prend valInit, valInit+pas, … jusqu'à valFinale.</li>
+<li>Pas cohérent : <code>de 1 à 10 pas 1</code> ✔, <code>de 10 à 1 pas -1</code> ✔, <code>de 10 à 10 pas 1</code> ✔ (1 tour), <code>de 1 à 10 pas -1</code> ✘, <code>de 10 à 1 pas 1</code> ✘.</li>
+<li>⚠️ <strong>Ne jamais modifier le compteur</strong> dans la boucle (<code>i ← 2*i</code> interdit), et éviter de l'utiliser après.</li>
+<li>Nombre de tours de <code>pour i de a à b pas 1</code> : b − a + 1.</li>
+</ul>
+<pre><code>// Trace : pour (i allant de 2 à 4 pas 1) faire x ← 2*i ; finpour   x ← x+3 ;
+// i=2 x=4 | i=3 x=6 | i=4 x=8 | sortie : x=11</code></pre>
+
+
+<h2 id="tantque">La boucle <code>tantque</code> (nombre de tours INCONNU)</h2>
+<pre><code>tantque (condition) faire
+    instructions ;
+fintantque</code></pre>
+<ul>
+<li>La condition est testée <strong>avant</strong> chaque tour → si elle est fausse dès le départ, on ne rentre <strong>jamais</strong>.</li>
+<li>Il faut que quelque chose <strong>dans</strong> la boucle fasse évoluer la condition, sinon <strong>boucle infinie</strong> (<code>x←1; tantque (x ≠ 10) faire x ← 2*x</code> : 1,2,4,8,16… ne vaut jamais 10 !).</li>
+<li>À la sortie, la condition est <strong>fausse</strong> : « tantque (a &gt; 0 et b &lt; 0) » → à la sortie on a <code>a ≤ 0 ou b ≥ 0</code> (De Morgan).</li>
+</ul>
+<h3>Simuler un <code>pour</code> avec un <code>tantque</code> (demandé au partiel 2024)</h3>
+<div class="cols">
+<pre><code>pour (i allant de a à b pas p) faire
+    instructions ;
+finpour</code></pre>
+<pre><code>i ← a ;
+tantque (i ≤ b) faire
+    instructions ;
+    i ← i + p ;
+fintantque</code></pre>
+</div>
+<h3>Quelle boucle choisir ?</h3>
+<p>« Peut-on prévoir le nombre de tours ? » → <strong>oui : pour</strong> ; <strong>non : tantque</strong> (saisie contrôlée, jusqu'à -1, chiffres d'un nombre, jeu, Syracuse…).</p>
+<h3>Méthode pour écrire une boucle</h3>
+<ol><li>faire le calcul à la main sur un exemple ;</li><li>repérer ce qui se répète ;</li><li>choisir pour / tantque ;</li><li>initialiser les variables <strong>avant</strong> la boucle ;</li><li>écrire la condition d'arrêt et l'évolution de la variable de contrôle ;</li><li>tester sur un cas limite (0 tour, 1 tour) et un cas normal.</li></ol>
+
+
+<div class="nav-links"><span><a href="index.html">← Chapitre 3</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

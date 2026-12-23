@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos corrigés — Fonctions et procédures</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Algorithmique</span></div>
+<div class="page">
+<span class="chip">✍️ TD / TP corrigés</span><span class="chip">Algorithmique</span>
+<h1>✍️ Fonctions et procédures — TD et TP corrigés</h1>
+<p>Cherche d'abord sur papier, puis ouvre la correction.</p>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#s4">Série 4 — Fonctions et procédures</a></li>
+<li><a href="#tp4">TP4 — Fonctions et procédures (à rédiger en algo !)</a></li>
+</ul></details></nav>
+<h2 id="s4">Série 4 — Fonctions et procédures</h2>
+<p>Tous ces corrigés ont été exécutés et testés. À l'examen, ton algorithme peut être différent et juste quand même.</p>
+<h3>[S4 Ex1 et Ex3] Longueur de la diagonale</h3>
+<div class="enonce">Avec <code>fonction avec retour réel longueurDiagonale(réel lon, réel lar)</code> déjà écrite : saisir un rectangle, afficher sa diagonale, puis faire la trace avec 0.4 et 0.3.</div>
+<details class="corr"><summary>Correction</summary>
+<pre><code>variables
+    réel longueur, largeur, diag ;
+début
+    écrire "Longueur et largeur ?" ;
+    lire longueur, largeur ;
+    diag ← longueurDiagonale(longueur, largeur) ;
+    écrire "Diagonale : ", diag ;
+fin</code></pre><table>
+<tr><th>programme</th><th>longueur</th><th>largeur</th><th>diag</th><th>dans la fonction (lon = 0.4, lar = 0.3)</th><th>affichage</th></tr>
+<tr><td><code>lire</code></td><td>0.4</td><td>0.3</td><td>?</td><td></td><td></td></tr>
+<tr><td>appel <code>longueurDiagonale(0.4, 0.3)</code></td><td></td><td></td><td></td><td><code>d ← lon*lon + lar*lar</code> → 0.25</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td><code>d ← racineCarrée(d)</code> → 0.5, <code>retourne 0.5</code></td><td></td></tr>
+<tr><td><code>diag ← …</code></td><td></td><td></td><td>0.5</td><td></td><td></td></tr>
+<tr><td><code>écrire</code></td><td></td><td></td><td></td><td></td><td>Diagonale : 0.5</td></tr>
+</table>
+</details>
+
+<h3>[S4 Ex2] Appels corrects ?</h3>
+<div class="enonce"><code>fonction avec retour entier devine(entier x, entier y, réel z)</code> ; a et b entiers, c réel, initialisés.</div>
+<details class="corr"><summary>Correction</summary>
+<table>
+<tr><th>Appel</th><th></th><th>Pourquoi</th></tr>
+<tr><td>1) <code>a ← devine(3+2, b)</code></td><td>✘</td><td>il manque le 3<sup>e</sup> paramètre</td></tr>
+<tr><td>2) <code>b ← devine(a, a, c)</code></td><td>✔</td><td>la même variable peut servir deux fois</td></tr>
+<tr><td>3) <code>b ← devine(a, c, c)</code></td><td>✘</td><td>c est réel, y doit être entier</td></tr>
+<tr><td>4) <code>b ← devine(a, b, a)</code></td><td>✔</td><td>un entier peut aller dans un réel. Une lecture stricte du cours (« mêmes types ») dirait ✘ : précise ta raison</td></tr>
+<tr><td>5) <code>devine(2, 3, a)</code></td><td>✘</td><td>le résultat est perdu</td></tr>
+<tr><td>6) <code>a ← a + devine(1, 2, c)</code></td><td>✔</td><td>l'appel est dans une expression entière</td></tr>
+<tr><td>7) <code>écrire devine(1, 2, b+0.5)</code></td><td>✔</td><td>b+0.5 est réel, on affiche le résultat</td></tr>
+<tr><td>8) <code>lire devine(1, 2, c)</code></td><td>✘</td><td>on ne lit que dans une variable</td></tr>
+<tr><td>9) <code>a ← devine(2.3, c)</code></td><td>✘</td><td>2 paramètres au lieu de 3, et 2.3 n'est pas entier</td></tr>
+<tr><td>10) <code>c ← devine(1, 2+3, b+1.5)</code></td><td>✔</td><td>un résultat entier peut aller dans un réel</td></tr>
+</table>
+</details>
+
+<h3>[S4 Ex4] Maximum de deux, puis de trois</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour entier maximum(entier x, entier y)
+variables
+    entier max ;
+début
+    si (x ≤ y) alors
+        max ← y ;
+    sinon
+        max ← x ;
+    finsi
+    retourne max ;
+fin
+
+variables
+    entier a, b, c ;
+début
+    écrire "Donner trois entiers" ;
+    lire a, b, c ;
+    écrire "le plus grand des trois entiers est ", maximum(maximum(a, b), c) ;
+fin</code></pre><p>L'idée à retenir : <code>maximum(maximum(a, b), c)</code> remplace tous les <code>si</code> imbriqués.</p></details>
+
+<h3>[S4 Ex5] Factorielle et coefficient du binôme</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour entier factorielle(entier n)
+variables
+    entier i, res ;
+début
+    res ← 1 ;                                // 0! = 1
+    pour (i allant de 2 à n pas 1) faire
+        res ← res * i ;
+    finpour
+    retourne res ;
+fin
+
+fonction avec retour entier binome(entier n, entier p)
+/* précondition : 0 ≤ p ≤ n */
+début
+    retourne factorielle(n) div (factorielle(p) * factorielle(n - p)) ;
+fin
+
+variables
+    entier n, p ;
+début
+    écrire "Donner n puis p, avec p ≤ n" ;
+    lire n, p ;
+    tantque ((p &lt; 0) ou (n &lt; p)) faire
+        écrire "Erreur, il faut 0 ≤ p ≤ n" ;
+        lire n, p ;
+    fintantque
+    écrire "Résultat : ", binome(n, p) ;
+fin</code></pre><p>On utilise <code>div</code> et pas <code>/</code> : le résultat est toujours entier, et la fonction doit renvoyer un entier.</p></details>
+
+<h3>[S4 Ex6] Les dates ⭐</h3>
+<div class="enonce">Format entier : 14 septembre 1958 = 19580914. Format chaîne : "14/09/1958".</div>
+<details class="corr"><summary>a) enDateEntier</summary>
+<pre><code>fonction avec retour entier enDateEntier(entier j, entier m, entier a)
+début
+    retourne a * 10000 + m * 100 + j ;
+fin</code></pre><p>19580914 = 1958×10000 + 9×100 + 14.</p></details>
+<details class="corr"><summary>b) afficheDate</summary>
+<pre><code>fonction avec retour chaîne deuxChiffres(entier n)
+variables
+    chaîne ch ;
+début
+    ch ← entierEnChaine(n) ;
+    si (n &lt; 10) alors
+        ch ← "0" + ch ;                      // 9 devient "09"
+    finsi
+    retourne ch ;
+fin
+
+procédure afficheDate(entier j, entier m, entier a)
+début
+    écrire deuxChiffres(j) + "/" + deuxChiffres(m) + "/" + entierEnChaine(a) ;
+fin</code></pre><p>Le piège : sans <code>deuxChiffres</code>, on afficherait 14/9/1958.</p></details>
+<details class="corr"><summary>c) et d) jour, mois, annee, afficheDateEntier</summary>
+<pre><code>fonction avec retour entier jour(entier d)
+début
+    retourne d mod 100 ;                     // 19580914 → 14
+fin
+
+fonction avec retour entier mois(entier d)
+début
+    retourne (d div 100) mod 100 ;           // 195809 → 9
+fin
+
+fonction avec retour entier annee(entier d)
+début
+    retourne d div 10000 ;                   // 1958
+fin
+
+procédure afficheDateEntier(entier d)
+début
+    afficheDate(jour(d), mois(d), annee(d)) ;
+fin</code></pre></details>
+<details class="corr"><summary>e), f) et g) estBissextile, nbJoursMois, estDateValide</summary>
+<pre><code>fonction avec retour booléen estBissextile(entier a)
+début
+    retourne ((a mod 4 = 0) et (a mod 100 ≠ 0)) ou (a mod 400 = 0) ;
+fin
+
+fonction avec retour entier nbJoursMois(entier m, entier a)
+variables
+    entier nb ;
+début
+    si (m = 2) alors
+        si (estBissextile(a)) alors
+            nb ← 29 ;
+        sinon
+            nb ← 28 ;
+        finsi
+    sinon
+        si ((m = 4) ou (m = 6) ou (m = 9) ou (m = 11)) alors
+            nb ← 30 ;
+        sinon
+            nb ← 31 ;
+        finsi
+    finsi
+    retourne nb ;
+fin
+
+fonction avec retour booléen estDateValide(entier j, entier m, entier a)
+variables
+    booléen ok ;
+début
+    ok ← faux ;
+    si ((a ≥ 0) et (a ≤ 9999) et (m ≥ 1) et (m ≤ 12)) alors
+        ok ← (j ≥ 1) et (j ≤ nbJoursMois(m, a)) ;
+    finsi
+    retourne ok ;
+fin</code></pre><p>Dans <code>estDateValide</code>, on vérifie le mois <strong>avant</strong> d'appeler <code>nbJoursMois</code>, qui n'a pas de sens pour un mois 13.</p></details>
+
+<h3>[S4 Ex7] Le lendemain</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour entier lendemain(entier d)
+variables
+    entier j, m, a, res ;
+début
+    j ← jour(d) ;
+    m ← mois(d) ;
+    a ← annee(d) ;
+    si (j &lt; nbJoursMois(m, a)) alors
+        res ← enDateEntier(j + 1, m, a) ;
+    sinon
+        si (m &lt; 12) alors
+            res ← enDateEntier(1, m + 1, a) ;
+        sinon
+            res ← enDateEntier(1, 1, a + 1) ;     // 31 décembre
+        finsi
+    finsi
+    retourne res ;
+fin</code></pre></details>
+
+<h3>[S4 Ex8] Saisir une date valide</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour entier saisieEntierIntervalle(entier a, entier b)
+variables
+    entier n ;
+début
+    écrire "Entier entre ", a, " et ", b, " ?" ;
+    lire n ;
+    tantque ((n &lt; a) ou (n &gt; b)) faire
+        écrire "Erreur, recommencez" ;
+        lire n ;
+    fintantque
+    retourne n ;
+fin
+
+fonction avec retour entier saisirDate()
+variables
+    entier j, m, a ;
+début
+    a ← saisieEntierIntervalle(0, 9999) ;
+    m ← saisieEntierIntervalle(1, 12) ;
+    j ← saisieEntierIntervalle(1, nbJoursMois(m, a)) ;
+    retourne enDateEntier(j, m, a) ;
+fin</code></pre><p>On demande l'année, puis le mois, puis le jour : le nombre de jours dépend des deux premiers.</p></details>
+
+<h3>[S4 Ex9] Compter des jours</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour entier nbJoursPremiersMois(entier n, entier a)
+variables
+    entier m, total ;
+début
+    total ← 0 ;
+    pour (m allant de 1 à n pas 1) faire
+        total ← total + nbJoursMois(m, a) ;
+    finpour
+    retourne total ;
+fin
+
+fonction avec retour entier rangDansAnnee(entier d)
+début
+    retourne nbJoursPremiersMois(mois(d) - 1, annee(d)) + jour(d) ;
+fin
+
+fonction avec retour entier nbJoursAnnees(entier a1, entier a2)
+variables
+    entier a, total ;
+début
+    total ← 0 ;
+    pour (a allant de a1 à a2 pas 1) faire
+        total ← total + nbJoursPremiersMois(12, a) ;
+    finpour
+    retourne total ;
+fin
+
+fonction avec retour entier nbJoursEntre(entier d1, entier d2)
+/* précondition : d1 est avant d2 (ou égale) */
+variables
+    entier total ;
+début
+    total ← nbJoursAnnees(annee(d1), annee(d2)) ;
+    total ← total - (rangDansAnnee(d1) - 1) ;                          // avant d1
+    total ← total - (nbJoursPremiersMois(12, annee(d2)) - rangDansAnnee(d2)) ;  // après d2
+    retourne total ;
+fin</code></pre><p>Exemple pour comprendre d) : on compte toutes les années entières, puis on enlève les jours avant d1 et les jours après d2.</p></details>
+
+
+<h2 id="tp4">TP4 — Fonctions et procédures (à rédiger en algo !)</h2>
+
+<h3>[TP4 Ex2] plusGrand, plusPetit, saisirEntre</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour entier plusGrand(entier a, entier b)
+début
+    si (a &gt; b) alors retourne a ;
+    sinon retourne b ;
+    finsi
+fin
+
+fonction avec retour entier plusPetit(entier a, entier b)
+début
+    si (a &lt; b) alors retourne a ;
+    sinon retourne b ;
+    finsi
+fin
+
+fonction avec retour entier saisirEntre(entier a, entier b)
+variables
+    entier x ;
+début
+    écrire "Entier entre ", a, " et ", b, " :" ;
+    lire x ;
+    tantque ((x &lt; a) ou (x &gt; b)) faire
+        écrire "Erreur :" ;
+        lire x ;
+    fintantque
+    retourne x ;
+fin
+
+// Programme : 10 notes entre 0 et 20, plus petite et plus grande
+variables
+    entier i, note, mini, maxi ;
+début
+    note ← saisirEntre(0, 20) ;
+    mini ← note ; maxi ← note ;
+    pour (i allant de 2 à 10 pas 1) faire
+        note ← saisirEntre(0, 20) ;
+        mini ← plusPetit(mini, note) ;
+        maxi ← plusGrand(maxi, note) ;
+    finpour
+    écrire "Min : ", mini, " Max : ", maxi ;
+fin</code></pre>
+<p>Plus grand de trois : <code>plusGrand(plusGrand(a, b), c)</code>.</p></details>
+
+<h3>[TP4 Ex3 / Ex5] Dessins d'étoiles (boucles imbriquées)</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction sans retour afficheCaractere(chaîne s, entier nb)
+variables entier i ;
+début
+    pour (i allant de 1 à nb pas 1) faire
+        écrire s ;            // sans retour à la ligne
+    finpour
+fin
+
+fonction sans retour carrePlein(entier nb)
+variables entier lig ;
+début
+    pour (lig allant de 1 à nb pas 1) faire
+        afficheCaractere("*", nb) ;
+        écrire "\n" ;
+    finpour
+fin
+
+fonction sans retour carreVide(entier nb)
+variables entier lig ;
+début
+    pour (lig allant de 1 à nb pas 1) faire
+        si ((lig = 1) ou (lig = nb)) alors
+            afficheCaractere("*", nb) ;             // bord haut / bas
+        sinon
+            écrire "*" ;
+            afficheCaractere(" ", nb - 2) ;         // intérieur vide
+            écrire "*" ;
+        finsi
+        écrire "\n" ;
+    finpour
+fin
+
+fonction sans retour triangleRectangle(entier nb)
+variables entier lig ;
+début
+    pour (lig allant de 1 à nb pas 1) faire
+        afficheCaractere("*", lig) ;                // ligne i : i étoiles
+        écrire "\n" ;
+    finpour
+fin
+
+fonction sans retour triangleIsocele(entier nb)
+variables entier lig ;
+début
+    pour (lig allant de 1 à nb pas 1) faire
+        afficheCaractere(" ", nb - lig) ;           // décalage
+        afficheCaractere("*", 2 * lig - 1) ;        // 1, 3, 5, 7 étoiles
+        écrire "\n" ;
+    finpour
+fin</code></pre></details>
+
+
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

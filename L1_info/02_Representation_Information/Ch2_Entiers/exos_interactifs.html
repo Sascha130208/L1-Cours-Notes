@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos interactifs — Codes et entiers</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+<link rel="stylesheet" href="../../_commun/exos.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">🕹️ Exos interactifs</span><span class="chip">Représentation de l'information</span>
+<h1>🕹️ Codes et entiers</h1>
+<p>Ta progression est gardée dans ce navigateur. Bloqué ? <a href="cours.html">Relis le cours</a>.</p>
+<noscript><p>Active JavaScript pour faire les exercices.</p></noscript>
+<div id="exos"></div>
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="../Ch3_Virgule_Flottants/index.html">Chapitre 3 · Virgule fixe et flottante →</a></span></div>
+<script src="../../_commun/repr.js"></script>
+<script src="../../_commun/exos.js"></script>
+<script>
+Exos.page('repr-ch2', [
+{ titre: 'Manipuler un octet', intro:'Clique sur les bits. Le <strong>même</strong> octet donne des valeurs différentes selon la façon de le lire.', exos: [
+ { t:'outil', o:'octet', titre:'Un octet, neuf lectures' },
+ { t:'trou', l:'texte', titre:'Cherche avec l\'outil', code:`Octet qui vaut -1 en complément à 2 :            {{11111111}}
+Octet qui vaut -128 en complément à 2 :          {{10000000}}
+Le plus grand entier signé sur un octet :        {{127}}
+Le plus grand entier non signé sur un octet :    {{255}}` }
+]},
+{ titre: 'Codes DCB et Gray', exos: [
+ { t:'gen', titre:'DCB et Gray', g:['dcb','gray'], but:4 },
+ { t:'qcm', q:'Quelle est la propriété du code de Gray ?', c:['Il est plus court que le binaire','Un seul bit change entre deux valeurs qui se suivent','On peut additionner directement'], r:1, e:'C\'est pour cela qu\'on dit « binaire réfléchi » ; le passage de 15 à 0 ne change aussi qu\'un bit.' }
+]},
+{ titre: 'Entiers non signés', exos: [
+ { t:'gen', titre:'Coder et décoder', g:['nonsigne'], but:3 },
+ { t:'qcm', q:'Sur un octet non signé, 200 + 100 donne…', c:['300','44','255','−56'], r:1, e:'300 = 1 00101100 : la retenue ne rentre pas dans l\'octet, il reste 00101100 = 44. C\'est un dépassement de capacité.' }
+]},
+{ titre: 'Complément à 2', exos: [
+ { t:'ordre', titre:'La méthode', q:'Coder −45 sur un octet.', lignes:['Écrire 45 en binaire sur 8 bits : 00101101','Inverser tous les bits : 11010010','Ajouter 1 : 11010011'] },
+ { t:'gen', titre:'Coder un négatif', g:['c2_code'], but:4 },
+ { t:'gen', titre:'Décoder un octet signé', g:['c2_dec'], but:4 },
+ { t:'gen', titre:'Additionner et détecter le dépassement', q:'Exercice 6 du partiel 2025.', g:['c2_add'], but:4 },
+ { t:'qcm', q:'Quand y a-t-il dépassement en complément à 2 ?', c:['Dès qu\'une retenue sort à gauche','Quand les deux opérandes ont le même signe et que le résultat a le signe opposé','Quand un des deux nombres est négatif'], r:1, e:'La retenue qui sort est simplement ignorée : elle ne prouve rien.' },
+ { t:'qcm', q:'Sur 16 bits signés, l\'intervalle est…', c:['[−65536, 65535]','[−32768, 32767]','[−32767, 32768]','[0, 65535]'], r:1, e:'[−2<sup>n−1</sup>, 2<sup>n−1</sup> − 1] avec n = 16.' }
+]}
+]);
+</script>
+</div>
+</body>
+</html>

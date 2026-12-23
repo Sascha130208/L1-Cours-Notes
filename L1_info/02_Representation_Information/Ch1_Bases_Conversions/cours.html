@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours — Bases et conversions</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">📖 Cours</span><span class="chip">Représentation de l'information</span>
+<h1>🔢 Bases et conversions</h1>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#bases">Bases de numération</a></li>
+<li><a href="#conv">Les 4 méthodes de conversion</a></li>
+<li><a href="#frac">Nombres à virgule</a></li>
+<li><a href="#ops">Opérations</a></li>
+</ul></details></nav>
+<h2 id="bases">Bases de numération</h2>
+<p>Un <strong>système de numération</strong> = une base <span class="math">B</span> + un ensemble ordonné de <span class="math">B</span> chiffres. Le nombre <span class="math">(x<sub>n−1</sub> … x<sub>1</sub> x<sub>0</sub>)<sub>B</sub></span> vaut :</p>
+<p style="text-align:center"><span class="math">x<sub>n−1</sub>·B<sup>n−1</sup> + … + x<sub>2</sub>·B² + x<sub>1</sub>·B + x<sub>0</sub></span></p>
+<ul><li><span class="math">x<sub>n−1</sub></span> = chiffre de <strong>poids fort</strong> (à gauche) ; <span class="math">x<sub>0</sub></span> = chiffre de <strong>poids faible</strong> (à droite).</li>
+<li>Bases utilisées : 2 (binaire, chiffres 0-1), 8 (octal, 0-7), 10, 16 (hexadécimal, 0-9 puis A=10 … F=15).</li>
+<li>0 et 1 s'écrivent pareil dans toutes les bases. Un chiffre doit être <strong>&lt; B</strong> : <code>(5783)₈</code> n'existe pas (8 n'est pas un chiffre octal) !</li></ul>
+<table>
+<tr><th>10</th><th>2</th><th>8</th><th>16</th><th></th><th>10</th><th>2</th><th>8</th><th>16</th></tr>
+<tr><td>0</td><td>0000</td><td>0</td><td>0</td><td></td><td>8</td><td>1000</td><td>10</td><td>8</td></tr>
+<tr><td>1</td><td>0001</td><td>1</td><td>1</td><td></td><td>9</td><td>1001</td><td>11</td><td>9</td></tr>
+<tr><td>2</td><td>0010</td><td>2</td><td>2</td><td></td><td>10</td><td>1010</td><td>12</td><td>A</td></tr>
+<tr><td>3</td><td>0011</td><td>3</td><td>3</td><td></td><td>11</td><td>1011</td><td>13</td><td>B</td></tr>
+<tr><td>4</td><td>0100</td><td>4</td><td>4</td><td></td><td>12</td><td>1100</td><td>14</td><td>C</td></tr>
+<tr><td>5</td><td>0101</td><td>5</td><td>5</td><td></td><td>13</td><td>1101</td><td>15</td><td>D</td></tr>
+<tr><td>6</td><td>0110</td><td>6</td><td>6</td><td></td><td>14</td><td>1110</td><td>16</td><td>E</td></tr>
+<tr><td>7</td><td>0111</td><td>7</td><td>7</td><td></td><td>15</td><td>1111</td><td>17</td><td>F</td></tr>
+</table>
+<p>Puissances de 2 à connaître : 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096 … 2¹⁶ = 65 536, 2³¹ = 2 147 483 648, 2³² = 4 294 967 296.</p>
+
+
+<h2 id="conv">Les 4 méthodes de conversion</h2>
+<h3>Méthode 1 — calcul de l'expression (base B → base 10)</h3>
+<p>(11101011)₂ = 128 + 64 + 32 + 8 + 2 + 1 = <strong>235</strong>. &nbsp; (A1C)₁₆ = 10·256 + 1·16 + 12 = <strong>2588</strong>.</p>
+<h3>Méthode 2 — divisions successives (base 10 → base B)</h3>
+<p>On divise par B jusqu'à un quotient nul ; on lit les <strong>restes de bas en haut</strong>.</p>
+<pre><code>235 / 2 = 117 reste 1   ↑
+117 / 2 =  58 reste 1   |
+ 58 / 2 =  29 reste 0   |   lire de bas en haut :
+ 29 / 2 =  14 reste 1   |   235 = (11101011)₂
+ 14 / 2 =   7 reste 0   |
+  7 / 2 =   3 reste 1   |
+  3 / 2 =   1 reste 1   |
+  1 / 2 =   0 reste 1   |</code></pre>
+<h3>Méthode 3 — table des puissances de 2 (base 10 → base 2)</h3>
+<p>On retire la plus grande puissance de 2 possible, et on recommence : 235 = 128 + 107 = 128 + 64 + 43 = 128+64+32+11 = 128+64+32+8+2+1 → bits 7,6,5,3,1,0 à 1 → 11101011.</p>
+<h3>Méthode 4 — regroupement de bits (base 2 ↔ 8 ou 16)</h3>
+<ul><li>16 = 2⁴ : <strong>1 chiffre hexa = 4 bits</strong>. On groupe <strong>depuis la droite</strong> par 4.</li>
+<li>8 = 2³ : <strong>1 chiffre octal = 3 bits</strong>. On groupe par 3.</li>
+<li>Hexa → octal : passer par le binaire. (5D9E)₁₆ = 101 110 110 011 110 = (56636)₈.</li></ul>
+<p>(3A9B)₁₆ = 0011 1010 1001 1011 = (11101010011011)₂. &nbsp; (10010111010)₂ = 100 1011 1010 = (4BA)₁₆.</p>
+
+
+<h2 id="frac">Nombres à virgule</h2>
+<ul>
+<li><strong>Base B → 10</strong> : les chiffres après la virgule valent B⁻¹, B⁻², … : (110,11)₂ = 4+2+0,5+0,25 = <strong>6,75</strong> ; (110,11)₈ = 64+8+1/8+1/64 = <strong>72,140625</strong>.</li>
+<li><strong>10 → base 2</strong> : partie entière par divisions ; partie décimale par <strong>multiplications successives par 2</strong> : on garde la partie entière obtenue (0 ou 1) et on continue avec la partie décimale.</li>
+</ul>
+<pre><code>0,34375 × 2 = 0,6875  → 0
+0,6875  × 2 = 1,375   → 1
+0,375   × 2 = 0,75    → 0      lire de HAUT en bas :
+0,75    × 2 = 1,5     → 1      0,34375 = (0,01011)₂
+0,5     × 2 = 1,0     → 1      donc 64,34375 = (1000000,01011)₂</code></pre>
+<div class="box warn"><span class="box-title">⚠️ Développement infini</span>
+0,1 ; 0,15 ; 0,3 ; 0,45 n'ont <strong>pas</strong> d'écriture binaire finie : (0,3)₁₀ = (0,0100110011…)₂ — le motif 1001 se répète. C'est la cause de la catastrophe du missile Patriot (TD2) et des boucles infinies avec des <code>float</code>.</div>
+<p>10 → 16 : même méthode en multipliant par 16 : 0,25 × 16 = 4 → (35,25)₁₀ = (23,4)₁₆.</p>
+
+
+<h2 id="ops">Opérations</h2>
+<ul>
+<li><strong>Addition binaire</strong> : 0+0=0, 0+1=1, 1+1=10 (0, retenue 1), 1+1+1=11 (1, retenue 1).</li>
+<li><strong>Soustraction</strong> : 0−1 = 1 avec emprunt de 1 sur le rang suivant.</li>
+<li><strong>Hexa</strong> : on additionne en décimal chiffre par chiffre ; si ≥ 16 on retire 16 et on retient 1. Ex. F + 8 = 23 = 16 + 7 → 7 retenue 1.</li>
+<li><strong>Multiplication binaire</strong> : comme à la main, avec des décalages (multiplier par 2 = ajouter un 0 à droite).</li>
+<li>Toujours <strong>vérifier en décimal</strong>.</li>
+</ul>
+
+
+<div class="nav-links"><span><a href="index.html">← Chapitre 1</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

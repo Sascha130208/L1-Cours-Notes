@@ -1,32 +1,42 @@
-# L1 Info — Sommaire
+# L1 Info
 
-Bienvenue dans tes notes de cours réécrites et complétées. Voici comment tout est organisé :
+Un dossier par matière, puis un dossier par chapitre. Commence par [index.html](index.html).
 
-```
-L1_info/
-├── 01_Unix_Linux/
-│   ├── 01_navigation_systeme_fichiers.md
-│   ├── 02_commandes_fichiers.md
-│   ├── 03_traitement_texte.md
-│   └── 04_creation_fichiers_repertoires.md
-├── 02_Algorithmique/
-│   └── 01_introduction_variables.md
-├── Exercices/
-│   ├── exercices_unix.md
-│   └── exercices_algo.md
-└── Revisions/
-    └── methodes_revision.md
-```
+| Matière | Chapitres |
+|---|---|
+| `01_Algorithmique/` | Premières notions, Conditionnelles, Boucles, Fonctions et procédures, Tableaux |
+| `02_Representation_Information/` | Bases, Entiers, Virgule fixe et flottante, Caractères, Fichiers en C, Détection d'erreurs |
+| `03_Systemes_Exploitation/` | Fichiers et chemins, Texte tubes et jokers, Regex et grep, sed et awk, Droits et scripts |
 
-## Comment utiliser ce dossier
+Dans chaque chapitre :
 
-1. **Lis d'abord le cours** (dossiers `01_` et `02_`) — chaque fichier reprend tes notes, corrige les points manquants, et ajoute des exemples concrets.
-2. **Fais les exercices** dans `Exercices/` — ils sont classés du plus facile au plus dur, avec les corrections juste en dessous (essaie de les cacher avec la main avant de regarder !).
-3. **Utilise `Revisions/methodes_revision.md`** pour des idées de révision actives et ludiques (flashcards, jeux, mini-projets).
+- `cours.html` : le cours
+- `exos_interactifs.html` : exercices à faire dans la page (QCM, trous, traces, code, terminal)
+- `exos_corriges.html` : TD et TP corrigés
+- `pdf/` : les documents du prof
 
-## Ce qui manquait dans tes notes et que j'ai ajouté
+`00_Tout_le_programme/` contient la fiche complète, les annales et les flashcards de la matière.
 
-- **Unix/Linux** : les notes s'arrêtaient un peu court sur `head`/`tail`, et il manquait des explications sur *pourquoi* on utilise chaque commande, plus des exemples exécutables. J'ai aussi ajouté les commandes `pwd`, `whoami`, `history`, et les raccourcis clavier utiles.
-- **Algorithmique** : ta prise de notes était incomplète (phrase coupée sur la définition d'un algorithme, règles de nommage des variables pas finies). J'ai complété avec la suite logique du chapitre 1 : types de variables, affectation, entrées/sorties, structure d'un algorithme en pseudo-code.
+## Modifier le contenu
 
-Si un prof donne des infos différentes de ce que j'ai complété (ex: syntaxe pseudo-code spécifique à ton cours), dis-le moi et je corrige.
+- Le texte du cours est à deux endroits : `ChX_…/cours.html` et `00_Tout_le_programme/fiche_tout_le_cours.html`. Une correction se fait dans les deux.
+- Les anciennes adresses sont redirigées par `404.html`, à la racine du dépôt.
+
+## Ajouter un exercice interactif
+
+Les exercices sont en bas de chaque `exos_interactifs.html`, dans `Exos.page('id', [{ titre, intro, exos: [ … ] }])`.
+Le plus simple est de copier un exercice du même type. La progression suit le numéro de l'exercice : ajoute les nouveaux à la fin.
+
+Champs communs : `t` (type), `titre`, `q` (énoncé), `i` (indice), `e` (explication).
+
+| `t` | À faire | Champs principaux |
+|---|---|---|
+| `qcm` | choisir | `c` (choix), `r` (numéro de la bonne réponse, ou liste) |
+| `trou` | compléter | `code` ou texte avec `{{réponse}}` |
+| `trace` | remplir le tableau des variables | `code`, `entrees` (les valeurs sont calculées toutes seules) |
+| `ordre` | remettre les lignes en ordre | `l` (lignes dans le bon ordre) |
+| `code` | écrire en langage algorithmique | `sol`, `tests` |
+| `shell` | taper une commande | `monde` (fichiers de départ, voir `mondes.js`), `sol`, `verif` (`sortie`, `etat` ou `tout`) |
+| `regex` | écrire une regex | `oui`, `non`, `sol` |
+| `gen` | questions tirées au hasard | `g` (noms dans `repr.js`), `but` |
+| `outil` | manipuler, sans note | |

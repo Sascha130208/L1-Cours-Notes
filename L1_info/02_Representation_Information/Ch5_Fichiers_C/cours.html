@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours — Les fichiers en C</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">📖 Cours</span><span class="chip">Représentation de l'information</span>
+<h1>📁 Les fichiers en C</h1>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#fichiers">Les fichiers en C (CM5)</a></li>
+</ul></details></nav>
+<h2 id="fichiers">Les fichiers en C (CM5)</h2>
+<p>La mémoire (RAM) est perdue à la fin du programme → on sauvegarde dans des fichiers. <strong>Fichier texte</strong> = caractères lisibles ; <strong>fichier binaire</strong> = octets bruts (pas lisibles directement).</p>
+<pre><code>#include &lt;stdio.h&gt;
+FILE *f;
+f = fopen("notes.txt", "r");          /* 1. ouvrir */
+if (f == NULL) {                       /*    TOUJOURS vérifier */
+    printf("Erreur d'ouverture.\n");
+    return 1;
+}
+/* 2. lire / écrire */
+fclose(f);                             /* 3. fermer */</code></pre>
+<table>
+<tr><th>Mode</th><th>Signification</th></tr>
+<tr><td><code>"r"</code></td><td>lecture (le fichier doit exister)</td></tr>
+<tr><td><code>"w"</code></td><td>écriture : <strong>efface</strong> le contenu s'il existe, crée sinon</td></tr>
+<tr><td><code>"a"</code></td><td>ajout à la fin (crée si besoin)</td></tr>
+<tr><td><code>"r+" "w+" "a+"</code></td><td>lecture et écriture / lecture et écriture (recrée) / lecture et ajout</td></tr>
+<tr><td><code>"rb" "wb"</code></td><td>idem en binaire</td></tr>
+</table>
+<table>
+<tr><th>Fonction</th><th>Rôle</th></tr>
+<tr><td><code>fprintf(f, "%d\n", x)</code></td><td>écrire formaté (comme printf)</td></tr>
+<tr><td><code>fputc('A', f)</code> / <code>fputs("txt\n", f)</code></td><td>écrire un caractère / une chaîne (fputs n'ajoute pas de \n)</td></tr>
+<tr><td><code>fscanf(f, "%d", &amp;x)</code></td><td>lire formaté ; renvoie le <strong>nombre de valeurs lues</strong> → <code>while (fscanf(f,"%d",&amp;x) == 1)</code></td></tr>
+<tr><td><code>c = fgetc(f)</code></td><td>lire un caractère ; renvoie <code>EOF</code> à la fin → stocker dans un <strong>int</strong> (pas char) car EOF n'est pas un caractère</td></tr>
+<tr><td><code>fgets(ligne, 100, f)</code></td><td>lire une ligne (au plus 99 caractères + '\0')</td></tr>
+<tr><td><code>ftell / rewind / fseek(f, dep, SEEK_SET|SEEK_CUR|SEEK_END)</code></td><td>position du curseur / retour au début / déplacement</td></tr>
+<tr><td><code>fwrite(tab, sizeof(int), 5, f)</code> / <code>fread(&amp;x, sizeof(int), 1, f)</code></td><td>écrire / lire des octets bruts (fichiers binaires) ; renvoient le nombre d'éléments traités</td></tr>
+</table>
+<pre><code>/* Lire un fichier caractère par caractère */
+int c;
+while ((c = fgetc(f)) != EOF) {
+    putchar(c);
+}</code></pre>
+
+
+<div class="nav-links"><span><a href="index.html">← Chapitre 5</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

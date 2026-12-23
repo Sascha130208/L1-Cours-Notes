@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours — Instructions conditionnelles</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Algorithmique</span></div>
+<div class="page">
+<span class="chip">📖 Cours</span><span class="chip">Algorithmique</span>
+<h1>🔀 Instructions conditionnelles</h1>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#si">Instructions conditionnelles</a></li>
+<li><a href="#bool">Expressions booléennes</a></li>
+<li><a href="#arbre">L'arbre de décision (≈ 2-3 points à chaque partiel)</a></li>
+</ul></details></nav>
+<h2 id="si">Instructions conditionnelles</h2>
+<pre><code>si (condition) alors
+    instructions ;
+sinon                // le sinon est facultatif
+    instructions ;
+finsi</code></pre>
+<ul>
+<li>On évalue la condition ; si <code>vrai</code> → bloc <code>alors</code>, sinon → bloc <code>sinon</code> ; puis on continue <strong>après le finsi</strong>.</li>
+<li><strong>Imbriquer plutôt qu'enchaîner</strong> quand les cas s'excluent :</li>
+</ul>
+<div class="cols">
+<pre><code>// MAUVAIS : 3 tests toujours faits
+si (d = 0) alors n ← 1 ; finsi
+si (d &gt; 0) alors n ← 2 ; finsi
+si (d &lt; 0) alors n ← 0 ; finsi</code></pre>
+<pre><code>// BON : sinon si imbriqué
+si (d = 0) alors
+    n ← 1 ;
+sinon
+    si (d &gt; 0) alors
+        n ← 2 ;
+    sinon
+        n ← 0 ;
+    finsi
+finsi</code></pre>
+</div>
+<p>Chaque <code>finsi</code> ferme le <code>si</code> <strong>le plus proche encore ouvert</strong> : c'est l'indentation qui rend ça lisible.</p>
+<h3>Exemple de cours : ax + b = 0</h3>
+<pre><code>lire a, b ;
+si (a = 0) alors
+    si (b = 0) alors
+        msg ← "n'importe quel réel" ;
+    sinon
+        msg ← "aucune solution" ;
+    finsi
+    écrire msg ;
+sinon
+    x ← -b / a ;      // a ≠ 0 : pas de division par 0
+    écrire "la solution est x = ", x ;
+finsi</code></pre>
+
+
+<h2 id="bool">Expressions booléennes</h2>
+<table>
+<tr><th>a</th><th>b</th><th>non a</th><th>a et b</th><th>a ou b</th></tr>
+<tr><td>vrai</td><td>vrai</td><td>faux</td><td>vrai</td><td>vrai</td></tr>
+<tr><td>vrai</td><td>faux</td><td>faux</td><td>faux</td><td>vrai</td></tr>
+<tr><td>faux</td><td>vrai</td><td>vrai</td><td>faux</td><td>vrai</td></tr>
+<tr><td>faux</td><td>faux</td><td>vrai</td><td>faux</td><td>faux</td></tr>
+</table>
+<ul>
+<li><strong>Priorité</strong> : <code>non</code> &gt; <code>et</code> &gt; <code>ou</code>. Donc <code>x ou y et z</code> = <code>x ou (y et z)</code> ≠ <code>(x ou y) et z</code> (essaie x=vrai, y=vrai, z=faux).</li>
+<li><strong>Court-circuit</strong> : dans <code>x et y</code>, si x est faux, y n'est pas évalué ; dans <code>x ou y</code>, si x est vrai, y n'est pas évalué. Utile : <code>(d ≠ 0) et (n mod d = 0)</code> ne plante pas si d = 0.</li>
+<li>« a entre 10 et 20 inclus » : <code>(10 ≤ a) et (a ≤ 20)</code> (jamais <code>10 ≤ a ≤ 20</code>).</li>
+<li>« a <strong>pas</strong> entre 10 et 20 » : <code>(a &lt; 10) ou (a &gt; 20)</code>.</li>
+<li><strong>Lois de De Morgan</strong> (pour nier une condition de boucle) : <code>non (p et q)</code> = <code>non p ou non q</code> ; <code>non (p ou q)</code> = <code>non p et non q</code>.</li>
+<li>Booléen lu au clavier : <code>booléen rep ; lire rep ; si (rep) alors ...</code> — <strong>pas</strong> <code>si (rep = "oui")</code>.</li>
+</ul>
+
+
+<h2 id="arbre">L'arbre de décision (≈ 2-3 points à chaque partiel)</h2>
+<p>Un arbre <strong>binaire</strong> : chaque nœud = une condition (losange), deux branches <strong>vrai / faux</strong>, chaque feuille = une action (afficher, calculer). On commence par <strong>déclarer les variables</strong> (nom + type) comme demandé dans l'énoncé.</p>
+<p>Exemple (prix de copies, partiel 2025) — variables : <code>entier nb</code>, <code>réel prixU, ht, tva, ttc</code>, constante <code>réel TVA ← 0.20</code>.</p>
+<pre class="tree">               nb ≤ 100 ?
+             /vrai       \faux
+     prixU ← 0.10      nb ≤ 300 ?
+                     /vrai      \faux
+              prixU ← 0.09   prixU ← 0.08
+        (puis dans tous les cas : ht ← nb*prixU ; tva ← TVA*ht ; ttc ← ht+tva)</pre>
+<p>Traduction directe : chaque nœud devient un <code>si … alors … sinon … finsi</code>, les sous-arbres deviennent des <code>si</code> imbriqués.</p>
+
+
+<div class="nav-links"><span><a href="index.html">← Chapitre 2</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

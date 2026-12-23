@@ -1,0 +1,105 @@
+/* Exercices interactifs (exos.js) */
+.xj { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; margin: 1.2em 0; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.xj-b { flex: 1; height: 10px; border-radius: 99px; background: var(--primary-light); overflow: hidden; }
+.xj-b span { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.exo { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: 10px; padding: 14px 18px; margin: 1.2em 0; scroll-margin-top: 70px; }
+.exo.fait { border-left-color: var(--tip-border); }
+h2[id^="p"] { scroll-margin-top: 70px; }
+.xt { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.xn { font-weight: 700; color: var(--muted); }
+.xk { background: var(--primary-light); color: var(--primary); font-size: .78em; font-weight: 700; padding: 2px 10px; border-radius: 99px; }
+.k-code, .k-shell { background: var(--code-bg); color: var(--code-accent); }
+.k-outil, .k-gen { background: var(--tip-bg); color: var(--tip-text); }
+.xe { margin-left: auto; }
+.xq > :first-child { margin-top: 0; }
+.exo pre { margin: .7em 0; }
+.exo input[type=text], .exo select, .exo textarea { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: 16px; }
+.exo input[type=text], .exo select { border: 2px solid var(--border); border-radius: 6px; padding: 5px 8px; background: #fff; color: var(--text); max-width: 100%; }
+.exo input:focus-visible, .exo select:focus-visible, .exo button:focus-visible, .xed:focus-visible { outline: 3px solid var(--info-border); outline-offset: 1px; }
+.exo input.juste, .exo select.juste { border-color: var(--tip-border); background: var(--tip-bg); color: var(--tip-text); }
+.exo input.mal, .exo select.mal { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger-text); }
+.exo input.vu { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn-text); }
+
+.xa { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.xb { font: inherit; font-weight: 700; font-size: .95em; cursor: pointer; border-radius: 8px; padding: 8px 16px; border: 2px solid var(--primary); background: var(--primary); color: #fff; }
+.xb:hover { filter: brightness(1.1); }
+.xb-2 { background: #fff; color: var(--primary); border-color: var(--border); }
+.xb-2:hover { border-color: var(--primary); }
+.xb-lien { background: none; border-color: transparent; color: var(--muted); font-weight: 600; padding: 8px; }
+.xb-s { background: #fff; color: var(--primary); border: 1px solid var(--border); padding: 4px 11px; min-width: 38px; }
+.xb:disabled { opacity: .3; cursor: default; }
+
+.xr:empty { display: none; }
+.xr { margin-top: 12px; padding: 10px 14px; border-radius: 8px; border-left: 5px solid var(--border); background: #f4f5fb; overflow-wrap: anywhere; }
+.xr.bon { background: var(--tip-bg); border-color: var(--tip-border); }
+.xr.faux { background: var(--danger-bg); border-color: var(--danger-border); }
+.xr.info { background: var(--info-bg); border-color: var(--info-border); }
+.xex { margin-top: 6px; }
+.xr p { margin: .4em 0; } .xr ol, .xr ul { margin: .4em 0; padding-left: 1.4em; }
+.xmal { color: var(--warn-text); font-weight: 600; }
+.xs { font-size: .93em; color: var(--muted); }
+
+.xc { display: grid; gap: 6px; }
+.xc label { display: flex; gap: 10px; align-items: baseline; border: 2px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.xc label:hover { border-color: var(--primary); }
+.xc label.juste { border-color: var(--tip-border); background: var(--tip-bg); }
+.xc label.mal { border-color: var(--danger-border); background: var(--danger-bg); }
+.xc pre { margin: 0; }
+
+.xp { line-height: 2.25; white-space: pre; }
+.xp.para { white-space: normal; }
+.xp input[type=text] { padding: 2px 6px; }
+.xnum { counter-reset: l; }
+.xnum span { counter-increment: l; }
+.xnum span::before { content: counter(l); display: inline-block; width: 2em; margin-right: 1em; text-align: right; color: #9aa0c3; }
+
+.xw { overflow-x: auto; max-width: 100%; }
+.exo table { display: table; width: auto; min-width: 0; margin: .6em 0; }
+.xtr td, .xtr th { padding: 4px 8px; text-align: center; white-space: pre; }
+.xtr tbody th { background: var(--primary-light); color: var(--primary); }
+.xtr input[type=text] { padding: 3px 5px; text-align: center; }
+.exo table.bits td, .exo table.bits th { padding: 5px 12px; text-align: center; }
+
+.xo { list-style: none; padding: 0; margin: .6em 0; }
+.xo li { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--code-bg); border-radius: 7px; padding: 4px 6px 4px 12px; margin: 4px 0; cursor: grab; }
+.xo code { background: none; color: var(--code-text); padding: 4px 0; overflow-x: auto; white-space: pre; }
+.xo li > span { display: flex; gap: 4px; flex: none; }
+
+.xsy { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.xcode { display: flex; background: var(--code-bg); border-radius: 10px; overflow: hidden; }
+.xln, .xed { line-height: 1.5; padding: 12px 8px; margin: 0; }
+.xln { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: 16px; color: #9aa0c3; text-align: right; white-space: pre; overflow: hidden; user-select: none; contain: size; flex: 0 0 2.6em; box-sizing: border-box; }
+.xed { flex: 1; min-width: 0; background: none; border: 0; color: var(--code-text); resize: vertical; white-space: pre; overflow: auto; tab-size: 4; }
+.xcode { align-items: stretch; }
+.xed:focus-visible { outline-offset: -3px; }
+.xcl { min-width: 14em; }
+.xsortie { max-height: 320px; }
+.xtests { list-style: none; padding-left: 0 !important; }
+
+.xshell { background: #1b1d2e; color: #f5f5ff; border-radius: 10px; padding: 12px 14px; font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: 15px; cursor: text; }
+.xterm { max-height: 340px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+.xps { color: #7ee0b5; white-space: pre; }
+.xerr { color: #ff9d94; }
+.xli { display: flex; align-items: center; flex-wrap: wrap; }
+.exo .xli input[type=text] { flex: 1 1 10em; min-width: 10em; background: none; border: 0; color: #fff; padding: 4px 0; caret-color: var(--code-accent); }
+.xf { margin: 8px 0; } .xf pre { margin: 4px 0 10px; }
+
+.xre { list-style: none; padding: 0; }
+.xre li { display: flex; gap: 10px; align-items: center; padding: 4px 10px; margin: 4px 0; border-left: 4px solid var(--border); }
+.xre li.juste { border-color: var(--tip-border); background: var(--tip-bg); } .xre li.mal { border-color: var(--danger-border); background: var(--danger-bg); }
+.xvoulu { font-size: .82em; width: 5em; color: var(--muted); }
+
+.xgq { font-size: 1.1em; margin: .4em 0 .8em; }
+.xgr { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.xbits { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+.bit { font: inherit; display: flex; flex-direction: column; align-items: center; min-width: 40px; padding: 6px 8px; border-radius: 8px; border: 2px solid var(--border); background: #fff; color: var(--text); cursor: pointer; }
+.bit b { font-size: 1.3em; } .bit small { color: inherit; opacity: .8; }
+.bit.un { background: var(--primary); border-color: var(--primary); color: #fff; }
+.bit.erreur { box-shadow: 0 0 0 4px var(--danger-border); }
+.xf32 { display: flex; flex-wrap: wrap; gap: 3px; margin: 8px 0; }
+.xf32 button { font: 700 15px Consolas, monospace; width: 25px; height: 34px; padding: 0; border: 1px solid rgba(0,0,0,.15); border-radius: 5px; cursor: pointer; color: var(--text); }
+.fs { background: #ffc9c4; } .fe { background: #ffe29a; } .fm { background: #c9e3ff; }
+.lg { padding: 2px 8px; border-radius: 5px; color: var(--text); }
+.mono { font-family: Consolas, monospace; white-space: nowrap; } .ent { color: #b45309; font-weight: 700; }
+@media (max-width: 560px) { .exo { padding: 12px; } .xj .xb-lien { display: none; } }

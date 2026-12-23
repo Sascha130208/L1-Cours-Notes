@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos interactifs — Entraînement mélangé</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+<link rel="stylesheet" href="../../_commun/exos.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Tout le programme</a><span>Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">🕹️ Exos interactifs</span><span class="chip">Représentation de l'information</span>
+<h1>🕹️ Entraînement mélangé</h1>
+<p>Pour réviser tout le semestre d'un coup.</p>
+<noscript><p>Active JavaScript pour faire les exercices.</p></noscript>
+<div id="exos"></div>
+<div class="nav-links"><span><a href="index.html">← Tout le programme</a></span></div>
+<script src="../../_commun/repr.js"></script>
+<script src="../../_commun/exos.js"></script>
+<script>
+Exos.page('repr-tout', [
+{ titre: 'Entraînement mélangé', intro:'Tous les calculs du semestre dans le désordre, comme au partiel. Sans calculatrice !', exos: [
+ { t:'gen', titre:'Conversions et opérations', g:['dec_hex','base_dec','bin_oct','dec_frac','op_hex','sub_bin','hex_bin','mul_bin'], but:8 },
+ { t:'gen', titre:'Entiers et flottants', g:['c2_code','c2_dec','c2_add','fixe','mini_code','mini_inf','ieee_code','ieee_dec'], but:8 },
+ { t:'gen', titre:'Caractères et erreurs', g:['utf8_code','parite','crc','ham_corr','luhn','utf8_dec','ham_code'], but:7 }
+]},
+{ titre: 'Outils', intro:'Pour vérifier un calcul de TD.', exos: [ { t:'outil', o:'octet', titre:'Un octet' }, { t:'outil', o:'float', titre:'Un float' }, { t:'outil', o:'utf8', titre:'UTF-8' }, { t:'outil', o:'hamming', titre:'Hamming 7-4' } ]}
+]);
+</script>
+</div>
+</body>
+</html>

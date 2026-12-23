@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page déplacée</title>
+<script>
+/* Les cours d'info ont été rangés par chapitre : on renvoie les anciens liens vers la nouvelle adresse. */
+(function () {
+  var N = {
+"Cours_ENT/Algorithmique/CM/Cours1_-_Introduction.pdf": "01_Algorithmique/Ch1_Premieres_notions/pdf/Cours1_-_Introduction.pdf",
+"Cours_ENT/Algorithmique/CM/Cours2_-_Structure_des_algorithmes.pdf": "01_Algorithmique/Ch1_Premieres_notions/pdf/Cours2_-_Structure_des_algorithmes.pdf",
+"Cours_ENT/Algorithmique/TD/Serie_1_-_Premieres_notions.pdf": "01_Algorithmique/Ch1_Premieres_notions/pdf/Serie_1_-_Premieres_notions.pdf",
+"Cours_ENT/Algorithmique/TP/TP1_-_Premiers_programmes.pdf": "01_Algorithmique/Ch1_Premieres_notions/pdf/TP1_-_Premiers_programmes.pdf",
+"Cours_ENT/Algorithmique/CM/Cours3_-_Instructions_Conditionnelles.pdf": "01_Algorithmique/Ch2_Conditionnelles/pdf/Cours3_-_Instructions_Conditionnelles.pdf",
+"Cours_ENT/Algorithmique/TD/Serie_2_-_Instructions_conditionnelles.pdf": "01_Algorithmique/Ch2_Conditionnelles/pdf/Serie_2_-_Instructions_conditionnelles.pdf",
+"Cours_ENT/Algorithmique/TP/TP2_-_Instructions_conditionnelles.pdf": "01_Algorithmique/Ch2_Conditionnelles/pdf/TP2_-_Instructions_conditionnelles.pdf",
+"Cours_ENT/Algorithmique/CM/Cours4_-_Boucles.pdf": "01_Algorithmique/Ch3_Boucles/pdf/Cours4_-_Boucles.pdf",
+"Cours_ENT/Algorithmique/TD/Serie_3_-_Instructions_repetitives_boucles.pdf": "01_Algorithmique/Ch3_Boucles/pdf/Serie_3_-_Instructions_repetitives_boucles.pdf",
+"Cours_ENT/Algorithmique/TP/TP3_-_Boucles.pdf": "01_Algorithmique/Ch3_Boucles/pdf/TP3_-_Boucles.pdf",
+"Cours_ENT/Algorithmique/CM/Cours5_-_Fonctions_et_procedures.pdf": "01_Algorithmique/Ch4_Fonctions_Procedures/pdf/Cours5_-_Fonctions_et_procedures.pdf",
+"Cours_ENT/Algorithmique/TD/Serie_4_-_Fonctions_et_procedures.pdf": "01_Algorithmique/Ch4_Fonctions_Procedures/pdf/Serie_4_-_Fonctions_et_procedures.pdf",
+"Cours_ENT/Algorithmique/TP/TP4_-_Fonctions_et_procedures.pdf": "01_Algorithmique/Ch4_Fonctions_Procedures/pdf/TP4_-_Fonctions_et_procedures.pdf",
+"Cours_ENT/Algorithmique/CM/Cours6_-_Tableaux.pdf": "01_Algorithmique/Ch5_Tableaux/pdf/Cours6_-_Tableaux.pdf",
+"Cours_ENT/Algorithmique/TD/Serie_5_-_Tableaux.pdf": "01_Algorithmique/Ch5_Tableaux/pdf/Serie_5_-_Tableaux.pdf",
+"Cours_ENT/Algorithmique/TP/TP5_-_Tableaux.pdf": "01_Algorithmique/Ch5_Tableaux/pdf/TP5_-_Tableaux.pdf",
+"Revision_Examens/algo_fiche.html": "01_Algorithmique/00_Tout_le_programme/fiche_tout_le_cours.html",
+"Revision_Examens/flashcards_algo.html": "01_Algorithmique/00_Tout_le_programme/flashcards.html",
+"Cours_ENT/Algorithmique/Annales/Partiel_2023-2024.pdf": "01_Algorithmique/00_Tout_le_programme/annales_pdf/Partiel_2023-2024.pdf",
+"Cours_ENT/Algorithmique/Annales/Examen_2024-2025.pdf": "01_Algorithmique/00_Tout_le_programme/annales_pdf/Examen_2024-2025.pdf",
+"Cours_ENT/Algorithmique/Annales/Partiel_2025-2026.pdf": "01_Algorithmique/00_Tout_le_programme/annales_pdf/Partiel_2025-2026.pdf",
+"Cours_ENT/Algorithmique/Annales/Partiel_2024-2025.pdf": "01_Algorithmique/00_Tout_le_programme/annales_pdf/Partiel_2024-2025.pdf",
+"Cours_ENT/Algorithmique/Annales/Examen_2020-2021.pdf": "01_Algorithmique/00_Tout_le_programme/annales_pdf/Examen_2020-2021.pdf",
+"Cours_ENT/Algorithmique/Annales/Examen_2021-2022.pdf": "01_Algorithmique/00_Tout_le_programme/annales_pdf/Examen_2021-2022.pdf",
+"Cours_ENT/Algorithmique/Annales/Examen_2022-2023.pdf": "01_Algorithmique/00_Tout_le_programme/annales_pdf/Examen_2022-2023.pdf",
+"Cours_ENT/Representation_Information/CM/CM_1.pdf": "02_Representation_Information/Ch1_Bases_Conversions/pdf/CM_1.pdf",
+"Cours_ENT/Representation_Information/TD/TD_Serie_1.pdf": "02_Representation_Information/Ch1_Bases_Conversions/pdf/TD_Serie_1.pdf",
+"Cours_ENT/Representation_Information/TD/TD_Serie_3_sur_machine.pdf": "02_Representation_Information/Ch1_Bases_Conversions/pdf/TD_Serie_3_sur_machine.pdf",
+"Cours_ENT/Representation_Information/CM/CM_2.pdf": "02_Representation_Information/Ch2_Entiers/pdf/CM_2.pdf",
+"Cours_ENT/Representation_Information/TD/TD_Serie_2.pdf": "02_Representation_Information/Ch2_Entiers/pdf/TD_Serie_2.pdf",
+"Cours_ENT/Representation_Information/CM/CM_3.pdf": "02_Representation_Information/Ch3_Virgule_Flottants/pdf/CM_3.pdf",
+"Cours_ENT/Representation_Information/CM/CM_4.pdf": "02_Representation_Information/Ch4_Caracteres/pdf/CM_4.pdf",
+"Cours_ENT/Representation_Information/TD/TD_Serie_4_sur_machine.pdf": "02_Representation_Information/Ch4_Caracteres/pdf/TD_Serie_4_sur_machine.pdf",
+"Cours_ENT/Representation_Information/CM/CM_5.pdf": "02_Representation_Information/Ch5_Fichiers_C/pdf/CM_5.pdf",
+"Cours_ENT/Representation_Information/TD/TD_Serie_5.pdf": "02_Representation_Information/Ch5_Fichiers_C/pdf/TD_Serie_5.pdf",
+"Cours_ENT/Representation_Information/CM/CM_6.pdf": "02_Representation_Information/Ch6_Detection_Erreurs/pdf/CM_6.pdf",
+"Revision_Examens/repr_fiche.html": "02_Representation_Information/00_Tout_le_programme/fiche_tout_le_cours.html",
+"Revision_Examens/flashcards_repr.html": "02_Representation_Information/00_Tout_le_programme/flashcards.html",
+"Cours_ENT/Representation_Information/Annales/Partiel_2025.pdf": "02_Representation_Information/00_Tout_le_programme/annales_pdf/Partiel_2025.pdf",
+"Cours_ENT/Representation_Information/Annales/Partiel_2024.pdf": "02_Representation_Information/00_Tout_le_programme/annales_pdf/Partiel_2024.pdf",
+"Cours_ENT/Representation_Information/Annales/Partiel_2023.pdf": "02_Representation_Information/00_Tout_le_programme/annales_pdf/Partiel_2023.pdf",
+"Cours_ENT/Systemes_Exploitation/TD/TD_2_PDF.pdf": "03_Systemes_Exploitation/Ch2_Texte_Tubes_Jokers/pdf/TD_2_PDF.pdf",
+"Revision_Examens/sys_fiche.html": "03_Systemes_Exploitation/00_Tout_le_programme/fiche_tout_le_cours.html",
+"Revision_Examens/flashcards_sys.html": "03_Systemes_Exploitation/00_Tout_le_programme/flashcards.html",
+"Revision_Examens/algo_annales.html": "01_Algorithmique/00_Tout_le_programme/annales_corrigees.html",
+"Revision_Examens/repr_annales.html": "02_Representation_Information/00_Tout_le_programme/annales_corrigees.html",
+"Cours_ENT/Algorithmique/TP/Traducteur_algorithmique_C.pdf": "01_Algorithmique/00_Tout_le_programme/pdf/Traducteur_algorithmique_C.pdf",
+"Cours_ENT/Algorithmique/TP_Arduino/Traducteur_Langage_algorithmique_Langage_C_sur_Arduino.pdf": "01_Algorithmique/00_Tout_le_programme/TP_Arduino/Traducteur_Langage_algorithmique_Langage_C_sur_Arduino.pdf",
+"Cours_ENT/Algorithmique/TP_Arduino/TP1A_-_Programme_de_depart.ino": "01_Algorithmique/00_Tout_le_programme/TP_Arduino/TP1A_-_Programme_de_depart.ino",
+"Cours_ENT/Algorithmique/TP_Arduino/TP1A_-_Prise_en_main_et_instructions_conditionnelles.pdf": "01_Algorithmique/00_Tout_le_programme/TP_Arduino/TP1A_-_Prise_en_main_et_instructions_conditionnelles.pdf",
+"Cours_ENT/Systemes_Exploitation/cours_et_TD_Moodle.txt": "03_Systemes_Exploitation/00_Tout_le_programme/cours_et_TD_Moodle.txt",
+"Cours_ENT/Systemes_Exploitation/TP_Moodle.txt": "03_Systemes_Exploitation/00_Tout_le_programme/TP_Moodle.txt",
+"Cours_ENT/index.html": "documents_ENT.html",
+"Revision_Examens/index.html": "planning_revisions.html",
+"Revision_Examens/exam.css": "_commun/exam.css",
+"01_Unix_Linux/01_navigation_systeme_fichiers.html": "03_Systemes_Exploitation/Ch1_Fichiers_Chemins/notes_1_navigation.html",
+"01_Unix_Linux/01_navigation_systeme_fichiers.md": "03_Systemes_Exploitation/Ch1_Fichiers_Chemins/notes_1_navigation.md",
+"01_Unix_Linux/02_commandes_fichiers.html": "03_Systemes_Exploitation/Ch1_Fichiers_Chemins/notes_2_commandes_fichiers.html",
+"01_Unix_Linux/02_commandes_fichiers.md": "03_Systemes_Exploitation/Ch1_Fichiers_Chemins/notes_2_commandes_fichiers.md",
+"01_Unix_Linux/04_creation_fichiers_repertoires.html": "03_Systemes_Exploitation/Ch1_Fichiers_Chemins/notes_3_creer_modifier.html",
+"01_Unix_Linux/04_creation_fichiers_repertoires.md": "03_Systemes_Exploitation/Ch1_Fichiers_Chemins/notes_3_creer_modifier.md",
+"01_Unix_Linux/03_traitement_texte.html": "03_Systemes_Exploitation/Ch2_Texte_Tubes_Jokers/notes_traitement_texte.html",
+"01_Unix_Linux/03_traitement_texte.md": "03_Systemes_Exploitation/Ch2_Texte_Tubes_Jokers/notes_traitement_texte.md",
+"02_Algorithmique/01_introduction_variables.html": "01_Algorithmique/Ch1_Premieres_notions/notes_introduction_variables.html",
+"02_Algorithmique/01_introduction_variables.md": "01_Algorithmique/Ch1_Premieres_notions/notes_introduction_variables.md",
+"03_Representation_Information/01_bases_numeration.html": "02_Representation_Information/Ch1_Bases_Conversions/notes_bases_numeration.html",
+"03_Representation_Information/01_bases_numeration.md": "02_Representation_Information/Ch1_Bases_Conversions/notes_bases_numeration.md",
+"Exercices/exercices_unix.html": "03_Systemes_Exploitation/Ch1_Fichiers_Chemins/exos_unix.html",
+"Exercices/exercices_unix.md": "03_Systemes_Exploitation/Ch1_Fichiers_Chemins/exos_unix.md",
+"Exercices/exercices_algo.html": "01_Algorithmique/Ch1_Premieres_notions/exos_variables.html",
+"Exercices/exercices_algo.md": "01_Algorithmique/Ch1_Premieres_notions/exos_variables.md",
+"Revisions/methodes_revision.html": "methodes_revision.html",
+"Revisions/methodes_revision.md": "methodes_revision.md",
+"Exercices/index.html": "index.html",
+"Revision_Examens/algo_exos.html#s1": "01_Algorithmique/Ch1_Premieres_notions/exos_corriges.html#s1",
+"Revision_Examens/algo_exos.html#s2": "01_Algorithmique/Ch2_Conditionnelles/exos_corriges.html#s2",
+"Revision_Examens/algo_exos.html#s3": "01_Algorithmique/Ch3_Boucles/exos_corriges.html#s3",
+"Revision_Examens/algo_exos.html#s4": "01_Algorithmique/Ch4_Fonctions_Procedures/exos_corriges.html#s4",
+"Revision_Examens/algo_exos.html#tp4": "01_Algorithmique/Ch4_Fonctions_Procedures/exos_corriges.html#tp4",
+"Revision_Examens/algo_exos.html#s5": "01_Algorithmique/Ch5_Tableaux/exos_corriges.html#s5",
+"Revision_Examens/algo_exos.html#tp5": "01_Algorithmique/Ch5_Tableaux/exos_corriges.html#tp5",
+"Revision_Examens/repr_exos.html#s1": "02_Representation_Information/Ch1_Bases_Conversions/exos_corriges.html#s1",
+"Revision_Examens/repr_exos.html#s3": "02_Representation_Information/Ch1_Bases_Conversions/exos_corriges.html#s3",
+"Revision_Examens/repr_exos.html#s2": "02_Representation_Information/Ch2_Entiers/exos_corriges.html#s2",
+"Revision_Examens/repr_exos.html#s2b": "02_Representation_Information/Ch3_Virgule_Flottants/exos_corriges.html#s2b",
+"Revision_Examens/repr_exos.html#s3b": "02_Representation_Information/Ch3_Virgule_Flottants/exos_corriges.html#s3b",
+"Revision_Examens/repr_exos.html#s4": "02_Representation_Information/Ch4_Caracteres/exos_corriges.html#s4",
+"Revision_Examens/repr_exos.html#s5": "02_Representation_Information/Ch5_Fichiers_C/exos_corriges.html#s5",
+"Revision_Examens/repr_exos.html#cm6": "02_Representation_Information/Ch6_Detection_Erreurs/exos_corriges.html#cm6",
+"Revision_Examens/sys_exos.html#td1": "03_Systemes_Exploitation/Ch1_Fichiers_Chemins/exos_corriges.html#td1",
+"Revision_Examens/sys_exos.html#td2": "03_Systemes_Exploitation/Ch2_Texte_Tubes_Jokers/exos_corriges.html#td2",
+"Revision_Examens/sys_tp.html#tp2": "03_Systemes_Exploitation/Ch2_Texte_Tubes_Jokers/exos_corriges.html#tp2",
+"Revision_Examens/sys_tp.html#tp3": "03_Systemes_Exploitation/Ch2_Texte_Tubes_Jokers/exos_corriges.html#tp3",
+"Revision_Examens/sys_exos.html#td3": "03_Systemes_Exploitation/Ch3_Regex_grep/exos_corriges.html#td3",
+"Revision_Examens/sys_tp.html#tp4": "03_Systemes_Exploitation/Ch3_Regex_grep/exos_corriges.html#tp4",
+"Revision_Examens/sys_exos.html#td4": "03_Systemes_Exploitation/Ch4_sed_awk/exos_corriges.html#td4",
+"Revision_Examens/sys_exos.html#td5": "03_Systemes_Exploitation/Ch5_Droits_Scripts/exos_corriges.html#td5",
+"Revision_Examens/algo_exos.html": "index.html#algo",
+"Revision_Examens/repr_exos.html": "index.html#repr",
+"Revision_Examens/sys_exos.html": "index.html#sys",
+"Revision_Examens/sys_tp.html": "index.html#sys",
+"Revision_Examens/": "planning_revisions.html",
+"Cours_ENT/": "documents_ENT.html"
+};
+  var p = decodeURIComponent(location.pathname), i = p.indexOf('/L1_info/');
+  if (i < 0) return;
+  var a = p.slice(i + 9), n = N[a + location.hash] || (N[a] && N[a] + (N[a].indexOf('#') < 0 ? location.hash : ''));
+  if (n) location.replace(p.slice(0, i + 9) + n);
+})();
+</script>
+</head>
+<body style="font-family:sans-serif;max-width:40em;margin:3em auto;padding:0 1em">
+<h1>Cette page a changé de place</h1>
+<p><a id="accueil" href="/L1-Cours-Notes/index.html">Aller à l'accueil</a></p>
+</body>
+</html>

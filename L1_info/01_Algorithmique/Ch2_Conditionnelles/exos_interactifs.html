@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos interactifs — Instructions conditionnelles</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+<link rel="stylesheet" href="../../_commun/exos.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Algorithmique</span></div>
+<div class="page">
+<span class="chip">🕹️ Exos interactifs</span><span class="chip">Algorithmique</span>
+<h1>🕹️ Instructions conditionnelles</h1>
+<p>Ta progression est gardée dans ce navigateur. Bloqué ? <a href="cours.html">Relis le cours</a>.</p>
+<noscript><p>Active JavaScript pour faire les exercices.</p></noscript>
+<div id="exos"></div>
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="../Ch3_Boucles/index.html">Chapitre 3 · Boucles →</a></span></div>
+<script src="../../_commun/algo.js"></script>
+<script src="../../_commun/exos.js"></script>
+<script>
+Exos.page('algo-ch2', [
+{ titre: 'Expressions booléennes', exos: [
+ { t:'trou', l:'algo', titre:'Vrai ou faux ?', q:'On a <code>a = vrai</code> et <code>b = faux</code> (Série 2, Ex 6). Écris <code>vrai</code> ou <code>faux</code>.', code:`(a ou non b) et b        {{faux}}
+non a et b               {{faux}}
+non (a ou b)             {{faux}}
+a ou b et non a          {{vrai}}
+b et a ou non b          {{vrai}}
+a et non (a ou b)        {{faux}}`, i:'Priorités : <code>non</code>, puis <code>et</code>, puis <code>ou</code>.', e:'<code>a ou b et non a</code> se lit <code>a ou (b et (non a))</code> = vrai ou … = vrai.' },
+ { t:'qcm', q:'Comment écrire « a est entre 10 et 20 inclus » ?', c:['<code>10 ≤ a ≤ 20</code>','<code>(10 ≤ a) et (a ≤ 20)</code>','<code>(10 ≤ a) ou (a ≤ 20)</code>','<code>10 ≤ a et 20</code>'], r:1, e:'On ne peut pas enchaîner les comparaisons. Et avec <code>ou</code>, la condition serait toujours vraie.' },
+ { t:'qcm', q:'Quelle est la négation de <code>(n ≥ 11) et (n ≤ 17)</code> ?', c:['<code>(n &lt; 11) et (n > 17)</code>','<code>(n &lt; 11) ou (n > 17)</code>','<code>(n ≤ 11) ou (n ≥ 17)</code>','<code>(n > 11) ou (n &lt; 17)</code>'], r:1, e:'De Morgan : le <code>et</code> devient <code>ou</code>, et chaque comparaison s\'inverse (≥ devient &lt;). C\'est la condition de la saisie contrôlée.' },
+ { t:'trou', l:'algo', titre:'Traduis en condition', code:`n est pair                       {{n mod 2 = 0||(n mod 2) = 0||n mod 2 ≠ 1||(n mod 2 = 0)}}
+b divise a                       {{a mod b = 0||(a mod b) = 0||(a mod b = 0)}}
+x est strictement positif        {{x > 0||0 < x||(x > 0)}}
+n est impair                     {{n mod 2 ≠ 0||n mod 2 = 1||(n mod 2) ≠ 0||(n mod 2) = 1||(n mod 2 ≠ 0)||(n mod 2 = 1)}}` }
+]},
+{ titre: 'Suivre des si', exos: [
+ { t:'trace', titre:'Série 2, Ex 1', q:'Remplis la trace pour x = 18.', entrees:[18], code:`variables
+    entier x ;
+début
+    lire x ;
+    si (x > 15) alors
+        x ← x - 15 ;
+    finsi
+    si (x mod 2 = 0) alors
+        x ← 2 * x ;
+    sinon
+        x ← 4 * x ;
+    finsi
+    écrire x ;
+fin`, e:'18 → 3 (impair) → 12.' },
+ { t:'qcm', q:'Même algorithme avec x = 17 au départ. Qu\'affiche-t-il ?', c:['4','8','17','68'], r:0, e:'17 > 15 donc x = 2 ; 2 est pair donc x = 4.' },
+ { t:'qcm', q:'<pre>si (n > 0) alors\n    écrire "A" ;\nfinsi\nsi (n > 10) alors\n    écrire "B" ;\nsinon\n    écrire "C" ;\nfinsi</pre>Avec n = 5, qu\'est-ce qui s\'affiche ?', c:['A','A puis C','A puis B','C'], r:1, e:'Les deux <code>si</code> sont indépendants : le deuxième est testé même si le premier était vrai. Le <code>sinon</code> appartient seulement au deuxième.' }
+]},
+{ titre: 'Écrire des conditions', exos: [
+ { t:'ordre', l:'algo', titre:'Signe d\'un nombre', q:'Remets dans l\'ordre : positif, négatif ou nul, avec des si imbriqués.', lignes:['variables','entier n ;','début','lire n ;','si (n > 0) alors','écrire "positif" ;','sinon','si (n < 0) alors','écrire "négatif" ;','sinon','écrire "nul" ;','finsi','finsi','fin'], tests:[{e:[4],mot:'positif'},{e:[-2],mot:'négatif'},{e:[0],mot:'nul'}] },
+ { t:'trou', l:'algo', titre:'Tarif de photocopies', q:'Jusqu\'à 100 copies : 0.10 € l\'une ; de 101 à 300 : 0.09 € ; au-delà : 0.08 €. (Arbre de décision du partiel 2025.)', code:`si ({{nb ≤ 100||nb < 101}}) alors
+    prixU ← 0.10 ;
+{{sinon}}
+    si ({{nb ≤ 300||nb < 301}}) alors
+        prixU ← {{0.09}} ;
+    sinon
+        prixU ← {{0.08}} ;
+    {{finsi}}
+finsi`, i:'Dans le <code>sinon</code>, on sait déjà que nb > 100 : inutile de le retester.' },
+ { t:'code', titre:'Pair ou impair', q:'Lis un entier et affiche <code>pair</code> ou <code>impair</code>.', entrees:[7], depart:`variables
+    entier n ;
+début
+    lire n ;
+
+fin`, tests:[{e:[7],mot:'impair',pas:['pair']},{e:[12],mot:'pair',pas:['impair']},{e:[0],mot:'pair',pas:['impair']}], sol:`variables
+    entier n ;
+début
+    lire n ;
+    si (n mod 2 = 0) alors
+        écrire "pair" ;
+    sinon
+        écrire "impair" ;
+    finsi
+fin` },
+ { t:'code', titre:'Maximum de trois nombres', q:'Lis trois entiers et affiche le plus grand.', entrees:[4,9,2], depart:`variables
+    entier a, b, c, max ;
+début
+    lire a, b, c ;
+
+fin`, i:'Suppose que le max est a, puis corrige avec b, puis avec c.', tests:[{e:[4,9,2],vals:[9]},{e:[8,1,3],vals:[8]},{e:[1,2,7],vals:[7]},{e:[-5,-2,-9],vals:[-2]}], sol:`variables
+    entier a, b, c, max ;
+début
+    lire a, b, c ;
+    max ← a ;
+    si (b > max) alors
+        max ← b ;
+    finsi
+    si (c > max) alors
+        max ← c ;
+    finsi
+    écrire "Maximum : ", max ;
+fin` },
+ { t:'code', titre:'Année bissextile (Série 2, Ex 10)', q:'Une année est bissextile si elle est divisible par 4 mais pas par 100, <strong>ou</strong> si elle est divisible par 400. Affiche <code>oui</code> ou <code>non</code>.', entrees:[2024], depart:`variables
+    entier annee ;
+début
+    lire annee ;
+
+fin`, tests:[{e:[2024],mot:'oui',pas:['non']},{e:[2023],mot:'non',pas:['oui']},{e:[1900],mot:'non',pas:['oui']},{e:[2000],mot:'oui',pas:['non']}], sol:`variables
+    entier annee ;
+début
+    lire annee ;
+    si (((annee mod 4 = 0) et (annee mod 100 ≠ 0)) ou (annee mod 400 = 0)) alors
+        écrire "oui" ;
+    sinon
+        écrire "non" ;
+    finsi
+fin` },
+ { t:'code', titre:'Billet d\'avion (Série 2, Ex 12)', q:'Lis le plein tarif (réel) puis l\'âge. Jusqu\'à 2 ans inclus on paie 10 % du tarif, jusqu\'à 12 ans inclus 50 %, sinon le plein tarif. Affiche le prix à payer.', entrees:[200,8], depart:`variables
+    réel tarif, prix ;
+    entier age ;
+début
+    lire tarif ;
+    lire age ;
+
+fin`, tests:[{e:[200,1],vals:[20]},{e:[200,2],vals:[20]},{e:[200,8],vals:[100]},{e:[200,12],vals:[100]},{e:[200,30],vals:[200]}], sol:`variables
+    réel tarif, prix ;
+    entier age ;
+début
+    lire tarif ;
+    lire age ;
+    si (age ≤ 2) alors
+        prix ← tarif * 0.10 ;
+    sinon
+        si (age ≤ 12) alors
+            prix ← tarif * 0.50 ;
+        sinon
+            prix ← tarif ;
+        finsi
+    finsi
+    écrire "À payer : ", prix ;
+fin` },
+ { t:'code', titre:'Équation ax + b = 0', q:'Lis a et b (réels). Affiche la solution x si elle existe, sinon <code>aucune</code> ou <code>infinité</code>.', entrees:[2,-6], i:'Teste d\'abord si a = 0, avant de diviser.', depart:`variables
+    réel a, b, x ;
+début
+    lire a, b ;
+
+fin`, tests:[{e:[2,-6],vals:[3]},{e:[4,2],vals:[-0.5]},{e:[0,5],mot:'aucune'},{e:[0,0],mot:'infinité'}], sol:`variables
+    réel a, b, x ;
+début
+    lire a, b ;
+    si (a = 0) alors
+        si (b = 0) alors
+            écrire "infinité" ;
+        sinon
+            écrire "aucune" ;
+        finsi
+    sinon
+        x ← -b / a ;
+        écrire "x = ", x ;
+    finsi
+fin` }
+]}
+]);
+</script>
+</div>
+</body>
+</html>

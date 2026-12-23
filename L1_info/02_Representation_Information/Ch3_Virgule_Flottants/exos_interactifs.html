@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos interactifs — Virgule fixe et flottante</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+<link rel="stylesheet" href="../../_commun/exos.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">🕹️ Exos interactifs</span><span class="chip">Représentation de l'information</span>
+<h1>🕹️ Virgule fixe et flottante</h1>
+<p>Ta progression est gardée dans ce navigateur. Bloqué ? <a href="cours.html">Relis le cours</a>.</p>
+<noscript><p>Active JavaScript pour faire les exercices.</p></noscript>
+<div id="exos"></div>
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="../Ch4_Caracteres/index.html">Chapitre 4 · Codage des caractères →</a></span></div>
+<script src="../../_commun/repr.js"></script>
+<script src="../../_commun/exos.js"></script>
+<script>
+Exos.page('repr-ch3', [
+{ titre: 'Virgule fixe [5,3]', exos: [
+ { t:'gen', titre:'Coder et décoder en [5,3]', g:['fixe'], but:4 },
+ { t:'qcm', q:'3,5625 = (11,1001)<sub>2</sub> est-il représentable en [5,3] ?', c:['Oui','Non, il faut 4 bits après la virgule'], r:1, fixe:1, e:'[5,3] n\'a que 3 bits après la virgule. En [4,4], ça marche : 00111001.' }
+]},
+{ titre: 'Mini-flottant [S,3,4]', intro:'1 bit de signe, 3 bits d\'exposant (biais 3), 4 bits de mantisse. C\'est l\'IEEE 754 en miniature : si tu sais faire celui-ci, tu sais faire l\'autre.', exos: [
+ { t:'trou', l:'texte', titre:'Coder 6,25 pas à pas', code:`Signe : positif, donc S = {{0}}
+6,25 en binaire : {{110,01||110.01}}
+Normalisé : 1,1001 × 2 puissance {{2}}
+Exposant stocké : 2 + 3 = {{5}}, soit {{101}} sur 3 bits
+Mantisse (sans le 1,) : {{1001}}
+Octet complet : {{01011001||0 101 1001}}` },
+ { t:'gen', titre:'Coder en [S,3,4]', g:['mini_code'], but:3 },
+ { t:'gen', titre:'Décoder du [S,3,4]', g:['mini_dec'], but:3 },
+ { t:'gen', titre:'Nombre immédiatement inférieur', g:['mini_inf'], but:2 }
+]},
+{ titre: 'IEEE 754 simple précision', exos: [
+ { t:'outil', o:'float', titre:'Voir les 32 bits d\'un nombre', q:'Essaie 1, 0.5, −4.5, 0.1, puis 100000000000000.' },
+ { t:'trou', l:'texte', titre:'Les nombres à retenir', code:`Bits d'exposant : {{8}}      Bits de mantisse : {{23}}      Biais : {{127}}
+Exposant réel 0, stocké :   {{127}}
+Exposant réel 6, stocké :   {{133}}
+Exposant stocké 130, réel : {{3}}` },
+ { t:'gen', titre:'Coder en IEEE 754', g:['ieee_code'], but:3 },
+ { t:'gen', titre:'Décoder de l\'IEEE 754', g:['ieee_dec'], but:3 },
+ { t:'qcm', q:'<pre>float y = 0;\nwhile (y != 10)\n    y = y + 0.1;</pre>Que se passe-t-il ?', c:['100 tours, puis la boucle s\'arrête','Boucle infinie : 0,1 n\'est pas exact en binaire, y ne vaut jamais exactement 10','Erreur de compilation'], r:1, e:'Règle : ne jamais tester l\'égalité de deux réels. On écrit <code>y &lt; 10</code>.' },
+ { t:'qcm', q:'<code>float x = 100000000000000; x = x - 1;</code> Que vaut x ensuite ? (partiel 2025)', c:['99999999999999','La même valeur qu\'avant','0'], r:1, e:'Un float garde environ 7 chiffres significatifs : 1 est trop petit pour changer x.' }
+]}
+]);
+</script>
+</div>
+</body>
+</html>

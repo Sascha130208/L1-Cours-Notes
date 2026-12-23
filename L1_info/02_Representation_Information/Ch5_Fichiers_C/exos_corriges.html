@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos corrigés — Les fichiers en C</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">✍️ TD / TP corrigés</span><span class="chip">Représentation de l'information</span>
+<h1>✍️ Les fichiers en C — TD et TP corrigés</h1>
+<p>Cherche d'abord sur papier, puis ouvre la correction.</p>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#s5">Série 5 — Fichiers en C</a></li>
+</ul></details></nav>
+<h2 id="s5">Série 5 — Fichiers en C</h2>
+<details class="corr"><summary>Ex 1 et 2 — écrire puis relire</summary>
+<pre><code>FILE *f = fopen("bonjour.txt", "w");
+if (f == NULL) { printf("Erreur\n"); return 1; }
+fprintf(f, "Bonjour !\nPremier TD sur les fichiers en C.\n");
+fclose(f);
+
+f = fopen("bonjour.txt", "r");
+if (f == NULL) { printf("Erreur\n"); return 1; }
+int c;                               /* int, pour pouvoir recevoir EOF */
+while ((c = fgetc(f)) != EOF)
+    putchar(c);
+fclose(f);</code></pre></details>
+<details class="corr"><summary>Ex 3 et 4 — compter caractères et lignes</summary>
+<pre><code>int c, nbCar = 0, nbLignes = 0;
+while ((c = fgetc(f)) != EOF) {
+    nbCar++;                         /* le '\n' compte comme un caractère */
+    if (c == '\n')
+        nbLignes++;
+}
+printf("%d caractères, %d lignes\n", nbCar, nbLignes);</code></pre>
+<p>« Bonjour » suivi d'un retour à la ligne = 8 caractères.</p></details>
+<details class="corr"><summary>Ex 5 — moyenne des notes</summary>
+<pre><code>int note, somme = 0, nb = 0;
+while (fscanf(f, "%d", &amp;note) == 1) {
+    somme += note;
+    nb++;
+}
+if (nb &gt; 0)
+    printf("Moyenne : %.2f\n", (double)somme / nb);   /* 67/5 = 13.40 */</code></pre></details>
+<details class="corr"><summary>Ex 6 — afficher les prénoms</summary>
+<pre><code>char nom[50]; int age; float moy;
+while (fscanf(f, "%49s %d %f", nom, &amp;age, &amp;moy) == 3)
+    printf("%s\n", nom);</code></pre></details>
+<details class="corr"><summary>Ex 7 — fichier binaire avec fwrite / fread</summary>
+<pre><code>int tab[10] = {1,2,3,4,5,6,7,8,9,10}, lu[10], i;
+FILE *f = fopen("donnees.dat", "wb");
+fwrite(tab, sizeof(int), 10, f);
+fclose(f);
+
+f = fopen("donnees.dat", "rb");
+fread(lu, sizeof(int), 10, f);
+fclose(f);
+for (i = 0; i &lt; 10; i++) printf("%d ", lu[i]);</code></pre>
+<p>Le fichier fait 10 × 4 = 40 octets et n'est pas lisible avec un éditeur de texte.</p></details>
+<details class="corr"><summary>Ex 12 — chiffre de César</summary>
+<pre><code>/* décalage d : lettres et chiffres décalés circulairement, le reste inchangé */
+if (c &gt;= 'A' &amp;&amp; c &lt;= 'Z') c = 'A' + (c - 'A' + d) % 26;
+else if (c &gt;= 'a' &amp;&amp; c &lt;= 'z') c = 'a' + (c - 'a' + d) % 26;
+else if (c &gt;= '0' &amp;&amp; c &lt;= '9') c = '0' + (c - '0' + d) % 10;
+/* déchiffrer = décaler de 26 - d (lettres) et 10 - d (chiffres) */</code></pre>
+<p>Pour lire une phrase avec espaces au clavier : <code>fgets(phrase, 200, stdin);</code> (et pas <code>scanf("%s")</code> qui s'arrête au premier espace).</p></details>
+
+
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

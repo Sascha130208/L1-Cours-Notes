@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours — Fonctions et procédures</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Algorithmique</span></div>
+<div class="page">
+<span class="chip">📖 Cours</span><span class="chip">Algorithmique</span>
+<h1>🧩 Fonctions et procédures</h1>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#fonctions">Fonctions et procédures (cours 5)</a></li>
+</ul></details></nav>
+<h2 id="fonctions">Fonctions et procédures (cours 5)</h2>
+<table>
+<tr><th></th><th>Fonction</th><th>Procédure</th></tr>
+<tr><td><strong>Rôle</strong></td><td>calcule et <strong>renvoie un résultat</strong></td><td>fait une action, <strong>ne renvoie rien</strong></td></tr>
+<tr><td><strong>En-tête</strong></td><td><code>fonction avec retour entier f(entier a, réel b)</code></td><td><code>procédure p(entier a)</code> (ou <code>fonction sans retour p(entier a)</code>)</td></tr>
+<tr><td><strong>Fin du corps</strong></td><td><code>retourne res ;</code> une seule fois, en dernière instruction</td><td>pas de <code>retourne</code></td></tr>
+<tr><td><strong>Appel</strong></td><td>dans une expression : <code>x ← f(2, 1.5) ;</code></td><td>seul sur sa ligne : <code>p(2) ;</code></td></tr>
+</table>
+<pre><code>fonction avec retour réel solutionAXPlusB(réel a, réel b)
+/* solution de ax + b = 0. Précondition : a ≠ 0 */
+variables
+    réel x ;                      // variable LOCALE : n'existe que dans la fonction
+début
+    x ← -b / a ;
+    retourne x ;
+fin
+
+variables
+    réel val1, val2, sol ;
+début
+    lire val1, val2 ;
+    sol ← solutionAXPlusB(val1, val2) ;     // les noms peuvent être différents
+    écrire "x = ", sol ;
+fin</code></pre>
+
+<h3>Appels corrects ou incorrects ? (question classique)</h3>
+<p>Avec <code>fonction avec retour réel puissance(réel a, entier b)</code>, <code>réel a, x, z</code> et <code>entier b, y</code> :</p>
+<table>
+<tr><th>Appel</th><th>Verdict</th></tr>
+<tr><td><code>z ← puissance(a, b) ;</code> <code>z ← puissance(x, y) ;</code> <code>z ← puissance(y-0.5, b) ;</code></td><td>✔ bon nombre, bon ordre, bons types ; une expression est permise</td></tr>
+<tr><td><code>z ← puissance ;</code> <code>z ← puissance() ;</code> <code>z ← puissance(b) ;</code></td><td>✘ il manque des paramètres</td></tr>
+<tr><td><code>puissance(a, b) ;</code></td><td>✘ le résultat est perdu : il faut l'affecter ou l'écrire</td></tr>
+<tr><td><code>z ← puissance(b-0.5, x+0.5) ;</code></td><td>✘ le 2<sup>e</sup> paramètre doit être un entier</td></tr>
+<tr><td><code>z ← puissance(2,5, 3) ;</code></td><td>✘ virgule au lieu du point : ça fait 3 paramètres</td></tr>
+<tr><td><code>z ← puissance(réel a, entier b) ;</code></td><td>✘ on ne remet pas les types dans l'appel</td></tr>
+</table>
+
+<h3>Ce que voit une fonction : portée des variables</h3>
+<pre><code>procédure affecter2()
+variables
+    entier x ;          // ce x-là est une AUTRE boîte
+début
+    x ← 2 ;
+fin
+
+variables
+    entier x ;
+début
+    x ← 1 ;
+    affecter2() ;
+    écrire x ;          // affiche 1, pas 2
+fin</code></pre>
+<ul>
+<li>Les paramètres simples (entier, réel, booléen, caractère) sont des <strong>copies</strong> : les modifier dans la fonction ne change rien dehors.</li>
+<li>Une fonction peut en appeler une autre, et réutiliser les fonctions des questions précédentes : <strong>c'est le but à l'examen</strong>.</li>
+<li>Fonctions prédéfinies : <code>racineCarrée(x)</code>, <code>cos(x)</code>, <code>puissance(a, b)</code>, <code>entierEnChaine(n)</code>.</li>
+</ul>
+<div class="box danger"><span class="box-title">❌ Les 5 erreurs du cours 5</span>
+1) Confondre <code>écrire</code> et <code>retourne</code>. 2) Redéclarer les paramètres dans les variables ou les <code>lire</code> dans la fonction : ils ont déjà une valeur. 3) Écrire <code>f(entier a, b)</code> au lieu de <code>f(entier a, entier b)</code>. 4) Retourner un type différent de celui de l'en-tête. 5) Utiliser dans le programme une variable déclarée dans la fonction.</div>
+<div class="box tip"><span class="box-title">💡 Méthode pour écrire une fonction</span>
+« Quelles sont les données ? » → paramètres et leurs types. « Quel est le résultat ? » → type de retour (rien → procédure). Écris l'en-tête, puis les variables locales, puis le calcul, puis <code>retourne</code>.</div>
+
+
+<div class="nav-links"><span><a href="index.html">← Chapitre 4</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

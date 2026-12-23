@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos corrigés — Tableaux</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Algorithmique</span></div>
+<div class="page">
+<span class="chip">✍️ TD / TP corrigés</span><span class="chip">Algorithmique</span>
+<h1>✍️ Tableaux — TD et TP corrigés</h1>
+<p>Cherche d'abord sur papier, puis ouvre la correction.</p>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#s5">Série 5 — Tableaux</a></li>
+<li><a href="#tp5">TP5 — Tableaux</a></li>
+</ul></details></nav>
+<h2 id="s5">Série 5 — Tableaux</h2>
+<h3>[S5 Ex1] Remplir et afficher</h3>
+<details class="corr"><summary>a) Valeurs imposées</summary>
+<pre><code>variables
+    entier t[7] ;
+    entier i ;
+début
+    t[0] ← 3 ;  t[1] ← 12 ;  t[2] ← 4 ;  t[3] ← -5 ;
+    t[4] ← 1 ;  t[5] ← 4 ;   t[6] ← 8 ;
+    pour (i allant de 0 à 6 pas 1) faire
+        écrire t[i] ;
+    finpour
+fin</code></pre></details>
+<details class="corr"><summary>b) Valeurs saisies</summary>
+<pre><code>variables
+    entier t[7] ;
+    entier i ;
+début
+    pour (i allant de 0 à 6 pas 1) faire
+        écrire "Valeur de la case ", i, " ?" ;
+        lire t[i] ;
+    finpour
+    pour (i allant de 0 à 6 pas 1) faire
+        écrire t[i] ;
+    finpour
+fin</code></pre></details>
+
+<h3>[S5 Ex2] Les carrés</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>procédure afficheTab(entier t[], entier lg)
+variables
+    entier i ;
+début
+    pour (i allant de 0 à lg-1 pas 1) faire
+        écrire t[i] ;
+    finpour
+fin
+
+variables
+    entier carres[100] ;
+    entier i ;
+début
+    pour (i allant de 0 à 99 pas 1) faire
+        carres[i] ← i * i ;
+    finpour
+    afficheTab(carres, 100) ;                // question c
+fin</code></pre><p>À l'appel, on écrit <code>afficheTab(carres, 100)</code> : ni type, ni crochets.</p></details>
+
+<h3>[S5 Ex3] Chiffre d'affaires ⭐</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>procédure remplirMois(chaîne nom[])
+début
+    nom[0] ← "janvier" ;    nom[1] ← "février" ;   nom[2] ← "mars" ;
+    nom[3] ← "avril" ;      nom[4] ← "mai" ;       nom[5] ← "juin" ;
+    nom[6] ← "juillet" ;    nom[7] ← "août" ;      nom[8] ← "septembre" ;
+    nom[9] ← "octobre" ;    nom[10] ← "novembre" ; nom[11] ← "décembre" ;
+fin
+
+procédure saisirCA(réel ca[])
+variables
+    entier i ;
+début
+    pour (i allant de 0 à 11 pas 1) faire
+        écrire "Chiffre d'affaires du mois ", i + 1, " ?" ;
+        lire ca[i] ;
+    finpour
+fin
+
+procédure afficheBonsMois(réel ca[])
+variables
+    chaîne nom[12] ;
+    entier i ;
+début
+    remplirMois(nom) ;
+    pour (i allant de 0 à 11 pas 1) faire
+        si (ca[i] &gt; 20000) alors
+            écrire i + 1, " ", nom[i], " : ", ca[i] ;
+        finsi
+    finpour
+fin
+
+fonction avec retour réel moyenne(réel t[], entier lg)
+variables
+    entier i ;
+    réel somme ;
+début
+    somme ← 0 ;
+    pour (i allant de 0 à lg-1 pas 1) faire
+        somme ← somme + t[i] ;
+    finpour
+    retourne somme / lg ;
+fin
+
+variables
+    réel ca[12] ;
+début
+    saisirCA(ca) ;
+    afficheBonsMois(ca) ;
+    écrire "Moyenne : ", moyenne(ca, 12) ;
+fin</code></pre><p>L'indice va de 0 à 11 mais le numéro du mois de 1 à 12 : d'où <code>i + 1</code> à l'affichage.</p></details>
+
+<h3>[S5 Ex4] Nombre d'occurrences</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour entier nbOccurrences(réel t[], entier lg, réel x)
+variables
+    entier i, nb ;
+début
+    nb ← 0 ;
+    pour (i allant de 0 à lg-1 pas 1) faire
+        si (t[i] = x) alors
+            nb ← nb + 1 ;
+        finsi
+    finpour
+    retourne nb ;
+fin</code></pre></details>
+
+<h3>[S5 Ex5] Le tableau est-il trié ?</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour booléen estTrie(entier t[], entier lg)
+variables
+    entier i ;
+    booléen ok ;
+début
+    ok ← vrai ;
+    i ← 0 ;
+    tantque ((i + 1 &lt; lg) et (ok)) faire      // i+1 doit rester dans le tableau
+        si (t[i] &gt; t[i+1]) alors
+            ok ← faux ;
+        finsi
+        i ← i + 1 ;
+    fintantque
+    retourne ok ;
+fin</code></pre></details>
+
+<h3>[S5 Ex6] Présent dans un tableau trié</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour booléen estPresent(entier t[], entier lg, entier x)
+/* précondition : t est trié dans l'ordre croissant */
+variables
+    entier i ;
+    booléen trouve, fini ;
+début
+    trouve ← faux ;
+    fini ← faux ;
+    i ← 0 ;
+    tantque ((i &lt; lg) et (non fini)) faire
+        si (t[i] ≥ x) alors                   // trouvé, ou dépassé : on s'arrête
+            fini ← vrai ;
+            trouve ← (t[i] = x) ;
+        finsi
+        i ← i + 1 ;
+    fintantque
+    retourne trouve ;
+fin</code></pre><p>Encore plus rapide : la <a href="../00_Tout_le_programme/fiche_tout_le_cours.html#dicho">recherche dichotomique</a>.</p></details>
+
+<h3>[S5 Ex7] Tri par sélection du minimum ⭐</h3>
+<details class="corr"><summary>a) À la main</summary>
+<table>
+<tr><th>i</th><th>indice du min</th><th>tableau après l'échange</th></tr>
+<tr><td>départ</td><td></td><td>7 10 9 40 4 35</td></tr>
+<tr><td>0</td><td>4 (valeur 4)</td><td><strong>4</strong> 10 9 40 7 35</td></tr>
+<tr><td>1</td><td>4 (valeur 7)</td><td><strong>4 7</strong> 9 40 10 35</td></tr>
+<tr><td>2</td><td>2 (valeur 9)</td><td><strong>4 7 9</strong> 40 10 35</td></tr>
+<tr><td>3</td><td>4 (valeur 10)</td><td><strong>4 7 9 10</strong> 40 35</td></tr>
+<tr><td>4</td><td>5 (valeur 35)</td><td><strong>4 7 9 10 35 40</strong></td></tr>
+</table>
+</details>
+<details class="corr"><summary>b), c) et d)</summary>
+<pre><code>fonction avec retour entier posMin(entier t[], entier lg, entier i)
+variables
+    entier k, iMin ;
+début
+    iMin ← i ;
+    pour (k allant de i+1 à lg-1 pas 1) faire
+        si (t[k] &lt; t[iMin]) alors
+            iMin ← k ;
+        finsi
+    finpour
+    retourne iMin ;
+fin
+
+procédure échange(entier t[], entier i, entier j)
+variables
+    entier tmp ;
+début
+    tmp ← t[i] ;
+    t[i] ← t[j] ;
+    t[j] ← tmp ;
+fin
+
+procédure triSelMin(entier t[], entier lg)
+variables
+    entier i ;
+début
+    pour (i allant de 0 à lg-2 pas 1) faire
+        échange(t, i, posMin(t, lg, i)) ;
+    finpour
+fin</code></pre><p>On s'arrête à <code>lg-2</code> : quand il ne reste qu'une case, elle est forcément à sa place.</p></details>
+
+<h3>[S5 Ex8] Tableau symétrique (tombé à l'examen 2022)</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>fonction avec retour booléen estSymetrique(entier t[], entier lg)
+variables
+    entier i ;
+    booléen ok ;
+début
+    ok ← vrai ;
+    i ← 0 ;
+    tantque ((i &lt; lg div 2) et (ok)) faire
+        si (t[i] ≠ t[lg-1-i]) alors           // la case en face de i
+            ok ← faux ;
+        finsi
+        i ← i + 1 ;
+    fintantque
+    retourne ok ;
+fin</code></pre><p>La case en face de <code>i</code> est <code>lg-1-i</code>. On s'arrête au milieu.</p></details>
+
+
+<h2 id="tp5">TP5 — Tableaux</h2>
+<p>Le TP se fait en C, mais l'examen est en langage algorithmique : les corrigés sont donc en algo. L'exercice 1 est la <a href="#s5">Série 5 Ex 2</a>, et l'exercice 6 est la Série 5 Ex 7.</p>
+<h3>[TP5 Ex2] Les n premiers nombres pairs</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>variables
+    entier t[50] ;
+    entier n, i ;
+début
+    n ← saisieEntierIntervalle(1, 50) ;
+    pour (i allant de 0 à n-1 pas 1) faire
+        t[i] ← 2 * i ;                       // 0, 2, 4, 6...
+    finpour
+    pour (i allant de 0 à n-1 pas 1) faire
+        écrire t[i] ;
+    finpour
+fin</code></pre><p><code>saisieEntierIntervalle</code> : voir Série 4 Ex 8. On déclare 50 cases (le maximum) et on n'en utilise que n.</p></details>
+
+<h3>[TP5 Ex3] Les notes</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>procédure saisirTab(entier t[], entier lg, entier a, entier b)
+variables
+    entier i ;
+début
+    pour (i allant de 0 à lg-1 pas 1) faire
+        t[i] ← saisieEntierIntervalle(a, b) ;
+    finpour
+fin
+
+fonction avec retour entier nbOccurrences(entier t[], entier lg, entier x)
+variables
+    entier i, nb ;
+début
+    nb ← 0 ;
+    pour (i allant de 0 à lg-1 pas 1) faire
+        si (t[i] = x) alors
+            nb ← nb + 1 ;
+        finsi
+    finpour
+    retourne nb ;
+fin
+
+variables
+    entier notes[10] ;
+    entier v, nb ;
+début
+    saisirTab(notes, 10, 0, 20) ;
+    écrire "Meilleure note : ", notes[posMax(notes, 9)] ;
+    pour (v allant de 0 à 20 pas 1) faire
+        nb ← nbOccurrences(notes, 10, v) ;
+        si (nb &gt; 0) alors
+            écrire v, " : ", nb, " fois" ;
+        finsi
+    finpour
+    écrire "Moyenne : ", moyenne(notes, 10) ;
+fin</code></pre><p>On réutilise <code>posMax</code> (<a href="../00_Tout_le_programme/fiche_tout_le_cours.html#tri">fiche</a>), <code>saisieEntierIntervalle</code> et <code>moyenne</code> (Série 5 Ex 3, avec <code>entier t[]</code> à la place de <code>réel t[]</code>).</p></details>
+
+<h3>[TP5 Ex4] Tableau à deux dimensions</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>procédure affiche2D(entier t[][5], entier nbL, entier nbC)
+variables
+    entier i, j ;
+début
+    pour (i allant de 0 à nbL-1 pas 1) faire
+        pour (j allant de 0 à nbC-1 pas 1) faire
+            écrire t[i][j], " " ;
+        finpour
+        écrire "\n" ;                        // fin de ligne APRÈS la boucle sur j
+    finpour
+fin
+
+fonction avec retour entier nbOcc2D(entier t[][5], entier nbL, entier nbC, entier x)
+variables
+    entier i, j, nb ;
+début
+    nb ← 0 ;
+    pour (i allant de 0 à nbL-1 pas 1) faire
+        pour (j allant de 0 à nbC-1 pas 1) faire
+            si (t[i][j] = x) alors
+                nb ← nb + 1 ;
+            finsi
+        finpour
+    finpour
+    retourne nb ;
+fin</code></pre><p>La valeur 4 apparaît 3 fois dans le tableau de l'énoncé.</p></details>
+
+<h3>[TP5 Ex5] Cadre et diagonales</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>procédure cadre(entier t[][5], entier nbL, entier nbC)
+variables
+    entier i, j ;
+début
+    pour (i allant de 0 à nbL-1 pas 1) faire
+        pour (j allant de 0 à nbC-1 pas 1) faire
+            si ((i = 0) ou (i = nbL-1) ou (j = 0) ou (j = nbC-1)) alors
+                t[i][j] ← 1 ;
+            sinon
+                t[i][j] ← 0 ;
+            finsi
+        finpour
+    finpour
+fin
+
+procédure diagonales(entier t[][5], entier n)
+variables
+    entier i, j ;
+début
+    pour (i allant de 0 à n-1 pas 1) faire
+        pour (j allant de 0 à n-1 pas 1) faire
+            si ((i = j) ou (i + j = n-1)) alors
+                t[i][j] ← 1 ;
+            sinon
+                t[i][j] ← 0 ;
+            finsi
+        finpour
+    finpour
+fin</code></pre><p>Les deux diagonales : <code>i = j</code> et <code>i + j = n-1</code>. À connaître, c'est tombé en 2021.</p></details>
+
+<h3>[TP5 Ex7] Triangle et sapin</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>procédure triangle(entier t[][19], entier n)
+/* n lignes, 2n-1 colonnes ; le milieu est la colonne n-1 */
+variables
+    entier i, j ;
+début
+    pour (i allant de 0 à n-1 pas 1) faire
+        pour (j allant de 0 à 2*n-2 pas 1) faire
+            si ((j ≥ n-1-i) et (j ≤ n-1+i)) alors
+                t[i][j] ← 1 ;
+            sinon
+                t[i][j] ← 0 ;
+            finsi
+        finpour
+    finpour
+fin
+
+procédure afficheCar(entier t[][19], entier nbL, entier nbC, caractère c0, caractère c1)
+variables
+    entier i, j ;
+début
+    pour (i allant de 0 à nbL-1 pas 1) faire
+        pour (j allant de 0 à nbC-1 pas 1) faire
+            si (t[i][j] = 1) alors
+                écrire c1 ;
+            sinon
+                écrire c0 ;
+            finsi
+        finpour
+        écrire "\n" ;
+    finpour
+fin
+
+variables
+    entier t[10][19] ;
+    entier n, h, i ;
+début
+    n ← 4 ;
+    triangle(t, n) ;                         // un seul tableau, un seul remplissage
+    pour (h allant de 1 à n pas 1) faire
+        afficheCar(t, h, 2*n-1, ' ', '*') ;  // les h premières lignes du grand triangle
+    finpour
+fin</code></pre><pre><code>   *
+   *
+  ***
+   *
+  ***
+ *****
+   *
+  ***
+ *****
+*******</code></pre><p>L'astuce : un triangle de hauteur h, c'est les h premières lignes du grand triangle. Un seul tableau suffit.</p></details>
+
+
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

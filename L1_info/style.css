@@ -231,3 +231,8 @@ details[open] summary { margin-bottom: 8px; }
 }
 .nav-links a { color: var(--primary); text-decoration: none; font-weight: 600; }
 .nav-links a:hover { text-decoration: underline; }
+
+/* sommaires de L1_info : titre et sous-titre sur la même ligne, pas de pastille vide */
+.section-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.section-head small { color: #5b5f73; }
+.chip:empty { display: none; }

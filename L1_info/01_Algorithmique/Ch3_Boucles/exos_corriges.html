@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos corrigés — Boucles</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Algorithmique</span></div>
+<div class="page">
+<span class="chip">✍️ TD / TP corrigés</span><span class="chip">Algorithmique</span>
+<h1>✍️ Boucles — TD et TP corrigés</h1>
+<p>Cherche d'abord sur papier, puis ouvre la correction.</p>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#s3">Série 3 — Boucles</a></li>
+</ul></details></nav>
+<h2 id="s3">Série 3 — Boucles</h2>
+
+<h3>[S3 Ex1 et Ex4] Traces de boucles</h3>
+<div class="cols">
+<pre><code>pour (i allant de 1 à 4 pas 1) faire
+    x ← i + i * i ;
+finpour
+x ← x + 3 ;</code></pre>
+<pre><code>s ← 0 ; n ← 5 ;
+tantque (n &gt; 1) faire
+    s ← s + n ; n ← n - 1 ;
+fintantque
+s ← s * 2 ;</code></pre>
+</div>
+<details class="corr"><summary>Correction</summary>
+<p>Gauche : i=1 x=2 ; i=2 x=6 ; i=3 x=12 ; i=4 x=20 ; après : <strong>x = 23</strong>.</p>
+<table>
+<tr><th>test n &gt; 1</th><th>s</th><th>n</th></tr>
+<tr><td>(init)</td><td>0</td><td>5</td></tr>
+<tr><td>vrai</td><td>5</td><td>4</td></tr>
+<tr><td>vrai</td><td>9</td><td>3</td></tr>
+<tr><td>vrai</td><td>12</td><td>2</td></tr>
+<tr><td>vrai</td><td>14</td><td>1</td></tr>
+<tr><td>faux → sortie</td><td>28</td><td>1</td></tr>
+</table></details>
+
+<h3>[S3 Ex2] Carrés</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>pour (i allant de 0 à 100 pas 1) faire
+    écrire i * i ;
+finpour
+
+// impairs entre 0 et 100, ordre décroissant : 99, 97, ..., 1
+pour (i allant de 99 à 1 pas -2) faire
+    écrire i * i ;
+finpour</code></pre></details>
+
+<h3>[S3 Ex5] Somme des n premiers impairs</h3>
+<details class="corr"><summary>Correction</summary>
+<div class="cols">
+<pre><code>// avec tantque
+somme ← 0 ; k ← 1 ; cpt ← 0 ;
+tantque (cpt &lt; n) faire
+    somme ← somme + k ;
+    k ← k + 2 ;
+    cpt ← cpt + 1 ;
+fintantque</code></pre>
+<pre><code>// avec pour
+somme ← 0 ;
+pour (i allant de 1 à n pas 1) faire
+    somme ← somme + (2 * i - 1) ;
+finpour</code></pre>
+</div>
+<p>On trouve toujours n² (1, 4, 9, 16…) : bon moyen de vérifier.</p></details>
+
+<h3>[S3 Ex6] Factorielle</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>lire n ;
+tantque (n &lt; 0) faire lire n ; fintantque
+fact ← 1 ;                          // 0! = 1 : la boucle ne tourne pas
+pour (i allant de 2 à n pas 1) faire
+    fact ← fact * i ;
+finpour
+écrire n, "! = ", fact ;</code></pre></details>
+
+<h3>[S3 Ex7] Sommes jusqu'à -1</h3>
+<details class="corr"><summary>Correction a) et b)</summary>
+<pre><code>// a) jusqu'à -1
+somme ← 0 ;
+lire val ;
+tantque (val ≠ -1) faire
+    somme ← somme + val ;
+    lire val ;
+fintantque
+écrire somme ;
+
+// b) jusqu'à -1 OU n valeurs saisies
+lire n ;
+somme ← 0 ; cpt ← 0 ;
+lire val ; cpt ← 1 ;
+tantque ((val ≠ -1) et (cpt ≤ n)) faire
+    somme ← somme + val ;
+    si (cpt &lt; n) alors
+        lire val ;
+    finsi
+    cpt ← cpt + 1 ;
+fintantque
+écrire somme ;</code></pre>
+<p>Pour b) on compte les saisies : on ne relit pas après la n-ième valeur.</p></details>
+
+<h3>[S3 Ex8] Entier entre 11 et 17</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>écrire "Entier entre 11 et 17 :" ;
+lire n ;
+tantque ((n &lt; 11) ou (n &gt; 17)) faire     // négation de (11 ≤ n et n ≤ 17)
+    écrire "Hors intervalle, recommencez :" ;
+    lire n ;
+fintantque</code></pre></details>
+
+<h3>[S3 Ex9 a)] Trop grand / trop petit</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>variables
+    entier secret, essai ;
+début
+    secret ← nombreAléatoire() mod 100 + 1 ;     // entre 1 et 100
+    écrire "Devine le nombre :" ;
+    lire essai ;
+    tantque (essai ≠ secret) faire
+        si (essai &gt; secret) alors
+            écrire "Trop grand" ;
+        sinon
+            écrire "Trop petit" ;
+        finsi
+        lire essai ;
+    fintantque
+    écrire "C'est gagné !" ;
+fin</code></pre></details>
+
+<h3>[S3 Ex10 b)] Fibonacci</h3>
+<details class="corr"><summary>Correction</summary>
+<pre><code>// f0 = 1, f1 = 1, fn = fn-1 + fn-2
+lire n ;
+prec ← 1 ;        // f(i-2)
+cour ← 1 ;        // f(i-1)
+pour (i allant de 2 à n pas 1) faire
+    suiv ← prec + cour ;
+    prec ← cour ;
+    cour ← suiv ;
+finpour
+écrire "f", n, " = ", cour ;     // pour n = 0 ou 1 la boucle ne tourne pas : 1 ✔</code></pre>
+<p>Suite : 1, 1, 2, 3, 5, 8, 13, 21…</p></details>
+
+
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

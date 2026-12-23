@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours — Virgule fixe et flottante</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">📖 Cours</span><span class="chip">Représentation de l'information</span>
+<h1>🌊 Virgule fixe et flottante</h1>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#fixe">Virgule fixe</a></li>
+<li><a href="#flottant">Virgule flottante</a></li>
+</ul></details></nav>
+<h2 id="fixe">Virgule fixe</h2>
+<p>La virgule est à une place fixée une fois pour toutes. Format <strong>[5,3]</strong> sur un octet : 5 bits avant la virgule, 3 après.</p>
+<ul>
+<li>11000101 en [5,3] non signé = (11000,101)₂ = 16+8+0,5+0,125 = <strong>24,625</strong>.</li>
+<li>Pas (écart entre deux valeurs) : 2⁻³ = 0,125. Non signé : de 0 à 31,875. Signé (C2) : de −16 (10000000) à 15,875 (01111111).</li>
+<li>Signé : on code la valeur comme un entier C2 sur 8 bits puis on divise par 2³ = 8. Ex. 10010010 → 146 − 256 = −110 → −110/8 = <strong>−13,75</strong>.</li>
+<li>Un nombre qui demande plus de 3 bits après la virgule (3,5625 = 11,1001) n'est pas représentable en [5,3] → il faut un autre format, par ex. [4,4].</li>
+</ul>
+
+
+<h2 id="flottant">Virgule flottante</h2>
+<p>On écrit N = M × B<sup>E</sup> (M mantisse, E exposant). 27,9803 = 0,279803 × 10².</p>
+<h3>Norme IEEE 754 (principe)</h3>
+<ol>
+<li><strong>Signe</strong> S : 0 pour +, 1 pour −.</li>
+<li>On écrit |N| en binaire puis on le <strong>normalise</strong> : |N| = 1,xxxx × 2<sup>E</sup>. Le « 1, » n'est <strong>pas stocké</strong> (bit caché) : on ne garde que xxxx (la mantisse normalisée).</li>
+<li>L'exposant est stocké <strong>biaisé</strong> (« par excès ») : on écrit E + biais, avec biais = 2<sup>k−1</sup> − 1 si l'exposant a k bits. L'exposant codé 0…0 est réservé (au zéro).</li>
+</ol>
+<table>
+<tr><th>Format</th><th>signe</th><th>exposant</th><th>biais</th><th>mantisse</th></tr>
+<tr><td>[S,3,4] sur 1 octet (TD)</td><td>1 bit</td><td>3 bits</td><td>2² − 1 = <strong>3</strong></td><td>4 bits</td></tr>
+<tr><td>IEEE 754 simple précision (32 bits, <code>float</code>)</td><td>1 bit</td><td>8 bits</td><td>2⁷ − 1 = <strong>127</strong></td><td>23 bits</td></tr>
+</table>
+<h3>Exemple de codage [S,3,4] : 6,25</h3>
+<pre><code>6,25 = (110,01)₂ = (1,1001)₂ × 2²
+S = 0 ; exposant = 2 + 3 = 5 = 101 ; mantisse = 1001
+→ 0 101 1001 = 01011001 = (59)₁₆</code></pre>
+<h3>Exemple de codage IEEE 754 : −123,5</h3>
+<pre><code>123,5 = (1111011,1)₂ = (1,1110111)₂ × 2⁶
+S = 1 ; exposant = 6 + 127 = 133 = 10000101
+mantisse = 1110111 complétée à 23 bits : 11101110000000000000000
+→ 1 10000101 11101110000000000000000 = C2 F7 00 00</code></pre>
+<h3>Exemple de décodage IEEE 754 : C1 18 00 00</h3>
+<pre><code>1100 0001 0001 1000 0000 ... → 1 | 10000010 | 00110000000000000000000
+signe 1 → négatif ; exposant 130 − 127 = 3 ; mantisse (1,0011)₂ = 1,1875
+→ −1,1875 × 2³ = −9,5</code></pre>
+<div class="box warn"><span class="box-title">⚠️ Précision limitée</span>
+Avec 23 bits de mantisse, un <code>float</code> a ≈ 7 chiffres significatifs. 10¹⁴ est stocké 100000000376832 et <code>x − 1</code> donne la même valeur : « 1 » est trop petit pour modifier x (TD3 machine). Et 0,1 n'est pas exact, donc <code>y</code> n'atteint jamais exactement 10 en ajoutant 0,1.</div>
+
+
+<div class="nav-links"><span><a href="index.html">← Chapitre 3</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

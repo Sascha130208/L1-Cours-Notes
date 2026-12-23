@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos interactifs — Tableaux</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+<link rel="stylesheet" href="../../_commun/exos.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Algorithmique</span></div>
+<div class="page">
+<span class="chip">🕹️ Exos interactifs</span><span class="chip">Algorithmique</span>
+<h1>🕹️ Tableaux</h1>
+<p>Ta progression est gardée dans ce navigateur. Bloqué ? <a href="cours.html">Relis le cours</a>.</p>
+<noscript><p>Active JavaScript pour faire les exercices.</p></noscript>
+<div id="exos"></div>
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="../00_Tout_le_programme/index.html">🎯 Tout le programme →</a></span></div>
+<script src="../../_commun/algo.js"></script>
+<script src="../../_commun/exos.js"></script>
+<script>
+Exos.page('algo-ch5', [
+{ titre: 'Comprendre les tableaux', exos: [
+ { t:'trou', l:'algo', titre:'Indices', q:'On déclare <code>entier t[5] ;</code>', code:`Première case :  t[{{0}}]
+Dernière case :  t[{{4}}]
+Nombre de cases : {{5}}
+Si la longueur est lg, la dernière case est t[{{lg - 1}}]
+La case symétrique de t[i] est t[{{lg - 1 - i||lg - i - 1}}]` },
+ { t:'qcm', q:'<code>a</code> est un entier qui vaut 1, <code>t[0]</code> vaut 1. On appelle une procédure qui met 9 dans ses deux paramètres (l\'entier et <code>t[0]</code>). Après l\'appel :', c:['a = 9 et t[0] = 9','a = 1 et t[0] = 9','a = 1 et t[0] = 1','a = 9 et t[0] = 1'], r:1, e:'L\'entier est copié ; pour le tableau, c\'est son adresse qui est passée, donc la procédure travaille sur le vrai tableau.' },
+ { t:'qcm', q:'On veut savoir si un tableau est trié en comparant <code>t[i]</code> et <code>t[i+1]</code>. Quelle condition de boucle ?', c:['<code>i &lt; lg</code>','<code>i ≤ lg</code>','<code>i + 1 &lt; lg</code>'], r:2, e:'Sinon, au dernier tour, on lit <code>t[lg]</code> qui n\'existe pas.' },
+ { t:'trace', titre:'Parcours d\'un tableau', entrees:[4,9,6], code:`variables
+    entier t[3], i, iMax ;
+début
+    lire t[0], t[1], t[2] ;
+    iMax ← 0 ;
+    pour (i allant de 1 à 2 pas 1) faire
+        si (t[i] > t[iMax]) alors
+            iMax ← i ;
+        finsi
+    finpour
+    écrire iMax ;
+fin`, e:'iMax garde l\'<strong>indice</strong> du plus grand, pas sa valeur.' }
+]},
+{ titre: 'Compléter les grands classiques', exos: [
+ { t:'trou', l:'algo', titre:'Chercher x dans un tableau', q:'On s\'arrête dès qu\'on a trouvé.', code:`trouve ← {{faux}} ;
+i ← {{0}} ;
+tantque ((i < {{lg}}) et ({{non trouve||trouve = faux}})) faire
+    si ({{t[i] = x||x = t[i]}}) alors
+        trouve ← {{vrai}} ;
+    sinon
+        i ← {{i + 1||1 + i}} ;
+    finsi
+fintantque` },
+ { t:'trou', l:'algo', titre:'Recherche dichotomique', q:'Le tableau est trié dans l\'ordre croissant.', code:`deb ← 0 ;
+der ← {{lg - 1}} ;
+trouve ← faux ;
+tantque ((deb {{≤}} der) et (non trouve)) faire
+    milieu ← {{(deb + der) div 2||(der + deb) div 2}} ;
+    si (t[milieu] = x) alors
+        trouve ← vrai ;
+    sinon
+        si (x < t[milieu]) alors
+            {{der}} ← {{milieu - 1}} ;
+        sinon
+            {{deb}} ← {{milieu + 1}} ;
+        finsi
+    finsi
+fintantque`, i:'Si x est plus petit que le milieu, il ne peut être qu\'à gauche : c\'est la fin <code>der</code> qui bouge.' },
+ { t:'trace', titre:'Dichotomie à la main', q:'On cherche 35 dans 4, 10, 20, 21, 35, 40, 55 (indices 0 à 6).', code:`variables
+    entier deb, der, milieu ;
+début
+    deb ← 0 ;
+    der ← 6 ;
+    milieu ← (deb + der) div 2 ;
+    deb ← milieu + 1 ;
+    milieu ← (deb + der) div 2 ;
+    der ← milieu - 1 ;
+    milieu ← (deb + der) div 2 ;
+    écrire "trouvé en ", milieu ;
+fin`, e:'t[3] = 21 &lt; 35 : à droite. t[5] = 40 > 35 : à gauche. t[4] = 35 : trouvé en 3 tests.' },
+ { t:'ordre', l:'algo', titre:'Échanger deux cases', lignes:['procédure échange(entier t[], entier i, entier j)','variables','entier tmp ;','début','tmp ← t[i] ;','t[i] ← t[j] ;','t[j] ← tmp ;','fin'], tests:[{prog:'variables\n entier t[2] ;\ndébut\n t[0] ← 3 ; t[1] ← 7 ;\n échange(t, 0, 1) ;\n écrire t[0], " ", t[1] ;\nfin',vals:[7,3],nom:'échange de 3 et 7'}] }
+]},
+{ titre: 'Écrire des fonctions sur les tableaux', intro:'La page appelle ta fonction sur plusieurs tableaux. Tu peux ajouter un programme principal pour faire tes propres essais avec « Lancer ».', exos: (function () {
+  function prog(v, fin, extra) { return 'variables\n entier t[' + v.length + '], k ;\n' + (extra || '') + 'début\n' + v.map(function (x, i) { return ' t[' + i + '] ← ' + x + ' ;\n'; }).join('') + fin + '\nfin'; }
+  function app(v, a, r) { return { prog: prog(v, ' écrire ' + a + ' ;'), vals: [r], nom: '[' + v.join(', ') + '] : ' + a }; }
+  function apres(v, a, w) { return { prog: prog(v, ' ' + a + ' ;\n pour (k allant de 0 à ' + (v.length - 1) + ' pas 1) faire\n écrire t[k] ;\n finpour'), vals: w, nom: '[' + v.join(', ') + '] après ' + a }; }
+  return [
+ { t:'code', titre:'Somme', q:'<code>somme(t, lg)</code> renvoie la somme des lg cases.', depart:`fonction avec retour entier somme(entier t[], entier lg)
+variables
+
+début
+
+fin`, tests:[app([4,9,6],'somme(t, 3)',19),app([-2,2],'somme(t, 2)',0),app([7],'somme(t, 1)',7)], sol:`fonction avec retour entier somme(entier t[], entier lg)
+variables
+    entier i, s ;
+début
+    s ← 0 ;
+    pour (i allant de 0 à lg-1 pas 1) faire
+        s ← s + t[i] ;
+    finpour
+    retourne s ;
+fin` },
+ { t:'code', titre:'rechercheTab (examen 2024, question 7)', q:'Renvoie la position de x dans le tableau, ou <code>-1</code> s\'il n\'y est pas.', depart:`fonction avec retour entier rechercheTab(entier t[], entier lg, entier x)
+variables
+
+début
+
+fin`, tests:[app([4,10,20,35],'rechercheTab(t, 4, 20)',2),app([4,10,20,35],'rechercheTab(t, 4, 4)',0),app([4,10,20,35],'rechercheTab(t, 4, 35)',3),app([4,10,20,35],'rechercheTab(t, 4, 11)',-1)], sol:`fonction avec retour entier rechercheTab(entier t[], entier lg, entier x)
+variables
+    entier i, pos ;
+début
+    pos ← -1 ;
+    i ← 0 ;
+    tantque ((i < lg) et (pos = -1)) faire
+        si (t[i] = x) alors
+            pos ← i ;
+        finsi
+        i ← i + 1 ;
+    fintantque
+    retourne pos ;
+fin` },
+ { t:'code', titre:'Tableau trié ?', q:'<code>estTrie(t, lg)</code> renvoie <code>vrai</code> si le tableau est dans l\'ordre croissant (valeurs égales acceptées).', i:'Pars de <code>ok ← vrai</code> et passe à faux au premier contre-exemple.', depart:`fonction avec retour booléen estTrie(entier t[], entier lg)
+variables
+    entier i ;
+    booléen ok ;
+début
+
+fin`, tests:[app([1,3,3,8],'estTrie(t, 4)','vrai'),app([1,5,2],'estTrie(t, 3)','faux'),app([9,1],'estTrie(t, 2)','faux'),app([6],'estTrie(t, 1)','vrai')], sol:`fonction avec retour booléen estTrie(entier t[], entier lg)
+variables
+    entier i ;
+    booléen ok ;
+début
+    ok ← vrai ;
+    i ← 0 ;
+    tantque ((i + 1 < lg) et ok) faire
+        si (t[i] > t[i + 1]) alors
+            ok ← faux ;
+        finsi
+        i ← i + 1 ;
+    fintantque
+    retourne ok ;
+fin` },
+ { t:'code', titre:'Palindrome (examen 2022)', q:'<code>palindrome(t, lg)</code> renvoie <code>vrai</code> si le tableau se lit pareil dans les deux sens.', depart:`fonction avec retour booléen palindrome(entier t[], entier lg)
+variables
+
+début
+
+fin`, tests:[app([1,2,3,2,1],'palindrome(t, 5)','vrai'),app([1,2,2,1],'palindrome(t, 4)','vrai'),app([1,2,3],'palindrome(t, 3)','faux'),app([1,2,3,1],'palindrome(t, 4)','faux')], sol:`fonction avec retour booléen palindrome(entier t[], entier lg)
+variables
+    entier i ;
+    booléen ok ;
+début
+    ok ← vrai ;
+    i ← 0 ;
+    tantque ((i < lg div 2) et ok) faire
+        si (t[i] ≠ t[lg - 1 - i]) alors
+            ok ← faux ;
+        finsi
+        i ← i + 1 ;
+    fintantque
+    retourne ok ;
+fin` },
+ { t:'code', titre:'Inverser un tableau', q:'La procédure <code>inverser(t, lg)</code> retourne le tableau sur lui-même : 1, 2, 3 devient 3, 2, 1.', i:'Échange t[i] avec sa case symétrique, et arrête-toi au milieu.', depart:`procédure inverser(entier t[], entier lg)
+variables
+
+début
+
+fin`, tests:[apres([1,2,3],'inverser(t, 3)',[3,2,1]),apres([5,6,7,8],'inverser(t, 4)',[8,7,6,5])], sol:`procédure inverser(entier t[], entier lg)
+variables
+    entier i, tmp ;
+début
+    pour (i allant de 0 à lg div 2 - 1 pas 1) faire
+        tmp ← t[i] ;
+        t[i] ← t[lg - 1 - i] ;
+        t[lg - 1 - i] ← tmp ;
+    finpour
+fin` },
+ { t:'code', titre:'⭐ Tri par sélection du maximum', q:'Écris <code>posMax(t, n)</code> (indice du plus grand entre les cases 0 et n) et la procédure <code>triSelMax(t, lg)</code>.', i:'Pour ifin allant de lg-1 à 1 : cherche le maximum entre 0 et ifin, puis échange-le avec t[ifin].', depart:`fonction avec retour entier posMax(entier t[], entier n)
+/* indice de la plus grande valeur entre les cases 0 et n */
+variables
+
+début
+
+fin
+
+procédure triSelMax(entier t[], entier lg)
+variables
+
+début
+
+fin`, tests:[app([4,9,6],'posMax(t, 2)',1),app([4,9,6],'posMax(t, 0)',0),apres([35,40,4,21,10,20],'triSelMax(t, 6)',[4,10,20,21,35,40]),apres([3,1,3],'triSelMax(t, 3)',[1,3,3])], sol:`fonction avec retour entier posMax(entier t[], entier n)
+/* indice de la plus grande valeur entre les cases 0 et n */
+variables
+    entier i, iMax ;
+début
+    iMax ← 0 ;
+    pour (i allant de 1 à n pas 1) faire
+        si (t[i] > t[iMax]) alors
+            iMax ← i ;
+        finsi
+    finpour
+    retourne iMax ;
+fin
+
+procédure triSelMax(entier t[], entier lg)
+variables
+    entier ifin, im, tmp ;
+début
+    pour (ifin allant de lg-1 à 1 pas -1) faire
+        im ← posMax(t, ifin) ;
+        tmp ← t[im] ;
+        t[im] ← t[ifin] ;
+        t[ifin] ← tmp ;
+    finpour
+fin` }
+  ]; })() }
+]);
+</script>
+</div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos interactifs — Boucles</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+<link rel="stylesheet" href="../../_commun/exos.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Algorithmique</span></div>
+<div class="page">
+<span class="chip">🕹️ Exos interactifs</span><span class="chip">Algorithmique</span>
+<h1>🕹️ Boucles</h1>
+<p>Ta progression est gardée dans ce navigateur. Bloqué ? <a href="cours.html">Relis le cours</a>.</p>
+<noscript><p>Active JavaScript pour faire les exercices.</p></noscript>
+<div id="exos"></div>
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="../Ch4_Fonctions_Procedures/index.html">Chapitre 4 · Fonctions et procédures →</a></span></div>
+<script src="../../_commun/algo.js"></script>
+<script src="../../_commun/exos.js"></script>
+<script>
+Exos.page('algo-ch3', [
+{ titre: 'Comprendre les boucles', exos: [
+ { t:'qcm', q:'Quelle boucle pour une saisie contrôlée (« recommence tant que n est négatif ») ?', c:['<code>pour</code>, car on répète','<code>tantque</code>, car on ne sait pas combien d\'essais il faudra','les deux conviennent'], r:1, fixe:1, e:'Nombre de tours connu : <code>pour</code>. Inconnu : <code>tantque</code>.' },
+ { t:'trou', l:'algo', titre:'Combien de tours ?', code:`pour (i allant de 1 à 10 pas 1)       {{10}} tours
+pour (i allant de 0 à 10 pas 1)       {{11}} tours
+pour (i allant de 0 à 10 pas 2)       {{6}} tours
+pour (i allant de 10 à 1 pas -1)      {{10}} tours
+pour (i allant de 5 à 5 pas 1)        {{1}} tour`, i:'De a à b avec un pas de 1 : b − a + 1 tours.' },
+ { t:'qcm', q:'<pre>x ← 1 ;\ntantque (x ≠ 10) faire\n    x ← 2 * x ;\nfintantque</pre>Que se passe-t-il ?', c:['x vaut 10 à la fin','La boucle fait 4 tours','La boucle ne s\'arrête jamais','On n\'entre pas dans la boucle'], r:2, e:'x prend 1, 2, 4, 8, 16… et ne vaut jamais 10. Avec <code>x &lt; 10</code>, elle s\'arrêterait.' },
+ { t:'qcm', q:'À la sortie de <code>tantque ((a > 0) et (b &lt; 0)) faire … fintantque</code>, on est sûr que…', c:['<code>(a ≤ 0) et (b ≥ 0)</code>','<code>(a ≤ 0) ou (b ≥ 0)</code>','<code>(a &lt; 0) ou (b > 0)</code>'], r:1, e:'On sort quand la condition devient fausse : sa négation est vraie (De Morgan).' }
+]},
+{ titre: 'Traces de boucles', exos: [
+ { t:'trace', titre:'Boucle pour (Série 3, Ex 1)', code:`variables
+    entier i, x ;
+début
+    pour (i allant de 1 à 4 pas 1) faire
+        x ← i + i * i ;
+    finpour
+    x ← x + 3 ;
+    écrire x ;
+fin` },
+ { t:'trace', titre:'Boucle tantque (Série 3, Ex 4)', code:`variables
+    entier s, n ;
+début
+    s ← 0 ;
+    n ← 4 ;
+    tantque (n > 1) faire
+        s ← s + n ;
+        n ← n - 1 ;
+    fintantque
+    s ← s * 2 ;
+    écrire s ;
+fin`, i:'N\'oublie pas le dernier test : celui qui est faux et qui fait sortir.' },
+ { t:'trace', titre:'Les chiffres d\'un nombre', entrees:[472], code:`variables
+    entier n, c, s ;
+début
+    lire n ;
+    s ← 0 ;
+    tantque (n > 0) faire
+        c ← n mod 10 ;
+        s ← s + c ;
+        n ← n div 10 ;
+    fintantque
+    écrire s ;
+fin`, e:'<code>mod 10</code> donne le dernier chiffre, <code>div 10</code> l\'enlève. On obtient la somme des chiffres : 2 + 7 + 4 = 13.' }
+]},
+{ titre: 'Les patrons à savoir réécrire', intro:'Ce sont les briques de presque tous les exercices d\'examen.', exos: [
+ { t:'trou', l:'algo', titre:'Saisie contrôlée : une note entre 0 et 20', code:`écrire "Donnez une note :" ;
+lire {{note}} ;
+tantque ({{(note < 0) ou (note > 20)||(note > 20) ou (note < 0)||note < 0 ou note > 20||note > 20 ou note < 0}}) faire
+    écrire "Erreur, recommencez :" ;
+    {{lire note ;}}
+fintantque`, i:'La condition est la <strong>négation</strong> de ce qu\'on veut. Et sans nouvelle lecture dans la boucle, elle ne s\'arrête jamais.' },
+ { t:'trou', l:'algo', titre:'Transformer un pour en tantque (partiel 2024)', q:'Réécris <code>pour (i allant de 1 à n pas 2) faire écrire i ; finpour</code>.', code:`{{i ← 1 ;}}
+tantque ({{i ≤ n||i < n + 1||n ≥ i}}) faire
+    écrire i ;
+    {{i ← i + 2 ;||i ← 2 + i ;}}
+fintantque` },
+ { t:'ordre', l:'algo', titre:'Somme jusqu\'à -1 (Série 3, Ex 7)', q:'L\'utilisateur tape des nombres et finit par -1. On affiche leur somme.', lignes:['variables','entier val, somme ;','début','somme ← 0 ;','lire val ;','tantque (val ≠ -1) faire','somme ← somme + val ;','lire val ;','fintantque','écrire somme ;','fin'], tests:[{e:[4,6,10,-1],vals:[20]},{e:[-1],vals:[0]}], i:'On lit une première fois <strong>avant</strong> la boucle, puis à la <strong>fin</strong> de chaque tour.' }
+]},
+{ titre: 'À toi d\'écrire', exos: [
+ { t:'code', titre:'Factorielle (Série 3, Ex 6)', q:'Lis n ≥ 0 et affiche n! (rappel : 0! = 1).', entrees:[5], depart:`variables
+    entier n, i, fact ;
+début
+    lire n ;
+
+    écrire n, "! = ", fact ;
+fin`, tests:[{e:[5],vals:[120]},{e:[0],vals:[1]},{e:[1],vals:[1]},{e:[7],vals:[5040]}], sol:`variables
+    entier n, i, fact ;
+début
+    lire n ;
+    fact ← 1 ;
+    pour (i allant de 2 à n pas 1) faire
+        fact ← fact * i ;
+    finpour
+    écrire n, "! = ", fact ;
+fin` },
+ { t:'code', titre:'Saisie contrôlée', q:'Demande un entier jusqu\'à ce qu\'il soit entre 11 et 17 inclus, puis affiche-le.', entrees:[3,20,12], depart:`variables
+    entier n ;
+début
+    écrire "Entier entre 11 et 17 : " ;
+
+    écrire "Merci : ", n ;
+fin`, tests:[{e:[12],vals:[12]},{e:[3,20,11],vals:[11]},{e:[18,10,17],vals:[17]}], sol:`variables
+    entier n ;
+début
+    écrire "Entier entre 11 et 17 : " ;
+    lire n ;
+    tantque ((n < 11) ou (n > 17)) faire
+        écrire "Hors intervalle, recommencez : " ;
+        lire n ;
+    fintantque
+    écrire "Merci : ", n ;
+fin` },
+ { t:'code', titre:'Compter les pairs', q:'Lis n, puis n entiers. Affiche combien sont pairs.', entrees:[4,3,8,2,5], depart:`variables
+    entier n, i, val, nb ;
+début
+    lire n ;
+
+fin`, tests:[{e:[4,3,8,2,5],vals:[2],},{e:[3,1,3,5],vals:[0]},{e:[2,10,20],vals:[2]}], sol:`variables
+    entier n, i, val, nb ;
+début
+    lire n ;
+    nb ← 0 ;
+    pour (i allant de 1 à n pas 1) faire
+        lire val ;
+        si (val mod 2 = 0) alors
+            nb ← nb + 1 ;
+        finsi
+    finpour
+    écrire "Nombre de pairs : ", nb ;
+fin` },
+ { t:'code', titre:'Maximum de n valeurs', q:'Lis n ≥ 1, puis n entiers (peut-être tous négatifs). Affiche le plus grand.', entrees:[3,-7,-2,-9], i:'N\'initialise pas max à 0 : prends la première valeur lue.', depart:`variables
+    entier n, i, val, max ;
+début
+    lire n ;
+
+fin`, tests:[{e:[4,3,8,2,5],vals:[8]},{e:[3,-7,-2,-9],vals:[-2]},{e:[1,6],vals:[6]}], sol:`variables
+    entier n, i, val, max ;
+début
+    lire n ;
+    lire val ;
+    max ← val ;
+    pour (i allant de 2 à n pas 1) faire
+        lire val ;
+        si (val > max) alors
+            max ← val ;
+        finsi
+    finpour
+    écrire "Maximum : ", max ;
+fin` },
+ { t:'code', titre:'Nombre de chiffres', q:'Lis un entier strictement positif et affiche combien il a de chiffres.', entrees:[4072], depart:`variables
+    entier n, nb ;
+début
+    lire n ;
+
+fin`, tests:[{e:[4072],vals:[4]},{e:[7],vals:[1]},{e:[10000],vals:[5]}], sol:`variables
+    entier n, nb ;
+début
+    lire n ;
+    nb ← 0 ;
+    tantque (n > 0) faire
+        nb ← nb + 1 ;
+        n ← n div 10 ;
+    fintantque
+    écrire "Nombre de chiffres : ", nb ;
+fin` },
+ { t:'code', titre:'Fibonacci (Série 3, Ex 10)', q:'f<sub>0</sub> = 1, f<sub>1</sub> = 1, puis chaque terme est la somme des deux précédents. Lis n et affiche f<sub>n</sub>.', entrees:[6], depart:`variables
+    entier n, i, prec, cour, suiv ;
+début
+    lire n ;
+
+fin`, tests:[{e:[6],vals:[13]},{e:[0],vals:[1]},{e:[1],vals:[1]},{e:[2],vals:[2]},{e:[10],vals:[89]}], sol:`variables
+    entier n, i, prec, cour, suiv ;
+début
+    lire n ;
+    prec ← 1 ;
+    cour ← 1 ;
+    pour (i allant de 2 à n pas 1) faire
+        suiv ← prec + cour ;
+        prec ← cour ;
+        cour ← suiv ;
+    finpour
+    écrire "f", n, " = ", cour ;
+fin` },
+ { t:'code', titre:'Dessiner un triangle', q:'Lis n et dessine un triangle rectangle d\'étoiles. Pour n = 3 :<pre>*\n**\n***</pre><code>écrire "\\n" ;</code> passe à la ligne.', entrees:[3], i:'Une boucle pour les lignes, et dedans une boucle pour les étoiles de la ligne.', depart:`variables
+    entier n, lig, col ;
+début
+    lire n ;
+
+fin`, tests:[{e:[3],texte:'*\n**\n***'},{e:[1],texte:'*'},{e:[5],texte:'*\n**\n***\n****\n*****'}], sol:`variables
+    entier n, lig, col ;
+début
+    lire n ;
+    pour (lig allant de 1 à n pas 1) faire
+        pour (col allant de 1 à lig pas 1) faire
+            écrire "*" ;
+        finpour
+        écrire "\\n" ;
+    finpour
+fin` }
+]}
+]);
+</script>
+</div>
+</body>
+</html>

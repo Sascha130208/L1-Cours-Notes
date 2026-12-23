@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos interactifs — Fonctions et procédures</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+<link rel="stylesheet" href="../../_commun/exos.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Algorithmique</span></div>
+<div class="page">
+<span class="chip">🕹️ Exos interactifs</span><span class="chip">Algorithmique</span>
+<h1>🕹️ Fonctions et procédures</h1>
+<p>Ta progression est gardée dans ce navigateur. Bloqué ? <a href="cours.html">Relis le cours</a>.</p>
+<noscript><p>Active JavaScript pour faire les exercices.</p></noscript>
+<div id="exos"></div>
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="../Ch5_Tableaux/index.html">Chapitre 5 · Tableaux →</a></span></div>
+<script src="../../_commun/algo.js"></script>
+<script src="../../_commun/exos.js"></script>
+<script>
+Exos.page('algo-ch4', [
+{ titre: 'Lire et appeler une fonction', exos: [
+ { t:'qcm', q:'Avec <code>fonction avec retour réel puissance(réel a, entier b)</code> et <code>réel x, z ; entier y ;</code>, quels appels sont <strong>corrects</strong> ?', c:['<code>z ← puissance(x, y) ;</code>','<code>puissance(x, y) ;</code>','<code>z ← puissance(y - 0.5, 3) ;</code>','<code>z ← puissance(3, x) ;</code>','<code>z ← puissance(réel x, entier y) ;</code>'], r:[0,2], e:'Seul sur sa ligne, le résultat est perdu. Le 2e paramètre doit être un entier. On ne remet jamais les types dans un appel.' },
+ { t:'qcm', q:'<pre>procédure affecter()\nvariables\n    entier x ;\ndébut\n    x ← 2 ;\nfin\n\nvariables\n    entier x ;\ndébut\n    x ← 1 ;\n    affecter() ;\n    écrire x ;\nfin</pre>Qu\'est-ce qui s\'affiche ?', c:['1','2','Rien, il y a une erreur'], r:0, fixe:1, e:'Le x de la procédure est une <strong>autre</strong> boîte, locale, qui disparaît à la fin de l\'appel.' },
+ { t:'qcm', q:'Quelle différence entre <code>écrire res ;</code> et <code>retourne res ;</code> ?', c:['Aucune','<code>écrire</code> affiche à l\'écran, <code>retourne</code> donne la valeur au programme qui appelle','<code>retourne</code> affiche puis arrête le programme'], r:1, e:'C\'est l\'erreur la plus fréquente : si la fonction affiche au lieu de retourner, on ne peut pas réutiliser son résultat.' },
+ { t:'trou', l:'algo', titre:'Compléter une fonction', q:'La fonction renvoie le plus grand de ses deux paramètres.', code:`{{fonction}} avec retour {{entier}} plusGrand(entier a, {{entier}} b)
+variables
+    entier max ;
+début
+    si (a > b) alors
+        max ← {{a}} ;
+    sinon
+        max ← {{b}} ;
+    finsi
+    {{retourne}} max ;
+fin` },
+ { t:'trace', titre:'Suivre un appel', q:'La colonne <code>double.x</code> est la variable x de la fonction. Le <code>retourne</code> a sa ligne, mais il ne change aucune variable.', code:`fonction avec retour entier double(entier x)
+début
+    x ← 2 * x ;
+    retourne x ;
+fin
+
+variables
+    entier a, b ;
+début
+    a ← 5 ;
+    b ← double(a) ;
+    écrire a, " ", b ;
+fin`, e:'a vaut toujours 5 : la fonction a travaillé sur une copie.' }
+]},
+{ titre: 'Écrire des fonctions', intro:'Écris seulement la fonction, pas de programme principal : la page s\'occupe de l\'appeler. « Lancer » essaie l\'appel que tu choisis.', exos: [
+ { t:'code', titre:'plusGrand (TP4, Ex 2)', q:'<code>plusGrand(a, b)</code> renvoie le plus grand des deux entiers.', appel:'plusGrand(3, 8)', depart:`fonction avec retour entier plusGrand(entier a, entier b)
+début
+
+fin`, tests:[{appel:'plusGrand(3, 8)',r:8},{appel:'plusGrand(9, 2)',r:9},{appel:'plusGrand(-4, -1)',r:-1},{appel:'plusGrand(plusGrand(1, 7), 5)',r:7}], sol:`fonction avec retour entier plusGrand(entier a, entier b)
+variables
+    entier max ;
+début
+    max ← a ;
+    si (b > a) alors
+        max ← b ;
+    finsi
+    retourne max ;
+fin` },
+ { t:'code', titre:'puissance (examen 2024, question 2)', q:'<code>puiss(a, b)</code> renvoie a<sup>b</sup> avec b ≥ 0. Le calcul se fait avec une boucle.', appel:'puiss(2, 10)', depart:`fonction avec retour entier puiss(entier a, entier b)
+variables
+
+début
+
+fin`, tests:[{appel:'puiss(2, 10)',r:1024},{appel:'puiss(5, 0)',r:1},{appel:'puiss(-3, 3)',r:-27}], sol:`fonction avec retour entier puiss(entier a, entier b)
+variables
+    entier i, res ;
+début
+    res ← 1 ;
+    pour (i allant de 1 à b pas 1) faire
+        res ← res * a ;
+    finpour
+    retourne res ;
+fin` },
+ { t:'code', titre:'sommeChiffres', q:'<code>sommeChiffres(n)</code> renvoie la somme des chiffres de n (n ≥ 0).', appel:'sommeChiffres(472)', depart:`fonction avec retour entier sommeChiffres(entier n)
+variables
+
+début
+
+fin`, tests:[{appel:'sommeChiffres(472)',r:13},{appel:'sommeChiffres(0)',r:0},{appel:'sommeChiffres(1009)',r:10}], sol:`fonction avec retour entier sommeChiffres(entier n)
+variables
+    entier somme ;
+début
+    somme ← 0 ;
+    tantque (n > 0) faire
+        somme ← somme + n mod 10 ;
+        n ← n div 10 ;
+    fintantque
+    retourne somme ;
+fin` },
+ { t:'code', titre:'estPremier (examen 2024, question 5)', q:'<code>estPremier(n)</code> renvoie <code>vrai</code> si n est premier. Attention à 0, 1 et 2.', appel:'estPremier(17)', i:'Pars de <code>premier ← vrai</code>, et passe à faux dès qu\'un d entre 2 et √n divise n. On s\'arrête quand d*d > n.', depart:`fonction avec retour booléen estPremier(entier n)
+variables
+    entier d ;
+    booléen premier ;
+début
+
+fin`, tests:[{appel:'estPremier(17)',r:'vrai'},{appel:'estPremier(1)',r:'faux'},{appel:'estPremier(2)',r:'vrai'},{appel:'estPremier(25)',r:'faux'},{appel:'estPremier(0)',r:'faux'},{appel:'estPremier(97)',r:'vrai'}], sol:`fonction avec retour booléen estPremier(entier n)
+variables
+    entier d ;
+    booléen premier ;
+début
+    premier ← (n ≥ 2) ;
+    d ← 2 ;
+    tantque ((d * d ≤ n) et premier) faire
+        si (n mod d = 0) alors
+            premier ← faux ;
+        finsi
+        d ← d + 1 ;
+    fintantque
+    retourne premier ;
+fin` },
+ { t:'code', titre:'saisieSup (examen 2024, question 4)', q:'<code>saisieSup(a)</code> demande un entier à l\'utilisateur jusqu\'à ce qu\'il soit <strong>strictement supérieur</strong> à a, puis le renvoie.', appel:'saisieSup(10)', entrees:[3,10,11], depart:`fonction avec retour entier saisieSup(entier a)
+variables
+    entier x ;
+début
+
+fin`, tests:[{appel:'saisieSup(10)',e:[3,10,11],r:11,nom:'saisieSup(10), on tape 3, 10, 11'},{appel:'saisieSup(0)',e:[5],r:5,nom:'saisieSup(0), on tape 5'}], sol:`fonction avec retour entier saisieSup(entier a)
+variables
+    entier x ;
+début
+    écrire "Entier strictement supérieur à ", a, " : " ;
+    lire x ;
+    tantque (x ≤ a) faire
+        écrire "Erreur, recommencez : " ;
+        lire x ;
+    fintantque
+    retourne x ;
+fin` },
+ { t:'code', titre:'Trouve les erreurs', q:'Cette fonction doit renvoyer la moyenne de deux entiers. Elle contient <strong>3 erreurs du cours 5</strong>. Corrige-les.', appel:'moyenne(3, 8)', depart:`fonction avec retour entier moyenne(entier a, b)
+variables
+    réel moy ;
+début
+    moy ← (a + b) / 2 ;
+    écrire moy ;
+fin`, tests:[{appel:'moyenne(3, 8)',r:5.5},{appel:'moyenne(4, 6)',r:5}], e:'Le type du résultat est <code>réel</code>, chaque paramètre a son type (<code>entier a, entier b</code>), et on <code>retourne</code> au lieu d\'<code>écrire</code>.', sol:`fonction avec retour réel moyenne(entier a, entier b)
+variables
+    réel moy ;
+début
+    moy ← (a + b) / 2 ;
+    retourne moy ;
+fin` },
+ { t:'code', titre:'Une procédure : ligne d\'étoiles', q:'La procédure <code>ligne(n)</code> affiche n étoiles puis passe à la ligne (<code>"\\n"</code>). Écris aussi un programme qui dessine un carré de 3 × 3.', entrees:[], depart:`procédure ligne(entier n)
+variables
+
+début
+
+fin
+
+variables
+
+début
+
+fin`, tests:[{e:[],texte:'***\n***\n***',nom:'carré 3 × 3'},{prog:'début\n ligne(5) ;\n ligne(2) ;\nfin',texte:'*****\n**',nom:'ligne(5) puis ligne(2)'}], sol:`procédure ligne(entier n)
+variables
+    entier i ;
+début
+    pour (i allant de 1 à n pas 1) faire
+        écrire "*" ;
+    finpour
+    écrire "\\n" ;
+fin
+
+variables
+    entier k ;
+début
+    pour (k allant de 1 à 3 pas 1) faire
+        ligne(3) ;
+    finpour
+fin` },
+ { t:'code', titre:'PGCD', q:'<code>pgcd(a, b)</code> avec a et b strictement positifs. Tant que b n\'est pas nul, on remplace (a, b) par (b, a mod b).', appel:'pgcd(48, 36)', depart:`fonction avec retour entier pgcd(entier a, entier b)
+variables
+    entier r ;
+début
+
+fin`, tests:[{appel:'pgcd(48, 36)',r:12},{appel:'pgcd(17, 5)',r:1},{appel:'pgcd(10, 100)',r:10}], sol:`fonction avec retour entier pgcd(entier a, entier b)
+variables
+    entier r ;
+début
+    tantque (b ≠ 0) faire
+        r ← a mod b ;
+        a ← b ;
+        b ← r ;
+    fintantque
+    retourne a ;
+fin` }
+]}
+]);
+</script>
+</div>
+</body>
+</html>

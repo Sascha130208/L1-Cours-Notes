@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours — Codes et entiers</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">📖 Cours</span><span class="chip">Représentation de l'information</span>
+<h1>➖ Codes et entiers</h1>
+<nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
+<li><a href="#codes">Codes de chiffres et de caractères (CM2)</a></li>
+<li><a href="#nonsigne">Entiers non signés</a></li>
+<li><a href="#signe">Entiers signés</a></li>
+</ul></details></nav>
+<h2 id="codes">Codes de chiffres et de caractères (CM2)</h2>
+<table>
+<tr><th>Code</th><th>Principe</th><th>Exemple</th></tr>
+<tr><td><strong>DCB</strong> (décimal codé binaire)</td><td>chaque chiffre décimal sur un <strong>quartet</strong> (4 bits), code pondéré 8-4-2-1. Facile à convertir, mais l'addition binaire classique ne marche pas.</td><td>59 → 0101 1001 (≠ binaire 111011)</td></tr>
+<tr><td><strong>Gray</strong> (binaire réfléchi)</td><td>un seul bit change d'une valeur à la suivante (même entre 15 et 0 : code <strong>circulaire</strong>). Formule : g = b XOR (b décalé de 1).</td><td>0000, 0001, 0011, 0010, 0110, 0111, 0101, 0100, 1100…</td></tr>
+<tr><td><strong>ATI / Baudot</strong></td><td>5 bits (32 codes) + caractères spéciaux « lettre » / « chiffre » qui changent de colonne → ~60 caractères.</td><td>10000 = 'E' (lettres) ou '3' (chiffres)</td></tr>
+<tr><td><strong>EBCDIC</strong></td><td>8 bits, IBM, lecture de table.</td><td>'X' = 11100111</td></tr>
+<tr><td><strong>ASCII</strong></td><td>7 bits = 128 caractères.</td><td>'B' = 1000010 = 66</td></tr>
+</table>
+
+
+<h2 id="nonsigne">Entiers non signés</h2>
+<ul>
+<li>Écriture binaire complétée à gauche par des 0. 98 sur un octet = 01100010.</li>
+<li>Sur n bits : de <strong>0 à 2ⁿ − 1</strong>. 1 octet : 0 → 255 ; 2 octets : 0 → 65 535 ; 4 octets : 0 → 4 294 967 295.</li>
+<li><strong>Dépassement de capacité</strong> : le résultat ne tient plus sur n bits, la retenue sortante est perdue. 200 + 100 = 300 = 1 0010 1100 → sur un octet il reste 00101100 = <strong>44</strong> (faux). C'est l'erreur d'Ariane 5 (accélération 300 codée sur 8 bits).</li>
+</ul>
+
+
+<h2 id="signe">Entiers signés</h2>
+<h3>Signe + valeur absolue</h3>
+<p>Le bit de poids fort = signe (0 → +, 1 → −), les autres = valeur absolue. Sur un octet : −9 = 1000 1001. Intervalle <span class="math">[−(2ⁿ⁻¹−1), +(2ⁿ⁻¹−1)]</span> = [−127, 127]. Défauts : <strong>deux zéros</strong> (00000000 et 10000000) et l'addition ne marche pas directement (5 + (−9) donne n'importe quoi).</p>
+<h3>Complément à 1 (C1)</h3>
+<p>Pour −X, on inverse tous les bits de X. −9 = NON(00001001) = 11110110. Encore deux zéros.</p>
+<h3>⭐ Complément à 2 (C2) — la représentation utilisée par les ordinateurs</h3>
+<div class="box tip"><span class="box-title">Méthode pour coder −X sur n bits</span>
+<ol><li>écrire X en binaire sur n bits ;</li><li>inverser tous les bits (C1) ;</li><li>ajouter 1.</li></ol>
+Astuce rapide : en partant de la droite, on recopie les bits <strong>jusqu'au premier 1 inclus</strong>, puis on inverse tous les autres.</div>
+<pre><code>−45 :  45 = 00101101  → C1 : 11010010 → +1 : 11010011
+−64 :  64 = 01000000  → C1 : 10111111 → +1 : 11000000
+ −1 :   1 = 00000001  → C1 : 11111110 → +1 : 11111111</code></pre>
+<ul>
+<li><strong>Décoder</strong> un octet signé : s'il commence par 0 → positif, on lit normalement. S'il commence par 1 → négatif : on refait C2 pour obtenir la valeur absolue. 11011100 → C1 00100011 → +1 00100100 = 36 → <strong>−36</strong>. (Ou : valeur non signée − 256 = 220 − 256 = −36.)</li>
+<li>Intervalle sur n bits : <strong>[−2ⁿ⁻¹, 2ⁿ⁻¹ − 1]</strong> → 1 octet : [−128, 127]. Un seul zéro.</li>
+<li>La <strong>soustraction devient une addition</strong> : 5 − 9 = 5 + (−9). On ignore la retenue qui sort.</li>
+<li><strong>Dépassement</strong> : seulement quand on additionne deux nombres de <strong>même signe</strong> et que le résultat a le <strong>signe opposé</strong>. 100 + 120 = 220 &gt; 127 → 11011100 = −36 (faux). −120 + (−45) = −165 &lt; −128 → 01011011 = 91 (faux).</li>
+</ul>
+
+
+<div class="nav-links"><span><a href="index.html">← Chapitre 2</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
+</div>
+</body>
+</html>

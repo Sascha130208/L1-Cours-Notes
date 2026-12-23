@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exos interactifs — Les fichiers en C</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../_commun/exam.css">
+<link rel="stylesheet" href="../../_commun/exos.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Chapitre</a><span>Représentation de l'information</span></div>
+<div class="page">
+<span class="chip">🕹️ Exos interactifs</span><span class="chip">Représentation de l'information</span>
+<h1>🕹️ Les fichiers en C</h1>
+<p>Ta progression est gardée dans ce navigateur. Bloqué ? <a href="cours.html">Relis le cours</a>.</p>
+<noscript><p>Active JavaScript pour faire les exercices.</p></noscript>
+<div id="exos"></div>
+<div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="../Ch6_Detection_Erreurs/index.html">Chapitre 6 · Détection et correction d'erreurs →</a></span></div>
+<script src="../../_commun/repr.js"></script>
+<script src="../../_commun/exos.js"></script>
+<script>
+Exos.page('repr-ch5', [
+{ titre: 'Ouvrir un fichier', intro:'Ici on complète et on remet en ordre du vrai C. Pour compiler, utilise <code>gcc prog.c -o prog</code> sur ta machine.', exos: [
+ { t:'trou', l:'c', titre:'Le bon mode', code:`Lire un fichier existant                     "{{r}}"
+Écrire en effaçant l'ancien contenu          "{{w}}"
+Ajouter à la fin                             "{{a}}"
+Lire un fichier binaire                      "{{rb}}"
+Écrire un fichier binaire                    "{{wb}}"` },
+ { t:'trou', l:'c', titre:'Ouvrir proprement', code:`{{FILE *||FILE}} f;
+f = {{fopen}}("notes.txt", "r");
+if (f == {{NULL}}) {
+    printf("Erreur d'ouverture.\\n");
+    return 1;
+}
+/* … lecture … */
+{{fclose(f)}};`.replace('FILE *||FILE','FILE *'), i:'Le type est FILE suivi d\'une étoile (un pointeur).' },
+ { t:'qcm', q:'<code>notes.txt</code> contient 50 lignes. On fait seulement <code>fopen("notes.txt", "w")</code> puis <code>fclose</code>. Résultat ?', c:['Rien ne change','Le fichier est vide','Erreur : le fichier existe déjà'], r:1, e:'Le mode <code>"w"</code> efface le contenu dès l\'ouverture.' },
+ { t:'qcm', q:'<code>fopen("absent.txt", "r")</code> alors que le fichier n\'existe pas :', c:['le fichier est créé','<code>fopen</code> renvoie <code>NULL</code>','le programme s\'arrête tout seul'], r:1, e:'D\'où le test <code>if (f == NULL)</code>, à faire toujours.' }
+]},
+{ titre: 'Lire et écrire', exos: [
+ { t:'ordre', titre:'Programme de lecture complet', q:'Affiche un fichier caractère par caractère.', lignes:['FILE *f; int c;','f = fopen("texte.txt", "r");','if (f == NULL) return 1;','while ((c = fgetc(f)) != EOF)','    putchar(c);','fclose(f);','return 0;'] },
+ { t:'qcm', q:'Pourquoi stocker le résultat de <code>fgetc</code> dans un <code>int</code> et pas un <code>char</code> ?', c:['Parce que c\'est plus rapide','Parce que <code>EOF</code> n\'est pas un caractère : il faut pouvoir le distinguer','Parce qu\'un fichier contient des entiers'], r:1, e:'Dans un char, EOF pourrait se confondre avec un vrai caractère.' },
+ { t:'trou', l:'c', titre:'Moyenne des entiers d\'un fichier', code:`int x, nb = 0, somme = 0;
+while ({{fscanf}}(f, "%d", {{&x}}) == {{1}}) {
+    somme = somme + {{x}};
+    nb{{++||=nb+1||+=1}};
+}
+if (nb > {{0}})
+    printf("Moyenne : %f\\n", ({{float||double}}) somme / nb);`, i:'<code>fscanf</code> renvoie le nombre de valeurs lues.', e:'Sans la conversion <code>(float)</code>, somme / nb serait une division entière.' },
+ { t:'trou', l:'c', titre:'Copier un fichier', code:`src = fopen("a.txt", "{{r}}");
+dst = fopen("b.txt", "{{w}}");
+while ((c = fgetc({{src}})) != {{EOF}})
+    fputc({{c, dst}});
+fclose(src);
+fclose(dst);` },
+ { t:'trou', l:'c', titre:'Quelle fonction ?', code:`Écrire comme printf, dans un fichier       {{fprintf}}
+Écrire une chaîne                          {{fputs}}
+Lire une ligne entière                     {{fgets}}
+Lire un seul caractère                     {{fgetc||getc}}
+Revenir au début du fichier                {{rewind}}
+Se déplacer dans le fichier                {{fseek}}
+Écrire des octets bruts                    {{fwrite}}` },
+ { t:'qcm', q:'<code>fgets(ligne, 100, f)</code> lit au maximum…', c:['100 caractères','99 caractères, plus <code>\'\\0\'</code>','tout le fichier'], r:1, e:'Il garde une place pour le <code>\\0</code> qui termine la chaîne.' },
+ { t:'trou', l:'c', titre:'Fichier binaire', q:'On écrit un tableau de 5 entiers, puis on le relit.', code:`int tab[5] = {1, 2, 3, 4, 5};
+f = fopen("data.bin", "{{wb}}");
+{{fwrite}}(tab, sizeof({{int||tab[0]}}), {{5}}, f);
+fclose(f);
+f = fopen("data.bin", "{{rb}}");
+{{fread}}(tab, sizeof(int), 5, f);`, e:'Le fichier fait 5 × 4 = 20 octets, et il n\'est pas lisible avec un éditeur de texte.' },
+ { t:'qcm', q:'Quelle taille fait l\'entier 123456 enregistré : en texte avec <code>fprintf(f, "%d", x)</code>, puis en binaire avec <code>fwrite</code> (int sur 4 octets) ?', c:['4 puis 4 octets','6 puis 4 octets','4 puis 6 octets'], r:1, e:'En texte : un octet par chiffre, donc 6. En binaire : toujours 4.' }
+]}
+]);
+</script>
+</div>
+</body>
+</html>
