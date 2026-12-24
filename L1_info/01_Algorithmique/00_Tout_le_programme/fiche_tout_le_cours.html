@@ -163,7 +163,7 @@ fin</code></pre>
 <h2 id="si">5. Instructions conditionnelles</h2>
 <pre><code>si (condition) alors
     instructions ;
-sinon                // le sinon est facultatif
+sinon  // le sinon est facultatif
     instructions ;
 finsi</code></pre>
 <ul>
@@ -172,9 +172,15 @@ finsi</code></pre>
 </ul>
 <div class="cols">
 <pre><code>// MAUVAIS : 3 tests toujours faits
-si (d = 0) alors n ← 1 ; finsi
-si (d &gt; 0) alors n ← 2 ; finsi
-si (d &lt; 0) alors n ← 0 ; finsi</code></pre>
+si (d = 0) alors
+    n ← 1 ;
+finsi
+si (d &gt; 0) alors
+    n ← 2 ;
+finsi
+si (d &lt; 0) alors
+    n ← 0 ;
+finsi</code></pre>
 <pre><code>// BON : sinon si imbriqué
 si (d = 0) alors
     n ← 1 ;
@@ -566,7 +572,9 @@ tantque ((i &lt; long) et (pos = -1)) faire
 fintantque</code></pre>
 
 <h3>P12. Échange de deux variables</h3>
-<pre><code>tmp ← x ; x ← y ; y ← tmp ;
+<pre><code>tmp ← x ;
+x ← y ;
+y ← tmp ;
 // astuce entiers sans tmp : x ← x+y ; y ← x-y ; x ← x-y ;</code></pre>
 
 <h2 id="c">13. Traduction en C (pour les TP et QCM)</h2>

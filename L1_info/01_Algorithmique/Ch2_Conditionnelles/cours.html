@@ -20,7 +20,7 @@
 <h2 id="si">Instructions conditionnelles</h2>
 <pre><code>si (condition) alors
     instructions ;
-sinon                // le sinon est facultatif
+sinon  // le sinon est facultatif
     instructions ;
 finsi</code></pre>
 <ul>
@@ -29,9 +29,15 @@ finsi</code></pre>
 </ul>
 <div class="cols">
 <pre><code>// MAUVAIS : 3 tests toujours faits
-si (d = 0) alors n ← 1 ; finsi
-si (d &gt; 0) alors n ← 2 ; finsi
-si (d &lt; 0) alors n ← 0 ; finsi</code></pre>
+si (d = 0) alors
+    n ← 1 ;
+finsi
+si (d &gt; 0) alors
+    n ← 2 ;
+finsi
+si (d &lt; 0) alors
+    n ← 0 ;
+finsi</code></pre>
 <pre><code>// BON : sinon si imbriqué
 si (d = 0) alors
     n ← 1 ;

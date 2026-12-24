@@ -12,14 +12,14 @@
 <div class="page">
 <span class="chip">✍️ TD / TP corrigés</span><span class="chip">Représentation de l'information</span>
 <h1>✍️ Virgule fixe et flottante — TD et TP corrigés</h1>
-<p>Cherche d'abord sur papier, puis ouvre la correction.</p>
+<p>Les corrections sont affichées sous chaque exercice. Pour t'entraîner, cache-les avec le bouton.</p>
 <nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
 <li><a href="#s2b">Série 2 — Virgule fixe et flottante</a></li>
 <li><a href="#s3b">Série 3 — Pièges des float (sur machine)</a></li>
 </ul></details></nav>
 <h2 id="s2b">Série 2 — Virgule fixe et flottante</h2>
 <h3>Ex 7 à 9 — Virgule fixe [5,3]</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <ul>
 <li>9,75 = 1001,11 → 01001,110 → <strong>01001110</strong> (non signé et signé, car 9,75 ≤ 15,875).</li>
 <li>5,25 = 101,01 → 00101,010 → <strong>00101010</strong> (les deux).</li>
@@ -35,19 +35,19 @@
 <p>Ex 9 : 9,75 + (−5,25) = 01001110 + 11010110 = (1)00100100 → 00100,100 = <strong>4,5</strong> ✔.</p></details>
 
 <h3>Ex 10 à 13 — Virgule flottante</h3>
-<details class="corr"><summary>Correction Ex 10 — coder en [S,3,4] (biais 3)</summary>
+<details class="corr" open><summary>Correction Ex 10 — coder en [S,3,4] (biais 3)</summary>
 <table>
 <tr><th>Nombre</th><th>Normalisation</th><th>S</th><th>Exposant</th><th>Mantisse</th><th>Octet</th></tr>
 <tr><td>2,75</td><td>10,11 = 1,011 × 2¹</td><td>0</td><td>1+3 = 4 = 100</td><td>0110</td><td>01000110</td></tr>
 <tr><td>3,25</td><td>11,01 = 1,101 × 2¹</td><td>0</td><td>100</td><td>1010</td><td>01001010</td></tr>
 <tr><td>12,25</td><td>1100,01 = 1,10001 × 2³</td><td>0</td><td>3+3 = 6 = 110</td><td>1000<s>1</s></td><td>01101000 → vaut <strong>12</strong> : perte de précision</td></tr>
 </table></details>
-<details class="corr"><summary>Correction Ex 11 — décoder du [S,3,4]</summary>
+<details class="corr" open><summary>Correction Ex 11 — décoder du [S,3,4]</summary>
 <ul>
 <li>1 101 1001 : négatif ; exposant 5 − 3 = 2 ; mantisse 1,1001 = 1,5625 → −1,5625 × 4 = <strong>−6,25</strong>.</li>
 <li>0 010 0100 : positif ; exposant 2 − 3 = −1 ; mantisse 1,0100 = 1,25 → 1,25 / 2 = <strong>0,625</strong>.</li>
 </ul></details>
-<details class="corr"><summary>Correction Ex 12 et 13 — IEEE 754 simple précision</summary>
+<details class="corr" open><summary>Correction Ex 12 et 13 — IEEE 754 simple précision</summary>
 <ul>
 <li>−4,5 = −100,1 = −1,001 × 2² → 1 | 129 = 10000001 | 001000… → <strong>C0 90 00 00</strong>.</li>
 <li>10 = 1010 = 1,01 × 2³ → 0 | 130 = 10000010 | 01000… → <strong>41 20 00 00</strong>.</li>
@@ -59,7 +59,7 @@
 
 <h2 id="s3b">Série 3 — Pièges des float (sur machine)</h2>
 <h3>Ex 3 et 4 — Pièges des float</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <ul>
 <li>Ex 3 : <code>x = 100000000000000</code> (10¹⁴) n'est pas représentable exactement avec 24 bits de mantisse : ligne 5 affiche <strong>100000000376832.000000</strong>. <code>y = x − 1</code> donne <strong>la même valeur</strong> (1 est sous la précision). Donc <code>while (x &gt; 0) x = x − 1;</code> ne fait jamais diminuer x : <strong>boucle infinie</strong>, la ligne 10 n'est jamais atteinte.</li>
 <li>Ex 4 : 0,1 n'a pas d'écriture binaire finie → <code>x</code> vaut ≈ 0,100000001. Après 100 additions, y ≈ 10,0000019 ≠ 10 → <code>y != 10</code> reste vrai → <strong>boucle infinie</strong>. Règle : ne jamais tester l'égalité de deux réels ; utiliser <code>y &lt; 10</code>.</li>
@@ -68,5 +68,6 @@
 
 <div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
 </div>
+<script src="../../_commun/corr.js"></script>
 </body>
 </html>

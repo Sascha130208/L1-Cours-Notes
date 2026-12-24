@@ -12,7 +12,7 @@
 <div class="page">
 <span class="chip">✍️ TD / TP corrigés</span><span class="chip">Algorithmique</span>
 <h1>✍️ Fonctions et procédures — TD et TP corrigés</h1>
-<p>Cherche d'abord sur papier, puis ouvre la correction.</p>
+<p>Les corrections sont affichées sous chaque exercice. Pour t'entraîner, cache-les avec le bouton.</p>
 <nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
 <li><a href="#s4">Série 4 — Fonctions et procédures</a></li>
 <li><a href="#tp4">TP4 — Fonctions et procédures (à rédiger en algo !)</a></li>
@@ -21,7 +21,7 @@
 <p>Tous ces corrigés ont été exécutés et testés. À l'examen, ton algorithme peut être différent et juste quand même.</p>
 <h3>[S4 Ex1 et Ex3] Longueur de la diagonale</h3>
 <div class="enonce">Avec <code>fonction avec retour réel longueurDiagonale(réel lon, réel lar)</code> déjà écrite : saisir un rectangle, afficher sa diagonale, puis faire la trace avec 0.4 et 0.3.</div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>variables
     réel longueur, largeur, diag ;
 début
@@ -41,7 +41,7 @@ fin</code></pre><table>
 
 <h3>[S4 Ex2] Appels corrects ?</h3>
 <div class="enonce"><code>fonction avec retour entier devine(entier x, entier y, réel z)</code> ; a et b entiers, c réel, initialisés.</div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <table>
 <tr><th>Appel</th><th></th><th>Pourquoi</th></tr>
 <tr><td>1) <code>a ← devine(3+2, b)</code></td><td>✘</td><td>il manque le 3<sup>e</sup> paramètre</td></tr>
@@ -58,7 +58,7 @@ fin</code></pre><table>
 </details>
 
 <h3>[S4 Ex4] Maximum de deux, puis de trois</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>fonction avec retour entier maximum(entier x, entier y)
 variables
     entier max ;
@@ -80,7 +80,7 @@ début
 fin</code></pre><p>L'idée à retenir : <code>maximum(maximum(a, b), c)</code> remplace tous les <code>si</code> imbriqués.</p></details>
 
 <h3>[S4 Ex5] Factorielle et coefficient du binôme</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>fonction avec retour entier factorielle(entier n)
 variables
     entier i, res ;
@@ -112,12 +112,12 @@ fin</code></pre><p>On utilise <code>div</code> et pas <code>/</code> : le résul
 
 <h3>[S4 Ex6] Les dates ⭐</h3>
 <div class="enonce">Format entier : 14 septembre 1958 = 19580914. Format chaîne : "14/09/1958".</div>
-<details class="corr"><summary>a) enDateEntier</summary>
+<details class="corr" open><summary>a) enDateEntier</summary>
 <pre><code>fonction avec retour entier enDateEntier(entier j, entier m, entier a)
 début
     retourne a * 10000 + m * 100 + j ;
 fin</code></pre><p>19580914 = 1958×10000 + 9×100 + 14.</p></details>
-<details class="corr"><summary>b) afficheDate</summary>
+<details class="corr" open><summary>b) afficheDate</summary>
 <pre><code>fonction avec retour chaîne deuxChiffres(entier n)
 variables
     chaîne ch ;
@@ -133,7 +133,7 @@ procédure afficheDate(entier j, entier m, entier a)
 début
     écrire deuxChiffres(j) + "/" + deuxChiffres(m) + "/" + entierEnChaine(a) ;
 fin</code></pre><p>Le piège : sans <code>deuxChiffres</code>, on afficherait 14/9/1958.</p></details>
-<details class="corr"><summary>c) et d) jour, mois, annee, afficheDateEntier</summary>
+<details class="corr" open><summary>c) et d) jour, mois, annee, afficheDateEntier</summary>
 <pre><code>fonction avec retour entier jour(entier d)
 début
     retourne d mod 100 ;                     // 19580914 → 14
@@ -153,7 +153,7 @@ procédure afficheDateEntier(entier d)
 début
     afficheDate(jour(d), mois(d), annee(d)) ;
 fin</code></pre></details>
-<details class="corr"><summary>e), f) et g) estBissextile, nbJoursMois, estDateValide</summary>
+<details class="corr" open><summary>e), f) et g) estBissextile, nbJoursMois, estDateValide</summary>
 <pre><code>fonction avec retour booléen estBissextile(entier a)
 début
     retourne ((a mod 4 = 0) et (a mod 100 ≠ 0)) ou (a mod 400 = 0) ;
@@ -191,7 +191,7 @@ début
 fin</code></pre><p>Dans <code>estDateValide</code>, on vérifie le mois <strong>avant</strong> d'appeler <code>nbJoursMois</code>, qui n'a pas de sens pour un mois 13.</p></details>
 
 <h3>[S4 Ex7] Le lendemain</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>fonction avec retour entier lendemain(entier d)
 variables
     entier j, m, a, res ;
@@ -212,7 +212,7 @@ début
 fin</code></pre></details>
 
 <h3>[S4 Ex8] Saisir une date valide</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>fonction avec retour entier saisieEntierIntervalle(entier a, entier b)
 variables
     entier n ;
@@ -237,7 +237,7 @@ début
 fin</code></pre><p>On demande l'année, puis le mois, puis le jour : le nombre de jours dépend des deux premiers.</p></details>
 
 <h3>[S4 Ex9] Compter des jours</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>fonction avec retour entier nbJoursPremiersMois(entier n, entier a)
 variables
     entier m, total ;
@@ -280,18 +280,22 @@ fin</code></pre><p>Exemple pour comprendre d) : on compte toutes les années ent
 <h2 id="tp4">TP4 — Fonctions et procédures (à rédiger en algo !)</h2>
 
 <h3>[TP4 Ex2] plusGrand, plusPetit, saisirEntre</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>fonction avec retour entier plusGrand(entier a, entier b)
 début
-    si (a &gt; b) alors retourne a ;
-    sinon retourne b ;
+    si (a &gt; b) alors
+        retourne a ;
+    sinon
+        retourne b ;
     finsi
 fin
 
 fonction avec retour entier plusPetit(entier a, entier b)
 début
-    si (a &lt; b) alors retourne a ;
-    sinon retourne b ;
+    si (a &lt; b) alors
+        retourne a ;
+    sinon
+        retourne b ;
     finsi
 fin
 
@@ -313,7 +317,8 @@ variables
     entier i, note, mini, maxi ;
 début
     note ← saisirEntre(0, 20) ;
-    mini ← note ; maxi ← note ;
+    mini ← note ;
+    maxi ← note ;
     pour (i allant de 2 à 10 pas 1) faire
         note ← saisirEntre(0, 20) ;
         mini ← plusPetit(mini, note) ;
@@ -324,7 +329,7 @@ fin</code></pre>
 <p>Plus grand de trois : <code>plusGrand(plusGrand(a, b), c)</code>.</p></details>
 
 <h3>[TP4 Ex3 / Ex5] Dessins d'étoiles (boucles imbriquées)</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>fonction sans retour afficheCaractere(chaîne s, entier nb)
 variables entier i ;
 début
@@ -379,5 +384,6 @@ fin</code></pre></details>
 
 <div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
 </div>
+<script src="../../_commun/corr.js"></script>
 </body>
 </html>

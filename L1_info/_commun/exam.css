@@ -37,3 +37,4 @@ details.indice > summary::before { content: "💡 "; }
   details:not([open]) > *:not(summary) { display: block; }
   pre { box-shadow: none; }
 }
+:not(pre) > code { overflow-wrap: anywhere; }

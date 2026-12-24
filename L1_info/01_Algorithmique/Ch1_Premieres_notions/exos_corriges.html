@@ -12,7 +12,7 @@
 <div class="page">
 <span class="chip">✍️ TD / TP corrigés</span><span class="chip">Algorithmique</span>
 <h1>✍️ Premières notions — TD et TP corrigés</h1>
-<p>Cherche d'abord sur papier, puis ouvre la correction.</p>
+<p>Les corrections sont affichées sous chaque exercice. Pour t'entraîner, cache-les avec le bouton.</p>
 <nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
 <li><a href="#s1">Série 1 — Premières notions</a></li>
 </ul></details></nav>
@@ -21,7 +21,7 @@
 <h3>[S1 Ex1] Instructions correctes ou non ?</h3>
 <div class="enonce"><code>entier e, f, g; chaîne c, c1, c2;</code> puis :
 <code>e←3;</code> <code>e←3.5;</code> <code>c←bonjour;</code> <code>booléen←VRAI;</code> <code>variableEntière←3;</code> <code>f←g;</code> <code>c1←"bonjour";</code> <code>c2←c1;</code> <code>c2←"salut";</code> <code>c1←c2;</code></div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <table>
 <tr><th>Instruction</th><th>Verdict</th></tr>
 <tr><td><code>e ← 3</code></td><td>✔</td></tr>
@@ -35,14 +35,19 @@
 
 <h3>[S1 Ex2] Type de chaque valeur</h3>
 <div class="enonce">2 ; 2.5 ; "bonjour" ; "faux" ; 'a' ; 'au revoir' ; 3.14 ; pi ; oui ; vrai</div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <p>2 : entier · 2.5 : réel · "bonjour" : chaîne · <strong>"faux" : chaîne</strong> · 'a' : caractère · <strong>'au revoir' : invalide</strong> (plusieurs caractères entre apostrophes) · 3.14 : réel · <strong>pi : un identificateur</strong> (nom de variable/constante), pas une valeur · <strong>oui : identificateur</strong> · vrai : booléen.</p></details>
 
 <h3>[S1 Ex3] Trace avec des chaînes</h3>
-<pre><code>05 a ← "0" ;   06 e ← 2 ;   07 d ← 3 * e + 4 ;
-08 b ← "bonjour " + a + a + "7" ;   09 b ← "a" ;   10 a ← "br" ;
-11 c ← "toto" ;   12 c ← b + a + b + "c" + b + "d" + b + a + b ;</code></pre>
-<details class="corr"><summary>Correction</summary>
+<pre><code>05 a ← "0" ;
+06 e ← 2 ;
+07 d ← 3 * e + 4 ;
+08 b ← "bonjour " + a + a + "7" ;
+09 b ← "a" ;
+10 a ← "br" ;
+11 c ← "toto" ;
+12 c ← b + a + b + "c" + b + "d" + b + a + b ;</code></pre>
+<details class="corr" open><summary>Correction</summary>
 <table>
 <tr><th>ligne</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th></tr>
 <tr><td>05</td><td>"0"</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
@@ -57,19 +62,28 @@
 
 <h3>[S1 Ex4] Deux traces</h3>
 <div class="cols">
-<pre><code>a←7; x←5; y←a; z←4;
-x←y+z; y←2*x+z; y←z div 2;</code></pre>
-<pre><code>b←"r"; a←"e"; c←b+a+"po";
-b←b+b+a; c←c+"ns"+a+" ";
-a←b+"ct"+a; a←c+"co"+a;</code></pre>
+<pre><code>a ← 7 ;
+x ← 5 ;
+y ← a ;
+z ← 4 ;
+x ← y+z ;
+y ← 2*x+z ;
+y ← z div 2 ;</code></pre>
+<pre><code>b ← "r" ;
+a ← "e" ;
+c ← b+a+"po" ;
+b ← b+b+a ;
+c ← c+"ns"+a+" " ;
+a ← b+"ct"+a ;
+a ← c+"co"+a ;</code></pre>
 </div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <p>Gauche : x = 11, y = 26 puis y = 4 div 2 = <strong>2</strong>, z = 4, a = 7. Final : x=11, y=2, z=4, a=7.</p>
 <p>Droite : c="repo" ; b="rre" ; c="reponse " ; a="rrecte" ; a = <strong>"reponse correcte"</strong>.</p></details>
 
 <h3>[S1 Ex5-6] Expressions et priorités</h3>
 <div class="enonce">a) Écrire en maths : <code>a*b/c</code>, <code>a/b*c</code>, <code>a/b/c</code>. b) Écrire en algo : (3x + 5y(z − 6)) / (4x). c) Traduire <code>-2*2+4/x*y-x/3*z</code>. d) Évaluer <code>3*x-8/y*(4*z)+2.5</code> pour x=10.0, y=1.0, z=2.0 et <code>5 * 4 div 3</code>.</div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <ul>
 <li>a) <span class="math">ab/c</span> ; <span class="math">(a/b)·c = ac/b</span> ; <span class="math">(a/b)/c = a/(bc)</span> (gauche à droite à priorité égale).</li>
 <li>b) <code>(3*x + 5*y*(z - 6)) / (4*x)</code> — les parenthèses autour du dénominateur sont indispensables.</li>
@@ -79,7 +93,7 @@ a←b+"ct"+a; a←c+"co"+a;</code></pre>
 
 <h3>[S1 Ex10] Types et valeurs</h3>
 <div class="enonce">a←5; b←2 (entiers); c←7.5; d←3.0 (réels); e←vrai. Puis <code>x←a div b*2+1; y←c/d*2+1; z←a mod b+1; v←(entier)(c/d)+1; w←(a div b&lt;0) et (non e ou (a=b)); t←d/b;</code></div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <table>
 <tr><th>var</th><th>calcul</th><th>type</th><th>valeur</th></tr>
 <tr><td>x</td><td>(5 div 2)×2+1 = 2×2+1</td><td>entier</td><td>5</td></tr>
@@ -91,7 +105,7 @@ a←b+"ct"+a; a←c+"co"+a;</code></pre>
 </table></details>
 
 <h3>[S1 Ex11-13] Échanges</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <ul>
 <li>Échange de x et y : <code>tmp ← x ; x ← y ; y ← tmp ;</code> (tmp du même type que x et y). Même séquence pour des réels ou des booléens. Si x est entier et y réel : <code>x ← y</code> met un réel dans un entier → <strong>erreur</strong> (ou perte de la partie décimale).</li>
 <li>Rotation de 3 variables : <code>tmp ← x ; x ← y ; y ← z ; z ← tmp ;</code></li>
@@ -99,7 +113,7 @@ a←b+"ct"+a; a←c+"co"+a;</code></pre>
 </ul></details>
 
 <h3>[S1 Ex15] Durées</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>Algorithme EnSecondes
 variables
     entier h, m, s, total ;
@@ -126,5 +140,6 @@ fin</code></pre></details>
 
 <div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
 </div>
+<script src="../../_commun/corr.js"></script>
 </body>
 </html>

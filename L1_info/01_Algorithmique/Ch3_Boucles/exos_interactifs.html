@@ -73,7 +73,7 @@ tantque ({{(note < 0) ou (note > 20)||(note > 20) ou (note < 0)||note < 0 ou not
     écrire "Erreur, recommencez :" ;
     {{lire note ;}}
 fintantque`, i:'La condition est la <strong>négation</strong> de ce qu\'on veut. Et sans nouvelle lecture dans la boucle, elle ne s\'arrête jamais.' },
- { t:'trou', l:'algo', titre:'Transformer un pour en tantque (partiel 2024)', q:'Réécris <code>pour (i allant de 1 à n pas 2) faire écrire i ; finpour</code>.', code:`{{i ← 1 ;}}
+ { t:'trou', l:'algo', titre:'Transformer un pour en tantque (partiel 2024)', q:'Réécris cette boucle avec un <code>tantque</code> :<pre><code>pour (i allant de 1 à n pas 2) faire\n    écrire i ;\nfinpour</code></pre>', code:`{{i ← 1 ;}}
 tantque ({{i ≤ n||i < n + 1||n ≥ i}}) faire
     écrire i ;
     {{i ← i + 2 ;||i ← 2 + i ;}}

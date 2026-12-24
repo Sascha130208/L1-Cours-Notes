@@ -23,7 +23,7 @@
 <tr><td>7</td><td><code>_compteur</code></td><td>?</td></tr>
 </table>
 
-<details><summary>Réponses</summary>
+<details class="corr" open><summary>Réponses</summary>
 <ol>
 <li><code>moyenne</code> → ✅ valide</li>
 <li><code>3eme_note</code> → ❌ commence par un chiffre</li>
@@ -46,7 +46,7 @@
 <li>Le nombre d'élèves dans une classe</li>
 </ol>
 
-<details><summary>Réponses</summary>
+<details class="corr" open><summary>Réponses</summary>
 <ol>
 <li>Entier</li>
 <li>Réel</li>
@@ -72,7 +72,7 @@ Début
     Écrire(b)
 Fin</code></pre>
 
-<details><summary>Réponse</summary>
+<details class="corr" open><summary>Réponse</summary>
 Cet algorithme <strong>échange (permute)</strong> les valeurs de <code>a</code> et <code>b</code> en utilisant une variable temporaire <code>temp</code>.<br><br>
 Affichage :
 <pre><code>8
@@ -83,7 +83,7 @@ C'est un grand classique de l'algorithmique : sans variable temporaire, on ne pe
 <h2>🟡 Écrire un algorithme</h2>
 <p><strong>Exercice</strong> : Écris un algorithme qui demande à l'utilisateur son prénom et son âge, puis affiche : "Bonjour &lt;prénom&gt;, tu as &lt;âge&gt; ans."</p>
 
-<details><summary>Solution proposée</summary>
+<details class="corr" open><summary>Solution proposée</summary>
 <pre><code>Algorithme Salutation
 Variables
     prenom : Chaîne
@@ -109,7 +109,7 @@ Début
     Ecrire(Note Finale)
 Fin</code></pre>
 
-<details><summary>Réponse — 3 erreurs</summary>
+<details class="corr" open><summary>Réponse — 3 erreurs</summary>
 <ol>
 <li><code>2note</code> commence par un chiffre → nom invalide</li>
 <li><code>Note Finale</code> contient un espace → nom invalide (il faudrait <code>noteFinale</code>)</li>
@@ -130,7 +130,7 @@ Fin</code></pre>
 <h2>🏆 Défi — un peu plus loin</h2>
 <p>Écris un algorithme qui calcule la moyenne pondérée de deux notes : un contrôle (coefficient 1) et un examen (coefficient 2). Formule : <code>moyenne = (controle*1 + examen*2) / 3</code>.</p>
 
-<details><summary>Solution proposée</summary>
+<details class="corr" open><summary>Solution proposée</summary>
 <pre><code>Algorithme MoyennePonderee
 Variables
     controle, examen : Réel
@@ -152,5 +152,6 @@ Fin</code></pre>
 </div>
 
 </div>
+<script src="../../_commun/corr.js"></script>
 </body>
 </html>

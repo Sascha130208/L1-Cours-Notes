@@ -12,7 +12,7 @@
 <div class="page">
 <span class="chip">✍️ TD / TP corrigés</span><span class="chip">Représentation de l'information</span>
 <h1>✍️ Bases et conversions — TD et TP corrigés</h1>
-<p>Cherche d'abord sur papier, puis ouvre la correction.</p>
+<p>Les corrections sont affichées sous chaque exercice. Pour t'entraîner, cache-les avec le bouton.</p>
 <nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
 <li><a href="#s1">Série 1 — Conversions et opérations</a></li>
 <li><a href="#s3">Série 3 — Sur machine</a></li>
@@ -20,7 +20,7 @@
 <h2 id="s1">Série 1 — Conversions et opérations</h2>
 
 <h3>Ex 1 à 8 — Entiers</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <table>
 <tr><th>Ex</th><th>Question</th><th>Réponse</th></tr>
 <tr><td>1</td><td>(245)₁₀ ; (129)₁₀ ; (261)₁₀ → base 2</td><td>11110101 ; 10000001 ; 100000101</td></tr>
@@ -35,7 +35,7 @@
 <p>Méthode des puissances pour 261 : 256 + 4 + 1 → bits 8, 2, 0 → 100000101.</p></details>
 
 <h3>Ex 9 à 12 — Nombres fractionnaires</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <table>
 <tr><th>Question</th><th>Réponse</th></tr>
 <tr><td>(110,11)₂</td><td>4+2+0,5+0,25 = <strong>6,75</strong></td></tr>
@@ -51,7 +51,7 @@
 </table></details>
 
 <h3>Ex 13 à 15 — Opérations</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <table>
 <tr><th>Opération</th><th>Résultat</th><th>Vérification</th></tr>
 <tr><td>(1100 + 111)₂</td><td>10011</td><td>12 + 7 = 19</td></tr>
@@ -72,7 +72,7 @@
 
 <h2 id="s3">Série 3 — Sur machine</h2>
 <h3>Ex 1 — Le tour de magie binaire</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <p>Entre 0 et 31, 5 bits suffisent → <strong>5 cartes</strong>. La carte k contient tous les nombres dont le bit k vaut 1 ; son premier nombre est 2ᵏ (1, 2, 4, 8, 16). Alice additionne les premiers nombres des cartes citées : 1ère et 5e carte → 1 + 16 = <strong>17</strong>.</p>
 <p>En base 3, de 0 à 26 = 3³ − 1 → 3 chiffres ternaires. Chaque chiffre vaut 0, 1 ou 2 : il faut une carte « chiffre = 1 » et une carte « chiffre = 2 » par position, soit <strong>6 cartes</strong>.</p>
 <pre><code>/* conversion en base 3 (affiche les chiffres à l'envers) */
@@ -83,7 +83,7 @@ while (n &gt; 0) {
     n = n / 3;
 }</code></pre></details>
 <h3>Ex 2 — La base Zeck (Fibonacci)</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <ul>
 <li>F2…F9 = 1, 2, 3, 5, 8, 13, 21, 34.</li>
 <li>11 = 8 + 3 = F6 + F4 → <strong>(10100)Zeck</strong> ; 47 = 34 + 13 = F9 + F7 → <strong>(10100000)Zeck</strong> (méthode gloutonne : on prend le plus grand F ≤ N, on recommence avec le reste).</li>
@@ -92,5 +92,6 @@ while (n &gt; 0) {
 
 <div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
 </div>
+<script src="../../_commun/corr.js"></script>
 </body>
 </html>

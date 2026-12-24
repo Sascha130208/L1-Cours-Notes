@@ -12,25 +12,25 @@
 <div class="page">
 <span class="chip">✍️ TD / TP corrigés</span><span class="chip">Représentation de l'information</span>
 <h1>✍️ Détection et correction d'erreurs — TD et TP corrigés</h1>
-<p>Cherche d'abord sur papier, puis ouvre la correction.</p>
+<p>Les corrections sont affichées sous chaque exercice. Pour t'entraîner, cache-les avec le bouton.</p>
 <nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
 <li><a href="#cm6">Entraînement CM6 — détection et correction</a></li>
 </ul></details></nav>
 <h2 id="cm6">Entraînement CM6 — détection et correction</h2>
 <h3>A. Bits de parité</h3>
 <div class="enonce">Ajouter un bit de parité paire à 1010001, 1111000, 0000001. Le mot 10100011 a été reçu en 10010011 : l'erreur est-elle détectée ?</div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <p>1010001 (3 uns) → 1010001<strong>1</strong> ; 1111000 (4 uns) → 1111000<strong>0</strong> ; 0000001 (1 un) → 0000001<strong>1</strong>.</p>
 <p>10010011 contient 4 uns (pair) → <strong>non détectée</strong> : deux bits ont changé, la parité est conservée.</p></details>
 
 <h3>B. Distance de Hamming</h3>
 <div class="enonce">Calculer d(1011101, 1001001) et d(1100110, 0110011).</div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <p>XOR bit à bit puis compter les 1 : 1011101 ⊕ 1001001 = 0010100 → <strong>2</strong> ; 1100110 ⊕ 0110011 = 1010101 → <strong>4</strong>.</p></details>
 
 <h3>C. Formule de Luhn</h3>
 <div class="enonce">Le numéro 7992739871<strong>3</strong> est-il valide ?</div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>Chiffres (droite→gauche)  3  1  7  8  9  3  7  2  9  9  7
 Poids                     1  2  1  2  1  2  1  2  1  2  1
 Produits                  3  2  7 16  9  6  7  4  9 18  7
@@ -39,7 +39,7 @@ Après « −9 si &gt; 9 »        3  2  7  7  9  6  7  4  9  9  7    somme = 70
 
 <h3>D. CRC (exemple du cours, en entier)</h3>
 <div class="enonce">m = 1001101011, G(x) = x³ + 1 = 1001. On ajoute 4 zéros (convention du cours).</div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>10011010110000
 1001             → 00001010110000
     1001         → 00000011110000
@@ -52,13 +52,13 @@ reste R = 0101   → on transmet 1001101011 0101</code></pre>
 
 <h3>E. Code de Hamming 7-4</h3>
 <div class="enonce">1) Coder 1101 et 0110. 2) On reçoit 1010011, puis 0111100. Y a-t-il une erreur ? Laquelle ?</div>
-<details class="corr"><summary>Correction 1)</summary>
+<details class="corr" open><summary>Correction 1)</summary>
 <p>Rappel : positions 7 6 5 4 3 2 1 = D3 D2 D1 C2 D0 C1 C0 ; C2 → {7,6,5,4}, C1 → {7,6,3,2}, C0 → {7,5,3,1}.</p>
 <ul>
 <li>1101 : D3=1 D2=1 D1=0 D0=1 → C2 = parité(1,1,0) = 0 ; C1 = parité(1,1,1) = 1 ; C0 = parité(1,0,1) = 0 → <strong>1100110</strong>.</li>
 <li>0110 : D3=0 D2=1 D1=1 D0=0 → C2 = 0 ; C1 = 1 ; C0 = 1 → <strong>0110011</strong>.</li>
 </ul></details>
-<details class="corr"><summary>Correction 2)</summary>
+<details class="corr" open><summary>Correction 2)</summary>
 <ul>
 <li>1010011 : groupe {7,6,5,4} = 1+0+1+0 pair → 0 ; {7,6,3,2} = 1+0+0+1 pair → 0 ; {7,5,3,1} = 1+1+0+1 impair → 1. Syndrome <strong>001 = 1</strong> → le bit n°1 (C0) est faux → mot corrigé 1010010, message <strong>1010</strong>.</li>
 <li>0111100 : {7,6,5,4} = 0+1+1+1 impair → 1 ; {7,6,3,2} = 0+1+1+0 pair → 0 ; {7,5,3,1} = 0+1+1+0 pair → 0. Syndrome <strong>100 = 4</strong> → bit n°4 (C2) faux → corrigé 0110100, message (positions 7, 6, 5, 3) <strong>0111</strong>.</li>
@@ -67,5 +67,6 @@ reste R = 0101   → on transmet 1001101011 0101</code></pre>
 
 <div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
 </div>
+<script src="../../_commun/corr.js"></script>
 </body>
 </html>

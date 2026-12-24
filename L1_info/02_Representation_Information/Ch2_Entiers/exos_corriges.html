@@ -12,14 +12,14 @@
 <div class="page">
 <span class="chip">✍️ TD / TP corrigés</span><span class="chip">Représentation de l'information</span>
 <h1>✍️ Codes et entiers — TD et TP corrigés</h1>
-<p>Cherche d'abord sur papier, puis ouvre la correction.</p>
+<p>Les corrections sont affichées sous chaque exercice. Pour t'entraîner, cache-les avec le bouton.</p>
 <nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
 <li><a href="#s2">Série 2 — Entiers</a></li>
 </ul></details></nav>
 <h2 id="s2">Série 2 — Entiers</h2>
 
 <h3>Ex 1 à 3 — Entiers non signés sur un octet</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <ul>
 <li>100 = 01100100 ; 200 = 11001000 ; 50 = 00110010 ; 51 = 00110011 ; 120 = 01111000 ; <strong>300 impossible</strong> (&gt; 255, il faut 9 bits : 100101100).</li>
 <li>00101101 = 45 ; 01100100 = 100.</li>
@@ -27,7 +27,7 @@
 </ul></details>
 
 <h3>Ex 4 à 6 — Entiers signés (complément à 2)</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <ul>
 <li>−45 = 11010011 ; −64 = 11000000 ; 100 = 01100100 ; −1 = 11111111 ; −120 = 10001000 ; <strong>200 impossible</strong> (&gt; 127).</li>
 <li>11011100 → négatif → C2 : 00100100 = 36 → <strong>−36</strong> ; 00110111 = <strong>55</strong>.</li>
@@ -44,7 +44,7 @@
 <p>Règle : dépassement ⟺ deux opérandes de même signe et un résultat de signe opposé.</p></details>
 
 <h3>Activité — le bug de l'an 2038</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <ul>
 <li>a) Entier signé 32 bits : maximum 2³¹ − 1 = <strong>2 147 483 647</strong> secondes.</li>
 <li>b) Cela correspond au <strong>19 janvier 2038 à 03:14:07</strong> (UTC).</li>
@@ -54,5 +54,6 @@
 
 <div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
 </div>
+<script src="../../_commun/corr.js"></script>
 </body>
 </html>

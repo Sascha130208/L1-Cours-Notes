@@ -1,6 +1,6 @@
 /* Exercices interactifs (exos.js) */
-.xj { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; margin: 1.2em 0; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
-.xj-b { flex: 1; height: 10px; border-radius: 99px; background: var(--primary-light); overflow: hidden; }
+.xj { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; margin: 1.2em 0; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.xj-b { flex: 1 1 60px; height: 10px; border-radius: 99px; background: var(--primary-light); overflow: hidden; }
 .xj-b span { display: block; height: 100%; background: var(--accent); transition: width .3s; }
 .exo { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: 10px; padding: 14px 18px; margin: 1.2em 0; scroll-margin-top: 70px; }
 .exo.fait { border-left-color: var(--tip-border); }
@@ -103,3 +103,14 @@ h2[id^="p"] { scroll-margin-top: 70px; }
 .lg { padding: 2px 8px; border-radius: 5px; color: var(--text); }
 .mono { font-family: Consolas, monospace; white-space: nowrap; } .ent { color: #b45309; font-weight: 700; }
 @media (max-width: 560px) { .exo { padding: 12px; } .xj .xb-lien { display: none; } }
+
+/* correction sous l'exercice */
+.xcorr { margin-top: 12px; padding: 10px 14px; border-radius: 8px; border: 2px solid var(--tip-border); background: #fff; overflow-wrap: anywhere; }
+.xcorr-t { color: var(--tip-text); }
+.xcorr pre { overflow-x: auto; white-space: pre; overflow-wrap: normal; }
+.xcorr mark { background: var(--tip-bg); color: var(--tip-text); padding: 0 4px; border-radius: 4px; font-weight: 700; }
+.xcorr ul { margin: .4em 0; padding-left: 1.4em; }
+.xc { grid-template-columns: minmax(0, 1fr); }
+.xc label > span { min-width: 0; flex: 1; }
+.xc label:has(pre) { align-items: flex-start; }
+@media (max-width: 700px) { .xj { position: static; } }

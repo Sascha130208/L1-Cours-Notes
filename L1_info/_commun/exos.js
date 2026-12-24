@@ -18,47 +18,66 @@ var NOMS = { qcm: 'QCM', trou: 'À trous', trace: 'Trace', ordre: 'À remettre e
 
 function page(id, sections) {
   var app = document.getElementById('exos'), cle = 'exo:' + id, ok = lireLS(cle, {}).ok || {}, tous = [], n = 0;
+  var toutes = lireLS('exoCorr', false), majCorr = [], bT = btn('', function () { toutes = !toutes; ecrireLS('exoCorr', toutes); nomT(); majCorr.forEach(function (f) { f(toutes); }); }, 'xb-2');
+  function nomT() { bT.textContent = toutes ? '🙈 Cacher les corrections' : '📖 Toutes les corrections'; }
+  nomT();
   var jauge = h('div', { class: 'xj' }), txt = h('strong'), barre = h('span');
-  jauge.append(txt, h('div', { class: 'xj-b' }, [barre]), btn('↺ Remettre à zéro', function () { if (confirm('Effacer ta progression sur cette page ?')) { ecrireLS(cle, { ok: {}, n: n }); location.reload(); } }, 'xb-lien'));
+  jauge.append(txt, h('div', { class: 'xj-b' }, [barre]), bT, btn('↺ Remettre à zéro', function () { if (confirm('Effacer ta progression sur cette page ?')) { ecrireLS(cle, { ok: {}, n: n }); location.reload(); } }, 'xb-lien'));
   app.append(jauge);
   function maj() { var k = Object.keys(ok).filter(function (i) { return tous.indexOf(+i) >= 0; }).length; txt.textContent = k + ' / ' + n + ' réussis'; barre.style.width = (n ? 100 * k / n : 0) + '%'; ecrireLS(cle, { ok: ok, n: n }); }
-  var num = 0;
+  var num = 0, prets = [];
   sections.forEach(function (s, si) {
     app.append(h('h2', { id: 'p' + (si + 1), txt: s.titre })); if (s.intro) app.append(h('p', { html: s.intro }));
     s.exos.forEach(function (x) {
       num++; var i = num, compte = x.t !== 'outil' && !x.libre;
       if (compte) { n++; tous.push(i); }
-      var corps = h('div'), res = h('div', { class: 'xr', 'aria-live': 'polite' }), et = h('span', { class: 'xe', txt: ok[i] ? '✅' : '' });
+      var corps = h('div'), cor = h('div', { class: 'xcorr', hidden: true }), res = h('div', { class: 'xr', 'aria-live': 'polite' }), et = h('span', { class: 'xe', txt: ok[i] ? '✅' : '' });
       var bloc = h('section', { class: 'exo' + (ok[i] ? ' fait' : ''), id: 'e' + i }, [
         h('div', { class: 'xt' }, [h('span', { class: 'xn', txt: String(i) }), h('span', { class: 'xk k-' + x.t, txt: x.libre ? 'Libre' : NOMS[x.t] }), x.titre ? h('strong', { txt: x.titre }) : null, et]),
-        x.q ? h('div', { class: 'xq', html: x.q }) : null, corps, res]);
+        x.q ? h('div', { class: 'xq', html: x.q }) : null, corps, res, cor]);
       app.append(bloc);
       var api = {
         cle: cle + ':' + i, res: res,
         dire: function (type, html) { res.className = 'xr ' + type; res.innerHTML = html; },
         gagne: function (html) { api.dire('bon', '<strong>✅ Bravo !</strong> ' + (html || '') + (x.e ? '<div class="xex">' + x.e + '</div>' : '')); if (compte) { ok[i] = 1; et.textContent = '✅'; bloc.classList.add('fait'); maj(); } },
         rate: function (html) { api.dire('faux', '<strong>❌ Pas encore.</strong> ' + (html || '')); },
+        // correction affichée sous l'exercice : la réponse de l'élève n'est pas effacée, il peut comparer
+        corr: function (f) {
+          var b = btn('Correction', function () { voir(cor.hidden); }, 'xb-2');
+          function voir(o) { cor.hidden = !o; cor.innerHTML = o ? '<strong class="xcorr-t">✅ Correction</strong>' + f() : ''; b.textContent = o ? 'Cacher la correction' : 'Correction'; }
+          api.neuve = function () { voir(toutes); }; majCorr.push(voir); if (toutes) prets.push(voir); return b;
+        },
         indice: function () { return x.i ? btn('💡 Indice', function () { api.dire('info', '💡 ' + x.i); }, 'xb-2') : null; }
       };
       TYPES[x.t](x, corps, api);
     });
   });
-  maj();
+  maj(); prets.forEach(function (f) { f(true); });
   if (location.hash) { var c = document.getElementById(location.hash.slice(1)); if (c) c.scrollIntoView(); }
 }
 
 var TYPES = {};
+function expl(x) { return x.e ? '<div class="xex">' + x.e + '</div>' : ''; }
+/* une ligne d'algorithme par élément : renvoie le nombre de décalages de chaque ligne */
+function decalages(L) {
+  var d = 0, decl = false;
+  return L.map(function (s) {
+    if (decl && /^(début|variables|constantes|fonction|procédure)/i.test(s)) { d--; decl = false; }
+    if (/^(fin|sinon)/i.test(s)) d = Math.max(0, d - 1);
+    var ici = d; if (/^(variables|constantes)$/i.test(s)) { d++; decl = true; } else if (/^(début|sinon)$|(alors|faire)$/i.test(s)) d++; return ici;
+  });
+}
 /* ------------------------------------------------------------ QCM : c = choix, r = bon indice (ou liste d'indices) */
 TYPES.qcm = function (x, z, api) {
   var multi = Array.isArray(x.r), R = multi ? x.r : [x.r], nom = 'q' + Math.random().toString(36).slice(2), I = [], o = x.fixe ? x.c.map(function (_, i) { return i; }) : melange(x.c.length);
   if (multi) z.append(h('p', { class: 'xs', txt: 'Plusieurs réponses possibles.' }));
   var L = h('div', { class: 'xc' }); o.forEach(function (k) { var i = h('input', { type: multi ? 'checkbox' : 'radio', name: nom, value: k }); I.push(i); L.append(h('label', {}, [i, h('span', { html: x.c[k] })])); });
-  function marque(tout) { I.forEach(function (i) { var b = R.indexOf(+i.value) >= 0, l = i.parentNode; l.className = tout ? (b ? 'juste' : i.checked ? 'mal' : '') : i.checked ? (b ? 'juste' : 'mal') : ''; }); }
+  function marque() { I.forEach(function (i) { i.parentNode.className = i.checked ? (R.indexOf(+i.value) >= 0 ? 'juste' : 'mal') : ''; }); }
   z.append(L, h('div', { class: 'xa' }, [btn('Vérifier', function () {
     var C = I.filter(function (i) { return i.checked; }).map(function (i) { return +i.value; }); if (!C.length) return api.dire('info', 'Choisis une réponse.');
-    marque(false);
+    marque();
     if (C.length === R.length && C.every(function (c) { return R.indexOf(c) >= 0; })) api.gagne(); else api.rate(multi && C.every(function (c) { return R.indexOf(c) >= 0; }) ? 'Ce que tu as coché est juste, mais il en manque.' : 'Réfléchis encore, ou regarde la correction.');
-  }), api.indice(), btn('Correction', function () { marque(true); api.dire('info', '<strong>Réponse : </strong>' + R.map(function (r) { return x.c[r]; }).join(' ; ') + (x.e ? '<div class="xex">' + x.e + '</div>' : '')); }, 'xb-2')]));
+  }), api.indice(), api.corr(function () { return '<ul>' + R.map(function (r) { return '<li>' + x.c[r] + '</li>'; }).join('') + '</ul>' + expl(x); })]));
   L.addEventListener('change', function () { I.forEach(function (i) { i.parentNode.className = ''; }); });
 };
 
@@ -87,7 +106,7 @@ TYPES.trou = function (x, z, api) {
   if (x.banque) z.append(h('p', { class: 'xs', html: 'Mots à utiliser : ' + x.banque.slice().sort().map(function (b) { return '<code>' + esc(b) + '</code>'; }).join(' ') }));
   if (x.l === 'algo') z.append(symboles(function () { return I.indexOf(document.activeElement) >= 0 ? document.activeElement : z.dernier; }));
   I.forEach(function (i) { i.addEventListener('focus', function () { z.dernier = i; }); });
-  z.append(h('div', { class: 'xa' }, [btn('Vérifier', verif), api.indice(), btn('Correction', function () { I.forEach(function (i) { i.value = i.rep[0]; i.className = 'vu'; }); api.dire('info', x.e || 'Les trous sont remplis : relis et essaie de le refaire sans regarder.'); }, 'xb-2')]));
+  z.append(h('div', { class: 'xa' }, [btn('Vérifier', verif), api.indice(), api.corr(function () { var t = x.para ? 'div' : 'pre'; return '<' + t + '>' + x.code.split(/(\{\{[\s\S]*?\}\}(?!\}))/).map(function (m) { return /^\{\{/.test(m) ? '<mark>' + esc(m.slice(2, -2).split('||')[0]) + '</mark>' : x.para ? m : esc(m); }).join('') + '</' + t + '>' + expl(x); })]));
 };
 function inserer(t, s) { if (!t) return; var a = t.selectionStart, b = t.selectionEnd; t.value = t.value.slice(0, a) + s + t.value.slice(b); t.focus(); t.selectionStart = t.selectionEnd = a + s.length; t.dispatchEvent(new Event('input')); }
 function symboles(cible, plus) {
@@ -103,8 +122,12 @@ TYPES.trace = function (x, z, api) {
   var tb = h('tbody'); r.trace.forEach(function (t) { tb.append(h('tr', {}, [h('th', { txt: String(t.l) })].concat(V.map(function (v) { return t.set[v] !== undefined ? champ(t.set[v]) : h('td', { class: 'rien', txt: '' }); }), aT ? [t.test !== undefined ? champ(t.test ? 'vrai' : 'faux') : h('td')] : [], aS ? [t.out !== undefined ? champ(t.out) : h('td')] : []))); });
   z.append(h('div', { class: 'xw' }, [h('table', { class: 'xtr' }, [h('thead', {}, [h('tr', {}, ['ligne'].concat(V, aT ? ['test'] : [], aS ? ['affichage'] : []).map(function (c) { return h('th', { txt: c }); }))]), tb])]));
   function pareil(a, b) { a = Algo.deburr(a.trim()).replace(',', '.').replace(/^["']|["']$/g, ''); b = Algo.deburr(b.trim()); if (b === 'vrai' || b === 'faux') return a === b || a === b[0]; return a === b || (a !== '' && !isNaN(a) && !isNaN(b) && b !== '' && +a === +b); }
-  z.append(h('div', { class: 'xa' }, [btn('Vérifier', function () { var b = 0; I.forEach(function (i) { var k = i.value.trim() !== '' && pareil(i.value, i.rep); i.className = i.value.trim() ? (k ? 'juste' : 'mal') : ''; if (k) b++; }); if (b === I.length) api.gagne(); else { api.rate(b + ' / ' + I.length + ' cases justes. Corrige la première case rouge : souvent, les suivantes en dépendent.'); } }), api.indice(), btn('Correction', function () { I.forEach(function (i) { i.value = i.rep; i.className = 'vu'; }); api.dire('info', x.e || 'Trace complète affichée.'); }, 'xb-2')]));
+  z.append(h('div', { class: 'xa' }, [btn('Vérifier', function () { var b = 0; I.forEach(function (i) { var k = i.value.trim() !== '' && pareil(i.value, i.rep); i.className = i.value.trim() ? (k ? 'juste' : 'mal') : ''; if (k) b++; }); if (b === I.length) api.gagne(); else { api.rate(b + ' / ' + I.length + ' cases justes. Corrige la première case rouge : souvent, les suivantes en dépendent.'); } }), api.indice(), api.corr(function () { return tableau(r.trace) + expl(x); })]));
 };
+function tableau(T) {
+  var V = []; T.forEach(function (t) { Object.keys(t.set).forEach(function (v) { if (V.indexOf(v) < 0) V.push(v); }); });
+  return '<div class="xw"><table class="xtr"><thead><tr><th>ligne</th>' + V.map(function (v) { return '<th>' + esc(v) + '</th>'; }).join('') + '<th>test</th><th>affichage</th></tr></thead><tbody>' + T.map(function (t) { return '<tr><th>' + t.l + '</th>' + V.map(function (v) { return '<td>' + (t.set[v] === undefined ? '' : esc(t.set[v])) + '</td>'; }).join('') + '<td>' + (t.test === undefined ? '' : t.test ? 'vrai' : 'faux') + '</td><td>' + (t.out !== undefined ? esc(t.out) : t.ret !== undefined ? 'retourne ' + esc(t.ret) : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+}
 function numerote(code) { return h('pre', { class: 'xnum' }, code.split('\n').map(function (l) { return h('span', { txt: l + '\n' }); })); }
 
 /* ------------------------------------------------------------ lignes à remettre dans l'ordre */
@@ -112,12 +135,12 @@ TYPES.ordre = function (x, z, api) {
   var L = x.lignes.map(function (s) { return s.trim(); }), O, ul = h('ol', { class: 'xo' }), prise = null;
   do O = melange(L.length); while (L.length > 1 && O.map(function (i) { return L[i]; }).join('\n') === L.join('\n'));
   function dessine(f) {
-    ul.textContent = ''; var d = 0;
+    ul.textContent = ''; var D = x.l === 'algo' ? decalages(O.map(function (k) { return L[k]; })) : null;
     O.forEach(function (k, p) {
-      var s = L[k], ferme = x.l === 'algo' && /^(fin|sinon)/i.test(s), ouvre = x.l === 'algo' && /(^(début|sinon)$|(alors|faire)$)/i.test(s); if (ferme) d = Math.max(0, d - 1);
+      var s = L[k], d = D ? D[p] : 0;
       var li = h('li', { draggable: 'true' }, [h('code', { txt: s, style: 'margin-left:' + (d * 1.6) + 'em' }), h('span', {}, [fl('▲', p, -1), fl('▼', p, 1)])]);
       li.addEventListener('dragstart', function (e) { prise = p; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); }); li.addEventListener('dragover', function (e) { e.preventDefault(); }); li.addEventListener('drop', function (e) { e.preventDefault(); if (prise === null) return; var m = O.splice(prise, 1)[0]; O.splice(p, 0, m); prise = null; dessine(); });
-      if (ouvre) d++; ul.append(li);
+      ul.append(li);
     });
     if (f) { var b = ul.children[f[0]].querySelectorAll('button')[f[1]]; if (b.disabled) b = ul.children[f[0]].querySelectorAll('button')[1 - f[1]]; b.focus(); }
   }
@@ -127,7 +150,7 @@ TYPES.ordre = function (x, z, api) {
     if (M.join('\n') === L.join('\n')) return api.gagne();
     if (x.tests) { var T = x.tests.map(function (t) { return Algo.tester(M.join('\n'), t); }), m = T.filter(function (t) { return !t.ok; }); if (!m.length) return api.gagne('Ton ordre est différent du mien, mais il marche aussi.'); return api.rate(m[0].msg ? esc(m[0].msg) : 'Test « ' + esc(m[0].nom) + ' » : attendu ' + esc(m[0].attendu) + ', obtenu ' + esc(m[0].obtenu)); }
     var k = 0; while (M[k] === L[k]) k++; api.rate(k ? 'Les ' + k + ' premières lignes sont bien placées.' : 'La première ligne n\'est pas la bonne.');
-  }), api.indice(), btn('Correction', function () { O = L.map(function (_, i) { return i; }); dessine(); api.dire('info', x.e || 'Voilà le bon ordre.'); }, 'xb-2')]));
+  }), api.indice(), api.corr(function () { var D = x.l === 'algo' ? decalages(L) : null; return '<pre>' + esc(L.map(function (l, i) { return D ? '    '.repeat(D[i]) + l : x.lignes[i]; }).join('\n')) + '</pre>' + expl(x); })]));
 };
 
 /* ------------------------------------------------------------ écrire et lancer un algorithme */
@@ -159,20 +182,20 @@ TYPES.code = function (x, z, api) {
   function run() { if (x.appel) return Algo.lancer(ta.value, { entrees: cl2 ? cl2.value.match(/\S+/g) || [] : [], principal: 'variables\n entier zz ;\ndébut\n écrire ' + cl.value + ' ;\nfin' }); return Algo.lancer(ta.value, { entrees: (cl.value.match(/"[^"]*"|[^\s;]+/g) || []) }); }
   function err(r) { return '<strong>⚠️ ' + (r.ligne ? 'Ligne ' + r.ligne + ' : ' : '') + '</strong>' + esc(r.erreur); }
   function sel(l) { if (!l) return; var L = ta.value.split('\n'), a = L.slice(0, l - 1).join('\n').length + (l > 1 ? 1 : 0); ta.focus(); ta.setSelectionRange(a, a + (L[l - 1] || '').length); }
-  function mal(r) { return r.mal && r.mal.length ? '<p class="xmal">📐 Indentation à revoir ligne(s) ' + r.mal.slice(0, 6).join(', ') + ' : à l\'examen, c\'est obligatoire.</p>' : ''; }
+  function mal(r) { return r.mal && r.mal.length ? '<p class="xmal">📐 Indentation à revoir ligne(s) ' + r.mal.slice(0, 6).join(', ') + '. À l\'examen, c\'est obligatoire : une instruction par ligne, 4 espaces de plus dans <code>variables</code>, <code>début</code>, <code>si</code>, <code>sinon</code>, <code>pour</code> et <code>tantque</code>, et le mot de fin aligné avec son début.</p>' : ''; }
   function sortie(r) { return '<pre class="xsortie">' + (esc(r.texte) || '(rien ne s\'affiche)') + '</pre>'; }
   function lance() { var r = run(); if (r.ok) api.dire('info', '<strong>Affichage :</strong>' + sortie(r) + mal(r)); else { api.dire('faux', (r.texte ? sortie(r) : '') + err(r)); sel(r.ligne); } }
   function trace() {
     var r = run(); if (r.syntaxe) { api.dire('faux', err(r)); return sel(r.ligne); }
-    var V = [], T = r.trace.slice(0, 150); T.forEach(function (t) { Object.keys(t.set).forEach(function (v) { if (V.indexOf(v) < 0) V.push(v); }); });
-    api.dire('info', '<div class="xw"><table class="xtr"><thead><tr><th>ligne</th>' + V.map(function (v) { return '<th>' + esc(v) + '</th>'; }).join('') + '<th>test</th><th>affichage</th></tr></thead><tbody>' + T.map(function (t) { return '<tr><th>' + t.l + '</th>' + V.map(function (v) { return '<td>' + (t.set[v] === undefined ? '' : esc(t.set[v])) + '</td>'; }).join('') + '<td>' + (t.test === undefined ? '' : t.test ? 'vrai' : 'faux') + '</td><td>' + (t.out !== undefined ? esc(t.out) : t.ret !== undefined ? 'retourne ' + esc(t.ret) : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' + (r.trace.length > 150 ? '<p>(150 premières lignes)</p>' : '') + (r.erreur ? '<p>' + err(r) + '</p>' : ''));
+    var T = r.trace.slice(0, 150);
+    api.dire('info', tableau(T) + (r.trace.length > 150 ? '<p>(150 premières lignes)</p>' : '') + (r.erreur ? '<p>' + err(r) + '</p>' : ''));
   }
   function verif() {
     var T = x.tests.map(function (t) { return Algo.tester(ta.value, t); }), s = T.filter(function (t) { return t.r.syntaxe; })[0]; if (s) { api.rate(esc(s.msg)); return sel(s.r.ligne); }
     var tab = '<ul class="xtests">' + T.map(function (t) { return '<li>' + (t.ok ? '✅ ' : '❌ ') + '<code>' + esc(t.nom) + '</code>' + (t.ok ? '' : t.msg ? ' ' + esc(t.msg) : ' attendu <code>' + esc(t.attendu) + '</code>, obtenu <code>' + esc(t.obtenu) + '</code>') + '</li>'; }).join('') + '</ul>';
-    if (T.every(function (t) { return t.ok; })) api.gagne(tab + mal(T[0].r)); else api.rate(T.filter(function (t) { return t.ok; }).length + ' / ' + T.length + ' tests passés.' + tab);
+    if (T.every(function (t) { return t.ok; })) { if (T[0].r.mal && T[0].r.mal.length) api.rate('Le calcul est juste, mais l\'indentation non.' + mal(T[0].r)); else api.gagne('Indentation correcte.' + tab); } else api.rate(T.filter(function (t) { return t.ok; }).length + ' / ' + T.length + ' tests passés.' + tab);
   }
-  z.append(h('div', { class: 'xa' }, [x.libre ? null : btn('🧪 Vérifier', verif), btn('▶ Lancer', lance, x.libre ? '' : 'xb-2'), btn('🔍 Voir la trace', trace, 'xb-2'), api.indice(), x.sol ? btn('Correction', function () { api.dire('info', (x.e ? '<p>' + x.e + '</p>' : '') + '<pre>' + esc(x.sol) + '</pre>'); }, 'xb-2') : null, btn('↺ Code de départ', function () { if (ta.value === dep || confirm('Remettre le code de départ ? Ton code sera perdu.')) { ta.value = dep; ecrireLS(api.cle, null); lignes(); } }, 'xb-lien')]));
+  z.append(h('div', { class: 'xa' }, [x.libre ? null : btn('🧪 Vérifier', verif), btn('▶ Lancer', lance, x.libre ? '' : 'xb-2'), btn('🔍 Voir la trace', trace, 'xb-2'), api.indice(), x.sol ? api.corr(function () { return '<pre>' + esc(x.sol) + '</pre>' + expl(x); }) : null, btn('↺ Code de départ', function () { if (ta.value === dep || confirm('Remettre le code de départ ? Ton code sera perdu.')) { ta.value = dep; ecrireLS(api.cle, null); lignes(); } }, 'xb-lien')]));
   lignes();
 };
 
@@ -208,7 +231,7 @@ TYPES.shell = function (x, z, api) {
   function neufLs(d) { var e = S.etat(), b = (d[0] === '/' ? d : d[0] === '~' ? '/home/alice' + d.slice(1) : S.cwd() + '/' + d).replace(/\/+$/, ''), p = []; b.split('/').forEach(function (s) { if (s === '..') p.pop(); else if (s && s !== '.') p.push(s); }); b = '/' + p.join('/') + (p.length ? '/' : ''); return Object.keys(e).filter(function (f) { return f.startsWith(b) && f.length > b.length && f.slice(b.length).indexOf('/') < 0; }).map(function (f) { return f.slice(b.length) + (e[f] === 'REP' ? '/' : ''); }); }
   var F = Object.keys(cfg.fichiers || {}).filter(function (f) { return !x.montre || x.montre.some(function (m) { return f.endsWith(m); }); });
   if (F.length) z.append(h('details', { class: 'xf' }, [h('summary', { txt: '📄 Voir les fichiers de l\'exercice' })].concat(F.map(function (f) { var v = cfg.fichiers[f]; return h('div', {}, [h('code', { txt: f }), h('pre', { txt: (typeof v === 'string' ? v : v.t) || '(vide)' })]); }))));
-  z.append(boite, h('div', { class: 'xa' }, [btn('Exécuter', function () { var l = inp.value; inp.value = ''; exe(l); inp.focus(); }), api.indice(), x.sol ? btn('Correction', function () { api.dire('info', '<pre>' + esc(x.sol) + '</pre>' + (x.e || '') + '<p class="xs">Recopie la commande dans le terminal pour voir ce qu\'elle fait.</p>'); }, 'xb-2') : null, btn('↺ Terminal neuf', function () { init(); api.dire('', ''); }, 'xb-lien')]));
+  z.append(boite, h('div', { class: 'xa' }, [btn('Exécuter', function () { var l = inp.value; inp.value = ''; exe(l); inp.focus(); }), api.indice(), x.sol ? api.corr(function () { return '<pre>' + esc(x.sol) + '</pre>' + expl(x); }) : null, btn('↺ Terminal neuf', function () { init(); api.dire('', ''); }, 'xb-lien')]));
   init();
 };
 
@@ -220,17 +243,18 @@ TYPES.regex = function (x, z, api) {
     ul.textContent = ''; o.forEach(function (k) { var s = T[k][0], m = r && r.exec(s), juste = !!m === T[k][1]; if (juste) bon++; var li = h('li', { class: r ? (juste ? 'juste' : 'mal') : '' }, [h('span', { class: 'xvoulu', txt: T[k][1] ? 'à garder' : 'à rejeter' })]); if (m) li.append(h('code', { html: esc(s.slice(0, m.index)) + '<mark>' + esc(m[0]) + '</mark>' + esc(s.slice(m.index + m[0].length)) })); else li.append(h('code', { txt: s })); ul.append(li); });
     if (err) api.dire('faux', esc(err)); else if (r && bon === T.length) { if (!gagne) api.gagne(inp.value !== x.sol ? 'Autre réponse possible : <code>' + esc(x.sol) + '</code>' : ''); gagne = true; } else { gagne = false; api.dire('', r ? bon + ' / ' + T.length + ' lignes bien classées.' : ''); }
   }
-  inp.addEventListener('input', maj); z.append(h('label', { class: 'xs' }, ['grep -E \'', inp, '\'']), ul, h('div', { class: 'xa' }, [api.indice(), btn('Correction', function () { api.dire('info', '<code>' + esc(x.sol) + '</code>' + (x.e ? '<div class="xex">' + x.e + '</div>' : '')); }, 'xb-2')])); maj();
+  inp.addEventListener('input', maj); z.append(h('label', { class: 'xs' }, ['grep -E \'', inp, '\'']), ul, h('div', { class: 'xa' }, [api.indice(), api.corr(function () { return '<pre>' + esc(x.sol) + '</pre>' + expl(x); })])); maj();
 };
 
 /* ------------------------------------------------------------ questions tirées au hasard, sans fin */
 TYPES.gen = function (x, z, api) {
   var but = x.but || 3, serie = 0, vu, Q, C, k = -1, cpt = h('p', { class: 'xs' }), z2 = h('div'); z.append(cpt, z2);
+  var bC = api.corr(function () { vu = true; return '<p><strong>Réponse : </strong>' + C.map(function (c) { return (c.n ? c.n + ' : ' : '') + c.r[0]; }).join(' ; ') + '</p><div class="xex">' + Q.e + '</div>'; });
   function compteur() { cpt.textContent = serie >= but ? 'Objectif atteint : ' + serie + ' bonnes réponses. Tu peux continuer.' : 'Objectif : ' + but + ' bonnes réponses (' + serie + ' / ' + but + '). Une correction ouverte avant de répondre ne compte pas.'; }
   function neuve() {
-    k = (k + 1) % x.g.length; Q = Repr.gen[x.g[k]](); vu = false; C = Q.champs || [{ r: Q.r, t: Q.t }]; z2.textContent = ''; api.dire('', '');
+    k = (k + 1) % x.g.length; Q = Repr.gen[x.g[k]](); vu = false; C = Q.champs || [{ r: Q.r, t: Q.t }]; z2.textContent = ''; api.dire('', ''); api.neuve();
     var F = C.map(function (c) { if (c.choix) { var s = h('select', { 'aria-label': c.n }, [h('option', { value: '', txt: '…' })].concat(c.choix.map(function (o) { return h('option', { txt: o }); }))); c.i = s; return h('label', {}, [c.n + ' ', s]); } c.i = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', size: Math.max(8, Math.min(26, String(c.r[0]).length + 4)), 'aria-label': c.n || 'Réponse' }); c.i.addEventListener('keydown', function (e) { if (e.key === 'Enter') verif(); }); return h('label', {}, [(c.n || 'Réponse') + ' ', c.i]); });
-    z2.append(h('div', { class: 'xgq', html: Q.q }), h('div', { class: 'xgr' }, F), h('div', { class: 'xa' }, [btn('Vérifier', verif), btn('Correction', function () { vu = true; montre('info', '<strong>Réponse : </strong>' + C.map(function (c) { return (c.n ? c.n + ' : ' : '') + c.r[0]; }).join(' ; ')); }, 'xb-2'), btn('Autre question →', neuve, 'xb-2')])); compteur();
+    z2.append(h('div', { class: 'xgq', html: Q.q }), h('div', { class: 'xgr' }, F), h('div', { class: 'xa' }, [btn('Vérifier', verif), bC, btn('Autre question →', neuve, 'xb-2')])); compteur();
   }
   function montre(t, s) { api.dire(t, s + '<div class="xex">' + Q.e + '</div>'); }
   function verif() {

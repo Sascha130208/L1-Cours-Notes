@@ -12,7 +12,7 @@
 <div class="page">
 <span class="chip">✍️ TD / TP corrigés</span><span class="chip">Algorithmique</span>
 <h1>✍️ Instructions conditionnelles — TD et TP corrigés</h1>
-<p>Cherche d'abord sur papier, puis ouvre la correction.</p>
+<p>Les corrections sont affichées sous chaque exercice. Pour t'entraîner, cache-les avec le bouton.</p>
 <nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
 <li><a href="#s2">Série 2 — Conditionnelles</a></li>
 </ul></details></nav>
@@ -21,15 +21,25 @@
 <h3>[S2 Ex1 et Ex2] Suivre deux séquences</h3>
 <div class="cols">
 <pre><code>// Séquence Ex1
-si (x &gt; 15) alors x ← x - 15 ; finsi
-si ((x mod 2) = 0) alors x ← 2 * x ;
-sinon x ← 4 * x ; finsi</code></pre>
+si (x &gt; 15) alors
+    x ← x - 15 ;
+finsi
+si ((x mod 2) = 0) alors
+    x ← 2 * x ;
+sinon
+    x ← 4 * x ;
+finsi</code></pre>
 <pre><code>// Séquence Ex2 (ordre inversé)
-si ((x mod 2) = 0) alors x ← 2 * x ;
-sinon x ← 4 * x ; finsi
-si (x &gt; 15) alors x ← x - 15 ; finsi</code></pre>
+si ((x mod 2) = 0) alors
+    x ← 2 * x ;
+sinon
+    x ← 4 * x ;
+finsi
+si (x &gt; 15) alors
+    x ← x - 15 ;
+finsi</code></pre>
 </div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <table>
 <tr><th>x initial</th><th>Ex1</th><th>Ex2</th></tr>
 <tr><td>18</td><td>18→3 (impair) → 12</td><td>18 pair → 36 → 21</td></tr>
@@ -44,7 +54,7 @@ si (x &gt; 15) alors x ← x - 15 ; finsi</code></pre>
 </ul></details>
 
 <h3>[S2 Ex6] Expressions booléennes (a = vrai, b = faux)</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <ul>
 <li>(a ou non b) et b = vrai et faux = <strong>faux</strong></li>
 <li>non a et b = faux et faux = <strong>faux</strong></li>
@@ -57,8 +67,17 @@ si (x &gt; 15) alors x ← x - 15 ; finsi</code></pre>
 <p>Règle : <code>et</code> est prioritaire sur <code>ou</code> (comme × sur +).</p></details>
 
 <h3>[S2 Ex8] Deux séquences presque identiques</h3>
-<div class="enonce">Séquence 1 : <code>si (((x&lt;5) ou (y&gt;2)) et (z&gt;3))</code> ; séquence 2 : <code>si ((x&lt;5) ou ((y&gt;2) et (z&gt;3)))</code>. Corps : alors <code>x←1; si ((z-y)&gt;0) alors z←0; finsi; y←y+z;</code> sinon <code>x←2; z←y+z;</code>. Valeurs initiales (x,y,z) : a) 1,3,1 b) 4,5,4 c) 4,1,4.</div>
-<details class="corr"><summary>Correction</summary>
+<div class="enonce">Séquence 1 :<pre><code>si (((x &lt; 5) ou (y &gt; 2)) et (z &gt; 3)) alors
+    x ← 1 ;
+    si ((z - y) &gt; 0) alors
+        z ← 0 ;
+    finsi
+    y ← y + z ;
+sinon
+    x ← 2 ;
+    z ← y + z ;
+finsi</code></pre>Séquence 2 : la même, mais avec la condition <code>si ((x &lt; 5) ou ((y &gt; 2) et (z &gt; 3))) alors</code>. Valeurs initiales (x,y,z) : a) 1,3,1 b) 4,5,4 c) 4,1,4.</div>
+<details class="corr" open><summary>Correction</summary>
 <table>
 <tr><th>initial</th><th>Séquence 1</th><th>Séquence 2</th></tr>
 <tr><td>a) 1, 3, 1</td><td>(vrai) et (faux) = faux → x=2, z=4 → <strong>(2, 3, 4)</strong></td><td>vrai ou … = vrai → x=1 ; z−y=−2 ; y=4 → <strong>(1, 4, 1)</strong></td></tr>
@@ -68,13 +87,13 @@ si (x &gt; 15) alors x ← x - 15 ; finsi</code></pre>
 <p>La place des parenthèses change le résultat dans le cas a).</p></details>
 
 <h3>[S2 Ex10] Année bissextile</h3>
-<details class="corr"><summary>Correction a) avec des si imbriqués</summary>
+<details class="corr" open><summary>Correction a) avec des si imbriqués</summary>
 <pre><code>lire annee ;
 si (annee mod 400 = 0) alors
     bis ← vrai ;
 sinon
     si (annee mod 100 = 0) alors
-        bis ← faux ;                 // séculaire non multiple de 400
+        bis ← faux ;  // séculaire non multiple de 400
     sinon
         si (annee mod 4 = 0) alors
             bis ← vrai ;
@@ -83,9 +102,12 @@ sinon
         finsi
     finsi
 finsi
-si (bis) alors écrire annee, " est bissextile" ;
-sinon écrire annee, " n'est pas bissextile" ; finsi</code></pre></details>
-<details class="corr"><summary>Correction b) avec une seule condition</summary>
+si (bis) alors
+    écrire annee, " est bissextile" ;
+sinon
+    écrire annee, " n'est pas bissextile" ;
+finsi</code></pre></details>
+<details class="corr" open><summary>Correction b) avec une seule condition</summary>
 <pre><code>si (((annee mod 4 = 0) et (annee mod 100 ≠ 0)) ou (annee mod 400 = 0)) alors
     écrire annee, " est bissextile" ;
 sinon
@@ -94,13 +116,15 @@ finsi</code></pre>
 <p>Tests : 2008 ✔, 2000 ✔, 1900 ✘, 2023 ✘.</p></details>
 
 <h3>[S2 Ex12] Billet d'avion selon l'âge</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>variables
     réel tarif, prix ;
     entier age ;
 début
-    écrire "Plein tarif du vol :" ; lire tarif ;
-    écrire "Âge du client :" ; lire age ;
+    écrire "Plein tarif du vol :" ;
+    lire tarif ;
+    écrire "Âge du client :" ;
+    lire age ;
     si (age ≤ 2) alors
         prix ← tarif * 0.10 ;
     sinon
@@ -114,7 +138,7 @@ début
 fin</code></pre></details>
 
 <h3>[S2 Ex13] Cinéma (arbre de décision complet)</h3>
-<details class="corr"><summary>Correction a) b) — données et arbre</summary>
+<details class="corr" open><summary>Correction a) b) — données et arbre</summary>
 <p>Variables : <code>réel prix</code> (prix normal), <code>booléen mercredi</code>, <code>booléen carteEtudiant</code>, <code>entier age</code>, <code>booléen salarie</code>, <code>réel aPayer</code>.</p>
 <pre class="tree">                       mercredi ?
                    vrai/          \faux
@@ -126,26 +150,31 @@ fin</code></pre></details>
                                                 vrai/      \faux
                                        aPayer ← prix*0.7  aPayer ← prix*0.4</pre>
 <p>Le mercredi est testé en premier : le tarif unique s'applique « à tous ».</p></details>
-<details class="corr"><summary>Correction c) — algorithme</summary>
+<details class="corr" open><summary>Correction c) — algorithme</summary>
 <pre><code>début
-    écrire "Prix de la place :" ; lire prix ;
-    écrire "Sommes-nous mercredi ?" ; lire mercredi ;
+    écrire "Prix de la place :" ;
+    lire prix ;
+    écrire "Sommes-nous mercredi ?" ;
+    lire mercredi ;
     si (mercredi) alors
         aPayer ← 5 ;
     sinon
-        écrire "Carte étudiant/lycéen/collégien ?" ; lire carteEtudiant ;
+        écrire "Carte étudiant/lycéen/collégien ?" ;
+        lire carteEtudiant ;
         si (non carteEtudiant) alors
             aPayer ← prix ;
         sinon
-            écrire "Âge ?" ; lire age ;
+            écrire "Âge ?" ;
+            lire age ;
             si (age ≥ 26) alors
                 aPayer ← prix ;
             sinon
-                écrire "Salarié ?" ; lire salarie ;
+                écrire "Salarié ?" ;
+                lire salarie ;
                 si (salarie) alors
-                    aPayer ← prix * 0.7 ;      // réduction de 30 %
+                    aPayer ← prix * 0.7 ;  // réduction de 30 %
                 sinon
-                    aPayer ← prix * 0.4 ;      // réduction de 60 %
+                    aPayer ← prix * 0.4 ;  // réduction de 60 %
                 finsi
             finsi
         finsi
@@ -154,14 +183,21 @@ fin</code></pre></details>
 fin</code></pre></details>
 
 <h3>[S2 Ex14-15] Supprimer / créer des imbrications</h3>
-<details class="corr"><summary>Correction</summary>
-<p>Ex14 : s vaut 1 dans les cas (V,V), (V,F), (F,V) et 0 dans (F,F) → <code>si ((x &gt; 0) ou (y &gt; 0)) alors s ← 1 ; sinon s ← 0 ; finsi</code></p>
+<details class="corr" open><summary>Correction</summary>
+<p>Ex14 : s vaut 1 dans les cas (V,V), (V,F), (F,V) et 0 dans (F,F) :</p>
+<pre><code>si ((x &gt; 0) ou (y &gt; 0)) alors
+    s ← 1 ;
+sinon
+    s ← 0 ;
+finsi</code></pre>
 <p>Ex15 :</p>
 <div class="cols">
 <pre><code>// si (p et q) alors I1 sinon I2
 si (p) alors
-    si (q) alors I1 ;
-    sinon I2 ;
+    si (q) alors
+        I1 ;
+    sinon
+        I2 ;
     finsi
 sinon
     I2 ;
@@ -170,8 +206,10 @@ finsi</code></pre>
 si (p) alors
     I1 ;
 sinon
-    si (q) alors I1 ;
-    sinon I2 ;
+    si (q) alors
+        I1 ;
+    sinon
+        I2 ;
     finsi
 finsi</code></pre>
 </div></details>
@@ -179,5 +217,6 @@ finsi</code></pre>
 
 <div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
 </div>
+<script src="../../_commun/corr.js"></script>
 </body>
 </html>

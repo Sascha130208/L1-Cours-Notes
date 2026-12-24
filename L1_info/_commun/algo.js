@@ -450,15 +450,24 @@ function indentation(src, P) {
   var L = src.replace(/\t/g, '    ').split('\n'), R = [];
   function ind(l) { return /^\s*/.exec(L[l - 1] || '')[0].length; }
   function verif(B, o) {
+    var ref = null, avant = 0;
     B.forEach(function (s) {
-      if (s.l !== o && ind(s.l) <= ind(o)) R.push(s.l);
+      if (s.l === o || ind(s.l) <= ind(o)) R.push(s.l);                 // sur la même ligne que alors / faire, ou pas décalée
+      else if (ref === null) ref = ind(s.l); else if (ind(s.l) !== ref || s.l === avant) R.push(s.l);   // même décalage dans tout le bloc, une instruction par ligne
+      avant = s.fin ? s.fin.l : s.l;
       if (s.k === 'si') { verif(s.a, s.l); if (s.ls) { if (s.ls !== s.l && ind(s.ls) !== ind(s.l) && L[s.ls - 1].trim().startsWith('sinon')) R.push(s.ls); verif(s.s, s.ls); } }
       if (s.k === 'tq' || s.k === 'pour') verif(s.b, s.l);
-      if (s.fin && s.fin.l !== s.l && /^\s*fin/i.test(L[s.fin.l - 1]) && ind(s.fin.l) !== ind(s.l)) R.push(s.fin.l);
+      if (s.fin && (s.fin.l === s.l || !/^\s*fin/i.test(L[s.fin.l - 1]) || ind(s.fin.l) !== ind(s.l))) R.push(s.fin.l);
     });
   }
   Object.keys(P.F).forEach(function (n) { verif(P.F[n].b, P.F[n].l); });
   if (P.main) verif(P.main.b, P.main.l);
+  // variables, début et fin alignés ; déclarations décalées
+  var tete = 0, decl = false;
+  L.forEach(function (l, i) {
+    var t = deburr(l.replace(/\/\/.*/, '').trim()).toLowerCase(), n = ind(i + 1); if (!t) return;
+    if (/^(fonction|procedure|algorithme)\b/.test(t)) { tete = n; decl = false; } else if (/^(variables?|constantes?|debut|fin)\b/.test(t)) { if (n !== tete) R.push(i + 1); decl = /^[vc]/.test(t); } else if (decl && n <= tete) R.push(i + 1);
+  });
   return R.filter(function (x, i) { return R.indexOf(x) === i; }).sort(function (a, b) { return a - b; });
 }
 

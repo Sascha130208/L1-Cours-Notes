@@ -120,7 +120,7 @@ fin` }
 ]},
 { titre: 'QCM éclair : pièges classiques', exos: [
  { t:'qcm', q:'Pour chercher un maximum, on initialise <code>max</code>…', c:['à 0','à la première valeur','à la dernière valeur lue','on ne l\'initialise pas'], r:1, e:'Avec 0, le résultat est faux si toutes les valeurs sont négatives.' },
- { t:'qcm', q:'Quelle boucle est <strong>infinie</strong> ?', c:['<code>i ← 0 ; tantque (i &lt; 3) faire i ← i + 1 ; fintantque</code>','<code>lire n ; tantque (n ≤ 0) faire écrire "Erreur" ; fintantque</code> (si n = -1)','<code>pour (i allant de 5 à 1 pas -1) faire écrire i ; finpour</code>'], r:1, e:'Sans <code>lire n</code> dans la boucle, n ne change jamais.' },
+ { t:'qcm', q:'Quelle boucle est <strong>infinie</strong> ?', c:['<pre><code>i ← 0 ;\ntantque (i &lt; 3) faire\n    i ← i + 1 ;\nfintantque</code></pre>','<pre><code>lire n ;\ntantque (n ≤ 0) faire\n    écrire "Erreur" ;\nfintantque</code></pre> (si n = -1)','<pre><code>pour (i allant de 5 à 1 pas -1) faire\n    écrire i ;\nfinpour</code></pre>'], r:1, e:'Sans <code>lire n</code> dans la boucle, n ne change jamais.' },
  { t:'qcm', q:'À l\'examen, tu écris <code>if (x == 0) { … }</code>. Résultat ?', c:['Accepté, c\'est équivalent','Refusé : seul le langage algorithmique est accepté'], r:1, fixe:1, e:'« Le langage C n\'est pas accepté. » On écrit <code>si (x = 0) alors … finsi</code>, indenté.' },
  { t:'qcm', q:'Produit d\'une suite de nombres : à quoi initialiser <code>produit</code> ?', c:['0','1','la valeur de n'], r:1, e:'1 est neutre pour la multiplication. Avec 0, le produit reste toujours 0.' }
 ]}

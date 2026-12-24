@@ -12,7 +12,7 @@
 <div class="page">
 <span class="chip">✍️ TD / TP corrigés</span><span class="chip">Algorithmique</span>
 <h1>✍️ Boucles — TD et TP corrigés</h1>
-<p>Cherche d'abord sur papier, puis ouvre la correction.</p>
+<p>Les corrections sont affichées sous chaque exercice. Pour t'entraîner, cache-les avec le bouton.</p>
 <nav class="toc"><details open><summary>📑 Sommaire</summary><ul>
 <li><a href="#s3">Série 3 — Boucles</a></li>
 </ul></details></nav>
@@ -24,13 +24,15 @@
     x ← i + i * i ;
 finpour
 x ← x + 3 ;</code></pre>
-<pre><code>s ← 0 ; n ← 5 ;
+<pre><code>s ← 0 ;
+n ← 5 ;
 tantque (n &gt; 1) faire
-    s ← s + n ; n ← n - 1 ;
+    s ← s + n ;
+    n ← n - 1 ;
 fintantque
 s ← s * 2 ;</code></pre>
 </div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <p>Gauche : i=1 x=2 ; i=2 x=6 ; i=3 x=12 ; i=4 x=20 ; après : <strong>x = 23</strong>.</p>
 <table>
 <tr><th>test n &gt; 1</th><th>s</th><th>n</th></tr>
@@ -43,7 +45,7 @@ s ← s * 2 ;</code></pre>
 </table></details>
 
 <h3>[S3 Ex2] Carrés</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>pour (i allant de 0 à 100 pas 1) faire
     écrire i * i ;
 finpour
@@ -54,10 +56,12 @@ pour (i allant de 99 à 1 pas -2) faire
 finpour</code></pre></details>
 
 <h3>[S3 Ex5] Somme des n premiers impairs</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <div class="cols">
 <pre><code>// avec tantque
-somme ← 0 ; k ← 1 ; cpt ← 0 ;
+somme ← 0 ;
+k ← 1 ;
+cpt ← 0 ;
 tantque (cpt &lt; n) faire
     somme ← somme + k ;
     k ← k + 2 ;
@@ -72,17 +76,19 @@ finpour</code></pre>
 <p>On trouve toujours n² (1, 4, 9, 16…) : bon moyen de vérifier.</p></details>
 
 <h3>[S3 Ex6] Factorielle</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>lire n ;
-tantque (n &lt; 0) faire lire n ; fintantque
-fact ← 1 ;                          // 0! = 1 : la boucle ne tourne pas
+tantque (n &lt; 0) faire
+    lire n ;
+fintantque
+fact ← 1 ;  // 0! = 1 : la boucle ne tourne pas
 pour (i allant de 2 à n pas 1) faire
     fact ← fact * i ;
 finpour
 écrire n, "! = ", fact ;</code></pre></details>
 
 <h3>[S3 Ex7] Sommes jusqu'à -1</h3>
-<details class="corr"><summary>Correction a) et b)</summary>
+<details class="corr" open><summary>Correction a) et b)</summary>
 <pre><code>// a) jusqu'à -1
 somme ← 0 ;
 lire val ;
@@ -94,8 +100,10 @@ fintantque
 
 // b) jusqu'à -1 OU n valeurs saisies
 lire n ;
-somme ← 0 ; cpt ← 0 ;
-lire val ; cpt ← 1 ;
+somme ← 0 ;
+cpt ← 0 ;
+lire val ;
+cpt ← 1 ;
 tantque ((val ≠ -1) et (cpt ≤ n)) faire
     somme ← somme + val ;
     si (cpt &lt; n) alors
@@ -107,7 +115,7 @@ fintantque
 <p>Pour b) on compte les saisies : on ne relit pas après la n-ième valeur.</p></details>
 
 <h3>[S3 Ex8] Entier entre 11 et 17</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>écrire "Entier entre 11 et 17 :" ;
 lire n ;
 tantque ((n &lt; 11) ou (n &gt; 17)) faire     // négation de (11 ≤ n et n ≤ 17)
@@ -116,7 +124,7 @@ tantque ((n &lt; 11) ou (n &gt; 17)) faire     // négation de (11 ≤ n et n �
 fintantque</code></pre></details>
 
 <h3>[S3 Ex9 a)] Trop grand / trop petit</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>variables
     entier secret, essai ;
 début
@@ -135,7 +143,7 @@ début
 fin</code></pre></details>
 
 <h3>[S3 Ex10 b)] Fibonacci</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>// f0 = 1, f1 = 1, fn = fn-1 + fn-2
 lire n ;
 prec ← 1 ;        // f(i-2)
@@ -151,5 +159,6 @@ finpour
 
 <div class="nav-links"><span><a href="cours.html">← Cours</a></span><span><a href="exos_interactifs.html">🕹️ Exos interactifs →</a></span></div>
 </div>
+<script src="../../_commun/corr.js"></script>
 </body>
 </html>

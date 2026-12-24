@@ -13,7 +13,7 @@
 <span class="chip">📝 Annales corrigées</span><span class="chip">Algorithmique 1</span>
 <h1>📝 Algorithmique 1 — annales corrigées</h1>
 
-<p>Les 7 sujets déposés sur MesCoursJV, avec une correction rédigée comme on l'attend en examen (langage algorithmique, indenté). <strong>Essaie d'abord seul, chrono en main</strong> (1 h par sujet, sauf les examens 2020 à 2022 prévus pour 2 h), puis ouvre la correction.</p>
+<p>Les 7 sujets déposés sur MesCoursJV, avec une correction rédigée comme on l'attend en examen (langage algorithmique, indenté). <strong>Essaie d'abord seul, chrono en main</strong> (1 h par sujet, sauf les examens 2020 à 2022 prévus pour 2 h). Les corrections sont affichées : cache-les avec le bouton pour t'entraîner.</p>
 
 <div class="box tip"><span class="box-title">💡 Comment s'en servir</span>
 Fais un sujet par séance. Rédige au propre sur papier (c'est noté à la main). Compare ensuite ligne par ligne avec la correction : regarde surtout les <strong>initialisations</strong>, les <strong>conditions de boucle</strong> et l'<strong>indentation</strong>. Les PDF originaux sont dans <a href="../../documents_ENT.html#algo">Cours_ENT</a>.</div>
@@ -34,7 +34,7 @@ Fais un sujet par séance. Rédige au propre sur papier (c'est noté à la main)
 <h3>Exercice 1 — valeurs après chaque instruction <span class="pts">3 pts</span></h3>
 <div class="enonce"><code>n</code>, <code>m</code> entiers, <code>a</code>, <code>b</code> booléens. Donner les valeurs après chaque instruction :
 <code>n←1; m←2; a←(n&gt;m); b←(n≠m); a←a OU b; n←n+1; a←(n=m); b←NON b; a←b ET NON b; n←n+1; a←(n≥m); b←(n≤m) OU a;</code></div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <table>
 <tr><th>instruction</th><th>n</th><th>m</th><th>a</th><th>b</th></tr>
 <tr><td>n ← 1</td><td>1</td><td>?</td><td>?</td><td>?</td></tr>
@@ -55,7 +55,7 @@ Fais un sujet par séance. Rédige au propre sur papier (c'est noté à la main)
 
 <h3>Exercice 2 — exercice inverse <span class="pts">3 pts</span></h3>
 <div class="enonce">Retrouver les variables (Var1…Var4 parmi a, b, n, m) et la valeur Val1 pour obtenir les valeurs données. Ligne 1 donnée : <code>m ← 4</code>.</div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <table>
 <tr><th>instruction</th><th>devient</th><th>n</th><th>m</th><th>a</th><th>b</th><th>justification</th></tr>
 <tr><td>Var1 ← Val1</td><td><code>m ← 4</code></td><td>-</td><td>4</td><td>-</td><td>-</td><td>donné</td></tr>
@@ -75,7 +75,7 @@ Fais un sujet par séance. Rédige au propre sur papier (c'est noté à la main)
 
 <h3>Exercice 3 — facture de reprographie <span class="pts">2 + 4 pts</span></h3>
 <div class="enonce">0,10 € la copie de 1 à 100 copies, 0,09 € de 101 à 300, 0,08 € au-delà. TVA = constante de 20 %. Q1 : arbre de décision binaire. Q2 : algorithme qui affiche la facture.</div>
-<details class="corr"><summary>Correction Q1 — arbre</summary>
+<details class="corr" open><summary>Correction Q1 — arbre</summary>
 <p>Variables : <code>entier nb</code> (nombre de copies) ; <code>réel prixU, ht, tva, ttc</code> ; constante <code>réel TVA ← 0.20</code>.</p>
 <pre class="tree">                 nb ≤ 100 ?
               vrai/        \faux
@@ -85,7 +85,7 @@ Fais un sujet par séance. Rédige au propre sur papier (c'est noté à la main)
 
   ensuite : ht ← nb * prixU ; tva ← TVA * ht ; ttc ← ht + tva ; affichage</pre>
 </details>
-<details class="corr"><summary>Correction Q2 — algorithme</summary>
+<details class="corr" open><summary>Correction Q2 — algorithme</summary>
 <pre><code>Algorithme Reprographie
 constantes
     réel TVA ← 0.20 ;
@@ -120,7 +120,7 @@ fin</code></pre>
 
 <h3>Exercice 4 — dépréciation d'une machine <span class="pts">4 + 4 pts</span></h3>
 <div class="enonce">Une machine perd 10 % de sa valeur par an. Q1 : valeur après n années. Q2 : au bout de combien d'années aura-t-elle perdu 50 % de sa valeur ?</div>
-<details class="corr"><summary>Correction Q1</summary>
+<details class="corr" open><summary>Correction Q1</summary>
 <pre><code>Algorithme Decote
 variables
     réel prix, valeur ;
@@ -138,7 +138,7 @@ début
 fin</code></pre>
 <p>192 × 0,9³ = 139,968 ≈ 139,97 €.</p>
 </details>
-<details class="corr"><summary>Correction Q2</summary>
+<details class="corr" open><summary>Correction Q2</summary>
 <pre><code>Algorithme MoitieValeur
 variables
     réel prix, valeur ;
@@ -176,15 +176,15 @@ fin</code></pre>
 13         finsi
 14     finpour
 15 fin</code></pre>
-<details class="corr"><summary>Q1 — à quoi servent les lignes 06 à 09 ?</summary>
+<details class="corr" open><summary>Q1 — à quoi servent les lignes 06 à 09 ?</summary>
 <p>C'est une <strong>saisie contrôlée</strong> : on redemande les trois entiers tant qu'on n'a pas <strong>D ≤ Val1 ≤ Val2</strong>.</p></details>
-<details class="corr"><summary>Q2 — peut-on simplifier la ligne 06 ?</summary>
+<details class="corr" open><summary>Q2 — peut-on simplifier la ligne 06 ?</summary>
 <p>Oui : <code>tantque ((D &gt; Val1) ou (Val1 &gt; Val2)) faire</code>.</p>
 <p>Justification : si D ≤ Val1 et Val1 ≤ Val2 alors forcément D ≤ Val2 (transitivité). Donc le test <code>D &gt; Val2</code> ne peut être vrai que si l'un des deux autres l'est déjà : il est inutile.</p></details>
-<details class="corr"><summary>Q3 — que font les lignes 10 à 14 ?</summary>
+<details class="corr" open><summary>Q3 — que font les lignes 10 à 14 ?</summary>
 <p>Elles affichent tous les <strong>multiples de D</strong> compris entre Val1 et Val2 (bornes incluses).</p>
 <p>(Remarque bonus : si D = 0, <code>i mod 0</code> est une erreur ; la saisie n'empêche pas D = 0.)</p></details>
-<details class="corr"><summary>Q4 — réécrire les lignes 10 à 14 avec un tantque</summary>
+<details class="corr" open><summary>Q4 — réécrire les lignes 10 à 14 avec un tantque</summary>
 <pre><code>10     i ← Val1 ;
 11     tantque (i ≤ Val2) faire
 12         si (i mod D = 0) alors
@@ -195,7 +195,7 @@ fin</code></pre>
 
 <h3>Exercice 2 — diviseurs <span class="pts">3 + 4 pts</span></h3>
 <div class="enonce">On saisit x, y, z supposés triés (x ≤ y ≤ z). Afficher si x divise y et/ou z, et si y divise z. Si non triés : message d'erreur. Ex. : 3, 6, 18 → « 3 est diviseur de 6 et 18 », « 6 est diviseur de 18 ».</div>
-<details class="corr"><summary>Correction Q1 — arbre de décision</summary>
+<details class="corr" open><summary>Correction Q1 — arbre de décision</summary>
 <p>Variables : <code>entier x, y, z</code>. On suppose les entiers strictement positifs (sinon <code>mod 0</code>).</p>
 <pre class="tree">                     (x ≤ y) et (y ≤ z) ?
                   faux/                 \vrai
@@ -208,7 +208,7 @@ fin</code></pre>
           puis (dans la branche « triés ») :   z mod y = 0 ?
                                             vrai/      \faux
                                      "y div. de z"    (rien)</pre></details>
-<details class="corr"><summary>Correction Q2 — algorithme</summary>
+<details class="corr" open><summary>Correction Q2 — algorithme</summary>
 <pre><code>Algorithme Diviseurs
 variables
     entier x, y, z ;
@@ -238,7 +238,7 @@ fin</code></pre>
 
 <h3>Exercice 3 — valeur « Mstar paire » <span class="pts">4 + 2 pts</span></h3>
 <div class="enonce">Saisir NB jusqu'à ce qu'il soit positif. On multiplie les chiffres pairs ; si le résultat a plus d'un chiffre, on recommence. Ex. : 34651514 → 4×6×4 = 96 → 6. Mstar(34505678) = 0 (il y a un 0) et Mstar(35733979) = 0 (aucun chiffre pair).</div>
-<details class="corr"><summary>Correction Q1</summary>
+<details class="corr" open><summary>Correction Q1</summary>
 <pre><code>Algorithme MstarPaire
 variables
     entier NB, n, p, c ;
@@ -270,7 +270,7 @@ début
     écrire "La valeur Mstar paire de ", NB, " vaut ", n ;
 fin</code></pre>
 <p>Pourquoi le booléen ? Sans lui, un nombre sans chiffre pair donnerait p = 1 (valeur initiale), alors que l'énoncé veut 0.</p></details>
-<details class="corr"><summary>Correction Q2 — trace (avec l'exemple de l'énoncé 34229321)</summary>
+<details class="corr" open><summary>Correction Q2 — trace (avec l'exemple de l'énoncé 34229321)</summary>
 <p>Fais-la avec ton propre numéro d'étudiant (0 remplacés par des 2) ! Voici la méthode avec 34229321 :</p>
 <table>
 <tr><th>étape</th><th>c</th><th>pair ?</th><th>p</th><th>n</th></tr>
@@ -293,25 +293,33 @@ fin</code></pre>
 
 <h3>Exercice 1 — rendu de monnaie <span class="pts">3 + 2 pts</span></h3>
 <div class="enonce">Pièces de 15@, 10@, 7@ et 1@. Afficher la répartition en commençant par les plus grosses. 23@ → 1×15, 1×7, 1×1. Q2 : traces pour 27 et 32.</div>
-<details class="corr"><summary>Correction Q1</summary>
+<details class="corr" open><summary>Correction Q1</summary>
 <pre><code>Algorithme Monnaie
 variables
     entier somme, reste, n15, n10, n7, n1 ;
 début
     écrire "Donnez une somme entière :" ;
     lire somme ;
-    n15 ← somme div 15 ;          // patron P9 : div pour le nombre, mod pour le reste
+    n15 ← somme div 15 ;  // patron P9 : div pour le nombre, mod pour le reste
     reste ← somme mod 15 ;
     n10 ← reste div 10 ;
     reste ← reste mod 10 ;
     n7 ← reste div 7 ;
     n1 ← reste mod 7 ;
-    si (n15 &gt; 0) alors écrire n15, " pièce(s) de 15@ " ; finsi
-    si (n10 &gt; 0) alors écrire n10, " pièce(s) de 10@ " ; finsi
-    si (n7 &gt; 0) alors écrire n7, " pièce(s) de 7@ " ; finsi
-    si (n1 &gt; 0) alors écrire n1, " pièce(s) de 1@ " ; finsi
+    si (n15 &gt; 0) alors
+        écrire n15, " pièce(s) de 15@ " ;
+    finsi
+    si (n10 &gt; 0) alors
+        écrire n10, " pièce(s) de 10@ " ;
+    finsi
+    si (n7 &gt; 0) alors
+        écrire n7, " pièce(s) de 7@ " ;
+    finsi
+    si (n1 &gt; 0) alors
+        écrire n1, " pièce(s) de 1@ " ;
+    finsi
 fin</code></pre></details>
-<details class="corr"><summary>Correction Q2 — traces</summary>
+<details class="corr" open><summary>Correction Q2 — traces</summary>
 <table>
 <tr><th>somme</th><th>n15</th><th>reste</th><th>n10</th><th>reste</th><th>n7</th><th>n1</th><th>affichage</th></tr>
 <tr><td>27</td><td>1</td><td>12</td><td>1</td><td>2</td><td>0</td><td>2</td><td>1 pièce de 15@, 1 de 10@, 2 de 1@</td></tr>
@@ -320,7 +328,7 @@ fin</code></pre></details>
 <p>Remarque : pour 14@ l'algorithme (glouton) donne 1×10 + 4×1 (5 pièces) alors que 2×7 (2 pièces) est mieux : « dans l'ordre d'importance » ne donne pas toujours le moins de pièces.</p></details>
 
 <h3>Exercice 2 — trier trois entiers <span class="pts">2 + 3 pts</span></h3>
-<details class="corr"><summary>Correction Q1 — arbre de décision</summary>
+<details class="corr" open><summary>Correction Q1 — arbre de décision</summary>
 <p>Variables : <code>entier a, b, c</code> (saisis) et <code>entier p1, p2, p3</code> (le plus petit, le moyen, le plus grand).</p>
 <pre class="tree">                         a ≤ b ?
                vrai/                    \faux
@@ -329,7 +337,7 @@ fin</code></pre></details>
        a b c    a ≤ c ?            b a c     b ≤ c ?
               vrai/  \faux                 vrai/  \faux
              a c b   c a b                b c a   c b a</pre></details>
-<details class="corr"><summary>Correction Q2 — algorithme</summary>
+<details class="corr" open><summary>Correction Q2 — algorithme</summary>
 <pre><code>Algorithme Tri3
 variables
     entier a, b, c, p1, p2, p3 ;
@@ -339,22 +347,34 @@ début
     écrire "Avant le tri : ", a, " ", b, " ", c ;
     si (a ≤ b) alors
         si (b ≤ c) alors
-            p1 ← a ; p2 ← b ; p3 ← c ;
+            p1 ← a ;
+            p2 ← b ;
+            p3 ← c ;
         sinon
             si (a ≤ c) alors
-                p1 ← a ; p2 ← c ; p3 ← b ;
+                p1 ← a ;
+                p2 ← c ;
+                p3 ← b ;
             sinon
-                p1 ← c ; p2 ← a ; p3 ← b ;
+                p1 ← c ;
+                p2 ← a ;
+                p3 ← b ;
             finsi
         finsi
     sinon
         si (a ≤ c) alors
-            p1 ← b ; p2 ← a ; p3 ← c ;
+            p1 ← b ;
+            p2 ← a ;
+            p3 ← c ;
         sinon
             si (b ≤ c) alors
-                p1 ← b ; p2 ← c ; p3 ← a ;
+                p1 ← b ;
+                p2 ← c ;
+                p3 ← a ;
             sinon
-                p1 ← c ; p2 ← b ; p3 ← a ;
+                p1 ← c ;
+                p2 ← b ;
+                p3 ← a ;
             finsi
         finsi
     finsi
@@ -363,21 +383,21 @@ fin</code></pre></details>
 
 <h3>Exercice 3 — nombres insolites <span class="pts">3 + 3 + 4 pts</span></h3>
 <div class="enonce">n est insolite s'il est divisible par S = somme des carrés de ses chiffres <strong>et</strong> par P = produit des carrés de ses chiffres. Ex. : 11112 → S = 8, P = 4, et 11112 est divisible par 8 et par 4.</div>
-<details class="corr"><summary>Correction Q1 — saisie répétée</summary>
+<details class="corr" open><summary>Correction Q1 — saisie répétée</summary>
 <pre><code>écrire "Donnez un entier strictement positif :" ;
 lire n ;
 tantque (n ≤ 0) faire
     écrire "Erreur, recommencez :" ;
     lire n ;
 fintantque</code></pre></details>
-<details class="corr"><summary>Correction Q2 — afficher les chiffres</summary>
+<details class="corr" open><summary>Correction Q2 — afficher les chiffres</summary>
 <pre><code>copie ← n ;                      // on garde n intact pour la suite
 tantque (copie &gt; 0) faire
     écrire copie mod 10 ;
     copie ← copie div 10 ;
 fintantque</code></pre>
 <p>(les chiffres s'affichent de droite à gauche : unités d'abord).</p></details>
-<details class="corr"><summary>Correction Q3 — algorithme complet</summary>
+<details class="corr" open><summary>Correction Q3 — algorithme complet</summary>
 <pre><code>Algorithme Insolite
 variables
     entier n, copie, c, S, P ;
@@ -412,10 +432,10 @@ C'est le seul sujet d'<strong>examen terminal</strong> disponible : il porte sur
 <div class="enonce">Un entier &gt; 0 est représenté par sa décomposition en facteurs premiers dans deux tableaux de 10 cases : <code>Prem</code> (les nombres premiers, croissants, 0 = case vide) et <code>Puiss</code> (les puissances). Ex. : 378 = 2¹·3³·7¹.</div>
 
 <h3>Q1 — valeur de Prem = [2,3,5,0…], Puiss = [3,1,1,0…] <span class="pts">1 pt</span></h3>
-<details class="corr"><summary>Correction</summary><p>2³ × 3¹ × 5¹ = 8 × 3 × 5 = <strong>120</strong>.</p></details>
+<details class="corr" open><summary>Correction</summary><p>2³ × 3¹ × 5¹ = 8 × 3 × 5 = <strong>120</strong>.</p></details>
 
 <h3>Q2 — fonction Puissance(a, b) <span class="pts">2,5 pts</span></h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>fonction avec retour entier Puissance(entier a, entier b)
 variables
     entier i, res ;
@@ -428,7 +448,7 @@ début
 fin</code></pre></details>
 
 <h3>Q3 — fonction Nombre(Prem, Puiss) qui calcule et affiche l'entier <span class="pts">3 pts</span></h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>fonction avec retour entier Nombre(entier Tableau Prem, entier Tableau Puiss)
 variables
     entier i, res ;
@@ -444,7 +464,7 @@ début
 fin</code></pre></details>
 
 <h3>Q4 — fonction SaisieSup(a) : saisie d'un entier &gt; a <span class="pts">1,5 pt</span></h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>fonction avec retour entier SaisieSup(entier a)
 variables
     entier x ;
@@ -459,7 +479,7 @@ début
 fin</code></pre></details>
 
 <h3>Q5 — fonction EstPremier(n) <span class="pts">2 pts</span></h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>fonction avec retour booléen EstPremier(entier n)
 variables
     entier d ;
@@ -482,7 +502,7 @@ fin</code></pre>
 <p>On peut aussi tester <code>d</code> de 2 à n−1 : c'est juste plus lent. Il suffit d'aller jusqu'à √n : si n = d × e avec d ≤ e, alors d ≤ √n.</p></details>
 
 <h3>Q6 — procédure SaisieNombre(Prem, Puiss) avec contrôles <span class="pts">4 pts</span></h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>fonction sans retour SaisieNombre(entier Tableau Prem, entier Tableau Puiss)
 variables
     entier i, nb, p, dernier ;
@@ -513,7 +533,7 @@ fin</code></pre>
 <p>Les tableaux passés en paramètre sont modifiés par la procédure : c'est comme ça qu'elle « renvoie » deux résultats.</p></details>
 
 <h3>Q7 — fonction RechercheTab(T, long, x) <span class="pts">2 pts</span></h3>
-<details class="corr"><summary>Correction (recherche séquentielle)</summary>
+<details class="corr" open><summary>Correction (recherche séquentielle)</summary>
 <pre><code>fonction avec retour entier RechercheTab(entier Tableau T, entier long, entier x)
 variables
     entier i, pos ;
@@ -530,12 +550,14 @@ début
     retourne pos ;
 fin</code></pre>
 <p>Le court-circuit du <code>et</code> évite de lire <code>T[long]</code> (hors tableau) quand <code>i = long</code>.</p></details>
-<details class="corr"><summary>Bonus : recherche dichotomique (plus rapide, possible car le tableau est trié)</summary>
+<details class="corr" open><summary>Bonus : recherche dichotomique (plus rapide, possible car le tableau est trié)</summary>
 <pre><code>fonction avec retour entier RechercheTab(entier Tableau T, entier long, entier x)
 variables
     entier deb, fin2, milieu, pos ;
 début
-    deb ← 0 ; fin2 ← long - 1 ; pos ← -1 ;
+    deb ← 0 ;
+    fin2 ← long - 1 ;
+    pos ← -1 ;
     tantque ((deb ≤ fin2) et (pos = -1)) faire
         milieu ← (deb + fin2) div 2 ;
         si (T[milieu] = x) alors
@@ -553,9 +575,9 @@ fin</code></pre></details>
 
 <h3>Q8 — fonction PGCD de deux nombres décomposés <span class="pts">3 pts</span></h3>
 <div class="enonce">Exemple : 3⁴·5³·7²·11 et 5²·7³·13 → PGCD = 5²·7² = 1225.</div>
-<details class="corr"><summary>Idée</summary>
+<details class="corr" open><summary>Idée</summary>
 <p>Le PGCD contient les premiers <strong>communs</strong> aux deux nombres, chacun avec la <strong>plus petite</strong> des deux puissances.</p></details>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>fonction avec retour entier PGCD(entier Tableau Prem1, entier Tableau Puiss1,
                                  entier Tableau Prem2, entier Tableau Puiss2)
 variables
@@ -585,7 +607,7 @@ fin</code></pre>
 <p>Pourquoi <code>n2</code> ? Les 0 en fin de Prem2 cassent l'ordre croissant : on ne cherche que dans la partie remplie.</p></details>
 
 <h3>Q9 — programme principal <span class="pts">1 pt</span></h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <pre><code>Algorithme DecompositionPGCD
 variables
     entier Tableau Prem1[10], Puiss1[10], Prem2[10], Puiss2[10] ;
@@ -608,7 +630,7 @@ fin</code></pre></details>
 <div class="box info"><span class="box-title">Avant de commencer</span>
 Ces trois examens s'appelaient « Bases de Programmation » et duraient 2 h. Le tien dure 1 h : fais-en la moitié par séance. En vrai/faux, une mauvaise réponse enlevait 0,5 point : ne réponds pas au hasard.</div>
 <h3>Exercice 1 — vrai ou faux <span class="pts">3 pts</span></h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <table>
 <tr><th>Proposition</th><th>Réponse</th><th>Pourquoi</th></tr>
 <tr><td>1. Un <code>si … alors</code> doit être suivi d'un <code>sinon</code></td><td>Faux</td><td>le <code>sinon</code> est facultatif</td></tr>
@@ -622,7 +644,7 @@ Ces trois examens s'appelaient « Bases de Programmation » et duraient 2 h. Le 
 
 <h3>Exercice 2 — palindrome <span class="pts">8 pts</span></h3>
 <div class="enonce">T contient au plus 20 entiers. Est-il symétrique ? <code>2 3 7 10 7 3 2</code> oui, <code>2 3 7 2</code> non.</div>
-<details class="corr"><summary>2.1 SaisieEntierIntervalle</summary>
+<details class="corr" open><summary>2.1 SaisieEntierIntervalle</summary>
 <pre><code>fonction avec retour entier SaisieEntierIntervalle(entier a, entier b)
 variables
     entier n ;
@@ -635,7 +657,7 @@ début
     fintantque
     retourne n ;
 fin</code></pre></details>
-<details class="corr"><summary>2.2 SaisTab</summary>
+<details class="corr" open><summary>2.2 SaisTab</summary>
 <pre><code>procédure SaisTab(entier T[], entier lg)
 variables
     entier i ;
@@ -645,7 +667,7 @@ début
         lire T[i] ;
     finpour
 fin</code></pre></details>
-<details class="corr"><summary>2.3 EstPalindrome</summary>
+<details class="corr" open><summary>2.3 EstPalindrome</summary>
 <pre><code>fonction avec retour booléen EstPalindrome(entier T[], entier lg)
 variables
     entier i ;
@@ -661,7 +683,7 @@ début
     fintantque
     retourne ok ;
 fin</code></pre><p>Trace sur <code>2 3 7 2</code> : i = 0 → 2 = 2 ; i = 1 → 3 ≠ 7 → ok ← faux, fin.</p></details>
-<details class="corr"><summary>2.4 Programme</summary>
+<details class="corr" open><summary>2.4 Programme</summary>
 <pre><code>constantes
     entier N ← 20 ;
 variables
@@ -680,7 +702,7 @@ fin</code></pre></details>
 
 <h3>Exercice 3 — histogramme <span class="pts">9 pts</span></h3>
 <div class="enonce">TabVal contient N = 1000 valeurs entre 0 et Val = 20. TabHist, TabPos et TabCumul ont Val+1 cases.</div>
-<details class="corr"><summary>3.1 Histo</summary>
+<details class="corr" open><summary>3.1 Histo</summary>
 <pre><code>procédure Histo(entier TabHist[], entier TabVal[], entier N, entier Val)
 variables
     entier i ;
@@ -692,7 +714,7 @@ début
         TabHist[TabVal[i]] ← TabHist[TabVal[i]] + 1 ;
     finpour
 fin</code></pre><p>L'idée clé : la <strong>valeur</strong> lue sert d'<strong>indice</strong>. Si on lit 12, on ajoute 1 au compteur n° 12.</p></details>
-<details class="corr"><summary>3.2 ClassHisto (la plus difficile)</summary>
+<details class="corr" open><summary>3.2 ClassHisto (la plus difficile)</summary>
 <p>L'énoncé se contredit : il dit « ordre croissant », mais son exemple met la valeur la plus représentée en premier. Je suis l'exemple. Pour l'autre sens, remplace <code>&gt;</code> par <code>&lt;</code>.</p><pre><code>procédure ClassHisto(entier TabHist[], entier TabPos[], entier Val)
 variables
     entier i, k, iMax, tmp ;
@@ -712,7 +734,7 @@ début
         TabPos[iMax] ← tmp ;
     finpour
 fin</code></pre><p>On ne trie pas TabHist lui-même : le programme l'affiche et <code>CumulHisto</code> s'en sert ensuite.</p></details>
-<details class="corr"><summary>3.3 CumulHisto</summary>
+<details class="corr" open><summary>3.3 CumulHisto</summary>
 <pre><code>procédure CumulHisto(entier TabHist[], entier TabCumul[], entier Val)
 variables
     entier i ;
@@ -727,7 +749,7 @@ fin</code></pre><p>Vérification : la dernière case de TabCumul vaut N (toutes 
 <h2 id="e2021">⭐ Examen 2021-2022 (2 h)</h2>
 <h3>Exercice 1 — vrai ou faux <span class="pts">3 pts</span></h3>
 <p>Exactement les mêmes propositions qu'en 2020-2021.</p>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <table>
 <tr><th>Proposition</th><th>Réponse</th><th>Pourquoi</th></tr>
 <tr><td>1. Une fonction peut retourner plusieurs résultats avec <code>retourne</code></td><td>Faux</td><td>un seul</td></tr>
@@ -741,7 +763,7 @@ fin</code></pre><p>Vérification : la dernière case de TabCumul vaut N (toutes 
 
 <h3>Exercice 2 — quel dessin ? <span class="pts">4 pts</span></h3>
 <div class="enonce">Huit algorithmes à deux boucles imbriquées (i = ligne, j = colonne, de 1 à n). Associer chacun à un dessin A à J du sujet.</div>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <p>Méthode : prends n = 5 et cherche ce qui s'affiche à la ligne 1, puis à la ligne 2, puis à la dernière.</p><table>
 <tr><th>Algo</th><th>Règle</th><th>Ce qu'on voit</th><th>Dessin</th></tr>
 <tr><td>1</td><td><code>pour j de n-i+1 à 1 pas -1</code> : <code>*</code></td><td>ligne i : n-i+1 étoiles, collées à gauche</td><td><strong>J</strong></td></tr>
@@ -757,9 +779,9 @@ fin</code></pre><p>Vérification : la dernière case de TabCumul vaut N (toutes 
 
 <h3>Exercice 3 — un entier rangé chiffre par chiffre <span class="pts">13 pts</span></h3>
 <div class="enonce">T contient les chiffres de N en commençant par les unités, 10 cases, complété par des 0. Pour N = 3125 : <code>5 2 1 3 0 0 0 0 0 0</code>.</div>
-<details class="corr"><summary>Q1 <span class="pts">1 pt</span></summary>
+<details class="corr" open><summary>Q1 <span class="pts">1 pt</span></summary>
 <p>N = 542 → <code>2 4 5 0 0 0 0 0 0 0</code></p><p>N = 1700 → <code>0 0 7 1 0 0 0 0 0 0</code> (les deux premiers 0 sont de vrais chiffres).</p></details>
-<details class="corr"><summary>Q2 saisirEntre <span class="pts">1 pt</span></summary>
+<details class="corr" open><summary>Q2 saisirEntre <span class="pts">1 pt</span></summary>
 <pre><code>fonction avec retour entier saisirEntre(entier a, entier b)
 variables
     entier n ;
@@ -772,7 +794,7 @@ début
     fintantque
     retourne n ;
 fin</code></pre></details>
-<details class="corr"><summary>Q3 remplirTparChiffres <span class="pts">2 pts</span></summary>
+<details class="corr" open><summary>Q3 remplirTparChiffres <span class="pts">2 pts</span></summary>
 <pre><code>procédure remplirTparChiffres(entier T[])
 variables
     entier i, nb ;
@@ -786,7 +808,7 @@ début
         T[i] ← saisirEntre(0, 9) ;           // unités d'abord
     finpour
 fin</code></pre></details>
-<details class="corr"><summary>Q4 TailleT <span class="pts">3 pts</span></summary>
+<details class="corr" open><summary>Q4 TailleT <span class="pts">3 pts</span></summary>
 <pre><code>fonction avec retour entier TailleT(entier T[])
 variables
     entier i ;
@@ -797,7 +819,7 @@ début
     fintantque
     retourne i + 1 ;
 fin</code></pre><p>Le piège : compter les cases non nulles donnerait 2 pour N = 1700. Il faut partir de la <strong>fin</strong>. Avec <code>i &gt; 0</code>, le nombre 0 a bien 1 chiffre.</p></details>
-<details class="corr"><summary>Q5 afficher N <span class="pts">3 pts</span></summary>
+<details class="corr" open><summary>Q5 afficher N <span class="pts">3 pts</span></summary>
 <pre><code>procédure afficheN(entier T[])
 variables
     entier i ;
@@ -807,14 +829,14 @@ début
         écrire T[i] ;                        // du plus grand rang aux unités
     finpour
 fin</code></pre><p>Autre solution : calculer N avec <code>N ← N * 10 + T[i]</code> dans la même boucle.</p></details>
-<details class="corr"><summary>Q6 programme <span class="pts">2 pts</span></summary>
+<details class="corr" open><summary>Q6 programme <span class="pts">2 pts</span></summary>
 <pre><code>variables
     entier T[10] ;
 début
     remplirTparChiffres(T) ;
     afficheN(T) ;
 fin</code></pre><p>Avec 4 chiffres saisis 7, 8, 0, 1 : affiche N=1087.</p></details>
-<details class="corr"><summary>Q7 QCM <span class="pts">1 pt</span></summary>
+<details class="corr" open><summary>Q7 QCM <span class="pts">1 pt</span></summary>
 <p>Réponses <strong>2 et 3</strong>. Le programme découpe n avec <code>mod 10</code> et <code>div 10</code> et range les chiffres dans T. <code>i</code> compte les chiffres (pour n &gt; 0). La 4 est fausse : à la fin, <code>nb</code> vaut 0. La 1 est fausse : aucune somme n'est calculée.</p></details>
 
 <!-- ===================================================== 2020 -->
@@ -822,14 +844,14 @@ fin</code></pre><p>Avec 4 chiffres saisis 7, 8, 0, 1 : affiche N=1087.</p></deta
 <h3>Exercice 1 — vrai ou faux</h3>
 <p>Mêmes propositions qu'en <a href="#e2021">2021-2022</a> : F, V, F, V, V, V.</p>
 <h3>Exercice 2 — QCM</h3>
-<details class="corr"><summary>Correction</summary>
+<details class="corr" open><summary>Correction</summary>
 <p><strong>2.1 : a et b.</strong> (a) range la comparaison dans un booléen : correct. (b) <code>n div p = 0</code> quand n &lt; p : correct pour des entiers positifs. (c) met un réel (<code>n / p</code>) dans un entier. (d) met un booléen dans un entier.</p><p><strong>2.2 : b et d.</strong> tab a les cases 0 à 5 et x va de 1 à 6. (a) écrit dans <code>tab[6]</code>, qui n'existe pas. (c) modifie x, le compteur de la boucle <code>pour</code> : interdit.</p><p><strong>2.3 : b.</strong> 5 mod 2 = 1, 3 mod 2 = 1, et 1 × 1 = 1. UneAutreFonction est appelée 2 fois, UneFonction 1 fois. Le x du programme vaut toujours 5.</p><p><strong>2.4 : a et d.</strong> <code>Tab[100 - i] ← i mod 2</code> remplit les cases 99 à 0, sans erreur. Une case d'indice pair correspond à un i pair, donc contient 0. On affiche les indices 0, 2, …, 98 : 50 cases sur 100.</p></details>
 
 <h3>Exercice 3 — polynômes</h3>
 <div class="enonce">Le coefficient de degré i est dans la case i. Degré 5 au maximum, donc <strong>6 cases</strong>.</div>
-<details class="corr"><summary>3.1</summary>
+<details class="corr" open><summary>3.1</summary>
 <p>P(x) = 2x⁵ + 3x² − 6,3x + 12,3 → <code>12.3 | -6.3 | 3 | 0 | 0 | 2</code>. Les degrés absents valent 0.</p></details>
-<details class="corr"><summary>3.2 SaisirPolynome</summary>
+<details class="corr" open><summary>3.2 SaisirPolynome</summary>
 <pre><code>procédure SaisirPolynome(réel P[], entier lg)
 variables
     entier i ;
@@ -839,7 +861,7 @@ début
         lire P[i] ;
     finpour
 fin</code></pre></details>
-<details class="corr"><summary>3.3 ModifPolynome</summary>
+<details class="corr" open><summary>3.3 ModifPolynome</summary>
 <pre><code>procédure ModifPolynome(réel P[], entier deg)
 /* deg = plus grande puissance, comme dans l'appel ModifPolynome(P1, 5) */
 variables
@@ -859,7 +881,7 @@ début
         lire rep ;
     fintantque
 fin</code></pre><p>Deux boucles imbriquées : celle du dehors pour « encore un ? », celle du dedans pour la saisie contrôlée.</p></details>
-<details class="corr"><summary>3.4 EvalPolynome</summary>
+<details class="corr" open><summary>3.4 EvalPolynome</summary>
 <pre><code>fonction avec retour réel EvalPolynome(réel P[], entier lg, réel x)
 variables
     entier i ;
@@ -873,7 +895,7 @@ début
     finpour
     retourne res ;
 fin</code></pre><p>On met la puissance de x à jour à chaque tour, sans fonction puissance.</p></details>
-<details class="corr"><summary>3.5 SommePolynome</summary>
+<details class="corr" open><summary>3.5 SommePolynome</summary>
 <pre><code>procédure SommePolynome(réel P1[], réel P2[], réel PS[], entier lg)
 variables
     entier i ;
@@ -882,7 +904,7 @@ début
         PS[i] ← P1[i] + P2[i] ;
     finpour
 fin</code></pre></details>
-<details class="corr"><summary>3.6 ProduitPolynome</summary>
+<details class="corr" open><summary>3.6 ProduitPolynome</summary>
 <pre><code>procédure ProduitPolynome(réel P1[], réel P2[], réel PP[], entier lg)
 /* P1 et P2 ont lg cases, PP en a 2*lg-1 */
 variables
@@ -897,7 +919,7 @@ début
         finpour
     finpour
 fin</code></pre><p>aᵢxⁱ × bⱼxʲ = aᵢbⱼxⁱ⁺ʲ : le produit va dans la case i+j. Degré 5 + 5 = 10, donc <strong>11 cases</strong>.</p></details>
-<details class="corr"><summary>3.7 Programme</summary>
+<details class="corr" open><summary>3.7 Programme</summary>
 <p>L'énoncé écrit deux fois « Faire la somme » : la deuxième ligne, avec PProd, est le produit.</p><pre><code>variables
     réel P1[6], P2[6], PSomme[6], PProd[11] ;
     réel x ;
@@ -916,5 +938,6 @@ fin</code></pre></details>
 
 <div class="nav-links"><span><a href="fiche_tout_le_cours.html">← Fiche Algorithmique</a></span><span><a href="../../index.html#algo">Exos de TD/TP corrigés →</a></span></div>
 </div>
+<script src="../../_commun/corr.js"></script>
 </body>
 </html>
