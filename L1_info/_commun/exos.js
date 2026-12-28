@@ -44,7 +44,7 @@ function page(id, sections) {
         // correction affichée sous l'exercice : la réponse de l'élève n'est pas effacée, il peut comparer
         corr: function (f) {
           var b = btn('Correction', function () { voir(cor.hidden); }, 'xb-2');
-          function voir(o) { cor.hidden = !o; cor.innerHTML = o ? '<strong class="xcorr-t">✅ Correction</strong>' + f() : ''; b.textContent = o ? 'Cacher la correction' : 'Correction'; }
+          function voir(o) { cor.hidden = !o; cor.innerHTML = o ? '<strong class="xcorr-t">✅ Correction</strong>' + f() : ''; if (o && window.lisible) window.lisible(cor); b.textContent = o ? 'Cacher la correction' : 'Correction'; }
           api.neuve = function () { voir(toutes); }; majCorr.push(voir); if (toutes) prets.push(voir); return b;
         },
         indice: function () { return x.i ? btn('💡 Indice', function () { api.dire('info', '💡 ' + x.i); }, 'xb-2') : null; }
