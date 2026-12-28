@@ -61,24 +61,24 @@
 <h2>🟡 Lire un algorithme</h2>
 <p>Que fait cet algorithme ? Donne le résultat affiché.</p>
 <pre><code>Algorithme Mystere
-Variables
-    a, b, temp : Entier
-Début
-    a ← 5
-    b ← 8
-    temp ← a
-    a ← b
-    b ← temp
-    Écrire(a)
-    Écrire(b)
-Fin</code></pre>
+variables
+    entier a, b, temp ;
+début
+    a ← 5 ;
+    b ← 8 ;
+    temp ← a ;
+    a ← b ;
+    b ← temp ;
+    écrire a ;
+    écrire b ;
+fin</code></pre>
 
 <details class="corr" open><summary>Réponse</summary>
 Cet algorithme <strong>échange (permute)</strong> les valeurs de <code>a</code> et <code>b</code> en utilisant une variable temporaire <code>temp</code>.<br><br>
 Affichage :
 <pre><code>8
 5</code></pre>
-C'est un grand classique de l'algorithmique : sans variable temporaire, on ne peut pas échanger directement deux variables.
+C'est un grand classique de l'algorithmique : si on écrit seulement <code>a ← b ;</code> puis <code>b ← a ;</code>, l'ancienne valeur de <code>a</code> est perdue. La variable temporaire sert à la garder.
 </details>
 
 <h2>🟡 Écrire un algorithme</h2>
@@ -86,29 +86,29 @@ C'est un grand classique de l'algorithmique : sans variable temporaire, on ne pe
 
 <details class="corr" open><summary>Solution proposée</summary>
 <pre><code>Algorithme Salutation
-Variables
-    prenom : Chaîne
-    age : Entier
-Début
-    Écrire("Quel est ton prénom ?")
-    Lire(prenom)
-    Écrire("Quel est ton âge ?")
-    Lire(age)
-    Écrire("Bonjour ", prenom, ", tu as ", age, " ans.")
-Fin</code></pre>
+variables
+    chaîne prenom ;
+    entier age ;
+début
+    écrire "Quel est ton prénom ?" ;
+    lire prenom ;
+    écrire "Quel est ton âge ?" ;
+    lire age ;
+    écrire "Bonjour ", prenom, ", tu as ", age, " ans." ;
+fin</code></pre>
 </details>
 
 <h2>🔴 Trouver l'erreur</h2>
 <p>Ce pseudo-code contient plusieurs erreurs. Trouve-les toutes.</p>
 <pre><code>Algorithme Calcul
-Variables
-    2note : Entier
-    Note Finale : Réel
-Début
-    2note = 15
-    Note Finale ← 2note / 2
-    Ecrire(Note Finale)
-Fin</code></pre>
+variables
+    entier 2note ;
+    réel Note Finale ;
+début
+    2note = 15 ;
+    Note Finale ← 2note / 2 ;
+    écrire Note Finale ;
+fin</code></pre>
 
 <details class="corr" open><summary>Réponse — 3 erreurs</summary>
 <ol>
@@ -118,14 +118,14 @@ Fin</code></pre>
 </ol>
 Version corrigée :
 <pre><code>Algorithme Calcul
-Variables
-    note2 : Entier
-    noteFinale : Réel
-Début
-    note2 ← 15
-    noteFinale ← note2 / 2
-    Écrire(noteFinale)
-Fin</code></pre>
+variables
+    entier note2 ;
+    réel noteFinale ;
+début
+    note2 ← 15 ;
+    noteFinale ← note2 / 2 ;
+    écrire noteFinale ;
+fin</code></pre>
 </details>
 
 <h2>🏆 Défi — un peu plus loin</h2>
@@ -133,18 +133,16 @@ Fin</code></pre>
 
 <details class="corr" open><summary>Solution proposée</summary>
 <pre><code>Algorithme MoyennePonderee
-Variables
-    controle, examen : Réel
-    moyenne : Réel
-Début
-    Écrire("Note de contrôle :")
-    Lire(controle)
-    Écrire("Note d'examen :")
-    Lire(examen)
-    moyenne ← (controle * 1 + examen * 2) / 3
-    Écrire("Moyenne pondérée : ", moyenne)
-Fin</code></pre>
-<div class="box info"><span class="box-title">ℹ️ Note</span>Ceci anticipe un peu sur les opérateurs arithmétiques, probablement vus juste après ce chapitre.</div>
+variables
+    réel controle, examen, moyenne ;
+début
+    écrire "Note de contrôle :" ;
+    lire controle ;
+    écrire "Note d'examen :" ;
+    lire examen ;
+    moyenne ← (controle * 1 + examen * 2) / 3 ;
+    écrire "Moyenne pondérée : ", moyenne ;
+fin</code></pre>
 </details>
 
 <div class="nav-links">
