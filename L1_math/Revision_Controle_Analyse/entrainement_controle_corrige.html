@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sujet d'entraînement au contrôle — corrigé</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>table.tv{border-collapse:collapse;margin:8px 0}table.tv td,table.tv th{border:1px solid #bbb;padding:4px 10px;text-align:center}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Révisions contrôle</a><span>Entraînement contrôle — corrigé</span></div>
+<div class="page">
+
+<h1>📝 Sujet d'entraînement au contrôle — corrigé</h1>
+
+<div class="box danger">
+<span class="box-title">🛑 Fais-le d'abord en 2 h, sans notes ni calculatrice</span>
+C'est le sujet d'entraînement déposé par le prof pour le contrôle terminal du <strong>jeudi 7 janvier 2027 (9h30–11h30)</strong>. Tout le cours peut tomber, sauf arcsin, arccos et arctan.
+</div>
+
+<div class="box warn">
+<span class="box-title">⚠️ Corrigé fait par moi</span>
+Le prof n'avait pas encore mis de corrigé de ce sujet sur MesCoursJV quand je l'ai récupéré. Les calculs sont vérifiés, mais si le prof publie le sien, compare.
+</div>
+
+<h2>Exercice 1 — Cours, continuité, dérivabilité</h2>
+
+<p><strong>1.</strong> Définition de « \(f\) est continue en \(a\) ».</p>
+<details><summary>Réponse</summary>
+\(\forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ \forall x\in\mathbb R,\ |x-a|\le\delta\Rightarrow|f(x)-f(a)|\le\varepsilon\). (Autrement dit \(\lim_{x\to a}f(x)=f(a)\).)
+</details>
+
+<p><strong>2.</strong> Trouver \(\ell\) tel que \(f(x)=x\ln x\) (\(x&gt;0\)), \(f(0)=\ell\) soit continue en 0. \(f\) est-elle dérivable en 0 ?</p>
+<details><summary>Réponse : \(\ell=0\), pas dérivable</summary>
+<strong>Continuité.</strong> Par croissances comparées, \(\lim_{x\to0^+}x\ln x=0\) (car \(x|\ln x|\to0\)). \(f\) est continue en 0 \(\iff\lim_{x\to0^+}f(x)=f(0)\iff\ell=0\).<br>
+<strong>Dérivabilité.</strong> Pour \(x&gt;0\) : \(\dfrac{f(x)-f(0)}{x-0}=\dfrac{x\ln x}{x}=\ln x\to-\infty\) quand \(x\to0^+\).<br>
+La limite du taux d'accroissement n'est pas réelle, donc \(f\) n'est <strong>pas dérivable</strong> en 0 (tangente verticale).
+</details>
+
+<p><strong>3.</strong> Énoncer le théorème des accroissements finis.</p>
+<details><summary>Réponse</summary>
+Soient \(a&lt;b\) et \(f:[a,b]\to\mathbb R\) continue sur \([a,b]\) et dérivable sur \(]a,b[\). Alors il existe \(c\in\,]a,b[\) tel que \(f(b)-f(a)=f'(c)(b-a)\).
+</details>
+
+<p><strong>4.</strong> \(f:\mathbb R\to\mathbb R\) dérivable. Démontrer : \(f\) croissante \(\iff f'(x)\ge0\) pour tout \(x\).</p>
+<details><summary>Réponse</summary>
+(⇒) Supposons \(f\) croissante. Soit \(a\in\mathbb R\). Pour \(x&gt;a\) : \(f(x)-f(a)\ge0\) et \(x-a&gt;0\), donc \(\frac{f(x)-f(a)}{x-a}\ge0\). Pour \(x&lt;a\) : les deux sont \(\le0\), donc le quotient est encore \(\ge0\). Par passage à la limite (inégalité large), \(f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}\ge0\).<br>
+(⇐) Supposons \(f'\ge0\). Soient \(a&lt;b\). \(f\) est continue sur \([a,b]\) et dérivable sur \(]a,b[\) ; par le TAF, il existe \(c\in]a,b[\) tel que \(f(b)-f(a)=f'(c)(b-a)\ge0\). Donc \(f(a)\le f(b)\) : \(f\) est croissante. ∎
+</details>
+
+<h2>Exercice 2 — Limites et études de fonctions</h2>
+
+<p><strong>1.</strong> \(\displaystyle\lim_{x\to+\infty}\frac{\ln(x^2-2x+3)}{\ln(5x-7)}\).</p>
+<details><summary>Réponse : \(2\)</summary>
+FI \(\frac\infty\infty\). Pour \(x\) grand : \(\ln(x^2-2x+3)=\ln\!\big(x^2(1-\frac2x+\frac3{x^2})\big)=2\ln x+\ln(1-\frac2x+\frac3{x^2})\) et \(\ln(5x-7)=\ln x+\ln(5-\frac7x)\).<br>
+On divise par \(\ln x\) : \(\dfrac{2+\frac{\ln(1-2/x+3/x^2)}{\ln x}}{1+\frac{\ln(5-7/x)}{\ln x}}\). Les petits termes tendent vers \(\frac{0}{+\infty}=0\) et \(\frac{\ln5}{+\infty}=0\). Limite : \(\frac21=2\).
+</details>
+
+<p><strong>2.</strong> \(f(x)=\sqrt{\ln x}\) : domaines \(D_f\), \(D_{f'}\) et \(f'\).</p>
+<details><summary>Réponse</summary>
+\(D_f\) : il faut \(x&gt;0\) et \(\ln x\ge0\), donc \(D_f=[1,+\infty[\).<br>
+\(\sqrt{\ }\) est dérivable sur \(]0,+\infty[\), donc \(f\) est dérivable là où \(\ln x&gt;0\) : sur \(]1,+\infty[\), avec \(f'(x)=\dfrac{\ln'(x)}{2\sqrt{\ln x}}=\dfrac1{2x\sqrt{\ln x}}\).<br>
+En 1 : \(\dfrac{f(x)-f(1)}{x-1}=\dfrac{\sqrt{\ln x}}{x-1}=\dfrac{1}{\sqrt{\ln x}}\cdot\dfrac{\ln x}{x-1}\). Or \(\frac{\ln x}{x-1}\to1\) (taux de ln en 1) et \(\frac1{\sqrt{\ln x}}\to+\infty\) : pas dérivable en 1. Donc \(D_{f'}=]1,+\infty[\).
+</details>
+
+<p><strong>3.</strong> \(g(x)=\dfrac{12}{(x-2)^2}-3\ln(x+1)-2\) : domaine, variations, injective ? surjective ?</p>
+<details><summary>Réponse</summary>
+<strong>Domaine</strong> : \(x+1&gt;0\) et \(x\ne2\), donc \(D_g=]-1,2[\,\cup\,]2,+\infty[\).<br>
+<strong>Dérivée</strong> : \(g'(x)=-\dfrac{24}{(x-2)^3}-\dfrac3{x+1}=-3\,\dfrac{8(x+1)+(x-2)^3}{(x-2)^3(x+1)}\).<br>
+Numérateur : \((x-2)^3+8(x+1)=x^3-6x^2+20x=x(x^2-6x+20)\), et \(x^2-6x+20&gt;0\) (discriminant \(36-80&lt;0\)). Donc \(g'(x)=\dfrac{-3x(x^2-6x+20)}{(x-2)^3(x+1)}\).<br>
+Signe : sur \(]-1,2[\), \((x-2)^3&lt;0\) donc \(g'\) a le signe de \(x\) ; sur \(]2,+\infty[\), \(g'&lt;0\).<br>
+<strong>Limites</strong> : en \(-1^+\), \(-3\ln(x+1)\to+\infty\), donc \(g\to+\infty\) ; en \(2^\pm\), \(\frac{12}{(x-2)^2}\to+\infty\) ; en \(+\infty\), \(g\to0-\infty=-\infty\). \(g(0)=3-0-2=1\).
+<table class="tv"><tr><th>\(x\)</th><td>\(-1\)</td><td></td><td>\(0\)</td><td></td><td>\(2\)</td><td></td><td>\(+\infty\)</td></tr>
+<tr><th>\(g'\)</th><td>‖</td><td>−</td><td>0</td><td>+</td><td>‖</td><td>−</td><td></td></tr>
+<tr><th>\(g\)</th><td>‖ \(+\infty\)</td><td>↘</td><td>\(1\) (min local)</td><td>↗</td><td>\(+\infty\) ‖ \(+\infty\)</td><td>↘</td><td>\(-\infty\)</td></tr></table>
+<strong>Injective ? Non</strong> : par le TVI, la valeur 2 est atteinte une fois sur \(]-1,0[\) et une fois sur \(]0,2[\).<br>
+<strong>Surjective ? Oui</strong> : sur l'intervalle \(]2,+\infty[\), \(g\) est continue et va de \(+\infty\) à \(-\infty\), donc elle prend toutes les valeurs réelles.
+</details>
+
+<p><strong>4.</strong> \(h(x)=\dfrac{e^{-x}}{x^2-x+1}\) : domaine, variations, injective et/ou surjective ?</p>
+<details><summary>Réponse</summary>
+<strong>Domaine</strong> : \(x^2-x+1\) a pour discriminant \(-3&lt;0\), il ne s'annule jamais. \(D_h=\mathbb R\).<br>
+<strong>Dérivée</strong> : \(h'(x)=\dfrac{-e^{-x}(x^2-x+1)-e^{-x}(2x-1)}{(x^2-x+1)^2}=\dfrac{-e^{-x}\,x(x+1)}{(x^2-x+1)^2}\).<br>
+Signe de \(-x(x+1)\) : positif sur \(]-1,0[\), négatif ailleurs.<br>
+<strong>Limites</strong> : en \(+\infty\), \(e^{-x}\to0\) et le dénominateur \(\to+\infty\), donc \(h\to0^+\). En \(-\infty\), posons \(t=-x\to+\infty\) : \(h=\dfrac{e^t}{t^2+t+1}\to+\infty\) (croissances comparées). \(h(-1)=\frac{e}{3}\approx0{,}91\), \(h(0)=1\).
+<table class="tv"><tr><th>\(x\)</th><td>\(-\infty\)</td><td></td><td>\(-1\)</td><td></td><td>\(0\)</td><td></td><td>\(+\infty\)</td></tr>
+<tr><th>\(h'\)</th><td></td><td>−</td><td>0</td><td>+</td><td>0</td><td>−</td><td></td></tr>
+<tr><th>\(h\)</th><td>\(+\infty\)</td><td>↘</td><td>\(\frac e3\) (min local)</td><td>↗</td><td>\(1\) (max local)</td><td>↘</td><td>\(0\)</td></tr></table>
+<strong>Injective ? Non</strong> : la valeur \(0{,}95\in]\frac e3,1[\) est atteinte sur \(]-\infty,-1[\), sur \(]-1,0[\) et sur \(]0,+\infty[\) (TVI).<br>
+<strong>Surjective ? Non</strong> : \(h(x)&gt;0\) pour tout \(x\), donc \(-1\) n'est jamais atteint. (Son image est \(]0,+\infty[\).)
+</details>
+
+<h2>Exercice 3 — Suite récurrente \(u_0=0\), \(u_{n+1}=\sqrt{u_n+42}\)</h2>
+
+<p><strong>1.</strong> Bien définie et \(0\le u_n&lt;7\).</p>
+<details><summary>Réponse</summary>
+Récurrence sur \(P(n)\) : « \(u_n\) est défini et \(0\le u_n&lt;7\) ». \(P(0)\) : \(u_0=0\). Si \(P(n)\) : \(u_n+42\in[42,49[\), donc \(u_{n+1}=\sqrt{u_n+42}\) est défini et \(u_{n+1}\in[\sqrt{42},7[\subset[0,7[\). D'où \(P(n+1)\).
+</details>
+
+<p><strong>2.</strong> \((u_n)\) est strictement croissante.</p>
+<details><summary>Réponse</summary>
+\(u_{n+1}-u_n=\sqrt{u_n+42}-u_n=\dfrac{u_n+42-u_n^2}{\sqrt{u_n+42}+u_n}\) (quantité conjuguée).<br>
+\(u_n+42-u_n^2=-(u_n-7)(u_n+6)&gt;0\) car \(u_n&lt;7\) et \(u_n+6&gt;0\). Le dénominateur est \(&gt;0\). Donc \(u_{n+1}&gt;u_n\).
+</details>
+
+<p><strong>3.</strong> Limite.</p>
+<details><summary>Réponse : \(7\)</summary>
+\((u_n)\) est croissante et majorée par 7 : elle converge vers \(\ell\in[0,7]\) (limite monotone, passage à la limite).<br>
+\(x\mapsto\sqrt{x+42}\) est continue, donc en passant à la limite : \(\ell=\sqrt{\ell+42}\), soit \(\ell^2-\ell-42=0\), \((\ell-7)(\ell+6)=0\). Comme \(\ell\ge0\) : \(\ell=7\).
+</details>
+
+<h2>Exercice 4 — Une variante de Rolle</h2>
+
+<p><strong>1.</strong> \(\varphi(x)=(b-x)(f(x)-f(a))\) : continuité, dérivabilité, \(\varphi(a)\), \(\varphi(b)\), \(\varphi'\).</p>
+<details><summary>Réponse</summary>
+\(\varphi\) est un produit de fonctions continues sur \([a,b]\) et dérivables sur \(]a,b[\) : elle l'est aussi.<br>
+\(\varphi(a)=(b-a)\cdot0=0\) et \(\varphi(b)=0\cdot(f(b)-f(a))=0\).<br>
+\(\varphi'(x)=-(f(x)-f(a))+(b-x)f'(x)\).
+</details>
+
+<p><strong>2.</strong> Il existe \(c\in]a,b[\) tel que \(f'(c)=\dfrac{f(c)-f(a)}{b-c}\).</p>
+<details><summary>Réponse</summary>
+\(\varphi(a)=\varphi(b)\) : par le <strong>théorème de Rolle</strong>, il existe \(c\in]a,b[\) tel que \(\varphi'(c)=0\), c'est-à-dire \((b-c)f'(c)=f(c)-f(a)\). Comme \(b-c&gt;0\), on divise : \(f'(c)=\dfrac{f(c)-f(a)}{b-c}\).
+</details>
+
+<h2>Exercice 5 — Convexité (\(f\) convexe \(\iff f'\) croissante)</h2>
+
+<p><strong>1.</strong> \(f(x)=x^4+18x^3+120x^2\) est-elle convexe ?</p>
+<details><summary>Réponse : non</summary>
+\(f'(x)=4x^3+54x^2+240x\), puis \(f''(x)=12x^2+108x+240=12(x^2+9x+20)=12(x+4)(x+5)\).<br>
+Sur \(]-5,-4[\), \(f''&lt;0\), donc \(f'\) est strictement décroissante sur cet intervalle : \(f'\) n'est pas croissante, \(f\) n'est pas convexe.
+</details>
+
+<p><strong>2.</strong> \(f\) dérivable convexe : \(\forall x,\ f(x)\ge f'(a)(x-a)+f(a)\). Conséquences.</p>
+<details><summary>Réponse</summary>
+Si \(x=a\) : égalité. Si \(x&gt;a\) : par le TAF, il existe \(c\in]a,x[\) tel que \(f(x)-f(a)=f'(c)(x-a)\). Comme \(f'\) est croissante et \(c&gt;a\), \(f'(c)\ge f'(a)\), et \(x-a&gt;0\) : \(f(x)-f(a)\ge f'(a)(x-a)\).<br>
+Si \(x&lt;a\) : il existe \(c\in]x,a[\) tel que \(f(a)-f(x)=f'(c)(a-x)\le f'(a)(a-x)\) (car \(f'(c)\le f'(a)\) et \(a-x&gt;0\)). Donc \(f(x)\ge f(a)+f'(a)(x-a)\).<br>
+💡 La courbe est au-dessus de toutes ses tangentes.<br>
+<strong>Conséquences</strong> : si \(f'(a)&gt;0\), \(f'(a)(x-a)+f(a)\to+\infty\) quand \(x\to+\infty\), donc \(f(x)\to+\infty\) par comparaison. Si \(f'(a)&lt;0\), le même minorant tend vers \(+\infty\) quand \(x\to-\infty\), donc \(\lim_{x\to-\infty}f(x)=+\infty\).
+</details>
+
+<p><strong>3.</strong> \(f\) convexe et majorée ⇒ \(f\) constante.</p>
+<details><summary>Réponse</summary>
+Soit \(a\in\mathbb R\). Si \(f'(a)&gt;0\), alors \(f\to+\infty\) en \(+\infty\) (question 2) : impossible, \(f\) est majorée. Si \(f'(a)&lt;0\), \(f\to+\infty\) en \(-\infty\) : impossible aussi. Donc \(f'(a)=0\) pour tout \(a\), et \(f\) est constante sur l'intervalle \(\mathbb R\).
+</details>
+
+</div>
+</body>
+</html>

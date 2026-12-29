@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partiel annulé (12 novembre) — corrigé</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Révisions contrôle</a><span>Partiel annulé — corrigé</span></div>
+<div class="page">
+
+<h1>📝 Partiel d'analyse 1.1 (annulé) — sujet et corrigé</h1>
+
+<div class="box danger">
+<span class="box-title">🛑 Fais-le d'abord en 2 h, sans notes</span>
+C'est le sujet qui était prévu le jeudi 12 novembre 2026 (8h15–10h15). Le prof conseille de le faire <strong>en conditions d'examen</strong>, puis de te corriger. Les réponses sont cachées : clique seulement après avoir écrit ta réponse.
+</div>
+
+<div class="box tip">
+<span class="box-title">✅ D'après le corrigé manuscrit du prof (MesCoursJV)</span>
+Résultats : 1.4 : \(\frac12\) · 2.2 : oui · 3.1 : \(3\) · 3.2 : \(\frac13\) · 3.3 : \(+\infty\) · 3.4 : pas de limite · 4.1 : \(+\infty\) en \(-\infty\), \(-\infty\) en \(+\infty\). Les rédactions ci-dessous suivent la sienne.
+</div>
+
+<div class="box info">
+<span class="box-title">📊 Barème : 27 points, note \(=\min(T,20)\)</span>
+Ex 1 : 1+1+3+2 = 7 · Ex 2 : 1+2 = 3 · Ex 3 : 1+2+2+2 = 7 · Ex 4 : 2+2 = 4 · Ex 5 : 2+4 = 6. Programme : jusqu'à la continuité (pas de dérivabilité).
+</div>
+
+<h2>Exercice 1 — Cours et gendarmes (7 pts)</h2>
+
+<p><strong>1.</strong> Soient \((u_n)_{n\ge0}\) une suite réelle et \(\ell\in\mathbb R\). Donner la définition de « \(\lim_{n\to+\infty}u_n=\ell\) ». <em>(1 pt)</em></p>
+<details><summary>Réponse</summary>
+\(\forall\varepsilon&gt;0,\ \exists N\in\mathbb N,\ \forall n\ge N,\ |u_n-\ell|\le\varepsilon.\)
+</details>
+
+<p><strong>2.</strong> Énoncer le théorème des gendarmes pour les suites réelles. <em>(1 pt)</em></p>
+<details><summary>Réponse</summary>
+Soient \((u_n)\), \((v_n)\), \((w_n)\) trois suites réelles telles que \(u_n\le v_n\le w_n\) pour tout \(n\in\mathbb N\) et \(\lim u_n=\lim w_n=\ell\in\mathbb R\). Alors \(\lim v_n=\ell\).
+</details>
+
+<p><strong>3.</strong> Démontrer le théorème des gendarmes. <em>(3 pts)</em></p>
+<details><summary>Réponse (rédaction du prof)</summary>
+Soit \(\varepsilon&gt;0\).<br>
+Comme \(u_n\to\ell\), il existe \(N_1\in\mathbb N\) tel que \(\forall n\ge N_1\), \(|u_n-\ell|\le\varepsilon\). En particulier, \(\ell-\varepsilon\le u_n\) pour \(n\ge N_1\).<br>
+Comme \(w_n\to\ell\), il existe \(N_2\in\mathbb N\) tel que \(\forall n\ge N_2\), \(|w_n-\ell|\le\varepsilon\). En particulier, \(w_n\le\ell+\varepsilon\) pour \(n\ge N_2\).<br>
+Posons \(N=\max\{N_1,N_2\}\). Pour tout \(n\ge N\) : \(\ell-\varepsilon\le u_n\le v_n\le w_n\le\ell+\varepsilon\), donc \(|v_n-\ell|\le\varepsilon\).<br>
+On a montré \(\forall\varepsilon&gt;0,\ \exists N,\ \forall n\ge N,\ |v_n-\ell|\le\varepsilon\), c'est-à-dire \(\lim v_n=\ell\). ∎<br>
+⚠️ Les points sont sur la <strong>structure</strong> : « soit ε », deux rangs \(N_1,N_2\), le max, puis la conclusion avec la définition.
+</details>
+
+<p><strong>4.</strong> Déterminer \(\displaystyle\lim_{n\to+\infty}\frac{n^2+(-1)^nn}{2n^2+1}\). <em>(2 pts)</em></p>
+<details><summary>Réponse : \(\frac12\)</summary>
+Comme \((-1)^n=\pm1\) : \(\dfrac{n^2-n}{2n^2+1}\le\dfrac{n^2+(-1)^nn}{2n^2+1}\le\dfrac{n^2+n}{2n^2+1}\).<br>
+\(\dfrac{n^2-n}{2n^2+1}=\dfrac{1-\frac1n}{2+\frac1{n^2}}\to\frac12\) et \(\dfrac{n^2+n}{2n^2+1}=\dfrac{1+\frac1n}{2+\frac1{n^2}}\to\frac12\).<br>
+D'après le théorème des gendarmes, la limite vaut \(\frac12\).
+</details>
+
+<h2>Exercice 2 — Encadrement (3 pts)</h2>
+<p>Soient \((u_n)\), \((v_n)\) telles que \(u_n\le v_n\le u_n+\frac1{n+1}\) pour tout \(n\in\mathbb N\).</p>
+
+<p><strong>1.</strong> Montrer que si \((u_n)\) converge, alors \((v_n)\) converge. <em>(1 pt)</em></p>
+<details><summary>Réponse</summary>
+Supposons \(u_n\to\ell\in\mathbb R\). Alors \(u_n+\frac1{n+1}\to\ell+0=\ell\). Par les gendarmes (\(u_n\le v_n\le u_n+\frac1{n+1}\)), \(v_n\to\ell\) : \((v_n)\) converge.
+</details>
+
+<p><strong>2.</strong> Réciproquement, si \((v_n)\) converge, \((u_n)\) converge-t-elle ? <em>(2 pts)</em></p>
+<details><summary>Réponse : oui</summary>
+Supposons \(v_n\to\ell\). D'une part \(u_n\le v_n\). D'autre part, de \(v_n\le u_n+\frac1{n+1}\) on tire \(v_n-\frac1{n+1}\le u_n\). Donc \(v_n-\frac1{n+1}\le u_n\le v_n\).<br>
+Comme \(v_n-\frac1{n+1}\to\ell\) et \(v_n\to\ell\), les gendarmes donnent \(u_n\to\ell\).<br>
+💡 Le piège : la question laisse croire qu'il faut un contre-exemple. Ici l'encadrement marche dans les deux sens.
+</details>
+
+<h2>Exercice 3 — Limites de fonctions (7 pts)</h2>
+
+<p><strong>1.</strong> \(\displaystyle\lim_{x\to+\infty}\frac{3x^4-4x^3+2x-1}{x^4-2x^2+1}\). <em>(1 pt)</em></p>
+<details><summary>Réponse : \(3\)</summary>
+FI \(\frac\infty\infty\). On factorise par \(x^4\) : \(\dfrac{3-\frac4x+\frac2{x^3}-\frac1{x^4}}{1-\frac2{x^2}+\frac1{x^4}}\to\dfrac31=3\).
+</details>
+
+<p><strong>2.</strong> \(\displaystyle\lim_{x\to2}\frac{2x-4}{x^2+2x-8}\). <em>(2 pts)</em></p>
+<details><summary>Réponse : \(\frac13\)</summary>
+FI \(\frac00\). Les racines de \(x^2+2x-8\) sont \(2\) et \(-4\) (somme \(=-2\)), donc \(x^2+2x-8=(x-2)(x+4)\).<br>
+\(\dfrac{2(x-2)}{(x-2)(x+4)}=\dfrac2{x+4}\to\dfrac26=\dfrac13\).
+</details>
+
+<p><strong>3.</strong> \(\displaystyle\lim_{x\to+\infty}\left(\sqrt{x^3-3x+1}-x\right)\). <em>(2 pts)</em></p>
+<details><summary>Réponse : \(+\infty\)</summary>
+FI \(+\infty-\infty\). Pour \(x&gt;0\) : \(\sqrt{x^3-3x+1}-x=\sqrt{x^2\left(x-\frac3x+\frac1{x^2}\right)}-x=x\left(\sqrt{x-\frac3x+\frac1{x^2}}-1\right)\).<br>
+La parenthèse tend vers \(+\infty\), donc le produit tend vers \((+\infty)\cdot(+\infty)=+\infty\).<br>
+💡 Ici pas besoin de conjugué : \(x^3\) domine \(x^2\), donc la racine « gagne ».
+</details>
+
+<p><strong>4.</strong> \(\displaystyle\lim_{x\to1}\frac{\cos(\pi x)}{x-1}\). <em>(2 pts)</em></p>
+<details><summary>Réponse : pas de limite</summary>
+Ce n'est <strong>pas</strong> une FI : \(\cos(\pi x)\to\cos\pi=-1\) et \(x-1\to0\).<br>
+À gauche : \(x-1\to0^-\), donc \(\dfrac{\cos(\pi x)}{x-1}\to\dfrac{-1}{0^-}=+\infty\). À droite : \(\dfrac{-1}{0^+}=-\infty\).<br>
+Les limites à gauche et à droite sont différentes, donc il n'y a pas de limite en 1.<br>
+⚠️ Piège : on s'attend à un taux d'accroissement, mais le numérateur ne tend pas vers 0.
+</details>
+
+<h2>Exercice 4 — Point fixe (4 pts)</h2>
+<p>Soit \(f:\mathbb R\to\mathbb R\) continue et bornée.</p>
+
+<p><strong>1.</strong> Déterminer \(\lim_{x\to-\infty}(f(x)-x)\) et \(\lim_{x\to+\infty}(f(x)-x)\). <em>(2 pts)</em></p>
+<details><summary>Réponse</summary>
+\(f\) bornée : il existe \(m,M\) avec \(m\le f(x)\le M\) pour tout \(x\).<br>
+• \(f(x)-x\ge m-x\) et \(m-x\to+\infty\) quand \(x\to-\infty\), donc \(\lim_{x\to-\infty}(f(x)-x)=+\infty\) (comparaison).<br>
+• \(f(x)-x\le M-x\) et \(M-x\to-\infty\) quand \(x\to+\infty\), donc \(\lim_{x\to+\infty}(f(x)-x)=-\infty\).
+</details>
+
+<p><strong>2.</strong> Montrer qu'il existe \(x\in\mathbb R\) tel que \(f(x)=x\). <em>(2 pts)</em></p>
+<details><summary>Réponse</summary>
+Soit \(\varphi(x)=f(x)-x\), continue sur \(\mathbb R\) (différence de fonctions continues).<br>
+D'après 1, \(\varphi\to+\infty\) en \(-\infty\) : il existe \(a\) tel que \(\varphi(a)&gt;0\). Et \(\varphi\to-\infty\) en \(+\infty\) : il existe \(b\) tel que \(\varphi(b)&lt;0\).<br>
+Par le TVI (sur le segment entre \(a\) et \(b\)), il existe \(x\) avec \(\varphi(x)=0\), c'est-à-dire \(f(x)=x\).<br>
+💡 Comme pour le sujet d'entraînement : écris bien les deux points \(a\) et \(b\) avant d'appliquer le TVI du cours.
+</details>
+
+<h2>Exercice 5 — Fonction non majorée (6 pts)</h2>
+<p>Soit \(f:\mathbb R_+\to\mathbb R\) continue, non majorée, avec \(f(0)=0\).</p>
+
+<p><strong>1.</strong> Montrer que pour tout \(n\in\mathbb N\), il existe \(x_n\in\mathbb R_+\) tel que \(f(x_n)=n\). <em>(2 pts)</em></p>
+<details><summary>Réponse</summary>
+Soit \(n\in\mathbb N\). On a \(f(0)=0\le n\). Comme \(f\) n'est pas majorée, \(n\) n'est pas un majorant de \(f(\mathbb R_+)\) : il existe \(y_n\in\mathbb R_+\) tel que \(f(y_n)&gt;n\).<br>
+Donc \(f(0)\le n&lt;f(y_n)\), et \(f\) est continue : par le TVI, il existe \(x_n\in[0,y_n[\) tel que \(f(x_n)=n\).
+</details>
+
+<p><strong>2.</strong> Soit \((x_n)\) une suite de réels positifs telle que \(f(x_n)=n\). Montrer que \(x_n\to+\infty\). <em>(4 pts)</em></p>
+<details><summary>Réponse (rédaction du prof)</summary>
+Il faut montrer : \(\forall A&gt;0,\ \exists N,\ \forall n\ge N,\ x_n&gt;A\). Soit \(A&gt;0\).<br>
+\(f\) est continue sur le <strong>segment</strong> \([0,A]\), donc elle y est majorée : il existe \(M\) tel que \(f(x)\le M\) pour tout \(x\in[0,A]\).<br>
+Par la propriété archimédienne, il existe \(N\in\mathbb N\) tel que \(N&gt;M\) (par exemple \(N=\lfloor M\rfloor+1\)).<br>
+Soit \(n\ge N\). Par l'absurde, supposons \(x_n\le A\). Alors \(x_n\in[0,A]\), donc \(f(x_n)\le M\). Mais \(f(x_n)=n\ge N&gt;M\) : contradiction.<br>
+Donc \(x_n&gt;A\) pour tout \(n\ge N\), et \(x_n\to+\infty\). ∎<br>
+💡 Les outils : bornes atteintes sur un segment + Archimède + absurde.
+</details>
+
+</div>
+</body>
+</html>

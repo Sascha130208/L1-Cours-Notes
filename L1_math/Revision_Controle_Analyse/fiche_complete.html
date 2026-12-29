@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analyse 1.1 — Fiche complète (ch. 1 à 6)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>@page{size:A4;margin:11mm 10mm}body{font-family:'DejaVu Sans',Arial,sans-serif;font-size:10pt;line-height:1.45;color:#111;max-width:720px;padding:0 14px;margin:auto}
+h1{font-size:17pt;margin:0 0 4px;color:#1a3d7c}.sub{font-size:8.8pt;color:#333;background:#eef3fb;padding:6px 8px;border-radius:5px}
+h2{font-size:13pt;color:#fff;background:#1a3d7c;padding:4px 8px;border-radius:4px;margin:14px 0 6px;break-after:avoid}
+h3{font-size:10.5pt;color:#1a3d7c;margin:8px 0 3px;break-after:avoid;border-bottom:1px solid #c9d6ee}
+.tag{display:inline-block;font-size:7.5pt;font-weight:bold;color:#fff;border-radius:3px;padding:0 5px;margin-right:5px;vertical-align:1px;letter-spacing:.3px}
+.tag.def{background:#2e7d32}.tag.thm{background:#c62828}.tag.exo7{background:#6a1b9a}
+.expl{margin-top:4px;padding:3px 7px;background:#fffbe6;border-radius:3px;font-size:9pt;color:#3d3d3d}
+.exo7{border-left:4px solid #6a1b9a;background:#f6effa;padding:5px 8px;margin:5px 0;border-radius:4px;break-inside:avoid}
+.legend{font-size:8.8pt;margin:6px 0;padding:6px 8px;border:1px dashed #aaa;border-radius:5px}.expl-mini{background:#fffbe6;padding:0 4px}.small{font-size:8.5pt}
+ul{margin:3px 0 0 0;padding-left:20px}li{margin:1px 0}
+.def,.thm,.ex{padding:5px 8px;margin:6px 0;border-radius:4px;break-inside:avoid}
+.def{border-left:4px solid #2e7d32;background:#f1f8f1}.thm{border-left:4px solid #c62828;background:#fdf3f3}.ex{border-left:4px solid #888;background:#f6f6f6;font-size:9pt}
+.katex{font-size:1.05em}.figs{margin-top:8px}.ft{color:#b45f06;border-bottom-color:#f0c999}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}figure{margin:0;border:1px solid #ddd;border-radius:4px;padding:3px;break-inside:avoid;text-align:center}
+figure img{max-width:100%;max-height:52mm;object-fit:contain}figcaption{font-size:7.8pt;color:#444}
+.tab.q td:first-child{white-space:nowrap}.tab.q td{text-align:left}.tab{border-collapse:collapse;margin:4px auto;break-inside:avoid}.tab td,.tab th{border:1px solid #bbb;padding:3px 9px;text-align:center}.tab th{background:#eef3fb}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}figure img{max-height:260px}.topbar{display:flex;justify-content:space-between;padding:8px 14px;background:#1a3d7c;color:#fff;margin:0 -14px 10px}.topbar a{color:#fff}.dl{display:inline-block;margin:6px 0;padding:6px 12px;background:#1a3d7c;color:#fff;border-radius:5px;text-decoration:none}@media screen{body{zoom:1.3}}</style></head><body>
+<div class="topbar"><a href="index.html">← Révisions contrôle</a><span>Fiche complète</span></div>
+<a class="dl" href="Fiche_revision_Analyse_1.1.pdf">⬇️ Version PDF à imprimer (19 pages)</a>
+<h1>Fiche de révision : Analyse 1.1</h1>
+<p class="sub">UPJV 2026-2027 · Contrôle terminal le <b>jeudi 7 janvier 2027, 9h30-11h30</b>, sans document ni calculatrice. Tout le cours peut tomber <b>sauf arcsin, arccos, arctan</b>.</p>
+<div class="legend"><span class="tag def">DÉF</span> définition à savoir au mot près &nbsp; <span class="tag thm">THM</span> théorème / propriété à savoir énoncer &nbsp; <span class="tag exo7">EXO7</span> vu dans le poly Exo7 mais pas dans les notes du prof &nbsp; <span class="expl-mini">💡 En clair</span> explication avec des mots simples</div>
+<p class="sub small">L'ordre suit les notes du prof (chapitres 1 à 6 = chapitres 1 à 5 d'Exo7). Sous chaque chapitre : les dessins du prof à recopier. À la fin : <b>Annexe A</b> (toutes les limites en quantificateurs), <b>Annexe B</b> (ce qui tombe aux examens + démos), tableau des dérivées.</p>
+
+<h2 id="ch1">Chapitre 1 · Nombres réels</h2>
+
+<h3>1.1 Rationnels et irrationnels</h3>
+<div class="def"><span class="tag def">DÉF</span> \(x\) est <b>rationnel</b> s'il existe \(p\in\mathbb Z\) et \(q\in\mathbb N^*\) tels que \(x=\frac pq\). On note \(\mathbb Q=\{\frac pq : p\in\mathbb Z,\ q\in\mathbb N^*\}\). Un réel qui n'est pas rationnel est <b>irrationnel</b> : c'est \(\mathbb R\setminus\mathbb Q\).
+<div class="expl">💡 Un rationnel = une fraction d'entiers. Son écriture décimale s'arrête ou se répète (\(\frac13=0{,}333\ldots\)). Un irrationnel ne s'écrit pas en fraction : \(\sqrt2\), \(\pi\), \(e\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> \(\sqrt2\) est irrationnel.
+<div class="expl">💡 Démo classique par l'absurde : si \(\sqrt2=\frac pq\) (fraction irréductible) alors \(p^2=2q^2\), donc \(p\) pair, puis \(q\) pair : contradiction.</div></div>
+<div class="exo7"><span class="tag exo7">EXO7</span> <b>Densité.</b> Tout intervalle ouvert non vide \(]a,b[\) contient une infinité de rationnels <b>et</b> une infinité d'irrationnels.
+<div class="expl">💡 Entre deux réels aussi proches qu'on veut, on trouve toujours des fractions et des irrationnels.</div></div>
+
+<h3>1.2 Ordre et intervalles</h3>
+<div class="thm"><span class="tag thm">THM</span> Si \(x\le y\) : \(x+z\le y+z\) ; si \(z\ge0\) : \(xz\le yz\) ; si \(z\le0\) : \(xz\ge yz\). Si \(0&lt;x\le y\) alors \(0&lt;\frac1y\le\frac1x\).
+<div class="expl">💡 Multiplier par un négatif <b>retourne</b> l'inégalité. Passer à l'inverse (nombres positifs) la retourne aussi.</div></div>
+<div class="def"><span class="tag def">DÉF</span> <b>Intervalles</b> : \([a,b]\), \([a,b[\), \(]a,b]\), \(]a,b[\), \(]-\infty,a]\), \(]-\infty,a[\), \([a,+\infty[\), \(]a,+\infty[\), \(\{a\}\), \(\emptyset\), \(\mathbb R\). Par exemple \([a,b[=\{x\in\mathbb R : a\le x&lt;b\}\).
+<div class="expl">💡 Crochet tourné vers l'intérieur = la borne est dedans. \(\pm\infty\) ne sont pas des nombres, donc le crochet est toujours ouvert de leur côté.</div></div>
+
+<h3>1.3 Valeur absolue, distance, voisinages</h3>
+<div class="def"><span class="tag def">DÉF</span> \(|x|=x\) si \(x\ge0\) et \(|x|=-x\) si \(x&lt;0\). La <b>distance</b> entre \(x\) et \(y\) est \(|x-y|\).
+<div class="expl">💡 \(|x|\) = la distance de \(x\) à 0, sans le signe. \(|x-y|\) = la distance entre \(x\) et \(y\) sur la droite.</div></div>
+<div class="thm"><span class="tag thm">THM</span> \(|x|\ge0\) ; \(|x|=0\iff x=0\) ; \(|-x|=|x|\) ; \(|xy|=|x||y|\) ; \(-|x|\le x\le|x|\) ; \(|x|\le r\iff-r\le x\le r\).
+<div class="expl">💡 La dernière est la plus utile : « \(|x|\le r\) » veut dire « \(x\) est coincé entre \(-r\) et \(r\) ».</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Inégalité triangulaire</b> : \(|x+y|\le|x|+|y|\). <b>Corollaire</b> : \(\big||x|-|y|\big|\le|x-y|\). Et \(|x-y|\le|x-z|+|z-y|\).
+<div class="expl">💡 Le chemin direct de \(x\) à \(y\) est plus court que le chemin qui passe par \(z\). On s'en sert partout pour majorer \(|u_n-\ell|\) ou \(|f(x)-\ell|\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> \(|x-a|&lt;r\iff a-r&lt;x&lt;a+r\iff x\in\,]a-r,a+r[\).
+<div class="expl">💡 « \(x\) est à distance moins de \(r\) de \(a\) » = « \(x\) est dans l'intervalle centré en \(a\) de rayon \(r\) ».</div></div>
+<div class="def"><span class="tag def">DÉF</span> \(V\) est un <b>voisinage</b> de \(a\) s'il existe \(r&gt;0\) tel que \(]a-r,a+r[\,\subset V\).
+<div class="expl">💡 \(V\) contient un petit intervalle autour de \(a\), des deux côtés. \([0,2]\) est un voisinage de 1, mais pas de 0 (rien à gauche de 0).</div></div>
+
+<h3>1.4 Intérieur et adhérence</h3>
+<div class="def"><span class="tag def">DÉF</span> \(a\) est <b>intérieur</b> à \(A\) s'il existe \(r&gt;0\) tel que \(]a-r,a+r[\,\subset A\). L'intérieur \(\mathring A\) est l'ensemble de ces points.<br>\(a\) est <b>adhérent</b> à \(A\) si pour tout \(r&gt;0\), \(A\cap[a-r,a+r]\ne\emptyset\). L'adhérence \(\overline A\) est l'ensemble de ces points.
+<div class="expl">💡 Intérieur = on peut bouger un peu autour de \(a\) sans sortir de \(A\). Adhérent = on peut s'approcher de \(a\) aussi près qu'on veut avec des points de \(A\) (même si \(a\notin A\)).</div></div>
+<div class="thm"><span class="tag thm">THM</span> \(\mathring A\subset A\subset\overline A\). Exemple : \(A=[0,1[\) donne \(\mathring A=]0,1[\) et \(\overline A=[0,1]\).
+<div class="expl">💡 0 est dans \(A\) mais pas intérieur (rien à sa gauche). 1 n'est pas dans \(A\) mais il est adhérent (on s'en approche avec \(0{,}9\), \(0{,}99\)…).</div></div>
+
+<h3>1.5 Majorants, minorants, extrema</h3>
+<div class="def"><span class="tag def">DÉF</span> \(M\) est un <b>majorant</b> de \(A\) si \(\forall x\in A,\ x\le M\). \(m\) est un <b>minorant</b> si \(\forall x\in A,\ m\le x\). \(A\) est <b>bornée</b> si elle est majorée et minorée.
+<div class="expl">💡 Un majorant est un plafond : tous les éléments sont en dessous. Il n'est pas forcément dans \(A\), et il y en a une infinité (tout nombre plus grand marche aussi).</div></div>
+<div class="def"><span class="tag def">DÉF</span> \(M=\max A\) si \(M\in A\) et \(M\) majore \(A\). \(m=\min A\) si \(m\in A\) et \(m\) minore \(A\). S'ils existent, ils sont uniques.
+<div class="expl">💡 Le max est un majorant <b>qui appartient à</b> \(A\). \([0,1[\) n'a pas de max.</div></div>
+<div class="def"><span class="tag def">DÉF</span> Pour \(A\) non vide majorée : \(\sup A\) = le <b>plus petit majorant</b>. Pour \(A\) non vide minorée : \(\inf A\) = le <b>plus grand minorant</b>. \(A\) a un max \(\iff\sup A\in A\), et alors \(\max A=\sup A\).
+<div class="expl">💡 Le sup est le plafond « collé » à \(A\). Pour \([0,1[\) : \(\sup=1\) mais pas de max, car \(1\notin A\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Caractérisation du sup</b> : \(M=\sup A\iff\) (1) \(M\) majore \(A\) et (2) \(\forall\varepsilon&gt;0,\ \exists x\in A,\ M-\varepsilon&lt;x\).<br><b>Inf</b> : \(m=\inf A\iff\) \(m\) minore \(A\) et \(\forall\varepsilon&gt;0,\ \exists x\in A,\ x&lt;m+\varepsilon\).
+<div class="expl">💡 (2) dit qu'on ne peut pas baisser le plafond : juste en dessous de \(M\), il y a encore des éléments de \(A\). C'est LA méthode pour prouver qu'un nombre est un sup.</div></div>
+
+<h3>1.6 Propriétés fondamentales de R</h3>
+<div class="thm"><span class="tag thm">THM</span> <b>Propriété de la borne supérieure</b> : toute partie <b>non vide et majorée</b> de \(\mathbb R\) a une borne supérieure. (Non vide et minorée ⇒ borne inférieure.)
+<div class="expl">💡 C'est ce qui distingue \(\mathbb R\) de \(\mathbb Q\) : dans \(\mathbb Q\), \(\{x : x^2&lt;2\}\) n'a pas de sup (il « devrait » être \(\sqrt2\)). Attention : ça donne un sup, pas forcément un max.</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Caractérisation des intervalles</b> : \(I\) est un intervalle \(\iff\forall x,z\in I,\ \forall y\in\mathbb R,\ x\le y\le z\Rightarrow y\in I\).
+<div class="expl">💡 Un intervalle est un ensemble « sans trou ». \(\mathbb R^*\) n'en est pas un : il contient \(-1\) et \(1\) mais pas \(0\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Propriété archimédienne</b> : \(\forall x\in\mathbb R,\ \exists n\in\mathbb N,\ n&gt;x\). Corollaire : \(\forall\varepsilon&gt;0,\ \exists N\in\mathbb N^*,\ \frac1N&lt;\varepsilon\).
+<div class="expl">💡 Les entiers finissent par dépasser n'importe quel réel. C'est elle qui permet de <b>choisir le \(N\)</b> dans les preuves de limites.</div></div>
+<div class="def"><span class="tag def">DÉF</span> <b>Partie entière</b> : \(\lfloor x\rfloor\) est l'unique \(p\in\mathbb Z\) tel que \(p\le x&lt;p+1\). Donc \(\lfloor x\rfloor\le x&lt;\lfloor x\rfloor+1\) et \(0\le x-\lfloor x\rfloor&lt;1\).
+<div class="expl">💡 C'est l'entier juste à gauche (ou égal). Piège : \(\lfloor-3{,}5\rfloor=-4\) et non \(-3\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Approximation décimale</b> : pour tout \(n\), il existe un unique \(p\in\mathbb Z\) tel que \(\frac{p}{10^n}\le x&lt;\frac{p+1}{10^n}\).
+<div class="expl">💡 On peut encadrer tout réel par deux décimaux à \(10^{-n}\) près, par exemple \(1{,}414&lt;\sqrt2&lt;1{,}415\).</div></div>
+<div class="ex">📝 <b>Exemple type</b> : \(A=\{1-\frac1n : n\in\mathbb N^*\}\). 1 majore \(A\), et pour \(\varepsilon&gt;0\), Archimède donne \(N\) avec \(\frac1N&lt;\varepsilon\), donc \(1-\varepsilon&lt;1-\frac1N\in A\). Ainsi \(\sup A=1\), sans max (\(1\notin A\)), et \(\min A=0\).</div>
+<div class="exo7"><span class="tag exo7">EXO7</span> \(\max(x,y)=\frac{x+y+|x-y|}2\), \(\min(x,y)=\frac{x+y-|x-y|}2\) et \(\sqrt{x^2}=|x|\).</div>
+
+<section class="figs"><h3 class="ft">✏️ Dessins du chapitre 1 (à recopier)</h3><div class="fgrid"><figure><img src="img/p05_racine2.png" alt="Diagonale du carré de côté 1 : √2" loading="lazy"><figcaption>Diagonale du carré de côté 1 : √2</figcaption></figure><figure><img src="img/p07_abs.png" alt="Graphe de y = |x|" loading="lazy"><figcaption>Graphe de y = |x|</figcaption></figure><figure><img src="img/p08_dist.png" alt="Distances |x| et |x − y| sur la droite" loading="lazy"><figcaption>Distances |x| et |x − y| sur la droite</figcaption></figure><figure><img src="img/p08_voisinage.png" alt="V voisinage de a : contient I = ]a−r, a+r[" loading="lazy"><figcaption>V voisinage de a : contient I = ]a−r, a+r[</figcaption></figure><figure><img src="img/p09_majorants.png" alt="A = [0,1[ : minorants ]−∞,0], majorants [1,+∞[" loading="lazy"><figcaption>A = [0,1[ : minorants ]−∞,0], majorants [1,+∞[</figcaption></figure></div></section>
+
+<h2 id="ch2">Chapitre 2 · Suites réelles</h2>
+
+<h3>2.1 Suites, extractions, monotonie</h3>
+<div class="def"><span class="tag def">DÉF</span> Une suite réelle est une fonction \(u:\mathbb N\to\mathbb R\) ; on note \(u_n=u(n)\). Une propriété est vraie <b>à partir d'un certain rang</b> s'il existe \(N\) tel qu'elle soit vraie pour tout \(n\ge N\).
+<div class="expl">💡 Ne pas confondre \((u_n)\) (toute la suite) et \(u_n\) (un seul nombre). « À partir d'un certain rang » : on peut ignorer les premiers termes.</div></div>
+<div class="def"><span class="tag def">DÉF</span> <b>Suite extraite</b> : \((u_{\varphi(n)})_{n\ge0}\) où \(\varphi:\mathbb N\to\mathbb N\) est <b>strictement croissante</b>. Lemme : \(\varphi(n)\ge n\) pour tout \(n\).
+<div class="expl">💡 On garde certains termes, dans l'ordre, sans revenir en arrière. Exemples : \((u_{2n})\) (rangs pairs) et \((u_{2n+1})\) (rangs impairs).</div></div>
+<div class="def"><span class="tag def">DÉF</span> \((u_n)\) est <b>majorée</b> si \(\exists M,\ \forall n,\ u_n\le M\), <b>minorée</b> si \(\exists m,\ \forall n,\ m\le u_n\), <b>bornée</b> si les deux, c'est-à-dire \(\exists M\ge0,\ \forall n,\ |u_n|\le M\).<br><b>Croissante</b> : \(\forall n,\ u_n\le u_{n+1}\). <b>Décroissante</b> : \(\forall n,\ u_{n+1}\le u_n\). Strictement : avec \(&lt;\). Monotone = croissante ou décroissante.
+<div class="expl">💡 Pour la monotonie, on étudie le signe de \(u_{n+1}-u_n\), ou on compare \(\frac{u_{n+1}}{u_n}\) à 1 quand \(u_n&gt;0\). Une suite constante est à la fois croissante et décroissante.</div></div>
+
+<h3>2.2 Limites</h3>
+<div class="def"><span class="tag def">DÉF</span> \(\displaystyle\lim_{n\to+\infty}u_n=\ell\iff\forall\varepsilon&gt;0,\ \exists N\in\mathbb N,\ \forall n\ge N,\ |u_n-\ell|\le\varepsilon.\)
+<div class="expl">💡 Quelle que soit la précision \(\varepsilon\) demandée, <b>à partir d'un certain rang</b> \(N\), tous les termes sont dans la bande \([\ell-\varepsilon,\ell+\varepsilon]\). \(N\) dépend de \(\varepsilon\) : plus \(\varepsilon\) est petit, plus il faut aller loin.</div></div>
+<div class="def"><span class="tag def">DÉF</span> \(u_n\to+\infty\iff\forall A\in\mathbb R,\ \exists N,\ \forall n\ge N,\ u_n\ge A\). \(\quad u_n\to-\infty\iff\forall A,\ \exists N,\ \forall n\ge N,\ u_n\le A\).<br><b>Convergente</b> = a une limite <b>réelle</b> ; sinon <b>divergente</b>.
+<div class="expl">💡 Tendre vers \(+\infty\) : dépasser n'importe quel seuil \(A\), et y rester. Attention : une suite qui tend vers \(+\infty\) est dite <b>divergente</b>.</div></div>
+<div class="thm"><span class="tag thm">THM</span> \(\lim n=+\infty\) et \(\lim\frac1n=0\).
+<div class="expl">💡 Méthode type : on fixe \(\varepsilon\), on veut \(\frac1n\le\varepsilon\), c'est-à-dire \(n\ge\frac1\varepsilon\), et Archimède donne un tel \(N\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> Si \(u_n\to\ell\) : la limite est <b>unique</b> ; la suite est <b>bornée</b> ; si \(\ell&gt;0\), alors \(u_n&gt;0\) à partir d'un certain rang (idem pour \(\ell&lt;0\)).
+<div class="expl">💡 Convergente ⇒ bornée, mais la réciproque est fausse : \((-1)^n\) est bornée et diverge.</div></div>
+<div class="thm"><span class="tag thm">THM</span> Si \(u_n\to\ell\) alors toute suite extraite \(u_{\varphi(n)}\to\ell\). Si deux suites extraites ont des limites <b>différentes</b>, \((u_n)\) <b>diverge</b>. Si \(u_{2n}\to\ell\) et \(u_{2n+1}\to\ell\), alors \(u_n\to\ell\).
+<div class="expl">💡 C'est l'outil n°1 pour prouver qu'une suite diverge. Exemple : pour \((-1)^n\), les rangs pairs tendent vers 1 et les impairs vers \(-1\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> \((u_n)\) ne tend pas vers \(\ell\iff\exists\varepsilon&gt;0\) et \(\varphi\) strictement croissante telles que \(|u_{\varphi(n)}-\ell|\ge\varepsilon\) pour tout \(n\).</div>
+
+<h3>2.3 Calculs de limites et ordre</h3>
+<div class="thm"><span class="tag thm">THM</span> <b>Opérations</b> : si \(u_n\to\ell\) et \(v_n\to\ell'\), alors \(\lambda u_n\to\lambda\ell\), \(u_n\pm v_n\to\ell\pm\ell'\), \(u_nv_n\to\ell\ell'\), \(|u_n|\to|\ell|\), et \(\frac{u_n}{v_n}\to\frac{\ell}{\ell'}\) si \(\ell'\ne0\).</div>
+<div class="thm"><span class="tag thm">THM</span> <b>Limites infinies</b> :
+<ul><li>\(u_n\to+\infty\) et \((v_n)\) minorée ⇒ \(u_n+v_n\to+\infty\) ;</li>
+<li>\(u_n\to+\infty\) et \(v_n\ge m&gt;0\) ⇒ \(u_nv_n\to+\infty\) ;</li>
+<li>\(u_n\to\pm\infty\) ⇒ \(\frac1{u_n}\to0\) ;</li>
+<li>\(u_n\to0\) avec \(u_n&gt;0\) ⇒ \(\frac1{u_n}\to+\infty\).</li></ul>
+<div class="expl">💡 Pour un produit ou un quotient, regarde toujours <b>le signe</b> de chaque facteur.</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Formes indéterminées (FI)</b> : \(+\infty-\infty\), \(\ 0\times\infty\), \(\ \frac00\), \(\ \frac\infty\infty\).
+<div class="expl">💡 « Indéterminée » ne veut pas dire « pas de limite » mais « il faut transformer l'expression ». Outils : factoriser le terme dominant, réduire au même dénominateur, quantité conjuguée, encadrer.<br>Exemple : \(\frac{3n^2-1}{n^2+2}=\frac{3-1/n^2}{1+2/n^2}\to3\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Passage à la limite</b> : si \(u_n\le v_n\) à partir d'un rang, avec \(u_n\to\ell\) et \(v_n\to\ell'\), alors \(\ell\le\ell'\). Si \(u_n\le v_n\) et \(u_n\to+\infty\), alors \(v_n\to+\infty\). Si \(v_n\le u_n\) et \(u_n\to-\infty\), alors \(v_n\to-\infty\).
+<div class="expl">💡 Les inégalités <b>strictes deviennent larges</b> à la limite : \(\frac1{n+1}&gt;0\) mais la limite vaut \(0\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Théorème des gendarmes</b> : si \(u_n\le v_n\le w_n\) à partir d'un rang, et \(u_n\to\ell\), \(w_n\to\ell\), alors \(v_n\to\ell\).
+<div class="expl">💡 Coincée entre deux suites qui vont au même endroit, \(v_n\) y va aussi. Cas très utile : \(|v_n|\le a_n\to0\) ⇒ \(v_n\to0\), par exemple \(\frac{(-1)^n}n\to0\) ou \(\frac{\cos n}{n}\to0\). <b>Démo à savoir</b> : voir l'annexe B.</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Caractérisations par les suites</b> : \(x\in\overline A\iff\) il existe une suite \((a_n)\) de \(A\) avec \(a_n\to x\). Et \(M=\sup A\iff M\) majore \(A\) et il existe une suite \((x_n)\) de \(A\) avec \(x_n\to M\).</div>
+<div class="exo7"><span class="tag exo7">EXO7</span> <b>Critère du quotient</b> : si \(u_n\ne0\) et \(\left|\frac{u_{n+1}}{u_n}\right|&lt;\ell&lt;1\) (à partir d'un rang), alors \(u_n\to0\). En particulier, si \(\frac{u_{n+1}}{u_n}\to0\) alors \(u_n\to0\). Exemple : \(\frac{a^n}{n!}\to0\).
+<div class="expl">💡 Si chaque terme est au moins \(\ell\) fois plus petit que le précédent, la suite s'écrase comme \(\ell^n\).</div></div>
+
+<h3>2.4 Limite monotone, suites adjacentes</h3>
+<div class="thm"><span class="tag thm">THM</span> <b>Théorème de la limite monotone</b> :
+<ul><li>croissante et <b>majorée</b> ⇒ converge vers \(\sup\{u_n : n\in\mathbb N\}\) ;</li>
+<li>croissante non majorée ⇒ tend vers \(+\infty\) ;</li>
+<li>décroissante et <b>minorée</b> ⇒ converge vers \(\inf\{u_n : n\in\mathbb N\}\) ;</li>
+<li>décroissante non minorée ⇒ tend vers \(-\infty\).</li></ul>
+<div class="expl">💡 Une suite qui monte sans jamais dépasser un plafond finit forcément par se stabiliser. Le théorème donne l'<b>existence</b> de la limite, pas sa valeur. Pour la valeur : passer à la limite dans la relation (voir les suites récurrentes).</div></div>
+<div class="def"><span class="tag def">DÉF</span> \((u_n)\) et \((v_n)\) sont <b>adjacentes</b> si \((u_n)\) est croissante, \((v_n)\) décroissante, \(u_n\le v_n\) pour tout \(n\), et \(v_n-u_n\to0\).</div>
+<div class="thm"><span class="tag thm">THM</span> <b>Suites adjacentes</b> : elles convergent vers la <b>même</b> limite \(\ell\), et \(u_n\le\ell\le v_n\) pour tout \(n\).
+<div class="expl">💡 L'une monte, l'autre descend, et l'écart se referme : elles se rejoignent. L'erreur commise en approchant \(\ell\) par \(u_n\) ou \(v_n\) est au plus \(v_n-u_n\).</div></div>
+
+<h3>2.5 Suites arithmétiques et géométriques</h3>
+<div class="thm"><span class="tag thm">THM</span> <b>Arithmétique</b> : \(u_{n+1}=u_n+r\), donc \(u_n=u_0+nr\). Si \(r&gt;0\) : \(+\infty\) ; si \(r&lt;0\) : \(-\infty\) ; si \(r=0\) : constante.<br><b>Géométrique</b> : \(u_{n+1}=qu_n\), donc \(u_n=u_0q^n\). \(\ |q|&lt;1\Rightarrow q^n\to0\) ; \(\ q=1\) : constante ; \(\ q&gt;1\Rightarrow q^n\to+\infty\) ; \(\ q\le-1\) : diverge, sans limite.
+<div class="expl">💡 Arithmétique : on <b>ajoute</b> toujours le même nombre. Géométrique : on <b>multiplie</b> toujours par le même nombre.</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Somme géométrique</b> : \(\displaystyle\sum_{k=0}^n q^k=1+q+\dots+q^n=\frac{1-q^{n+1}}{1-q}\) si \(q\ne1\) (et \(n+1\) si \(q=1\)). Si \(|q|&lt;1\), la somme tend vers \(\frac1{1-q}\).
+<div class="expl">💡 Exemple : \(1+\frac12+\frac14+\dots\to2\). On ajoute une infinité de termes et on obtient pourtant un nombre fini.</div></div>
+
+<h3>2.6 Bolzano-Weierstrass</h3>
+<div class="thm"><span class="tag thm">THM</span> <b>Segments emboîtés</b> : si \(a_n\le b_n\), \([a_{n+1},b_{n+1}]\subset[a_n,b_n]\) et \(b_n-a_n\to0\), alors \(\bigcap_n[a_n,b_n]=\{\ell\}\), avec \(a_n\to\ell\) et \(b_n\to\ell\).
+<div class="expl">💡 Des intervalles qui rétrécissent les uns dans les autres se resserrent sur un seul point.</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Théorème de Bolzano-Weierstrass</b> : toute suite <b>bornée</b> admet une suite extraite convergente.
+<div class="expl">💡 Ça ne dit PAS que la suite converge, seulement qu'on peut extraire des termes qui, eux, convergent. Pour \((-1)^n\), on prend les rangs pairs.</div></div>
+<div class="def"><span class="tag def">DÉF</span> \(\ell\) est une <b>valeur d'adhérence</b> de \((u_n)\) s'il existe \(\varphi\) strictement croissante telle que \(u_{\varphi(n)}\to\ell\). Pour une suite <b>bornée</b> : elle converge vers \(\ell\iff\ell\) est son unique valeur d'adhérence.
+<div class="expl">💡 Ce sont les « points d'accumulation » de la suite. \((-1)^n\) en a deux : \(1\) et \(-1\).</div></div>
+<div class="def"><span class="tag def">DÉF</span> (complément) <b>Suite de Cauchy</b> : \(\forall\varepsilon&gt;0,\ \exists N,\ \forall p,q\ge N,\ |u_p-u_q|\le\varepsilon\). Dans \(\mathbb R\) : convergente \(\iff\) de Cauchy.
+<div class="expl">💡 Les termes finissent par être tous proches <b>les uns des autres</b>. Pratique quand on ne connaît pas la limite.</div></div>
+
+<h3>2.7 Suites récurrentes \(u_{n+1}=f(u_n)\) <span class="tag exo7">EXO7</span></h3>
+<div class="exo7"><span class="tag exo7">EXO7</span> Si \(f\) est <b>continue</b> et \(u_n\to\ell\), alors \(f(\ell)=\ell\) (\(\ell\) est un <b>point fixe</b>).<br>Si \(f:[a,b]\to[a,b]\) est continue et <b>croissante</b> : \((u_n)\) est monotone (croissante si \(u_1\ge u_0\), décroissante sinon) et converge vers un point fixe.<br>Si \(f\) est <b>décroissante</b> : \((u_{2n})\) et \((u_{2n+1})\) sont monotones et convergent vers des points fixes de \(f\circ f\).
+<div class="expl">💡 C'est l'exercice 3 du sujet d'entraînement au contrôle (\(u_{n+1}=\sqrt{u_n+42}\)). Le plan : (1) par récurrence, \(u_n\) reste dans un intervalle ; (2) monotonie ; (3) limite monotone ⇒ converge ; (4) on résout \(\ell=f(\ell)\).</div></div>
+
+<section class="figs"><h3 class="ft">✏️ Dessins du chapitre 2 (à recopier)</h3><div class="fgrid"><figure><img src="img/p15_extraction.png" alt="Suite extraite : on garde des termes sans changer l'ordre" loading="lazy"><figcaption>Suite extraite : on garde des termes sans changer l'ordre</figcaption></figure><figure><img src="img/p16_convergence.png" alt="Convergence : à partir de N, tous les termes dans [ℓ−ε, ℓ+ε]" loading="lazy"><figcaption>Convergence : à partir de N, tous les termes dans [ℓ−ε, ℓ+ε]</figcaption></figure><figure><img src="img/p20_gendarmes.png" alt="Théorème des gendarmes : uₙ ≤ vₙ ≤ wₙ" loading="lazy"><figcaption>Théorème des gendarmes : uₙ ≤ vₙ ≤ wₙ</figcaption></figure></div></section>
+
+<h2 id="ch3">Chapitre 3 · Fonctions réelles et limites</h2>
+
+<h3>3.1 Propriétés des fonctions</h3>
+<div class="def"><span class="tag def">DÉF</span> \(f\) est <b>majorée</b> sur \(A\) si \(\exists M,\ \forall x\in A,\ f(x)\le M\) ; <b>minorée</b> si \(\exists m,\ \forall x\in A,\ f(x)\ge m\) ; <b>bornée</b> \(\iff\exists M\ge0,\ \forall x\in A,\ |f(x)|\le M\).
+<div class="expl">💡 Ça dépend de l'ensemble : \(x^2\) est bornée sur \([-1,2]\) mais pas sur \(\mathbb R\).</div></div>
+<div class="def"><span class="tag def">DÉF</span> <b>Croissante</b> : \(x\le y\Rightarrow f(x)\le f(y)\). <b>Décroissante</b> : \(x\le y\Rightarrow f(x)\ge f(y)\). Strictement : \(x&lt;y\Rightarrow f(x)&lt;f(y)\) (resp. \(&gt;\)).
+<div class="expl">💡 \(\frac1x\) est décroissante sur \(]-\infty,0[\) et sur \(]0,+\infty[\), mais PAS sur \(\mathbb R^*\) : \(-1&lt;1\) et \(f(-1)=-1&lt;1=f(1)\).</div></div>
+<div class="def"><span class="tag def">DÉF</span> <b>Paire</b> : \(f(-x)=f(x)\). <b>Impaire</b> : \(f(-x)=-f(x)\). <b>\(T\)-périodique</b> : \(f(x+T)=f(x)\).
+<div class="expl">💡 Paire : graphe symétrique par rapport à l'axe des \(y\) (\(x^2\), \(\cos\)). Impaire : symétrique par rapport à l'origine (\(x^3\), \(\sin\)).</div></div>
+
+<h3>3.2 Limite en un point (avec \(a\in\overline A\))</h3>
+<div class="def"><span class="tag def">DÉF</span> \(\displaystyle\lim_{x\to a}f(x)=\ell\iff\forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ \forall x\in A,\ |x-a|\le\delta\Rightarrow|f(x)-\ell|\le\varepsilon.\)
+<div class="expl">💡 On choisit d'abord une bande horizontale de largeur \(\varepsilon\) autour de \(\ell\). On doit trouver une bande verticale de largeur \(\delta\) autour de \(a\) dans laquelle le graphe reste dans la bande horizontale (voir le dessin).</div></div>
+<div class="thm"><span class="tag thm">THM</span> ⚠ <b>Convention du prof</b> : \(x=a\) n'est pas exclu. Donc si \(a\in A\) et \(\lim_{x\to a}f(x)=\ell\), alors forcément \(f(a)=\ell\).
+<div class="expl">💡 Exo7 écrit des inégalités strictes (\(&lt;\delta\), \(&lt;\varepsilon\)) : ça revient au même. Au contrôle, écris la version du prof.</div></div>
+<div class="def"><span class="tag def">DÉF</span> \(\lim_{x\to a}f(x)=+\infty\iff\forall B\in\mathbb R,\ \exists\delta&gt;0,\ \forall x\in A,\ |x-a|\le\delta\Rightarrow f(x)\ge B\) (et \(f(x)\le B\) pour \(-\infty\)).
+<div class="expl">💡 Exemple : \(\frac1{x^2}\to+\infty\) en 0. Toutes les autres versions sont dans l'<b>annexe A</b>.</div></div>
+<div class="def"><span class="tag def">DÉF</span> <b>Limite à droite</b> : \(\lim_{x\to a^+}f\) est la limite en \(a\) de la restriction de \(f\) à \(A\cap\,]a,+\infty[\). <b>À gauche</b> : on utilise \(A\cap\,]-\infty,a[\).
+<div class="expl">💡 On ne regarde que les \(x\) plus grands que \(a\) (ou plus petits). La valeur \(f(a)\) est ignorée.</div></div>
+<div class="thm"><span class="tag thm">THM</span> \(\lim_{x\to a}f=\ell\iff\lim_{a^-}f=\lim_{a^+}f=\ell\), et \(f(a)=\ell\) si \(a\in A\).
+<div class="expl">💡 Pour montrer qu'il n'y a pas de limite : trouver une limite à gauche différente de la limite à droite. Exemple : \(f=-1\) pour \(x&lt;0\) et \(f=1\) pour \(x&gt;0\).</div></div>
+
+<h3>3.3 Limites à l'infini</h3>
+<div class="def"><span class="tag def">DÉF</span> \(\lim_{x\to+\infty}f(x)=\ell\iff\forall\varepsilon&gt;0,\ \exists C,\ \forall x\in A,\ x\ge C\Rightarrow|f(x)-\ell|\le\varepsilon\).<br>\(\lim_{x\to+\infty}f(x)=+\infty\iff\forall B,\ \exists C,\ \forall x\in A,\ x\ge C\Rightarrow f(x)\ge B\). En \(-\infty\) : on remplace \(x\ge C\) par \(x\le C\).
+<div class="expl">💡 C'est comme pour les suites, en remplaçant « \(n\ge N\) » par « \(x\ge C\) ».</div></div>
+
+<h3>3.4 Premières propriétés</h3>
+<div class="def"><span class="tag def">DÉF</span> \(P(x)\) est vraie <b>au voisinage de \(a\)</b> : si \(a\in\mathbb R\), \(\exists\delta&gt;0\), \(|x-a|\le\delta\Rightarrow P(x)\) ; si \(a=+\infty\), \(\exists r\), \(x\ge r\Rightarrow P(x)\) ; si \(a=-\infty\), \(\exists r\), \(x\le r\Rightarrow P(x)\).</div>
+<div class="thm"><span class="tag thm">THM</span> La limite est <b>unique</b>. Une limite finie ⇒ \(f\) est <b>bornée au voisinage</b> de \(a\). Si \(\ell&gt;0\), alors \(f(x)&gt;0\) au voisinage de \(a\) (idem pour \(\ell&lt;0\)).
+<div class="expl">💡 Ce sont des infos <b>locales</b> (près de \(a\) seulement). Si \(\ell=0\), on ne peut rien dire du signe.</div></div>
+
+<h3>3.5 Calculs de limites</h3>
+<div class="thm"><span class="tag thm">THM</span> Mêmes règles que pour les suites (somme, produit, \(|f|\), quotient si \(\ell\ne0\)). \(f\to\pm\infty\Rightarrow\frac1f\to0\) ; \(f\to0\) avec \(f&gt;0\) ⇒ \(\frac1f\to+\infty\) ; \(f\to0\) avec \(f&lt;0\) ⇒ \(\frac1f\to-\infty\).<br>Signes : \((+\infty)\times\ell'=+\infty\) si \(\ell'&gt;0\) et \(-\infty\) si \(\ell'&lt;0\) ; \((+\infty)\times(-\infty)=-\infty\) ; \((-\infty)\times(-\infty)=+\infty\).</div>
+<div class="thm"><span class="tag thm">THM</span> <b>FI</b> : \(+\infty-\infty\), \(0\times\infty\), \(\frac00\), \(\frac\infty\infty\). Par exemple \(x-x\to0\), \(2x-x\to+\infty\), \(x-2x\to-\infty\) : trois réponses différentes pour la même forme.</div>
+<div class="thm"><span class="tag thm">THM</span> <b>Composition</b> : si \(\lim_{x\to a}f(x)=b\) et \(\lim_{y\to b}g(y)=\ell\), alors \(\lim_{x\to a}g(f(x))=\ell\).
+<div class="expl">💡 Rédaction : écris les deux limites séparément (« \(f(x)\to b\), puis \(g(y)\to\ell\) quand \(y\to b\) »), puis conclus.</div></div>
+
+<h3>3.6 Limites et ordre</h3>
+<div class="thm"><span class="tag thm">THM</span> Si \(f\le g\) au voisinage de \(a\), \(f\to\ell\) et \(g\to\ell'\), alors \(\ell\le\ell'\). Si \(f\le g\) et \(f\to+\infty\), alors \(g\to+\infty\). Si \(g\le f\) et \(f\to-\infty\), alors \(g\to-\infty\).</div>
+<div class="thm"><span class="tag thm">THM</span> <b>Gendarmes</b> : si \(f\le g\le h\) au voisinage de \(a\), \(f\to\ell\) et \(h\to\ell\), alors \(g\to\ell\).
+<div class="expl">💡 Exemple : \(-|x|\le x\sin\frac1x\le|x|\), donc \(x\sin\frac1x\to0\) en 0. Le facteur \(x\) « écrase » les oscillations.</div></div>
+
+<h3>3.7 Caractérisation séquentielle</h3>
+<div class="thm"><span class="tag thm">THM</span> \(\lim_{x\to a}f(x)=\ell\iff\) pour <b>toute</b> suite \((x_n)\) de \(A\) telle que \(x_n\to a\), on a \(f(x_n)\to\ell\).
+<div class="expl">💡 Usage principal : prouver qu'il <b>n'y a pas</b> de limite. On trouve deux suites \(x_n\to a\) et \(y_n\to a\) avec \(f(x_n)\to\ell\), \(f(y_n)\to\ell'\) et \(\ell\ne\ell'\). Exemple : \(\sin\frac1x\) en 0, avec \(x_n=\frac1{n\pi}\) et \(y_n=\frac1{\pi/2+2n\pi}\).</div></div>
+
+<section class="figs"><h3 class="ft">✏️ Dessins du chapitre 3 (à recopier)</h3><div class="fgrid"><figure><img src="img/p29_epsdelta.png" alt="Limite en x₀ : bande horizontale ε, on trouve une bande verticale δ" loading="lazy"><figcaption>Limite en x₀ : bande horizontale ε, on trouve une bande verticale δ</figcaption></figure></div></section>
+
+<h2 id="ch4">Chapitre 4 · Continuité</h2>
+
+<h3>4.1 Continuité en un point</h3>
+<div class="def"><span class="tag def">DÉF</span> \(f\) est <b>continue en \(a\in A\)</b> si \(\lim_{x\to a}f(x)=f(a)\), c'est-à-dire : \(\forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ \forall x\in A,\ |x-a|\le\delta\Rightarrow|f(x)-f(a)|\le\varepsilon\). Elle est continue sur \(A\) si elle est continue en tout point de \(A\).
+<div class="expl">💡 Si \(x\) bouge un tout petit peu autour de \(a\), \(f(x)\) bouge un tout petit peu autour de \(f(a)\) : pas de saut. Au contrôle, c'est la question 1 de l'entraînement.</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Caractérisation séquentielle</b> : \(f\) est continue en \(a\iff\) pour toute suite \((x_n)\) de \(A\) telle que \(x_n\to a\), on a \(f(x_n)\to f(a)\).
+<div class="expl">💡 Pour montrer qu'une fonction n'est <b>pas</b> continue, une seule suite suffit. Exemple : \(f=x^2\) si \(x\ne0\) et \(f(0)=1\) ; avec \(x_n=\frac1{n+1}\), \(f(x_n)\to0\ne1\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Conservation du signe</b> : si \(f\) est continue en \(a\) et \(f(a)&gt;0\), alors \(f&gt;0\) sur un petit voisinage de \(a\).</div>
+<div class="def"><span class="tag def">DÉF</span> <b>Prolongement par continuité</b> : \(f:I\setminus\{a\}\to\mathbb R\) est prolongeable par continuité en \(a\) si \(\lim_{x\to a}f(x)=\ell\in\mathbb R\). On pose alors \(\tilde f(a)=\ell\), et \(\tilde f\) est continue.
+<div class="expl">💡 On « bouche le trou » avec la seule valeur possible : la limite. Exemples : \(\frac{x^2-1}{x-1}=x+1\to2\) en 1. Et \(x\ln x\to0\) en \(0^+\) (sujet d'entraînement au contrôle).</div></div>
+
+<h3>4.2 Opérations, fonctions lipschitziennes</h3>
+<div class="thm"><span class="tag thm">THM</span> Si \(f\) et \(g\) sont continues : \(\lambda f\), \(f+g\), \(fg\), \(\frac fg\) (là où \(g\ne0\)) et \(h\circ f\) sont continues.
+<div class="expl">💡 Les polynômes, fractions rationnelles, \(\sqrt{\ }\), \(\ln\), \(\exp\), \(\sin\), \(\cos\) sont continus sur leur domaine, donc leurs combinaisons aussi.</div></div>
+<div class="def"><span class="tag def">DÉF</span> \(f\) est <b>\(\kappa\)-lipschitzienne</b> sur \(A\) si \(\forall x,y\in A,\ |f(x)-f(y)|\le\kappa|x-y|\).
+<div class="expl">💡 La pente entre deux points quelconques ne dépasse jamais \(\kappa\) en valeur absolue.</div></div>
+<div class="thm"><span class="tag thm">THM</span> Lipschitzienne ⇒ continue. Exemple : \(|x|\) est 1-lipschitzienne. Corollaire : \(\min(f,g)\) et \(\max(f,g)\) sont continues.</div>
+
+<h3>4.3 Valeurs intermédiaires</h3>
+<div class="thm"><span class="tag thm">THM</span> <b>Théorème des valeurs intermédiaires (TVI)</b> : soit \(f:[a,b]\to\mathbb R\) <b>continue</b>. Pour tout \(y\) compris entre \(f(a)\) et \(f(b)\), il existe \(c\in[a,b]\) tel que \(f(c)=y\).
+<div class="expl">💡 Pour aller de \(f(a)\) à \(f(b)\) sans lever le crayon, on passe par toutes les hauteurs entre les deux. Le \(c\) n'est pas forcément unique (dessin). Sans continuité, c'est faux (dessin du saut).</div></div>
+<div class="ex">📝 <b>Applications</b> : <b>zéro</b>, si \(P(0)&lt;0&lt;P(1)\) alors il existe \(c\) tel que \(P(c)=0\). <b>Point fixe</b> : si \(f([a,b])\subset[a,b]\), alors il existe \(c\) tel que \(f(c)=c\) (TVI sur \(g(x)=f(x)-x\)). <b>Surjectivité</b> : si \(f\) est continue sur \(\mathbb R\) avec \(\lim_{-\infty}f=-\infty\) et \(\lim_{+\infty}f=+\infty\), alors \(f\) est surjective.</div>
+<div class="thm"><span class="tag thm">THM</span> L'image d'un <b>intervalle</b> par une fonction <b>continue</b> est un intervalle.
+<div class="expl">💡 Attention, l'image n'est pas forcément \([f(a),f(b)]\) : pour \(x^2\), \(f([-1,1])=[0,1]\) alors que \(f(-1)=f(1)=1\).</div></div>
+
+<h3>4.4 Continuité sur un segment</h3>
+<div class="thm"><span class="tag thm">THM</span> <b>Théorème des bornes atteintes</b> : si \(f:[a,b]\to\mathbb R\) est continue, alors \(f\) est bornée et atteint ses bornes : il existe \(\alpha,\beta\in[a,b]\) tels que \(f(\alpha)\le f(x)\le f(\beta)\) pour tout \(x\). Corollaire : \(f([a,b])=[m,M]\).
+<div class="expl">💡 Sur un segment (fermé et borné), une fonction continue a un vrai min et un vrai max. C'est faux sinon : \(\frac1x\) sur \(]0,1]\) n'est pas majorée. D'où l'exercice « \(f\) continue sur \([0,1]\) ⇒ \(f\) n'est pas surjective sur \(\mathbb R\) ».</div></div>
+
+<h3>4.5 Monotonie et bijection</h3>
+<div class="thm"><span class="tag thm">THM</span> Strictement monotone sur un intervalle ⇒ injective. Strictement monotone avec \(f(I)\) un intervalle ⇒ continue.</div>
+<div class="thm"><span class="tag thm">THM</span> <b>Théorème de la bijection</b> : soit \(f:I\to\mathbb R\) <b>continue et strictement monotone</b> sur un intervalle \(I\), et \(J=f(I)\). Alors \(J\) est un intervalle, \(f:I\to J\) est bijective, et \(f^{-1}:J\to I\) est <b>continue</b> et strictement monotone, <b>dans le même sens</b> que \(f\).
+<div class="expl">💡 Le graphe de \(f^{-1}\) est le symétrique de celui de \(f\) par rapport à la droite \(y=x\). C'est l'outil pour « l'équation \(f(x)=k\) a une <b>unique</b> solution » : le TVI donne l'existence, la stricte monotonie l'unicité. Exemple : la racine carrée est la réciproque de \(x^2\) sur \([0,+\infty[\).</div></div>
+<div class="def"><span class="tag def">DÉF</span> (complément) <b>Uniformément continue</b> : \(\forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ \forall x,y\in A,\ |x-y|&lt;\delta\Rightarrow|f(x)-f(y)|&lt;\varepsilon\). Lipschitzienne ⇒ uniformément continue ⇒ continue. <b>Heine</b> : continue sur \([a,b]\) ⇒ uniformément continue.
+<div class="expl">💡 Le même \(\delta\) marche partout. \(x^2\) est continue sur \(\mathbb R\) mais pas uniformément continue.</div></div>
+
+<section class="figs"><h3 class="ft">✏️ Dessins du chapitre 4 (à recopier)</h3><div class="fgrid"><figure><img src="img/p44_tvi.png" alt="TVI : une valeur intermédiaire peut avoir plusieurs antécédents" loading="lazy"><figcaption>TVI : une valeur intermédiaire peut avoir plusieurs antécédents</figcaption></figure><figure><img src="img/14oct_h1_tvi.png" alt="TVI (cours du 14/10)" loading="lazy"><figcaption>TVI (cours du 14/10)</figcaption></figure><figure><img src="img/14oct_h2_surj.png" alt="Surjectivité via le TVI : limites −∞ et +∞ ⇒ toute droite horizontale coupe le graphe" loading="lazy"><figcaption>Surjectivité via le TVI : limites −∞ et +∞ ⇒ toute droite horizontale coupe le graphe</figcaption></figure><figure><img src="img/14oct_h3_parabole.png" alt="Contre-exemple : f([−1,2]) ≠ [f(−1), f(2)] pour x²" loading="lazy"><figcaption>Contre-exemple : f([−1,2]) ≠ [f(−1), f(2)] pour x²</figcaption></figure><figure><img src="img/p44_saut.png" alt="Sans continuité, une valeur peut être sautée" loading="lazy"><figcaption>Sans continuité, une valeur peut être sautée</figcaption></figure><figure><img src="img/p46_minmax.png" alt="Fonction continue sur un segment : min m et max M atteints" loading="lazy"><figcaption>Fonction continue sur un segment : min m et max M atteints</figcaption></figure><figure><img src="img/14oct_h3_bornee.png" alt="f continue sur [a,b] : bornée, bornes atteintes en α et β" loading="lazy"><figcaption>f continue sur [a,b] : bornée, bornes atteintes en α et β</figcaption></figure><figure><img src="img/14oct_h4_inverse.png" alt="1/x sur ]0,1] : continue mais pas majorée (pas un segment)" loading="lazy"><figcaption>1/x sur ]0,1] : continue mais pas majorée (pas un segment)</figcaption></figure><figure><img src="img/14oct_h6_bijection.png" alt="Théorème de la bijection monotone" loading="lazy"><figcaption>Théorème de la bijection monotone</figcaption></figure><figure><img src="img/14oct_h7_racine.png" alt="x² et √x symétriques par rapport à y = x" loading="lazy"><figcaption>x² et √x symétriques par rapport à y = x</figcaption></figure></div></section>
+
+<h2 id="ch5">Chapitre 5 · Dérivabilité</h2>
+
+<h3>5.1 Dérivabilité en un point</h3>
+<div class="def"><span class="tag def">DÉF</span> Le <b>taux d'accroissement</b> de \(f\) entre \(a\) et \(x\) est \(\frac{f(x)-f(a)}{x-a}\). \(f\) est <b>dérivable en \(a\)</b> si \(\displaystyle\lim_{x\to a,\,x\ne a}\frac{f(x)-f(a)}{x-a}=\ell\in\mathbb R\). On note \(f'(a)=\ell\). De façon équivalente : \(f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h\).
+<div class="expl">💡 Le taux est la pente de la corde entre les points \((a,f(a))\) et \((x,f(x))\). Quand \(x\) se rapproche de \(a\), la corde devient la tangente. La limite doit être <b>finie</b>.</div></div>
+<div class="def"><span class="tag def">DÉF</span> La <b>tangente</b> en \(a\) a pour équation \(y=f(a)+f'(a)(x-a)\).
+<div class="expl">💡 \(f'(a)\) = la pente de la tangente. \(f'(a)=0\) ⇔ tangente horizontale. Si le taux tend vers \(\pm\infty\) : tangente verticale, et \(f\) n'est <b>pas</b> dérivable (exemple : \(\sqrt x\) en 0).</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Approximation affine</b> : \(f\) est dérivable en \(a\iff f(a+h)=f(a)+\ell h+h\varepsilon(h)\) avec \(\varepsilon(h)\to0\), et alors \(\ell=f'(a)\). On note \(f(a+h)=f(a)+f'(a)h+o(h)\).
+<div class="expl">💡 Près de \(a\), la courbe ressemble à sa tangente, et l'erreur est négligeable devant \(h\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> Dérivable en \(a\) ⇒ <b>continue</b> en \(a\). La réciproque est <b>fausse</b> : \(|x|\) en 0 (taux \(=1\) à droite et \(-1\) à gauche).
+<div class="expl">💡 Pour montrer qu'une fonction n'est pas dérivable en un point intérieur : limites du taux à gauche et à droite différentes (ou infinies). <b>Démo à savoir</b> : voir l'annexe B.</div></div>
+
+<h3>5.2 Calcul des dérivées</h3>
+<div class="thm"><span class="tag thm">THM</span> \((f+g)'=f'+g'\) ; \((\lambda f)'=\lambda f'\) ; \((fg)'=f'g+fg'\) ; \(\left(\frac1g\right)'=-\frac{g'}{g^2}\) ; \(\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\) (si \(g(a)\ne0\)).<br>Polynôme : \(\left(\sum a_kx^k\right)'=\sum k\,a_kx^{k-1}\).</div>
+<div class="thm"><span class="tag thm">THM</span> <b>Composée</b> : \((g\circ f)'(a)=g'(f(a))\times f'(a)\).
+<div class="expl">💡 On dérive la fonction extérieure en gardant l'intérieur, puis on multiplie par la dérivée de l'intérieur. Exemple : \(((1+x^2)^3)'=3(1+x^2)^2\times2x\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Réciproque</b> : si \(f\) est bijective, dérivable en \(a\) avec \(f'(a)\ne0\), et \(f^{-1}\) continue en \(b=f(a)\), alors \((f^{-1})'(b)=\dfrac1{f'(a)}=\dfrac1{f'(f^{-1}(b))}\).
+<div class="expl">💡 La pente de la réciproque est l'inverse de la pente (symétrie par rapport à \(y=x\)). Exemple : \((\sqrt y)'=\frac1{2\sqrt y}\) pour \(y&gt;0\). En 0, \(f'(0)=0\), donc pas dérivable. Ne pas confondre \(f^{-1}\) (réciproque) avec \(\frac1f\) (inverse).</div></div>
+<div class="exo7"><span class="tag exo7">EXO7</span> <b>Dérivées successives</b> : \(f''=(f')'\), \(f^{(n+1)}=(f^{(n)})'\). <b>Formule de Leibniz</b> : \(\displaystyle(fg)^{(n)}=\sum_{k=0}^n\binom nk f^{(n-k)}g^{(k)}\).
+<div class="expl">💡 C'est comme le binôme de Newton \((a+b)^n\), avec des dérivées à la place des puissances.</div></div>
+
+<h3>5.3 Extrema locaux, théorème de Rolle</h3>
+<div class="def"><span class="tag def">DÉF</span> \(f\) a un <b>maximum local</b> en \(a\) si \(\exists\delta&gt;0,\ \forall x\in A,\ |x-a|\le\delta\Rightarrow f(x)\le f(a)\). <b>Minimum local</b> : avec \(f(x)\ge f(a)\). Un <b>extremum local</b> est un max ou un min local.
+<div class="expl">💡 « Local » = on compare seulement avec les points proches : c'est un sommet de colline, pas forcément le plus haut sommet.</div></div>
+<div class="def"><span class="tag def">DÉF</span> \(a\) est <b>intérieur</b> à \(I\) s'il existe \(\delta&gt;0\) tel que \([a-\delta,a+\delta]\subset I\).
+<div class="expl">💡 C'est-à-dire que \(a\) n'est pas une extrémité de l'intervalle.</div></div>
+<div class="thm"><span class="tag thm">THM</span> Si \(a\) est intérieur, \(f\) dérivable en \(a\) et \(f\) a un extremum local en \(a\), alors \(f'(a)=0\).
+<div class="expl">💡 Au sommet, la tangente est horizontale. Réciproque <b>fausse</b> : \(x^3\) a \(f'(0)=0\) sans extremum. « Intérieur » est indispensable : \(x\) sur \([0,1]\) a un min en 0 avec \(f'(0)=1\). <b>Démo à savoir</b> : voir l'annexe B.</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Théorème de Rolle</b> : si \(f\) est continue sur \([a,b]\), dérivable sur \(]a,b[\), avec \(f(a)=f(b)\), alors il existe \(c\in\,]a,b[\) tel que \(f'(c)=0\).
+<div class="expl">💡 Une courbe lisse qui part et arrive à la même hauteur a forcément un point à tangente horizontale entre les deux. Idée de preuve : \(f\) atteint son max ou son min (bornes atteintes) en un point intérieur, où \(f'=0\).</div></div>
+
+<h3>5.4 Accroissements finis et variations</h3>
+<div class="thm"><span class="tag thm">THM</span> <b>Théorème des accroissements finis (TAF)</b> : si \(f\) est continue sur \([a,b]\) et dérivable sur \(]a,b[\), alors il existe \(c\in\,]a,b[\) tel que \(f(b)-f(a)=f'(c)(b-a)\).
+<div class="expl">💡 Il existe un point où la tangente est <b>parallèle à la corde</b> qui relie les extrémités. Version voiture : si ta vitesse moyenne est 80 km/h, à un moment tu roulais exactement à 80 km/h. Preuve : Rolle appliqué à la bonne fonction \(\varphi\) (annexe B).</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Dérivée et monotonie</b> (sur un <b>intervalle</b> \(I\), avec \(f\) dérivable) :
+<ul><li>\(f\) croissante \(\iff f'\ge0\) ;</li>
+<li>\(f\) décroissante \(\iff f'\le0\) ;</li>
+<li>\(f\) constante \(\iff f'=0\).</li></ul>
+Si \(f'&gt;0\) à l'intérieur de \(I\), alors \(f\) est strictement croissante. Corollaire : si \(f'=g'\) sur \(I\), alors \(f=g+C\).
+<div class="expl">💡 C'est ce qui justifie les tableaux de variations. ⚠ \(I\) doit être un intervalle : \(\left(\frac1x\right)'&lt;0\) sur \(\mathbb R^*\), mais \(\frac1x\) n'est pas décroissante sur \(\mathbb R^*\). Strictement croissante n'implique pas \(f'&gt;0\) (\(x^3\)). <b>Démo demandée</b> dans le sujet d'entraînement : voir l'annexe B.</div></div>
+
+<h3>5.5 Inégalité des accroissements finis</h3>
+<div class="thm"><span class="tag thm">THM</span> <b>IAF</b> : si \(|f'(t)|\le M\) à l'intérieur de \(I\), alors \(|f(y)-f(x)|\le M|y-x|\) pour tous \(x,y\in I\). Version encadrée : si \(m\le f'\le M\), alors \(m(y-x)\le f(y)-f(x)\le M(y-x)\) pour \(x\le y\).
+<div class="expl">💡 Si la vitesse ne dépasse jamais \(M\), la distance parcourue ne dépasse pas \(M\times\) la durée. Exemple : \(|\sin x-\sin y|\le|x-y|\) car \(|\cos|\le1\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Critère</b> : si \(f\) est dérivable sur \(I\), alors \(f\) est \(\kappa\)-lipschitzienne \(\iff|f'|\le\kappa\) sur \(I\).
+<div class="expl">💡 \(x^2\) est \(2R\)-lipschitzienne sur \([-R,R]\), mais pas lipschitzienne sur \(\mathbb R\) car \(2x\) n'est pas bornée.</div></div>
+<div class="exo7"><span class="tag exo7">EXO7</span> <b>Règle de l'Hospital</b> (Exo7 ch.5 §4.4, absente des notes du prof) : soient \(f,g\) dérivables, \(f(x_0)=g(x_0)=0\) et \(g'(x)\ne0\) pour \(x\ne x_0\). Si \(\displaystyle\lim_{x\to x_0}\frac{f'(x)}{g'(x)}=\ell\), alors \(\displaystyle\lim_{x\to x_0}\frac{f(x)}{g(x)}=\ell\).
+<div class="expl">💡 Pratique pour les FI \(\frac00\) (exemple : \(\frac{\sin x}{x}\) en 0 donne \(\frac{\cos x}{1}\to1\)). Comme le prof ne l'a pas faite, sache aussi conclure avec les limites fondamentales ou un taux d'accroissement.</div></div>
+
+<section class="figs"><h3 class="ft">✏️ Dessins du chapitre 5 (à recopier)</h3><div class="fgrid"><figure><img src="img/21oct_h1_tangente.png" alt="f'(a) = pente de la tangente, limite des pentes des cordes" loading="lazy"><figcaption>f'(a) = pente de la tangente, limite des pentes des cordes</figcaption></figure><figure><img src="img/21oct_h2_racine.png" alt="√x en 0 : tangente verticale, pas dérivable" loading="lazy"><figcaption>√x en 0 : tangente verticale, pas dérivable</figcaption></figure><figure><img src="img/21oct_h3_abs.png" alt="|x| : continue en 0 mais pas dérivable" loading="lazy"><figcaption>|x| : continue en 0 mais pas dérivable</figcaption></figure><figure><img src="img/25nov_h1_extrema.png" alt="Maxima locaux (bleu) et minima locaux (orange)" loading="lazy"><figcaption>Maxima locaux (bleu) et minima locaux (orange)</figcaption></figure><figure><img src="img/21oct_h9_maxlocal.png" alt="Max local en a ⇒ f'(a) = 0 (pentes ≥ 0 à gauche, ≤ 0 à droite)" loading="lazy"><figcaption>Max local en a ⇒ f'(a) = 0 (pentes ≥ 0 à gauche, ≤ 0 à droite)</figcaption></figure><figure><img src="img/21oct_h8_cube.png" alt="x³ : f'(0) = 0 mais pas d'extremum" loading="lazy"><figcaption>x³ : f'(0) = 0 mais pas d'extremum</figcaption></figure><figure><img src="img/25nov_h2_rolle.png" alt="Théorème de Rolle : f(a) = f(b) ⇒ tangente horizontale en c" loading="lazy"><figcaption>Théorème de Rolle : f(a) = f(b) ⇒ tangente horizontale en c</figcaption></figure><figure><img src="img/25nov_h2_rolle_contre.png" alt="Contre-exemple si f(a) ≠ f(b)" loading="lazy"><figcaption>Contre-exemple si f(a) ≠ f(b)</figcaption></figure><figure><img src="img/p55_taf.png" alt="TAF : tangente en c parallèle à la corde AB" loading="lazy"><figcaption>TAF : tangente en c parallèle à la corde AB</figcaption></figure><figure><img src="img/25nov_h4_taf.png" alt="TAF (cours du 25/11)" loading="lazy"><figcaption>TAF (cours du 25/11)</figcaption></figure><figure><img src="img/25nov_h7_cube.png" alt="x³ strictement croissante, f'(0) = 0" loading="lazy"><figcaption>x³ strictement croissante, f'(0) = 0</figcaption></figure><figure><img src="img/25nov_h7_inverse.png" alt="1/x : f' &lt; 0 mais pas décroissante sur ℝ* (pas un intervalle)" loading="lazy"><figcaption>1/x : f' &lt; 0 mais pas décroissante sur ℝ* (pas un intervalle)</figcaption></figure></div></section>
+
+<h2 id="ch6">Chapitre 6 · Fonctions usuelles (sauf arcsin, arccos, arctan)</h2>
+
+<h3>6.1 Logarithme, exponentielle, puissances</h3>
+<div class="def"><span class="tag def">DÉF</span> <b>ln</b> est l'unique fonction dérivable sur \(]0,+\infty[\) telle que \(\ln(1)=0\) et \(\ln'(x)=\frac1x\).
+<div class="expl">💡 \(\ln x\) = l'aire sous la courbe de \(\frac1t\) entre 1 et \(x\) (dessin) : \(\ln x=\int_1^x\frac{dt}t\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> \(\ln(xy)=\ln x+\ln y\) ; \(\ln\frac1x=-\ln x\) ; \(\ln\frac xy=\ln x-\ln y\) ; \(\ln(x^n)=n\ln x\).<br>ln est continue et strictement croissante, avec \(\lim_{0^+}\ln=-\infty\) et \(\lim_{+\infty}\ln=+\infty\). C'est donc une bijection de \(]0,+\infty[\) sur \(\mathbb R\). \(\ln x&lt;0\) sur \(]0,1[\) et \(\ln x&gt;0\) sur \(]1,+\infty[\).
+<div class="expl">💡 ln transforme les produits en sommes.</div></div>
+<div class="def"><span class="tag def">DÉF</span> <b>exp</b> est la réciproque de ln : \(\mathbb R\to]0,+\infty[\). On a \(\ln(e^x)=x\) et \(e^{\ln y}=y\) pour \(y&gt;0\). \(e=\exp(1)\) et \(\ln e=1\).</div>
+<div class="thm"><span class="tag thm">THM</span> \(e^{x+y}=e^xe^y\), \(e^{-x}=\frac1{e^x}\), \(e^{x-y}=\frac{e^x}{e^y}\). \(\exp'=\exp\). exp est strictement croissante, \(\lim_{-\infty}e^x=0\), \(\lim_{+\infty}e^x=+\infty\), et \(e^x&gt;0\) pour tout \(x\).
+<div class="expl">💡 Résoudre \(\ln(x-1)=2\) : il faut \(x&gt;1\), puis \(x=1+e^2\). Résoudre \(e^{2x-1}=3\) : \(x=\frac{1+\ln3}2\).</div></div>
+<div class="def"><span class="tag def">DÉF</span> <b>Puissance réelle</b> (pour \(x&gt;0\)) : \(x^\alpha=e^{\alpha\ln x}\). <b>Exponentielle de base \(a&gt;0\)</b> : \(a^x=e^{x\ln a}\).
+<div class="expl">💡 Dans \(x^\alpha\), la variable est en bas. Dans \(a^x\), elle est en haut. Pour étudier \(u(x)^{v(x)}\), toujours réécrire \(e^{v(x)\ln u(x)}\).</div></div>
+<div class="thm"><span class="tag thm">THM</span> \(x^{\alpha+\beta}=x^\alpha x^\beta\), \(x^{-\alpha}=\frac1{x^\alpha}\), \((xy)^\alpha=x^\alpha y^\alpha\), \((x^\alpha)^\beta=x^{\alpha\beta}\), \(\ln(x^\alpha)=\alpha\ln x\).<br>\((x^\alpha)'=\alpha x^{\alpha-1}\). Si \(\alpha&gt;0\) : croissante, \(\to0\) en \(0^+\) et \(\to+\infty\) en \(+\infty\). Si \(\alpha&lt;0\) : décroissante, \(\to+\infty\) en \(0^+\) et \(\to0\) en \(+\infty\).<br>\((a^x)'=\ln(a)\,a^x\) : croissante si \(a&gt;1\), décroissante si \(0&lt;a&lt;1\).</div>
+<div class="thm"><span class="tag thm">THM</span> <b>Inégalités</b> : \(\ln x\le x-1\) (égalité ssi \(x=1\)) et \(e^x\ge1+x\) (égalité ssi \(x=0\)).
+<div class="expl">💡 ln est sous sa tangente en 1, exp est au-dessus de sa tangente en 0.</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Limites fondamentales</b> : \(\displaystyle\lim_{x\to0}\frac{e^x-1}x=1,\quad\lim_{x\to0}\frac{\ln(1+x)}x=1,\quad\lim_{x\to0}\frac{a^x-1}x=\ln a,\quad\lim_{x\to0}\frac{(1+x)^\alpha-1}x=\alpha.\)
+<div class="expl">💡 Ce sont des <b>taux d'accroissement</b> en 0 : par exemple \(\frac{e^x-1}{x}\to\exp'(0)=1\). Même astuce pour \(\frac{\cos(\pi x)+1}{x-1}\) en 1.</div></div>
+<div class="thm"><span class="tag thm">THM</span> <b>Croissances comparées</b> (\(\alpha,\beta&gt;0\)) : \(\displaystyle\lim_{+\infty}\frac{(\ln x)^\beta}{x^\alpha}=0,\quad\lim_{0^+}x^\alpha|\ln x|^\beta=0,\quad\lim_{+\infty}\frac{x^\beta}{e^{\alpha x}}=0,\quad\lim_{-\infty}|x|^\beta e^{\alpha x}=0.\)
+<div class="expl">💡 À l'infini, l'exponentielle l'emporte sur les puissances, qui l'emportent sur ln. Exemples : \(x\ln x\to0\) en \(0^+\), et donc \(x^x=e^{x\ln x}\to1\).</div></div>
+<div class="exo7"><span class="tag exo7">EXO7</span> <b>Fonctions hyperboliques</b> (Exo7 ch.4 §3, pas dans les notes du prof) : \(\mathrm{ch}\,x=\frac{e^x+e^{-x}}2\) (paire), \(\mathrm{sh}\,x=\frac{e^x-e^{-x}}2\) (impaire), \(\mathrm{th}\,x=\frac{\mathrm{sh}\,x}{\mathrm{ch}\,x}\). On a \(\mathrm{ch}^2x-\mathrm{sh}^2x=1\), \(\mathrm{ch}'=\mathrm{sh}\), \(\mathrm{sh}'=\mathrm{ch}\), \(\mathrm{th}'=1-\mathrm{th}^2\).</div>
+
+<h3>6.2 Fonctions trigonométriques (en radians)</h3>
+<div class="thm"><span class="tag thm">THM</span> \(\sin,\cos:\mathbb R\to[-1,1]\) sont continues, dérivables et \(2\pi\)-périodiques ; sin est impaire, cos est paire.<br>\(\sin^2x+\cos^2x=1\) ; \(\sin(x+y)=\sin x\cos y+\cos x\sin y\) ; \(\cos(x+y)=\cos x\cos y-\sin x\sin y\).<br>\(\sin'=\cos\) et \(\cos'=-\sin\). \(1-\cos x=2\sin^2\frac x2\) et \(1+\cos x=2\cos^2\frac x2\).
+<div class="expl">💡 Sur le cercle trigo, le point d'angle \(x\) a pour coordonnées \((\cos x,\sin x)\) : cos se lit en abscisse, sin en ordonnée.</div></div>
+<table class="tab"><tr><th>\(x\)</th><td>\(0\)</td><td>\(\frac\pi6\)</td><td>\(\frac\pi4\)</td><td>\(\frac\pi3\)</td><td>\(\frac\pi2\)</td></tr><tr><th>\(\sin x\)</th><td>\(0\)</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(1\)</td></tr><tr><th>\(\cos x\)</th><td>\(1\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac12\)</td><td>\(0\)</td></tr></table>
+<div class="thm"><span class="tag thm">THM</span> sin est strictement croissante sur \([-\frac\pi2,\frac\pi2]\) et décroissante sur \([\frac\pi2,\frac{3\pi}2]\) ; \(\sin x=0\iff x=k\pi\).<br>cos est strictement croissante sur \([-\pi,0]\) et décroissante sur \([0,\pi]\) ; \(\cos x=0\iff x=\frac\pi2+k\pi\).</div>
+<div class="def"><span class="tag def">DÉF</span> <b>Tangente</b> : \(\tan x=\frac{\sin x}{\cos x}\) pour \(x\notin\{\frac\pi2+k\pi\}\). Elle est impaire et \(\pi\)-périodique, \(\tan'x=\frac1{\cos^2x}=1+\tan^2x\), strictement croissante sur chaque \(]-\frac\pi2+k\pi,\frac\pi2+k\pi[\), avec \(\tan\to-\infty\) à droite de \(-\frac\pi2\) et \(\to+\infty\) à gauche de \(\frac\pi2\).
+<div class="expl">💡 Géométriquement, \(\tan x\) est l'ordonnée du point \(T\) sur la droite verticale \(x=1\) (dessin).</div></div>
+<div class="thm"><span class="tag thm">THM</span> \(|\sin x-\sin y|\le|x-y|\), \(|\cos x-\cos y|\le|x-y|\) et \(|\sin x|\le|x|\).<br>\(\displaystyle\lim_{x\to0}\frac{\sin x}x=1,\quad\lim_{x\to0}\frac{\tan x}x=1,\quad\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12.\)
+<div class="expl">💡 Près de 0 : \(\sin x\approx x\), \(\tan x\approx x\) et \(\cos x\approx1-\frac{x^2}2\).</div></div>
+
+<section class="figs"><h3 class="ft">✏️ Dessins du chapitre 6 (à recopier)</h3><div class="fgrid"><figure><img src="img/25nov_h9_aire.png" alt="ln(x) = aire sous 1/t entre 1 et x" loading="lazy"><figcaption>ln(x) = aire sous 1/t entre 1 et x</figcaption></figure><figure><img src="img/25nov_h9_ln.png" alt="Graphe de ln" loading="lazy"><figcaption>Graphe de ln</figcaption></figure><figure><img src="img/p62_allures.png" alt="Allures de exp, ln, x et xᵃ" loading="lazy"><figcaption>Allures de exp, ln, x et xᵃ</figcaption></figure><figure><img src="img/p63_cercle.png" alt="Cercle trigonométrique et angles remarquables" loading="lazy"><figcaption>Cercle trigonométrique et angles remarquables</figcaption></figure><figure><img src="img/p64_sin.png" alt="Graphe de sin (restriction croissante en rouge)" loading="lazy"><figcaption>Graphe de sin (restriction croissante en rouge)</figcaption></figure><figure><img src="img/p64_cos.png" alt="Graphe de cos (restriction décroissante en rouge)" loading="lazy"><figcaption>Graphe de cos (restriction décroissante en rouge)</figcaption></figure><figure><img src="img/p66_tan_geom.png" alt="Lecture géométrique de cos, sin, tan" loading="lazy"><figcaption>Lecture géométrique de cos, sin, tan</figcaption></figure><figure><img src="img/p66_tan.png" alt="Graphe de tan" loading="lazy"><figcaption>Graphe de tan</figcaption></figure></div></section>
+<h2 id="annexeA">Annexe A · Toutes les limites et définitions en quantificateurs</h2>
+<p class="sub">À savoir écrire <b>par cœur, au mot près</b> (c'est la 1re question de chaque sujet). Conventions du prof : inégalités larges \(\le\varepsilon\), \(|x-a|\le\delta\), et \(a\) n'est <b>pas</b> exclu (\(x\in A\)).</p>
+<h3>Suites</h3>
+<table class="tab q">
+<tr><th>On écrit</th><th>Définition</th></tr>
+<tr><td>\(\lim\limits_{n\to+\infty}u_n=\ell\)</td><td>\(\forall\varepsilon&gt;0,\ \exists N\in\mathbb N,\ \forall n\ge N,\ |u_n-\ell|\le\varepsilon\)</td></tr>
+<tr><td>\(\lim\limits_{n\to+\infty}u_n=+\infty\)</td><td>\(\forall A\in\mathbb R,\ \exists N\in\mathbb N,\ \forall n\ge N,\ u_n\ge A\)</td></tr>
+<tr><td>\(\lim\limits_{n\to+\infty}u_n=-\infty\)</td><td>\(\forall A\in\mathbb R,\ \exists N\in\mathbb N,\ \forall n\ge N,\ u_n\le A\)</td></tr>
+<tr><td>\((u_n)\) ne tend pas vers \(\ell\)</td><td>\(\exists\varepsilon&gt;0,\ \forall N\in\mathbb N,\ \exists n\ge N,\ |u_n-\ell|&gt;\varepsilon\)</td></tr>
+<tr><td>\((u_n)\) bornée</td><td>\(\exists M\ge0,\ \forall n\in\mathbb N,\ |u_n|\le M\)</td></tr>
+<tr><td>\((u_n)\) de Cauchy</td><td>\(\forall\varepsilon&gt;0,\ \exists N,\ \forall p,q\ge N,\ |u_p-u_q|\le\varepsilon\)</td></tr>
+</table>
+<h3>Fonctions \(f:A\to\mathbb R\)</h3>
+<table class="tab q">
+<tr><th>On écrit</th><th>Définition</th></tr>
+<tr><td>\(\lim\limits_{x\to a}f(x)=\ell\) <br><small>(\(a\in\overline A\))</small></td><td>\(\forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ \forall x\in A,\ |x-a|\le\delta\Rightarrow|f(x)-\ell|\le\varepsilon\)</td></tr>
+<tr><td>\(\lim\limits_{x\to a}f(x)=+\infty\)</td><td>\(\forall B\in\mathbb R,\ \exists\delta&gt;0,\ \forall x\in A,\ |x-a|\le\delta\Rightarrow f(x)\ge B\)</td></tr>
+<tr><td>\(\lim\limits_{x\to a}f(x)=-\infty\)</td><td>\(\forall B\in\mathbb R,\ \exists\delta&gt;0,\ \forall x\in A,\ |x-a|\le\delta\Rightarrow f(x)\le B\)</td></tr>
+<tr><td>\(\lim\limits_{x\to a^+}f(x)=\ell\)</td><td>\(\forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ \forall x\in A,\ a&lt;x\le a+\delta\Rightarrow|f(x)-\ell|\le\varepsilon\)</td></tr>
+<tr><td>\(\lim\limits_{x\to a^-}f(x)=\ell\)</td><td>\(\forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ \forall x\in A,\ a-\delta\le x&lt;a\Rightarrow|f(x)-\ell|\le\varepsilon\)</td></tr>
+<tr><td>\(\lim\limits_{x\to a^+}f(x)=+\infty\)</td><td>\(\forall B\in\mathbb R,\ \exists\delta&gt;0,\ \forall x\in A,\ a&lt;x\le a+\delta\Rightarrow f(x)\ge B\) <small>(idem à gauche / \(-\infty\))</small></td></tr>
+<tr><td>\(\lim\limits_{x\to+\infty}f(x)=\ell\)</td><td>\(\forall\varepsilon&gt;0,\ \exists C\in\mathbb R,\ \forall x\in A,\ x\ge C\Rightarrow|f(x)-\ell|\le\varepsilon\)</td></tr>
+<tr><td>\(\lim\limits_{x\to+\infty}f(x)=+\infty\)</td><td>\(\forall B\in\mathbb R,\ \exists C\in\mathbb R,\ \forall x\in A,\ x\ge C\Rightarrow f(x)\ge B\)</td></tr>
+<tr><td>\(\lim\limits_{x\to+\infty}f(x)=-\infty\)</td><td>\(\forall B\in\mathbb R,\ \exists C\in\mathbb R,\ \forall x\in A,\ x\ge C\Rightarrow f(x)\le B\)</td></tr>
+<tr><td>\(\lim\limits_{x\to-\infty}f(x)=\ell\)</td><td>\(\forall\varepsilon&gt;0,\ \exists C\in\mathbb R,\ \forall x\in A,\ x\le C\Rightarrow|f(x)-\ell|\le\varepsilon\)</td></tr>
+<tr><td>\(\lim\limits_{x\to-\infty}f(x)=+\infty\)</td><td>\(\forall B\in\mathbb R,\ \exists C\in\mathbb R,\ \forall x\in A,\ x\le C\Rightarrow f(x)\ge B\)</td></tr>
+<tr><td>\(\lim\limits_{x\to-\infty}f(x)=-\infty\)</td><td>\(\forall B\in\mathbb R,\ \exists C\in\mathbb R,\ \forall x\in A,\ x\le C\Rightarrow f(x)\le B\)</td></tr>
+<tr><td>\(f\) continue en \(a\in A\)</td><td>\(\forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ \forall x\in A,\ |x-a|\le\delta\Rightarrow|f(x)-f(a)|\le\varepsilon\)</td></tr>
+<tr><td>\(f\) dérivable en \(a\)</td><td>\(\exists\ell\in\mathbb R,\ \lim\limits_{x\to a,\,x\ne a}\dfrac{f(x)-f(a)}{x-a}=\ell\) ; \(f'(a)=\ell\)</td></tr>
+<tr><td>\(f\) bornée sur \(A\)</td><td>\(\exists M\ge0,\ \forall x\in A,\ |f(x)|\le M\)</td></tr>
+<tr><td>\(f\) \(\kappa\)-lipschitzienne</td><td>\(\forall x,y\in A,\ |f(x)-f(y)|\le\kappa|x-y|\)</td></tr>
+<tr><td>\(f\) unif. continue</td><td>\(\forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ \forall x,y\in A,\ |x-y|&lt;\delta\Rightarrow|f(x)-f(y)|&lt;\varepsilon\)</td></tr>
+<tr><td>max local en \(a\)</td><td>\(\exists\delta&gt;0,\ \forall x\in A,\ |x-a|\le\delta\Rightarrow f(x)\le f(a)\)</td></tr>
+<tr><td>\(M=\sup A\)</td><td>\(\forall x\in A,\ x\le M\) et \(\forall\varepsilon&gt;0,\ \exists x\in A,\ M-\varepsilon&lt;x\)</td></tr>
+</table>
+<div class="ex"><b>Moyen mnémotechnique.</b> « tend vers \(\ell\) » → \(\forall\varepsilon\) … \(|\,\cdot-\ell|\le\varepsilon\) ; « tend vers \(+\infty\) » → \(\forall B\) … \(\ge B\) ; « \(x\to a\) » → \(\exists\delta\) … \(|x-a|\le\delta\) ; « \(x\to+\infty\) » → \(\exists C\) … \(x\ge C\) ; « \(n\to+\infty\) » → \(\exists N\) … \(n\ge N\). <b>Nier</b> : on échange \(\forall\leftrightarrow\exists\) et on nie la fin.</div>
+
+<h2 id="annexeB">Annexe B · Ce qui tombe aux examens</h2>
+<p class="sub">D'après les 3 sujets du prof sur l'ENT : <b>sujet d'entraînement au partiel</b>, <b>partiel annulé du 12/11</b> et <b>sujet d'entraînement au contrôle</b> (je n'ai pas trouvé d'examen de l'an passé sur la page du cours). Leurs corrigés sont dans ton dossier Téléchargements. Chaque sujet commence par des questions de cours (≈ 1/4 des points).</p>
+<h3>Questions de cours déjà posées</h3>
+<div class="thm">• Définition de \(\lim u_n=+\infty\) (entraînement partiel) · Définition de \(\lim u_n=\ell\) (partiel) · Définition de « \(f\) continue en \(a\) » (entraînement contrôle)<br>• Énoncer : théorème de la limite monotone (suites croissantes) · théorème des gendarmes (suites) · théorème des accroissements finis<br>• <b>Démontrer</b> : le théorème des gendarmes · « \(f\) croissante ⇔ \(f'\ge0\) » · (\(u_n\le v_n\) et \(u_n\to+\infty\) ⇒ \(v_n\to+\infty\))</div>
+<h3>Démos à savoir refaire</h3>
+<div class="def"><b>Gendarmes (suites).</b> Soit \(\varepsilon&gt;0\). \(u_n\to\ell\) : \(\exists N_1\), \(n\ge N_1\Rightarrow\ell-\varepsilon\le u_n\). \(w_n\to\ell\) : \(\exists N_2\), \(n\ge N_2\Rightarrow w_n\le\ell+\varepsilon\). \(\exists N_0\), \(n\ge N_0\Rightarrow u_n\le v_n\le w_n\). Pour \(n\ge N=\max(N_0,N_1,N_2)\) : \(\ell-\varepsilon\le u_n\le v_n\le w_n\le\ell+\varepsilon\), donc \(|v_n-\ell|\le\varepsilon\).</div>
+<div class="def"><b>Comparaison à \(+\infty\).</b> Soit \(A\in\mathbb R\). \(\exists N\), \(n\ge N\Rightarrow u_n\ge A\). Alors \(v_n\ge u_n\ge A\) pour \(n\ge N\). Donc \(v_n\to+\infty\).</div>
+<div class="def"><b>\(f\) croissante ⇔ \(f'\ge0\).</b> (⇒) Soit \(a\). Pour \(x&gt;a\) : \(\frac{f(x)-f(a)}{x-a}\ge0\) (num. \(\ge0\), dén. \(&gt;0\)) ; pour \(x&lt;a\) : aussi \(\ge0\) (les deux \(\le0\)). Par passage à la limite, \(f'(a)\ge0\). (⇐) Soit \(a&lt;b\). TAF : \(\exists c\in]a,b[\), \(f(b)-f(a)=f'(c)(b-a)\ge0\). Donc \(f(a)\le f(b)\).</div>
+<div class="def"><b>TAF depuis Rolle.</b> \(\varphi(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a)\) : continue sur \([a,b]\), dérivable sur \(]a,b[\), \(\varphi(a)=\varphi(b)=f(a)\). Rolle : \(\exists c\), \(\varphi'(c)=0\), soit \(f'(c)=\frac{f(b)-f(a)}{b-a}\).</div>
+<div class="def"><b>Dérivable ⇒ continue.</b> Pour \(x\ne a\) : \(f(x)=(x-a)\frac{f(x)-f(a)}{x-a}+f(a)\to0\cdot f'(a)+f(a)=f(a)\).</div>
+<div class="def"><b>Extremum local ⇒ \(f'(a)=0\).</b> Max en \(a\) intérieur : pour \(x\in]a,a+\delta]\), taux \(\le0\) ⇒ \(f'(a)\le0\) ; pour \(x\in[a-\delta,a[\), taux \(\ge0\) ⇒ \(f'(a)\ge0\). Donc \(f'(a)=0\).</div>
+<h3>Types d'exercices qui reviennent</h3>
+<div class="ex">• <b>Limites de fractions rationnelles</b> en \(\pm\infty\) (factoriser le plus haut degré) et en un point (factoriser par \((x-a)\), ex : \(\frac{x^2+4x-5}{3x^2-9x+6}\) en 1).<br>• <b>Racines</b> : \(\sqrt{\dots}-\sqrt{\dots}\) ou \(\sqrt{\dots}-x\) → quantité conjuguée.<br>• <b>Suites avec \(\cos\), \((-1)^n\)</b> : encadrer puis gendarmes.<br>• <b>Taux d'accroissement déguisé</b> : \(\lim_{x\to1}\frac{\cos(\pi x)+1}{x-1}\) ou \(\frac{\cos(\pi x)}{x-1}\) → penser à \(f'(a)\).<br>• <b>TVI</b> : surjectivité (limites \(-\infty\) et \(+\infty\) aux bords), point fixe (\(g(x)=f(x)-x\)), \(f\) continue bornée ⇒ \(\exists x\), \(f(x)=x\).<br>• <b>Image d'un segment</b> : \(f\) continue sur \([0,1]\) n'est pas surjective sur \(\mathbb R\) (bornée, bornes atteintes).<br>• <b>Suites récurrentes</b> \(u_{n+1}=f(u_n)\) : récurrence pour l'encadrement (\(0\le u_n&lt;7\)), monotonie, limite monotone, puis \(\ell=f(\ell)\).<br>• <b>Étude de fonction</b> avec ln, exp, racine : domaine, dérivée, tableau de variations avec limites aux bords et extrema, injective / surjective.<br>• <b>Prolongement par continuité / dérivabilité en 0</b> : ex \(x\ln x\) (croissances comparées, puis taux \(\ln x\to-\infty\) : pas dérivable).<br>• <b>Variante de Rolle/TAF</b> avec une fonction auxiliaire \(\varphi\) donnée ; <b>convexité</b> (\(f'\) croissante ⇒ \(f\) au-dessus de ses tangentes).</div>
+<h2 id="recap">Récap pour les exos</h2>
+<table class="tab big"><tr><th>\(f(x)\)</th><th>\(f'(x)\)</th><th>\(f(x)\)</th><th>\(f'(x)\)</th></tr>
+<tr><td>\(x^n\)</td><td>\(nx^{n-1}\)</td><td>\(e^x\)</td><td>\(e^x\)</td></tr>
+<tr><td>\(x^\alpha\) (\(x&gt;0\))</td><td>\(\alpha x^{\alpha-1}\)</td><td>\(a^x\)</td><td>\(\ln(a)\,a^x\)</td></tr>
+<tr><td>\(\frac1x\)</td><td>\(-\frac1{x^2}\)</td><td>\(\ln x\)</td><td>\(\frac1x\)</td></tr>
+<tr><td>\(\sqrt x\)</td><td>\(\frac1{2\sqrt x}\) (\(x&gt;0\))</td><td>\(\sin x\) / \(\cos x\)</td><td>\(\cos x\) / \(-\sin x\)</td></tr>
+<tr><td>\(u^n\)</td><td>\(nu'u^{n-1}\)</td><td>\(\tan x\)</td><td>\(1+\tan^2x=\frac1{\cos^2x}\)</td></tr>
+<tr><td>\(e^{u}\)</td><td>\(u'e^{u}\)</td><td>\(\ln u\)</td><td>\(\frac{u'}u\)</td></tr></table>
+<div class="ex"><b>Réflexes.</b> Montrer une limite par la déf : fixer \(\varepsilon\), transformer l'inégalité, choisir \(N\) (ou \(\delta\)) via Archimède. · Pas de limite / divergence : deux suites extraites (ou deux suites \(x_n,y_n\)) de limites différentes. · Existence d'un zéro : TVI. · Une seule solution : TVI + stricte monotonie (bijection). · Inégalité \(|f(x)-f(y)|\le\dots\) : IAF. · Variations : signe de \(f'\) sur un <b>intervalle</b>. · FI : factoriser le terme dominant, conjugué, croissances comparées, limites fondamentales.</div>
+</body></html>
