@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse — Feuilles 8 à 11 corrigées</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="../02_Analyse/cours.css">
+<style>details{margin:.4em 0 1.2em}summary{cursor:pointer;font-weight:600;color:#1a3d7c}.q{margin:.8em 0 .2em}.outil{display:block;margin-top:6px;padding:4px 8px;background:#fffbe6;border-radius:4px}.pdfs{font-size:.9em;margin:.3em 0 1em}</style>
+</head><body>
+<div class="topbar"><a href="index.html">← Révisions contrôle</a><span>Feuilles 8 à 11</span></div>
+<div class="page">
+<h1>✏️ Analyse : feuilles 8 à 11 corrigées</h1>
+<p>Continuité sur un segment, dérivation, Rolle, TAF, études de fonctions. C'est le cœur du contrôle du 7 janvier. Cherche d'abord sur papier, puis ouvre la correction. La ligne <strong>🔧 Outil</strong> donne le réflexe à retenir.</p>
+<div class="box tip"><span class="box-title">💡 Corrections manuscrites du prof</span>Le prof a mis en ligne ses corrections de certains exercices. Les liens sont sous chaque feuille. Mes corrections sont rédigées pour la copie et suivent ses notations (inégalités larges \(\le\varepsilon\), \(\le\delta\)).</div>
+
+<!-- ================= FEUILLE 8 ================= -->
+<h1 id="f8">Feuille 8 · Fonctions continues sur un segment</h1>
+<p class="pdfs">📄 <a href="../02_Analyse/pdf/Feuille_8.pdf">Énoncé</a> · Corrections du prof : <a href="../02_Analyse/pdf/corrections/Feuille_8-Exo_1.pdf">exo 1</a>, <a href="../02_Analyse/pdf/corrections/Feuille_8-Exo_2.pdf">exo 2</a>, <a href="../02_Analyse/pdf/corrections/Exo_3-Feuille_8.pdf">exo 3</a>, <a href="../02_Analyse/pdf/corrections/Feuille_8.pdf">notes « Feuille 8 »</a></p>
+
+<h2 id="f8e1">Exercice 1 · Minorer par une constante strictement positive</h2>
+<p class="q"><strong>1.</strong> \(f:[-1,1]\to\mathbb R\) continue, \(f(x)&gt;0\) partout. Montrer qu'il existe \(m&gt;0\) tel que \(f(x)\ge m\).</p>
+<details><summary>Correction</summary>
+\(f\) est continue sur le <strong>segment</strong> \([-1,1]\), donc elle est bornée et atteint ses bornes : il existe \(\alpha\in[-1,1]\) tel que \(f(x)\ge f(\alpha)\) pour tout \(x\). On pose \(m=f(\alpha)\). Par hypothèse \(f(\alpha)&gt;0\), donc \(m\in\mathbb R_+^*\) et \(f(x)\ge m\).
+<span class="outil">🔧 Outil : « continue sur un segment » ⇒ théorème des bornes atteintes. Le min est une <em>valeur</em> de \(f\), donc il hérite de \(f&gt;0\).</span></details>
+<p class="q"><strong>2.</strong> \(f,g\) continues sur \([0,1]\) avec \(f&lt;g\). Montrer qu'il existe \(\eta&gt;0\) tel que \(f\le g-\eta\).</p>
+<details><summary>Correction</summary>On applique la question 1 à \(h=g-f\), continue sur \([0,1]\) et \(&gt;0\) : il existe \(\beta\) tel que \(h(x)\ge h(\beta)=:\eta&gt;0\). Donc \(g(x)-f(x)\ge\eta\), soit \(f(x)\le g(x)-\eta\).</details>
+<p class="q"><strong>3.</strong> \(f:\mathbb R\to\mathbb R_+\) continue avec \(f(x)&gt;0\) sur \(\mathbb R_+\). A-t-on \(\inf f(\mathbb R_+)&gt;0\) ?</p>
+<details><summary>Correction</summary><strong>Non.</strong> Contre-exemple : \(f(x)=e^{-x}\). Elle est continue et \(&gt;0\), mais \(\lim_{x\to+\infty}e^{-x}=0\), donc \(\inf f(\mathbb R_+)=0\). Le minimum n'est pas atteint car \(\mathbb R_+\) n'est pas un segment.
+<span class="outil">🔧 Outil : sans segment, le théorème des bornes atteintes ne s'applique pas. Le contre-exemple type est une fonction qui tend vers 0 à l'infini.</span></details>
+
+<h2 id="f8e2">Exercice 2 · Limites \(+\infty\) aux deux bords</h2>
+<p class="q">\(f:\mathbb R_+^*\to\mathbb R\) continue avec \(\lim_{0}f=\lim_{+\infty}f=+\infty\).</p>
+<p class="q"><strong>1.</strong> Montrer que \(f\) atteint sa borne inférieure.</p>
+<details><summary>Correction</summary>Comme \(\lim_0 f=+\infty\), il existe \(a\in\,]0,1[\) tel que \(f(x)\ge f(1)\) pour tout \(x\in\,]0,a]\). Comme \(\lim_{+\infty}f=+\infty\), il existe \(b&gt;1\) tel que \(f(x)\ge f(1)\) pour tout \(x\ge b\).<br>
+Sur le segment \([a,b]\), \(f\) est continue, donc il existe \(\alpha\in[a,b]\) tel que \(f(x)\ge f(\alpha)\) pour tout \(x\in[a,b]\). Comme \(1\in[a,b]\), on a \(f(\alpha)\le f(1)\).<br>
+Bilan : sur \(]0,a]\) et sur \([b,+\infty[\), \(f(x)\ge f(1)\ge f(\alpha)\) ; sur \([a,b]\), \(f(x)\ge f(\alpha)\). Donc \(f(x)\ge f(\alpha)\) pour tout \(x&gt;0\).
+<span class="outil">🔧 Outil : on se ramène à un segment en « coupant » les bords grâce aux limites, avec la valeur témoin \(f(1)\).</span></details>
+<p class="q"><strong>2.</strong> En déduire que \(f\) n'est pas surjective.</p>
+<details><summary>Correction</summary>Pour tout \(x\), \(f(x)\ge f(\alpha)&gt;f(\alpha)-1\). Le réel \(f(\alpha)-1\) n'a donc pas d'antécédent.</details>
+<p class="q"><strong>3.</strong> Montrer que \(f\) n'est pas injective.</p>
+<details><summary>Correction</summary>Soit \(y=f(\alpha)+1\). Comme \(\lim_0 f=+\infty\), il existe \(x_1\in\,]0,\alpha[\) avec \(f(x_1)&gt;y\). Par le TVI sur \([x_1,\alpha]\) (\(f(\alpha)&lt;y&lt;f(x_1)\)), il existe \(c_1\in\,]x_1,\alpha[\) tel que \(f(c_1)=y\). De même, il existe \(x_2&gt;\alpha\) avec \(f(x_2)&gt;y\), et le TVI donne \(c_2\in\,]\alpha,x_2[\) avec \(f(c_2)=y\). Comme \(c_1&lt;\alpha&lt;c_2\), on a \(c_1\ne c_2\) et \(f(c_1)=f(c_2)\) : \(f\) n'est pas injective.
+<span class="outil">🔧 Outil : non injective = une valeur atteinte deux fois. On la fabrique par le TVI de chaque côté du minimum.</span></details>
+
+<h2 id="f8e3">Exercice 3 · Bornée sur \(\mathbb R\)</h2>
+<p class="q"><strong>1.</strong> \(f\) continue sur \(\mathbb R\) avec des limites finies \(\ell_1\) en \(-\infty\) et \(\ell_2\) en \(+\infty\). Montrer que \(f\) est bornée. Atteint-elle ses bornes ?</p>
+<details><summary>Correction</summary>Avec \(\varepsilon=1\) : il existe \(A&gt;0\) tel que \(x\le-A\Rightarrow|f(x)-\ell_1|\le1\) et \(x\ge A\Rightarrow|f(x)-\ell_2|\le1\). Donc \(|f(x)|\le\max(|\ell_1|,|\ell_2|)+1\) pour \(|x|\ge A\). Sur le segment \([-A,A]\), \(f\) est continue donc bornée par un \(M'\). Ainsi \(|f|\le\max(M',|\ell_1|+1,|\ell_2|+1)\) sur \(\mathbb R\).<br>
+<strong>Pas forcément atteintes.</strong> Contre-exemple : \(f(x)=\frac{x}{1+|x|}\) est continue, vérifie \(|f(x)|&lt;1\), et tend vers \(\pm1\) en \(\pm\infty\). Donc \(\sup f=1\) n'est jamais atteint.</details>
+<p class="q"><strong>2.</strong> \(f\) continue et \(T\)-périodique. Montrer que \(f\) est bornée. Atteint-elle ses bornes ?</p>
+<details><summary>Correction</summary>Sur le segment \([0,T]\), il existe \(\alpha,\beta\) avec \(f(\alpha)\le f(y)\le f(\beta)\) pour tout \(y\in[0,T]\). Tout \(x\in\mathbb R\) s'écrit \(x=y+kT\) avec \(y\in[0,T]\) et \(k\in\mathbb Z\) (prendre \(k=E(x/T)\)), et \(f(x)=f(y)\). Donc \(f(\alpha)\le f(x)\le f(\beta)\) pour tout \(x\) : <strong>bornée, et les bornes sont atteintes</strong> (en \(\alpha\) et \(\beta\)).</details>
+
+<h2 id="f8e4">Exercice 4 · \(f\circ f\to+\infty\)</h2>
+<p class="q"><strong>1.</strong> \(f:\mathbb R_+\to\mathbb R_+\) continue avec \(\lim_{+\infty}f\circ f=+\infty\). Montrer que \(\lim_{+\infty}f=+\infty\).</p>
+<details><summary>Correction</summary>Par l'absurde. Si \(f\) ne tend pas vers \(+\infty\), il existe \(M\) tel que : pour tout \(A\), il existe \(x\ge A\) avec \(f(x)\le M\). On construit ainsi une suite \(x_n\ge n\) avec \(f(x_n)\in[0,M]\) (car \(f\ge0\)).<br>
+Sur le segment \([0,M]\), \(f\) est continue donc majorée par un \(K\). Alors \(f(f(x_n))\le K\) pour tout \(n\). Mais \(x_n\to+\infty\), donc \(f(f(x_n))\to+\infty\). Contradiction.
+<span class="outil">🔧 Outil : nier « tend vers \(+\infty\) » proprement, puis fabriquer une suite. Le \(f\ge0\) sert à rester dans le segment \([0,M]\).</span></details>
+<p class="q"><strong>2.</strong> Même question pour \(f:\mathbb R\to\mathbb R\).</p>
+<details><summary>Correction</summary><strong>Non.</strong> \(f(x)=-x\) : \(f\circ f(x)=x\to+\infty\), mais \(f(x)\to-\infty\).</details>
+
+<!-- ================= FEUILLE 9 ================= -->
+<h1 id="f9">Feuille 9 · Dérivées, continuité uniforme</h1>
+<p class="pdfs">📄 <a href="../02_Analyse/pdf/Feuille_9.pdf">Énoncé</a> · Corrections du prof : <a href="../02_Analyse/pdf/corrections/Exo_1-Feuille_9.pdf">exo 1</a>, <a href="../02_Analyse/pdf/corrections/Exo_2-Feuille_9.pdf">exo 2</a>, <a href="../02_Analyse/pdf/corrections/Feuille_9-Exo_2-2.pdf">exo 2.2</a>, <a href="../02_Analyse/pdf/corrections/Feuille_9-Exo_3.pdf">exo 3</a>, <a href="../02_Analyse/pdf/corrections/Feuille_9-Exo_3-suite.pdf">exo 3 (suite)</a>, <a href="../02_Analyse/pdf/corrections/Feuille_9-Exo_3-3_et_3-4.pdf">exo 3.3 et 3.4</a></p>
+
+<h2 id="f9e1">Exercice 1 · Domaines et dérivées</h2>
+<details><summary>Correction (a à h)</summary>
+<ul>
+<li>a) \(2x^{10}-x^7+1\) : \(D=D'=\mathbb R\), dérivée \(20x^9-7x^6\).</li>
+<li>b) \(x^2\cos x\) : \(D=D'=\mathbb R\), dérivée \(2x\cos x-x^2\sin x\).</li>
+<li>c) \(\frac{x^6}{x^2+x+1}\) : \(x^2+x+1\) a pour discriminant \(-3&lt;0\), il ne s'annule pas. \(D=D'=\mathbb R\), dérivée \(\frac{6x^5(x^2+x+1)-x^6(2x+1)}{(x^2+x+1)^2}=\frac{x^5(4x^2+5x+6)}{(x^2+x+1)^2}\).</li>
+<li>d) \((4x^3-x+5)^{26}\) : \(D=D'=\mathbb R\), dérivée \(26(12x^2-1)(4x^3-x+5)^{25}\).</li>
+<li>e) \(\frac{\sin(x^2)}{x^2-x-6}\) : \(x^2-x-6=(x-3)(x+2)\). \(D=D'=\mathbb R\setminus\{-2,3\}\), dérivée \(\frac{2x\cos(x^2)(x^2-x-6)-(2x-1)\sin(x^2)}{(x^2-x-6)^2}\).</li>
+<li>f) \(\sqrt{x^2+x-2}=\sqrt{(x-1)(x+2)}\) : \(D=\,]-\infty,-2]\cup[1,+\infty[\). \(\sqrt{\ }\) n'est dérivable que sur \(\mathbb R_+^*\), donc \(D'=\,]-\infty,-2[\,\cup\,]1,+\infty[\) (aux bords, le taux tend vers \(\pm\infty\)). Dérivée \(\frac{2x+1}{2\sqrt{x^2+x-2}}\).</li>
+<li>g) \(\frac{\sin(x)^3}{\sqrt{1-x}}\) : \(D=D'=\,]-\infty,1[\), dérivée \(\frac{3\sin^2x\cos x}{\sqrt{1-x}}+\frac{\sin^3x}{2(1-x)^{3/2}}\).</li>
+<li>h) \(\big(\cos(x^3+2x)\big)^5\) : \(D=D'=\mathbb R\), dérivée \(-5(3x^2+2)\sin(x^3+2x)\cos^4(x^3+2x)\).</li>
+</ul>
+<span class="outil">🔧 Outil : pour une racine, le domaine de dérivabilité exclut les points où ce qu'il y a sous la racine vaut 0.</span></details>
+
+<h2 id="f9e2">Exercice 2 · Contre-exemples classiques</h2>
+<p class="q"><strong>1.</strong> \(|x|\) est continue mais pas dérivable en 0.</p>
+<details><summary>Correction</summary>Continuité : \(\big||x|-|a|\big|\le|x-a|\) (avec \(\delta=\varepsilon\)). Taux en 0 : \(\frac{|x|}{x}=1\) si \(x&gt;0\), \(-1\) si \(x&lt;0\). Les limites à droite et à gauche (1 et −1) sont différentes, donc pas de limite : pas dérivable.</details>
+<p class="q"><strong>2.</strong> \(g(x)=x^2\cos(1/x)\), \(g(0)=0\) : dérivable sur \(\mathbb R\), mais \(g'\) n'est pas continue en 0.</p>
+<details><summary>Correction</summary>Pour \(x\ne0\), par opérations : \(g'(x)=2x\cos(1/x)+\sin(1/x)\).<br>
+En 0 : \(\left|\frac{g(x)-g(0)}{x}\right|=|x\cos(1/x)|\le|x|\to0\), donc \(g'(0)=0\) (gendarmes).<br>
+\(g'\) n'est pas continue en 0 : avec \(x_n=\frac{1}{\pi/2+2n\pi}\to0\), \(g'(x_n)=2x_n\cdot0+1=1\to1\ne g'(0)\) (caractérisation séquentielle).
+<span class="outil">🔧 Outil : en un point « recollé », on revient toujours à la définition (taux d'accroissement), pas aux formules.</span></details>
+
+<h2 id="f9e3">Exercice 3 · Continuité uniforme et théorème de Heine</h2>
+<p class="q"><strong>1.</strong> Uniformément continue ⇒ continue.</p>
+<details><summary>Correction</summary>Soit \(a\in I\) et \(\varepsilon&gt;0\). Le \(\delta\) de la continuité uniforme convient en prenant \(y=a\) : \(|x-a|\le\delta\Rightarrow|f(x)-f(a)|\le\varepsilon\).</details>
+<p class="q"><strong>2.</strong> \(x\mapsto x^2\) est continue mais pas uniformément continue.</p>
+<details><summary>Correction</summary>Continue (polynôme). Négation avec \(\varepsilon=1\) : pour tout \(\delta&gt;0\), on prend \(x=\frac1\delta\) et \(y=x+\delta\). Alors \(|x-y|=\delta\) et \(|y^2-x^2|=2x\delta+\delta^2=2+\delta^2&gt;1\).</details>
+<p class="q"><strong>3.</strong> Si \(f\) n'est pas uniformément continue, il existe \(\varepsilon&gt;0\) et deux suites avec \(|x_n-y_n|\le\frac1n\) et \(|f(x_n)-f(y_n)|&gt;\varepsilon\).</p>
+<details><summary>Correction</summary>La négation donne : \(\exists\varepsilon&gt;0,\ \forall\delta&gt;0,\ \exists x,y\in I,\ |x-y|\le\delta\) et \(|f(x)-f(y)|&gt;\varepsilon\). On l'applique à \(\delta=\frac1n\) pour chaque \(n\ge1\), ce qui donne \(x_n\) et \(y_n\).</details>
+<p class="q"><strong>4.</strong> Théorème de Heine : continue sur \([a,b]\) ⇒ uniformément continue.</p>
+<details><summary>Correction</summary>Par l'absurde, on prend les suites de la question 3 dans \([a,b]\). \((x_n)\) est bornée, donc par <strong>Bolzano-Weierstrass</strong> une sous-suite \(x_{\varphi(n)}\) converge vers un \(c\in[a,b]\). Comme \(|x_{\varphi(n)}-y_{\varphi(n)}|\le\frac1{\varphi(n)}\to0\), on a aussi \(y_{\varphi(n)}\to c\). Par continuité en \(c\), \(f(x_{\varphi(n)})-f(y_{\varphi(n)})\to f(c)-f(c)=0\). Cela contredit \(|f(x_{\varphi(n)})-f(y_{\varphi(n)})|&gt;\varepsilon\).</details>
+
+<h2 id="f9e4">Exercice 4 · Lipschitzienne</h2>
+<p class="q"><strong>1.</strong> Lipschitzienne ⇒ uniformément continue.</p>
+<details><summary>Correction</summary>Avec \(\delta=\varepsilon/\kappa\) : \(|x-y|\le\delta\Rightarrow|f(x)-f(y)|\le\kappa\delta=\varepsilon\).</details>
+<p class="q"><strong>2.</strong> \(\sqrt x\) est uniformément continue sur \(\mathbb R_+\) mais pas lipschitzienne.</p>
+<details><summary>Correction</summary>Pour \(x\ge y\ge0\) : \(\sqrt x\le\sqrt y+\sqrt{x-y}\) (on élève au carré : \(x\le y+(x-y)+2\sqrt{y(x-y)}\)). Donc \(|\sqrt x-\sqrt y|\le\sqrt{|x-y|}\), et \(\delta=\varepsilon^2\) convient.<br>
+Pas lipschitzienne : \(\frac{|\sqrt x-\sqrt0|}{|x-0|}=\frac1{\sqrt x}\to+\infty\) quand \(x\to0^+\). Aucun \(\kappa\) ne peut majorer ce rapport.</details>
+
+<!-- ================= FEUILLE 10 ================= -->
+<h1 id="f10">Feuille 10 · Limites par la dérivée, Darboux</h1>
+<p class="pdfs">📄 <a href="../02_Analyse/pdf/Feuille_10.pdf">Énoncé</a> · Corrections du prof : <a href="../02_Analyse/pdf/corrections/Feuille_10-Exo_2.pdf">exo 2</a>, <a href="../02_Analyse/pdf/corrections/Feuille_10-Exo_3.pdf">exo 3</a>, <a href="../02_Analyse/pdf/corrections/Feuille_10-Exo_3-2.pdf">exo 3.2</a></p>
+
+<h2 id="f10e1">Exercice 1 · Limites en 0</h2>
+<details><summary>Correction</summary>
+<ul>
+<li>a) \(\frac{\cos x-1}{x}=\frac{\cos x-\cos0}{x-0}\to\cos'(0)=-\sin0=0\).</li>
+<li>b) \(\frac{\sin x}{x}=\frac{\sin x-\sin0}{x-0}\to\cos0=1\).</li>
+<li>c) \(\frac{x^3+2x}{\sin x}=(x^2+2)\cdot\frac{x}{\sin x}\to2\cdot1=2\).</li>
+<li>d) \(\frac{\sin(x^2+6x)}{\sin(2x)}=\frac{\sin(x^2+6x)}{x^2+6x}\cdot\frac{x^2+6x}{2x}\cdot\frac{2x}{\sin(2x)}\). Les deux fractions de sinus tendent vers 1 et \(\frac{x^2+6x}{2x}=\frac{x+6}2\to3\). Limite : 3.</li>
+</ul>
+<span class="outil">🔧 Outil : une forme \(\frac00\) en \(a\) est souvent un taux d'accroissement \(\frac{f(x)-f(a)}{x-a}\) déguisé.</span></details>
+
+<h2 id="f10e2">Exercice 2 · Domaines et dérivées</h2>
+<details><summary>Correction</summary>
+<ul>
+<li>a) \(\cos(\sin(x)^3)\) : \(\mathbb R\), dérivée \(-3\sin^2x\cos x\,\sin(\sin^3x)\).</li>
+<li>b) \(\frac{x}{\cos x}\) : \(D=D'=\mathbb R\setminus\{\frac\pi2+k\pi\}\), dérivée \(\frac{\cos x+x\sin x}{\cos^2x}\).</li>
+<li>c) \(\sqrt{x^4-x^3}=\sqrt{x^3(x-1)}\) : \(D=\,]-\infty,0]\cup[1,+\infty[\). Dérivable là où \(x^4-x^3&gt;0\), de dérivée \(\frac{4x^3-3x^2}{2\sqrt{x^4-x^3}}\). En 0 : pour \(x&lt;0\), le taux vaut \(\frac{|x|^{3/2}\sqrt{1-x}}{x}=-\sqrt{|x|}\sqrt{1-x}\to0\), donc dérivable avec \(f'(0)=0\). En 1 : le taux vaut \(\frac{x^{3/2}}{\sqrt{x-1}}\to+\infty\), pas dérivable. \(D'=\,]-\infty,0]\cup\,]1,+\infty[\).</li>
+<li>d) \(\sqrt{\sin x}\) : \(D=\bigcup_k[2k\pi,(2k+1)\pi]\), \(D'=\bigcup_k\,]2k\pi,(2k+1)\pi[\), dérivée \(\frac{\cos x}{2\sqrt{\sin x}}\).</li>
+</ul></details>
+
+<h2 id="f10e3">Exercice 3 · Une règle de l'Hospital simple</h2>
+<p class="q"><strong>1.</strong> \(g(a)=0\), \(g'(a)\ne0\) ⇒ \(g\ne0\) près de \(a\) (sauf en \(a\)).</p>
+<details><summary>Correction</summary>\(\frac{g(x)}{x-a}=\frac{g(x)-g(a)}{x-a}\to g'(a)\ne0\). Avec \(\varepsilon=\frac{|g'(a)|}2\), il existe \(\delta&gt;0\) tel que \(0&lt;|x-a|\le\delta\Rightarrow\left|\frac{g(x)}{x-a}-g'(a)\right|\le\frac{|g'(a)|}2\). Alors \(\left|\frac{g(x)}{x-a}\right|\ge\frac{|g'(a)|}2&gt;0\), donc \(g(x)\ne0\).</details>
+<p class="q"><strong>2.</strong> \(f(a)=g(a)=0\), \(g'(a)\ne0\) ⇒ \(\frac{f(x)}{g(x)}\to\frac{f'(a)}{g'(a)}\).</p>
+<details><summary>Correction</summary>Pour \(0&lt;|x-a|\le\delta\), \(g(x)\ne0\) et \(\frac{f(x)}{g(x)}=\dfrac{\frac{f(x)-f(a)}{x-a}}{\frac{g(x)-g(a)}{x-a}}\to\frac{f'(a)}{g'(a)}\) (quotient de limites, dénominateur non nul).</details>
+<p class="q"><strong>3.</strong> \(\lim_{x\to0}\frac{2x-\sin x}{3x^2-x\cos x+\sin(2x)}\).</p>
+<details><summary>Correction</summary>\(f(x)=2x-\sin x\), \(g(x)=3x^2-x\cos x+\sin 2x\) : \(f(0)=g(0)=0\). \(f'(0)=2-1=1\). \(g'(x)=6x-\cos x+x\sin x+2\cos2x\), donc \(g'(0)=-1+2=1\ne0\). Limite : \(\frac11=1\).</details>
+
+<h2 id="f10e4">Exercice 4 · Théorème de Darboux</h2>
+<p class="q"><strong>1.</strong> \(\varphi'(a)&lt;0\) et \(\varphi'(b)&gt;0\) ⇒ \(\varphi(x)\le\varphi(a)\) près de \(a\) et \(\varphi(x)\le\varphi(b)\) près de \(b\).</p>
+<details><summary>Correction</summary>Le taux \(\frac{\varphi(x)-\varphi(a)}{x-a}\to\varphi'(a)&lt;0\), donc il est \(&lt;0\) pour \(x\in\,]a,A]\) (avec \(A\) proche de \(a\)). Comme \(x-a&gt;0\), on a \(\varphi(x)&lt;\varphi(a)\). De même \(\frac{\varphi(x)-\varphi(b)}{x-b}&gt;0\) pour \(x\in[B,b[\), et \(x-b&lt;0\), donc \(\varphi(x)&lt;\varphi(b)\). Quitte à rapprocher \(A\) de \(a\) et \(B\) de \(b\), on a \(A&lt;B\).</details>
+<p class="q"><strong>2.</strong> Il existe \(c\in\,]a,b[\) où \(\varphi\) atteint son minimum, et \(\varphi'(c)=0\).</p>
+<details><summary>Correction</summary>\(\varphi\) est dérivable donc continue sur le segment \([a,b]\) : elle atteint son minimum en un \(c\). D'après la question 1, \(\varphi(A)&lt;\varphi(a)\) et \(\varphi(B)&lt;\varphi(b)\), donc le minimum n'est ni en \(a\) ni en \(b\) : \(c\in\,]a,b[\). C'est un extremum local en un point intérieur, donc \(\varphi'(c)=0\).</details>
+<p class="q"><strong>3.</strong> Démontrer le théorème de Darboux.</p>
+<details><summary>Correction</summary>Si \(\gamma=f'(a)\) ou \(\gamma=f'(b)\), c'est fini. Sinon, si \(f'(a)&lt;\gamma&lt;f'(b)\), on pose \(\varphi(x)=f(x)-\gamma x\) : \(\varphi'(a)&lt;0&lt;\varphi'(b)\). La question 2 donne \(c\) avec \(\varphi'(c)=0\), soit \(f'(c)=\gamma\). Si \(f'(b)&lt;\gamma&lt;f'(a)\), on prend \(\varphi(x)=\gamma x-f(x)\).</details>
+
+<!-- ================= FEUILLE 11 ================= -->
+<h1 id="f11">Feuille 11 · Études de fonctions, TAF</h1>
+<p class="pdfs">📄 <a href="../02_Analyse/pdf/Feuille_11.pdf">Énoncé</a> · Corrections du prof : <a href="../02_Analyse/pdf/corrections/Feuille_11-Exo_1-1_et_1-2.pdf">exo 1.1 et 1.2</a>, <a href="../02_Analyse/pdf/corrections/tabvar-Exo_1-1.pdf">tableau 1.1</a>, <a href="../02_Analyse/pdf/corrections/tabvar-Exo1-2.pdf">tableau 1.2</a>, <a href="../02_Analyse/pdf/corrections/tabvar-Exo_3-1.pdf">tableau 1.3</a>, <a href="../02_Analyse/pdf/corrections/Feuille_11-Exo_3_et_2.pdf">exo 2 et 3</a>, <a href="../02_Analyse/pdf/corrections/Feuille_11-Exo_3.pdf">exo 3</a>, <a href="../02_Analyse/pdf/corrections/Feuille_11-Exo_4_Feuille_12-Exo_1.pdf">exo 4</a></p>
+
+<h2 id="f11e1">Exercice 1 · Trois études complètes</h2>
+<p class="q"><strong>1.</strong> \(f(x)=4x^5-25x^4+40x^3-26\).</p>
+<details><summary>Correction</summary>\(D_f=\mathbb R\). \(f'(x)=20x^4-100x^3+120x^2=20x^2(x-2)(x-3)\). Donc \(f'\ge0\) sauf sur \(]2,3[\) où \(f'&lt;0\) (en 0, \(f'\) s'annule sans changer de signe).<br>
+\(f(2)=128-400+320-26=22\) et \(f(3)=972-2025+1080-26=1\). \(\lim_{-\infty}f=-\infty\), \(\lim_{+\infty}f=+\infty\) (terme \(4x^5\)).
+\[\begin{array}{c|ccccccc}x&amp;-\infty&amp;&amp;2&amp;&amp;3&amp;&amp;+\infty\\\hline f'&amp;&amp;+&amp;0&amp;-&amp;0&amp;+&amp;\\\hline f&amp;-\infty&amp;\nearrow&amp;22&amp;\searrow&amp;1&amp;\nearrow&amp;+\infty\end{array}\]
+Max local 22 en 2, min local 1 en 3. <strong>Surjective</strong> : \(f\) continue avec limites \(-\infty\) et \(+\infty\) (TVI). <strong>Pas injective</strong> : 10 est atteint sur \(]-\infty,2[\), sur \(]2,3[\) et sur \(]3,+\infty[\).</details>
+<p class="q"><strong>2.</strong> \(g(x)=\frac{x^2-3x+3}{x-2}\).</p>
+<details><summary>Correction</summary>\(D_g=\mathbb R\setminus\{2\}\). \(g'(x)=\frac{(2x-3)(x-2)-(x^2-3x+3)}{(x-2)^2}=\frac{x^2-4x+3}{(x-2)^2}=\frac{(x-1)(x-3)}{(x-2)^2}\).<br>
+\(g(1)=-1\), \(g(3)=3\). Limites : \(-\infty\) en \(-\infty\) ; en \(2^-\), numérateur \(\to1\) et dénominateur \(\to0^-\), donc \(-\infty\) ; en \(2^+\), \(+\infty\) ; \(+\infty\) en \(+\infty\).
+\[\begin{array}{c|ccccccccc}x&amp;-\infty&amp;&amp;1&amp;&amp;2&amp;&amp;3&amp;&amp;+\infty\\\hline g'&amp;&amp;+&amp;0&amp;-&amp;\|&amp;-&amp;0&amp;+&amp;\\\hline g&amp;-\infty&amp;\nearrow&amp;-1&amp;\searrow\ -\infty&amp;\|&amp;+\infty\ \searrow&amp;3&amp;\nearrow&amp;+\infty\end{array}\]
+Image \(]-\infty,-1]\cup[3,+\infty[\) : <strong>pas surjective</strong> (0 n'est pas atteint). <strong>Pas injective</strong> (−2 est atteint une fois avant 1 et une fois entre 1 et 2).</details>
+<p class="q"><strong>3.</strong> \(h(x)=\frac{-6x^2+9x+1}{(x-1)^3}\).</p>
+<details><summary>Correction</summary>\(D_h=\mathbb R\setminus\{1\}\). En simplifiant par \((x-1)^2\) : \(h'(x)=\frac{(-12x+9)(x-1)-3(-6x^2+9x+1)}{(x-1)^4}=\frac{6x^2-6x-12}{(x-1)^4}=\frac{6(x-2)(x+1)}{(x-1)^4}\).<br>
+\(h(-1)=\frac{-14}{-8}=\frac74\), \(h(2)=-5\). Limites : en \(\pm\infty\), \(h(x)\sim\frac{-6}{x}\to0\) (\(0^+\) en \(-\infty\), \(0^-\) en \(+\infty\)) ; en \(1\), le numérateur tend vers 4, donc \(-\infty\) en \(1^-\) et \(+\infty\) en \(1^+\).
+\[\begin{array}{c|ccccccccc}x&amp;-\infty&amp;&amp;-1&amp;&amp;1&amp;&amp;2&amp;&amp;+\infty\\\hline h'&amp;&amp;+&amp;0&amp;-&amp;\|&amp;-&amp;0&amp;+&amp;\\\hline h&amp;0&amp;\nearrow&amp;\frac74&amp;\searrow\ -\infty&amp;\|&amp;+\infty\ \searrow&amp;-5&amp;\nearrow&amp;0\end{array}\]
+Image \(]-\infty,\frac74]\cup[-5,+\infty[=\mathbb R\) : <strong>surjective</strong>. <strong>Pas injective</strong> (1 est atteint sur \(]-\infty,-1[\) et sur \(]-1,1[\)).
+<span class="outil">🔧 Outil : surjective ? On réunit les images de chaque morceau, lues dans le tableau. Injective ? On cherche une valeur atteinte sur deux morceaux.</span></details>
+
+<h2 id="f11e2">Exercice 2 · Limite de \(f'\) à l'infini</h2>
+<p class="q"><strong>1.</strong> \(\lim_{+\infty}f'=\ell\in\,]0,+\infty]\) ⇒ \(f(x)\ge m(x-a)+f(a)\) et \(\lim_{+\infty}f=+\infty\).</p>
+<details><summary>Correction</summary>Si \(\ell\) est fini, avec \(\varepsilon=\frac\ell2\) il existe \(a\) tel que \(x\ge a\Rightarrow f'(x)\ge\frac\ell2=m\). Si \(\ell=+\infty\), il existe \(a\) tel que \(x\ge a\Rightarrow f'(x)\ge1=m\). Pour \(x&gt;a\), le TAF sur \([a,x]\) donne \(c\in\,]a,x[\) avec \(f(x)-f(a)=f'(c)(x-a)\ge m(x-a)\). Comme \(m(x-a)+f(a)\to+\infty\), on a \(f\to+\infty\) par comparaison.</details>
+<p class="q"><strong>2.</strong> \(f\) bornée et \(\lim_{+\infty}f'=\ell\) existe ⇒ \(\ell=0\).</p>
+<details><summary>Correction</summary>Si \(\ell&gt;0\), la question 1 donne \(f\to+\infty\) : impossible car \(f\) est bornée. Si \(\ell&lt;0\), on applique la question 1 à \(-f\) : même contradiction. Donc \(\ell=0\).</details>
+<p class="q"><strong>3.</strong> \(f\) bornée ⇒ \(f'\to0\) ?</p>
+<details><summary>Correction</summary><strong>Non.</strong> \(f(x)=\sin(x^2)\) est bornée, mais \(f'(x)=2x\cos(x^2)\) n'a pas de limite (elle vaut \(2x_n\) en \(x_n=\sqrt{2n\pi}\) et 0 en \(y_n=\sqrt{\pi/2+n\pi}\)).</details>
+<p class="q"><strong>4.</strong> \(f'\to0\) ⇒ \(f\) bornée ?</p>
+<details><summary>Correction</summary><strong>Non.</strong> \(f(x)=\ln(x+1)\) : \(f'(x)=\frac1{x+1}\to0\) mais \(f\to+\infty\).</details>
+
+<h2 id="f11e3">Exercice 3 · Deux inégalités classiques</h2>
+<p class="q"><strong>1.</strong> \(|\sin x|\le|x|\).</p>
+<details><summary>Correction</summary>\(|\sin'|=|\cos|\le1\), donc l'IAF entre 0 et \(x\) donne \(|\sin x-\sin0|\le|x-0|\).</details>
+<p class="q"><strong>2.</strong> \(\cos x\ge1-\frac{x^2}2\).</p>
+<details><summary>Correction</summary>Soit \(\varphi(x)=\cos x-1+\frac{x^2}2\). \(\varphi'(x)=x-\sin x\ge0\) sur \(\mathbb R_+\) (question 1). Donc \(\varphi\) est croissante sur \(\mathbb R_+\) et \(\varphi(x)\ge\varphi(0)=0\). Comme \(\varphi\) est paire, \(\varphi\ge0\) sur \(\mathbb R\).
+<span class="outil">🔧 Outil : pour une inégalité \(A(x)\ge B(x)\), on étudie \(A-B\) et on regarde son signe avec sa dérivée.</span></details>
+
+<h2 id="f11e4">Exercice 4 · Limite de la dérivée</h2>
+<p class="q"><strong>1.</strong> \(f\) continue sur \(I\), dérivable sur \(I\setminus\{a\}\), \(f'\to\ell\in\mathbb R\) en \(a\) ⇒ \(f'(a)=\ell\).</p>
+<details><summary>Correction</summary>Pour \(x\ne a\), le TAF sur le segment entre \(a\) et \(x\) donne \(c_x\) strictement entre \(a\) et \(x\) avec \(\frac{f(x)-f(a)}{x-a}=f'(c_x)\). Comme \(|c_x-a|&lt;|x-a|\), on a \(c_x\to a\) avec \(c_x\ne a\), donc \(f'(c_x)\to\ell\). Le taux tend vers \(\ell\) : \(f\) est dérivable en \(a\) et \(f'(a)=\ell\).</details>
+<p class="q"><strong>2.</strong> Si \(f'\to\pm\infty\) en \(a\), \(f\) n'est pas dérivable en \(a\).</p>
+<details><summary>Correction</summary>Si \(f\) était dérivable en \(a\), elle y serait continue, et le même argument donnerait \(\frac{f(x)-f(a)}{x-a}=f'(c_x)\to\pm\infty\). Le taux n'aurait pas de limite finie : contradiction.</details>
+</div></body></html>

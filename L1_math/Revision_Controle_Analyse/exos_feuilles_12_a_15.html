@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse — Feuilles 12 à 15 corrigées</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="../02_Analyse/cours.css">
+<style>details{margin:.4em 0 1.2em}summary{cursor:pointer;font-weight:600;color:#1a3d7c}.q{margin:.8em 0 .2em}.outil{display:block;margin-top:6px;padding:4px 8px;background:#fffbe6;border-radius:4px}.pdfs{font-size:.9em;margin:.3em 0 1em}</style>
+</head><body>
+<div class="topbar"><a href="index.html">← Révisions contrôle</a><span>Feuilles 12 à 15</span></div>
+<div class="page">
+<h1>✏️ Analyse : feuilles 12 à 15 corrigées</h1>
+<p>ln, exp, puissances, études de fonctions, suites récurrentes, trigonométrie. Cherche d'abord sur papier, puis ouvre la correction. La ligne <strong>🔧 Outil</strong> donne le réflexe à retenir.</p>
+<div class="box warn"><span class="box-title">⚠️ Feuille 15</span>Pour le contrôle du 7 janvier, seul l'exercice 1 (sin, cos, tan) compte : arcsin, arccos et arctan ne tombent pas. Les exercices 2 à 4 sont corrigés plus brièvement.</div>
+
+<!-- ================= FEUILLE 12 ================= -->
+<h1 id="f12">Feuille 12 · ln, exp, équations différentielles, Taylor</h1>
+<p class="pdfs">📄 <a href="../02_Analyse/pdf/Feuille_12.pdf">Énoncé</a> · Correction du prof : <a href="../02_Analyse/pdf/corrections/Feuille_11-Exo_4_Feuille_12-Exo_1.pdf">exo 1</a></p>
+
+<h2 id="f12e1">Exercice 1 · Limites</h2>
+<details><summary>Correction</summary>
+<ul>
+<li>a) \(\frac{\ln x}{x-1}=\frac{\ln x-\ln1}{x-1}\to\ln'(1)=1\).</li>
+<li>b) \(\frac{e^x-1}{x}\to\exp'(0)=1\).</li>
+<li>c) \(\ln(3x^2+5)-\ln(x^2+1)=\ln\frac{3x^2+5}{x^2+1}\to\ln3\) (continuité de ln).</li>
+<li>d) \(\ln(5x^3-2x^2+1)=3\ln x+\ln\!\big(5-\frac2x+\frac1{x^3}\big)\) et \(\ln(x^2+7)=2\ln x+\ln\!\big(1+\frac7{x^2}\big)\). En divisant par \(\ln x\to+\infty\), la limite vaut \(\frac32\).</li>
+<li>e) \(e^{2x}-3e^x+2x^5=e^{2x}\big(1-3e^{-x}+2x^5e^{-2x}\big)\to+\infty\) (croissances comparées).</li>
+<li>f) \(\frac{xe^{2x}-2e^x+3x^4}{e^{3x}+1}=\frac{xe^{-x}-2e^{-2x}+3x^4e^{-3x}}{1+e^{-3x}}\to\frac01=0\).</li>
+</ul>
+<span class="outil">🔧 Outil : à l'infini, on factorise par le terme qui domine (l'exponentielle la plus grosse), puis croissances comparées.</span></details>
+
+<h2 id="f12e2">Exercice 2 · Études de fonctions</h2>
+<p class="q"><strong>1.</strong> \(f(x)=3\ln(x+1)+\frac{12}{x-2}+1\).</p>
+<details><summary>Correction</summary>\(D_f=\,]-1,2[\,\cup\,]2,+\infty[\). \(f'(x)=\frac3{x+1}-\frac{12}{(x-2)^2}=\frac{3(x-2)^2-12(x+1)}{(x+1)(x-2)^2}=\frac{3x(x-8)}{(x+1)(x-2)^2}\).<br>
+\(f(0)=-5\), \(f(8)=3\ln9+3=3+6\ln3\). Limites : \(-\infty\) en \(-1^+\), \(-\infty\) en \(2^-\), \(+\infty\) en \(2^+\), \(+\infty\) en \(+\infty\).
+\[\begin{array}{c|ccccccccc}x&amp;-1&amp;&amp;0&amp;&amp;2&amp;&amp;8&amp;&amp;+\infty\\\hline f'&amp;&amp;+&amp;0&amp;-&amp;\|&amp;-&amp;0&amp;+&amp;\\\hline f&amp;-\infty&amp;\nearrow&amp;-5&amp;\searrow\ -\infty&amp;\|&amp;+\infty\ \searrow&amp;3+6\ln3&amp;\nearrow&amp;+\infty\end{array}\]</details>
+<p class="q"><strong>2.</strong> \(g(x)=(x+1)^2e^{-x}\).</p>
+<details><summary>Correction</summary>\(D_g=\mathbb R\). \(g'(x)=e^{-x}\big(2(x+1)-(x+1)^2\big)=e^{-x}(x+1)(1-x)\). \(g(-1)=0\) (min local), \(g(1)=\frac4e\) (max local). \(\lim_{-\infty}g=+\infty\), \(\lim_{+\infty}g=0\) (croissances comparées).
+\[\begin{array}{c|ccccccc}x&amp;-\infty&amp;&amp;-1&amp;&amp;1&amp;&amp;+\infty\\\hline g'&amp;&amp;-&amp;0&amp;+&amp;0&amp;-&amp;\\\hline g&amp;+\infty&amp;\searrow&amp;0&amp;\nearrow&amp;\frac4e&amp;\searrow&amp;0\end{array}\]</details>
+<p class="q"><strong>3.</strong> \(h(x)=(3x+1)e^{x^2-2x-3}-2x^3+2x^2-x+3\).</p>
+<details><summary>Correction</summary>\(D_h=\mathbb R\). Avec \(u=x^2-2x-3\) : \(h'(x)=e^u\big(3+(3x+1)(2x-2)\big)-(6x^2-4x+1)=(6x^2-4x+1)(e^u-1)\).<br>
+\(6x^2-4x+1&gt;0\) (discriminant \(-8\)). \(e^u-1\) a le signe de \(u=(x-3)(x+1)\). \(h(-1)=-2+8=6\), \(h(3)=10-36=-26\). L'exponentielle \(e^{x^2}\) l'emporte sur les polynômes : \(h\to-\infty\) en \(-\infty\) (car \(3x+1&lt;0\)) et \(h\to+\infty\) en \(+\infty\).
+\[\begin{array}{c|ccccccc}x&amp;-\infty&amp;&amp;-1&amp;&amp;3&amp;&amp;+\infty\\\hline h'&amp;&amp;+&amp;0&amp;-&amp;0&amp;+&amp;\\\hline h&amp;-\infty&amp;\nearrow&amp;6&amp;\searrow&amp;-26&amp;\nearrow&amp;+\infty\end{array}\]
+<span class="outil">🔧 Outil : après avoir dérivé, on cherche à factoriser. Ici \(6x^2-4x+1\) apparaît deux fois.</span></details>
+
+<h2 id="f12e3">Exercice 3 · \(y'=\varphi(x)y\)</h2>
+<p class="q"><strong>1.</strong> \(\psi=fe^{-\Phi}\) est constante, et les solutions sont les \(\lambda e^{\Phi}\).</p>
+<details><summary>Correction</summary>\(\psi'=f'e^{-\Phi}-f\varphi e^{-\Phi}=(\varphi f-\varphi f)e^{-\Phi}=0\) sur l'intervalle \(I\), donc \(\psi\) est constante, égale à un \(\lambda\), et \(f=\lambda e^{\Phi}\). Réciproquement, \((\lambda e^{\Phi})'=\lambda\varphi e^{\Phi}=\varphi\cdot\lambda e^{\Phi}\).</details>
+<p class="q"><strong>2. et 3.</strong> \(y'=ay\) sur \(\mathbb R\) ; \(y'=x^2y\) sur \(\mathbb R_+^*\).</p>
+<details><summary>Correction</summary>\(y'=ay\) : \(\Phi(x)=ax\), solutions \(x\mapsto\lambda e^{ax}\). \(y'=x^2y\) : \(\Phi(x)=\frac{x^3}3\), solutions \(x\mapsto\lambda e^{x^3/3}\) (\(\lambda\in\mathbb R\)).</details>
+
+<h2 id="f12e4">Exercice 4 · Formule de Taylor-Lagrange</h2>
+<details><summary>Correction (questions 1 à 4)</summary>
+<strong>1.</strong> \(b-a\ne0\), donc \(\lambda=\dfrac{f(b)-\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(b-a)^k}{(b-a)^{n+1}}\) donne \(\varphi(a)=0\).<br>
+<strong>2.</strong> Pour \(k\ge1\), \(\Big(\frac{f^{(k)}(x)}{k!}(b-x)^k\Big)'=\frac{f^{(k+1)}(x)}{k!}(b-x)^k-\frac{f^{(k)}(x)}{(k-1)!}(b-x)^{k-1}\). En sommant de \(k=0\) à \(n\), les termes se télescopent et il reste \(\frac{f^{(n+1)}(x)}{n!}(b-x)^n\). D'où \(\varphi'(x)=\Big((n+1)\lambda-\frac{f^{(n+1)}(x)}{n!}\Big)(b-x)^n\).<br>
+<strong>3.</strong> \(\varphi(b)=f(b)-f(b)-0=0=\varphi(a)\), et \(\varphi\) est continue sur \([a,b]\), dérivable sur \(]a,b[\). Rolle donne \(c\in\,]a,b[\) avec \(\varphi'(c)=0\).<br>
+<strong>4.</strong> \((b-c)^n\ne0\), donc \(\lambda=\frac{f^{(n+1)}(c)}{(n+1)!}\). En reportant dans \(\varphi(a)=0\), on obtient la formule.
+<span class="outil">🔧 Outil : c'est la même idée que « TAF à partir de Rolle » : une fonction auxiliaire qui vaut la même chose aux deux bouts.</span></details>
+
+<!-- ================= FEUILLE 13 ================= -->
+<h1 id="f13">Feuille 13 · Puissances, exponentielles, croissances comparées</h1>
+<p class="pdfs">📄 <a href="../02_Analyse/pdf/Feuille_13.pdf">Énoncé</a></p>
+
+<h2 id="f13e1">Exercice 1 · \(\frac{\ln x}{x}\) et \(x^{-x}\)</h2>
+<details><summary>Correction</summary>
+<strong>1.</strong> \(D_f=\,]0,+\infty[\), \(f'(x)=\frac{1-\ln x}{x^2}\) : croissante sur \(]0,e]\), décroissante sur \([e,+\infty[\). Max \(f(e)=\frac1e\). \(\lim_{0^+}f=-\infty\), \(\lim_{+\infty}f=0^+\).<br>
+<strong>2.</strong> \(g(x)=x^{-x}=e^{-x\ln x}\), \(D_g=\,]0,+\infty[\). \(g'(x)=-(\ln x+1)e^{-x\ln x}\), nulle en \(\frac1e\) : croissante sur \(]0,\frac1e]\), décroissante ensuite. Max \(g(\frac1e)=e^{1/e}\). En \(0^+\), \(x\ln x\to0\) donc \(g\to1\). En \(+\infty\), \(-x\ln x\to-\infty\) donc \(g\to0\).</details>
+
+<h2 id="f13e2">Exercice 2 · \(a^x\)</h2>
+<details><summary>Correction</summary>
+<strong>1.</strong> \(f_a(x)=e^{x\ln a}\), \(f_a'(x)=\ln(a)\,a^x\). Si \(a&gt;1\) : croissante, de \(0\) à \(+\infty\). Si \(a&lt;1\) : décroissante, de \(+\infty\) à 0. Si \(a=1\) : constante égale à 1.<br>
+<strong>2.</strong> Pour \(a\ne1\), \(f_a\) est strictement monotone donc injective. Elle est continue avec des limites 0 et \(+\infty\), donc \(f_a(\mathbb R)=\,]0,+\infty[\). \(y=a^x\iff\ln y=x\ln a\iff x=\frac{\ln y}{\ln a}\). Donc \(g_a(y)=\frac{\ln y}{\ln a}\) (c'est \(\log_a\)).<br>
+<strong>3.</strong> Soit \(\varphi(x)=a^x-x-1\), avec \(\varphi(0)=0\). Si \(\varphi\ge0\) partout, 0 est un minimum en un point intérieur, donc \(\varphi'(0)=\ln a-1=0\), soit \(a=e\). Réciproquement, \(e^x\ge1+x\) est vrai. <strong>Réponse : \(a=e\) seulement.</strong></details>
+
+<h2 id="f13e3">Exercice 3 · Limites</h2>
+<details><summary>Correction</summary>
+<ul>
+<li>a) \(\big(1-\frac{26}n\big)^n=e^{n\ln(1-26/n)}\). Avec \(h=-\frac{26}n\to0\) : \(n\ln(1+h)=-26\frac{\ln(1+h)}h\to-26\). Limite \(e^{-26}\).</li>
+<li>b) En \(0^+\) : \(x\ln(x)^2\to0\) (croissances comparées), donc le numérateur tend vers 1 et le dénominateur aussi. Limite 1.</li>
+<li>c) En \(-\infty\), \(x^3e^x\to0\). On divise par \(x\) : \(\frac{2x+1/x}{x^2e^x+1-5/x}\to\frac{-\infty}{1}=-\infty\).</li>
+<li>d) \(\frac{2xe^{2x}+5x^3e^x}{xe^{2x}-7x^4}=\frac{2+5x^2e^{-x}}{1-7x^3e^{-2x}}\to2\).</li>
+<li>e) \(\frac{e^x}{x^x}=e^{x(1-\ln x)}\to0\) car \(x(1-\ln x)\to-\infty\).</li>
+<li>f) \(e^{1/x}\) : \(+\infty\) en \(0^+\), 0 en \(0^-\). <strong>Pas de limite en 0.</strong></li>
+</ul></details>
+
+<h2 id="f13e4">Exercice 4 · Nombre de solutions de \(e^x=x^n\)</h2>
+<details><summary>Correction</summary>
+<strong>1.</strong> \(f_n'(x)=\frac{e^x(x-n)}{x^{n+1}}\).<br>
+• Sur \(]0,+\infty[\) : décroissante sur \(]0,n]\), croissante sur \([n,+\infty[\), min \(f_n(n)=\big(\frac en\big)^n\). Limites \(+\infty\) en \(0^+\) et en \(+\infty\).<br>
+• Sur \(]-\infty,0[\) : \(x-n&lt;0\). Si \(n\) est pair, \(x^{n+1}&lt;0\) donc \(f_n\) est croissante, de \(0^+\) à \(+\infty\). Si \(n\) est impair, \(x^{n+1}&gt;0\) donc \(f_n\) est décroissante, de \(0^-\) à \(-\infty\).<br>
+<strong>2.</strong> 0 n'est pas solution, donc \(e^x=x^n\iff f_n(x)=1\).<br>
+• \(x&gt;0\) : si \(n\in\{1,2\}\), \(\big(\frac en\big)^n&gt;1\) : pas de solution. Si \(n\ge3\), \(\big(\frac en\big)^n&lt;1\) : une solution dans \(]0,n[\) et une dans \(]n,+\infty[\) (bijections monotones).<br>
+• \(x&lt;0\) : \(n\) impair, \(f_n&lt;0\) : aucune. \(n\) pair, bijection de \(]-\infty,0[\) sur \(]0,+\infty[\) : une solution.<br>
+<strong>Bilan :</strong> 0 solution pour \(n=1\), 1 pour \(n=2\), 2 pour \(n\ge3\) impair, 3 pour \(n\ge4\) pair.
+<span class="outil">🔧 Outil : « nombre de solutions » = tableau de variations + théorème de la bijection sur chaque morceau.</span></details>
+
+<!-- ================= FEUILLE 14 ================= -->
+<h1 id="f14">Feuille 14 · Suites récurrentes</h1>
+<p class="pdfs">📄 <a href="../02_Analyse/pdf/Feuille_14.pdf">Énoncé</a></p>
+
+<h2 id="f14e1">Exercice 1 · Les trois résultats de base</h2>
+<details><summary>Correction</summary>
+<strong>1.</strong> Récurrence : \(u_0\in I\), et si \(u_n\in I\) alors \(u_{n+1}=f(u_n)\) est défini et appartient à \(I\) car \(f(I)\subset I\).<br>
+<strong>2.</strong> Si \(u_1\ge u_0\), on montre \(u_{n+1}\ge u_n\) par récurrence : si \(u_{n+1}\ge u_n\), alors \(f(u_{n+1})\ge f(u_n)\) car \(f\) est croissante, soit \(u_{n+2}\ge u_{n+1}\). La suite est croissante. Si \(u_1\le u_0\), elle est décroissante de même.<br>
+<strong>3.</strong> \(u_{n+1}\to\ell\), et \(f(u_n)\to f(\ell)\) par continuité (caractérisation séquentielle). Par unicité de la limite, \(f(\ell)=\ell\).</details>
+
+<h2 id="f14e2">Exercice 2 · \(u_{n+1}=u_n^2+u_n\)</h2>
+<details><summary>Correction</summary>
+<strong>1.</strong> \(u_{n+1}-u_n=u_n^2\ge0\) : croissante.<br>
+<strong>2.</strong> Si \(x\in[-1,0]\), \(x^2+x=x(x+1)\in[-\frac14,0]\subset[-1,0]\). Par récurrence, \(-1\le u_n\le0\). La suite est croissante et majorée par 0, donc elle converge vers un \(\ell\in[-1,0]\). Avec \(f(x)=x^2+x\) continue, \(\ell^2+\ell=\ell\), donc \(\ell=0\).<br>
+<strong>3.</strong> \(u_1=u_0(u_0+1)&gt;0\) : les deux facteurs ont le même signe si \(u_0&gt;0\) ou \(u_0&lt;-1\). Par croissance, \(u_n\ge u_1&gt;0\) pour \(n\ge1\). Si la suite convergeait, sa limite \(\ell\ge u_1&gt;0\) vérifierait \(\ell^2=0\) : impossible. Croissante et non convergente, donc non majorée, elle tend vers \(+\infty\).<br>
+<strong>4.</strong> Dessin : on trace \(y=x^2+x\) et \(y=x\) et on fait l'« escalier ». Pour \(u_0\in[-1,0]\), les marches montent vers 0. Sinon elles partent vers \(+\infty\).</details>
+
+<h2 id="f14e3">Exercice 3 · \(u_{n+1}=\cos(u_n)\)</h2>
+<details><summary>Correction</summary>
+<strong>1.</strong> Soit \(\varphi(x)=\cos x-x\). Pour \(x&gt;1\), \(\cos x\le1&lt;x\). Pour \(x&lt;-1\), \(\cos x\ge-1&gt;x\). Pour \(-1\le x&lt;0\), \(\cos x&gt;0&gt;x\). Donc toute solution est dans \([0,1]\). Sur \([0,1]\), \(\varphi'(x)=-\sin x-1&lt;0\), \(\varphi(0)=1&gt;0\) et \(\varphi(1)=\cos1-1&lt;0\). TVI et stricte monotonie : un unique \(\alpha\), et \(\alpha\in[0,1]\).<br>
+<strong>2.</strong> Pour \(t\in[-1,1]\), \(|\sin t|\le\sin1\) (sin est croissante sur \([-\frac\pi2,\frac\pi2]\)). L'IAF entre \(x\) et \(\alpha\) donne \(|\cos x-\cos\alpha|\le\sin(1)|x-\alpha|\), avec \(\cos\alpha=\alpha\).<br>
+<strong>3.</strong> \(u_n=\cos(u_{n-1})\in[-1,1]\) pour \(n\ge1\). Donc \(|u_{n+1}-\alpha|\le\sin(1)|u_n-\alpha|\), et par récurrence \(|u_n-\alpha|\le\sin(1)^{n-1}|u_1-\alpha|\). Comme \(0&lt;\sin1&lt;1\), le majorant tend vers 0 : \(u_n\to\alpha\) (gendarmes).
+<span class="outil">🔧 Outil : \(|u_{n+1}-\alpha|\le k|u_n-\alpha|\) avec \(k&lt;1\) ⇒ convergence géométrique. C'est l'IAF qui donne le \(k\).</span></details>
+
+<h2 id="f14e4">Exercice 4 · \(u_n\ln u_n=\frac1n\)</h2>
+<details><summary>Correction</summary>
+<strong>1.</strong> \(f(x)=x\ln x\), \(f'(x)=\ln x+1\) : décroissante sur \(]0,\frac1e]\), croissante sur \([\frac1e,+\infty[\). Min \(-\frac1e\). Limites \(0^-\) en \(0^+\), \(+\infty\) en \(+\infty\).<br>
+<strong>2.</strong> \(f\le0\) sur \(]0,1]\), donc une solution de \(f(u)=\frac1n&gt;0\) est \(&gt;1\). Sur \([1,+\infty[\), \(f\) est continue, strictement croissante, de 0 à \(+\infty\) : c'est une bijection, d'où un unique \(u_n\).<br>
+<strong>3.</strong> \(u_n&gt;1\) (vu en 2). \(f(u_{n+1})=\frac1{n+1}&lt;\frac1n=f(u_n)\) et \(f\) est strictement croissante sur \([1,+\infty[\), donc \(u_{n+1}&lt;u_n\).<br>
+<strong>4.</strong> Décroissante et minorée par 1, elle converge vers \(\ell\ge1\). Par continuité, \(\ell\ln\ell=\lim\frac1n=0\), donc \(\ell=1\).<br>
+<strong>5.</strong> \(n=\frac1{u_n\ln u_n}\), donc \(n(u_n-1)=\frac{u_n-1}{u_n\ln u_n}\). Or \(\frac{\ln u_n}{u_n-1}\to\ln'(1)=1\) et \(u_n\to1\). Limite : 1.</details>
+
+<h2 id="f14e5">Exercice 5 · Point fixe attractif ou répulsif</h2>
+<details><summary>Correction</summary>
+<strong>1.</strong> Soit \(k=\frac{|f'(\alpha)|+1}2\). On a \(|f'(\alpha)|&lt;k&lt;1\). Comme \(\left|\frac{f(x)-\alpha}{x-\alpha}\right|\to|f'(\alpha)|&lt;k\), il existe \(\delta\) tel que \(0&lt;|x-\alpha|\le\delta\Rightarrow|f(x)-\alpha|\le k|x-\alpha|\) (vrai aussi pour \(x=\alpha\)). Par récurrence, si \(|u_0-\alpha|\le\delta\), alors \(|u_n-\alpha|\le\delta k^n\le\delta\). Comme \(k^n\to0\), \(u_n\to\alpha\).<br>
+<strong>2.</strong> Ici \(k=\frac{|f'(\alpha)|+1}2&gt;1\) et il existe \(\delta\) tel que \(0&lt;|x-\alpha|\le\delta\Rightarrow|f(x)-\alpha|\ge k|x-\alpha|\). Si \(u_n\to\alpha\), il existe \(N\) tel que \(|u_n-\alpha|\le\delta\) pour \(n\ge N\). Si on avait \(u_N\ne\alpha\), alors \(|u_{N+p}-\alpha|\ge k^p|u_N-\alpha|\to+\infty\) : contradiction. Donc \(u_N=\alpha\), puis \(u_n=f(\alpha)=\alpha\) pour tout \(n\ge N\).</details>
+
+<!-- ================= FEUILLE 15 ================= -->
+<h1 id="f15">Feuille 15 · Trigonométrie et fonctions réciproques</h1>
+<p class="pdfs">📄 <a href="../02_Analyse/pdf/Feuille_15.pdf">Énoncé</a></p>
+
+<h2 id="f15e1">Exercice 1 · sin, cos, tan <span class="hp">au programme</span></h2>
+<details><summary>Correction</summary>
+<strong>1.</strong> \(|\sin|\le1\), et sin est continue avec \(\sin(-\frac\pi2)=-1\), \(\sin\frac\pi2=1\) : par le TVI, \(\sin(\mathbb R)=[-1,1]\). Pas surjective (2 n'est pas atteint), pas injective (\(\sin0=\sin\pi\)). Avec \(\sin p-\sin q=2\cos\frac{p+q}2\sin\frac{p-q}2\) : \(\sin x_1=\sin x_2\iff\frac{x_2-x_1}2=k\pi\) ou \(\frac{x_1+x_2}2=\frac\pi2+k\pi\), soit \(x_2=x_1+2k\pi\) ou \(x_2=\pi-x_1+2k\pi\).<br>
+<strong>2.</strong> \(\sin(-\frac\pi2)=-1\), \(\sin0=0\), \(\sin\frac\pi3=\frac{\sqrt3}2\), \(\sin\frac{3\pi}4=\frac{\sqrt2}2\), \(\sin\frac{11\pi}6=-\frac12\), \(\sin3\pi=0\).<br>
+<strong>3.</strong> \(\cos(\mathbb R)=[-1,1]\) de même. Avec \(\cos p-\cos q=-2\sin\frac{p+q}2\sin\frac{p-q}2\) : \(x_2=x_1+2k\pi\) ou \(x_2=-x_1+2k\pi\).<br>
+<strong>4.</strong> \(\cos(-\pi)=-1\), \(\cos(-\frac{2\pi}3)=-\frac12\), \(\cos(-\frac\pi4)=\frac{\sqrt2}2\), \(\cos\frac\pi6=\frac{\sqrt3}2\), \(\cos2\pi=1\).<br>
+<strong>5.</strong> Sur \(]-\frac\pi2,\frac\pi2[\), tan est continue avec des limites \(-\infty\) et \(+\infty\) : surjective (TVI). \(\tan x_1=\tan x_2\iff\sin x_1\cos x_2-\cos x_1\sin x_2=0\iff\sin(x_1-x_2)=0\iff x_2=x_1+k\pi\). Pas injective : \(\tan0=\tan\pi\).<br>
+<strong>6.</strong> \(\lim_{(-\pi/2)^+}\tan=-\infty\), \(\tan(-\frac\pi4)=-1\), \(\tan0=0\), \(\tan\frac\pi6=\frac1{\sqrt3}\), \(\tan\frac\pi3=\sqrt3\), \(\lim_{(\pi/2)^-}\tan=+\infty\).</details>
+
+<h2 id="f15e2">Exercices 2 à 4 · arcsin, arccos, arctan <span class="hp">hors contrôle</span></h2>
+<details><summary>Correction rapide</summary>
+<strong>arcsin.</strong> \(\sin'=\cos&gt;0\) sur \(]-\frac\pi2,\frac\pi2[\) : sin est une bijection continue strictement croissante de \([-\frac\pi2,\frac\pi2]\) sur \([-1,1]\), et sa réciproque arcsin aussi. Valeurs : \(\arcsin(-\frac{\sqrt3}2)=-\frac\pi3\), \(\arcsin\frac12=\frac\pi6\), \(\arcsin(\sin\pi)=0\), \(\arcsin1=\frac\pi2\), \(\arcsin(\sin\frac{5\pi}4)=\arcsin(-\frac{\sqrt2}2)=-\frac\pi4\). \(\cos(\arcsin x)\ge0\) et \(\cos^2=1-\sin^2\), donc \(\cos(\arcsin x)=\sqrt{1-x^2}\). Dérivée : \(\arcsin'(x)=\frac1{\cos(\arcsin x)}=\frac1{\sqrt{1-x^2}}\) sur \(]-1,1[\). En \(\pm1\), \(\sin'(\pm\frac\pi2)=0\) : tangente verticale, pas dérivable.<br>
+<strong>arccos.</strong> Même méthode sur \([0,\pi]\) (décroissante). \(\arccos(-1)=\pi\), \(\arccos\frac{\sqrt2}2=\frac\pi4\), \(\arccos(\cos(-\frac\pi6))=\frac\pi6\), \(\arccos(\cos\frac{2\pi}3)=\frac{2\pi}3\). \(\sin(\arccos x)=\sqrt{1-x^2}\), \(\arccos'(x)=\frac{-1}{\sqrt{1-x^2}}\). \(\arccos+\arcsin\) a une dérivée nulle sur \(]-1,1[\) et vaut \(\frac\pi2\) en 0 ; par continuité, l'égalité vaut aussi en \(\pm1\).<br>
+<strong>arctan.</strong> Bijection de \(]-\frac\pi2,\frac\pi2[\) sur \(\mathbb R\). \(\arctan1=\frac\pi4\), \(\arctan(\tan\frac{2\pi}3)=\arctan(-\sqrt3)=-\frac\pi3\), limites \(-\frac\pi2\) et \(\frac\pi2\). \(\arctan'(x)=\frac1{1+\tan^2(\arctan x)}=\frac1{1+x^2}\). \(g(x)=\arctan x+\arctan\frac1x\) a une dérivée nulle sur \(]0,+\infty[\) et sur \(]-\infty,0[\) (deux intervalles séparés !), et \(g(1)=\frac\pi2\), \(g(-1)=-\frac\pi2\).</details>
+</div></body></html>
