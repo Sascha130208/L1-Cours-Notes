@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <title>Fonctions usuelles</title>
 <link rel="stylesheet" href="../style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="cours.css">
 </head>
 <body>
 <div class="topbar"><a href="../../index.html#analyse">← Sommaire</a><span>Analyse — Chapitre 4</span></div>
@@ -13,127 +18,138 @@
 
 <p>Ce chapitre construit rigoureusement le catalogue de fonctions que tu utilises depuis le lycée (ln, exp, puissances) et en ajoute de nouvelles : les réciproques circulaires (arccos, arcsin, arctan) et les fonctions hyperboliques (ch, sh, th) et leurs réciproques.</p>
 
+<div class="legend"><span class="tag def">DÉF</span> définition à savoir au mot près &nbsp; <span class="tag thm">THM</span> théorème ou propriété à savoir énoncer &nbsp; <span style="background:linear-gradient(transparent 58%,#fff176 58%)">surligné</span> = le mot important &nbsp; ✏️ = dessin du prof à recopier</div>
 <h2>1️⃣ Logarithme et exponentielle</h2>
 
-<div class="box info">
-<span class="box-title">📌 Proposition 1 — Le logarithme népérien</span>
-Il existe une unique fonction <code>ln : ]0,+∞[ → R</code> telle que <code>ln'(x) = 1/x</code> et <code>ln(1) = 0</code>. Elle vérifie, pour <code>a,b &gt; 0</code> :
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Proposition 1 — Le logarithme népérien</span>
+Il existe une unique fonction \(\ln : ]0,+\infty [ \to \mathbb{R}\) telle que \(\ln '(x) = 1/x\) et \(\ln (1) = 0\). Elle vérifie, pour \(a,b &gt; 0\) :
 <ol>
-<li><code>ln(ab) = ln a + ln b</code></li>
-<li><code>ln(1/a) = -ln a</code></li>
-<li><code>ln(aⁿ) = n ln a</code></li>
-<li><code>ln</code> est continue, <strong>strictement croissante</strong>, bijection de <code>]0,+∞[</code> sur <code>R</code></li>
-<li><code>lim(x→0) ln(1+x)/x = 1</code></li>
-<li><code>ln</code> est <strong>concave</strong> et <code>ln x ≤ x - 1</code></li>
+<li>\(\ln (ab) = \ln a + \ln b\)</li>
+<li>\(\ln (1/a) = -\ln a\)</li>
+<li>\(\ln (a^{n}) = n \ln a\)</li>
+<li>\(\ln\) est continue, <strong>strictement croissante</strong>, bijection de \(]0,+\infty [\) sur \(\mathbb{R}\)</li>
+<li>\(\lim _{x\to 0} \ln (1+x)/x = 1\)</li>
+<li>\(\ln\) est <strong>concave</strong> et \(\ln x \le x - 1\)</li>
 </ol>
 </div>
 <div class="box tip">
 <span class="box-title">💡 Logarithme en base a, logarithme décimal</span>
-<code>log_a(x) = ln(x)/ln(a)</code>, avec <code>log_a(a) = 1</code>. Le logarithme décimal <code>log₁₀</code> vérifie <code>x = 10^y ⟺ y = log₁₀(x)</code> ; le logarithme en base 2 (<code>log₂</code>) intervient beaucoup en informatique.
+\(\log _a(x) = \ln (x)/\ln (a)\), avec \(\log _a(a) = 1\). Le logarithme décimal \(\log _{10}\) vérifie \(x = 10^y \iff y = \log _{10}(x)\) ; le logarithme en base 2 (\(\log _{2}\)) intervient beaucoup en informatique.
 </div>
 
-<div class="box info">
-<span class="box-title">📌 Définition 1 — Exponentielle</span>
-<code>exp : R → ]0,+∞[</code> est la <strong>bijection réciproque</strong> de <code>ln</code>. On note aussi <code>eˣ</code>.
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définition 1 — Exponentielle</span>
+\(\exp : \mathbb{R} \to ]0,+\infty [\) est la <strong>bijection réciproque</strong> de \(\ln\). On note aussi \(e^{x}\).
 </div>
-<div class="box info">
-<span class="box-title">📌 Proposition 2</span>
-<code>exp(ln x) = x</code> pour <code>x&gt;0</code>, <code>ln(exp x) = x</code> pour tout <code>x</code> ; <code>exp(a+b) = exp(a)×exp(b)</code> ; <code>exp</code> continue, strictement croissante, <code>lim(-∞) exp = 0</code>, <code>lim(+∞) exp = +∞</code> ; <code>exp' = exp</code>, convexe, <code>exp x ≥ 1+x</code>.
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Proposition 2</span>
+\(\exp (\ln x) = x\) pour \(x&gt;0\), \(\ln (\exp x) = x\) pour tout \(x\) ; \(\exp (a+b) = \exp (a)\times \exp (b)\) ; \(\exp\) continue, strictement croissante, \(\lim _{-\infty } \exp = 0\), \(\lim _{+\infty } \exp = +\infty\) ; \(\exp ' = \exp\), convexe, \(\exp x \ge 1+x\).
 </div>
 
+<div class="dessins"><div class="dt">✏️ Les dessins du prof à recopier</div><div class="fgrid"><figure><img src="../Revision_Controle_Analyse/img/25nov_h9_aire.png" alt=""><figcaption>ln(x) = aire sous 1/t entre 1 et x</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/25nov_h9_ln.png" alt=""><figcaption>Graphe de ln</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/p62_allures.png" alt=""><figcaption>Allures de exp, ln, x et xᵃ</figcaption></figure></div></div>
 <h3>Puissances et comparaison des croissances</h3>
-<div class="box info">
-<span class="box-title">📌 Définition — Puissance réelle</span>
-Pour <code>a &gt; 0</code>, <code>b ∈ R</code> : <code>a^b = exp(b ln a)</code>. En particulier <code>√a = a^(1/2)</code>, <code>ⁿ√a = a^(1/n)</code>.
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définition — Puissance réelle</span>
+Pour \(a &gt; 0\), \(b \in \mathbb{R}\) : \(a^b = \exp (b \ln a)\). En particulier \(\sqrt{a} = a^{1/2}\), \(\sqrt[n]{a} = a^{1/n}\).
 </div>
 <div class="box warn">
 <span class="box-title">⚠️ Ne pas confondre</span>
-<code>x ↦ xᵃ</code> (fonction <strong>puissance</strong>, base variable) et <code>x ↦ aˣ</code> (fonction <strong>exponentielle de base a</strong>, exposant variable) — deux fonctions très différentes qui se ramènent toutes deux à <code>exp</code> via <code>aˣ = exp(x ln a)</code>.
+\(x \mapsto x^{a}\) (fonction <strong>puissance</strong>, base variable) et \(x \mapsto a^{x}\) (fonction <strong>exponentielle de base a</strong>, exposant variable) — deux fonctions très différentes qui se ramènent toutes deux à \(\exp\) via \(a^{x} = \exp (x \ln a)\).
 </div>
-<div class="box info">
-<span class="box-title">📌 Proposition 4 — Croissances comparées</span>
-<code>lim(x→+∞) ln(x)/x = 0</code> et <code>lim(x→+∞) exp(x)/x = +∞</code>.
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Proposition 4 — Croissances comparées</span>
+\(\lim _{x\to +\infty } \ln (x)/x = 0\) et \(\lim _{x\to +\infty } \exp (x)/x = +\infty\).
 </div>
 <div class="box tip">
 <span class="box-title">💡 Hiérarchie à retenir (en +∞)</span>
-<code>ln x ≪ x^a (a&gt;0) ≪ exp x</code> : le logarithme est toujours battu par n'importe quelle puissance positive de x, elle-même toujours battue par l'exponentielle. Combiné à la factorielle (chapitre 2 : <code>aⁿ/n! → 0</code>), c'est le classement complet des croissances comparées.
+\(\ln x \ll x^a (a&gt;0) \ll \exp x\) : le logarithme est toujours battu par n'importe quelle puissance positive de x, elle-même toujours battue par l'exponentielle. Combiné à la factorielle (chapitre 2 : \(a^{n}/n! \to 0\)), c'est le classement complet des croissances comparées.
 </div>
 
-<h2>2️⃣ Fonctions circulaires inverses</h2>
+
+<h2>📐 Rappels de trigonométrie (au programme du contrôle)</h2>
+<div class="box thm"><span class="box-title"><span class="tag thm">THM</span>Formules à connaître</span>
+\[\cos^2x+\sin^2x=1\]
+\[\begin{aligned}\cos(a+b)&=\cos a\cos b-\sin a\sin b\\ \sin(a+b)&=\sin a\cos b+\cos a\sin b\end{aligned}\]
+\(\tan x=\dfrac{\sin x}{\cos x}\), définie pour \(x\ne\frac{\pi}{2}+k\pi\), et \(\tan'x=1+\tan^2x=\dfrac{1}{\cos^2x}\).<br>
+<strong>\(\sin x=0\iff x=k\pi\)</strong> et <strong>\(\cos x=0\iff x=\frac{\pi}{2}+k\pi\)</strong>.
+</div>
+<table><tr><th>\(x\)</th><th>\(0\)</th><th>\(\frac{\pi}{6}\)</th><th>\(\frac{\pi}{4}\)</th><th>\(\frac{\pi}{3}\)</th><th>\(\frac{\pi}{2}\)</th></tr>
+<tr><td>\(\sin x\)</td><td>\(0\)</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}{2}\)</td><td>\(\frac{\sqrt3}{2}\)</td><td>\(1\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\(1\)</td><td>\(\frac{\sqrt3}{2}\)</td><td>\(\frac{\sqrt2}{2}\)</td><td>\(\frac12\)</td><td>\(0\)</td></tr>
+<tr><td>\(\tan x\)</td><td>\(0\)</td><td>\(\frac{1}{\sqrt3}\)</td><td>\(1\)</td><td>\(\sqrt3\)</td><td>—</td></tr></table>
+<div class="dessins"><div class="dt">✏️ Les dessins du prof à recopier</div><div class="fgrid"><figure><img src="../Revision_Controle_Analyse/img/p63_cercle.png" alt=""><figcaption>Cercle trigonométrique et angles remarquables</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/p66_tan_geom.png" alt=""><figcaption>Lecture géométrique de cos, sin, tan</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/p64_sin.png" alt=""><figcaption>Graphe de sin (restriction croissante en rouge)</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/p64_cos.png" alt=""><figcaption>Graphe de cos (restriction décroissante en rouge)</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/p66_tan.png" alt=""><figcaption>Graphe de tan</figcaption></figure></div></div>
+<h2>2️⃣ Fonctions circulaires inverses <span class="hp">hors contrôle</span></h2>
+<div class="box warn"><span class="box-title">⚠️ Pas au contrôle du 7 janvier</span>Le prof a dit que arcsin, arccos et arctan ne tombent pas. Tu peux sauter cette partie.</div>
 <div class="box warn">
 <span class="box-title">⚠️ Le problème de départ</span>
-<code>cos, sin, tan</code> ne sont <strong>pas injectives</strong> sur <code>R</code> (périodiques). Pour définir une réciproque, il faut d'abord les <strong>restreindre</strong> à un intervalle où elles sont bijectives — c'est exactement le principe du théorème de la bijection (chapitre 3).
+\(\cos , \sin , \tan\) ne sont <strong>pas injectives</strong> sur \(\mathbb{R}\) (périodiques). Pour définir une réciproque, il faut d'abord les <strong>restreindre</strong> à un intervalle où elles sont bijectives — c'est exactement le principe du théorème de la bijection (chapitre 3).
 </div>
 
 <h3>Arccosinus</h3>
-<div class="box info">
-<span class="box-title">📌 Définition</span>
-<code>cos : [0,π] → [-1,1]</code> est continue et strictement décroissante, donc bijective. Sa réciproque est <code>arccos : [-1,1] → [0,π]</code>.
-<pre><code>cos(arccos x) = x  pour x ∈ [-1,1]
-arccos(cos x) = x  pour x ∈ [0,π]  (⚠️ seulement sur [0,π] !)</code></pre>
-Dérivée : <code>arccos'(x) = -1/√(1-x²)</code> pour <code>x ∈ ]-1,1[</code>.
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définition</span>
+\(\cos : [0,\pi ] \to [-1,1]\) est continue et strictement décroissante, donc bijective. Sa réciproque est \(\arccos : [-1,1] \to [0,\pi ]\).
+<div>\[\begin{aligned}\cos(\arccos x)&=x\quad\text{pour }x\in[-1,1]\\ \arccos(\cos x)&=x\quad\text{pour }x\in[0,\pi]\ \text{ (seulement sur }[0,\pi]\text{ !)}\end{aligned}\]</div>
+Dérivée : \(\arccos '(x) = -1/\sqrt{1-x^{2}}\) pour \(x \in ]-1,1[\).
 </div>
 
 <h3>Arcsinus</h3>
-<div class="box info">
-<span class="box-title">📌 Définition</span>
-<code>sin : [-π/2, π/2] → [-1,1]</code> est bijective (strictement croissante). Sa réciproque : <code>arcsin : [-1,1] → [-π/2,π/2]</code>.
-<pre><code>sin(arcsin x) = x  pour x ∈ [-1,1]
-arcsin(sin x) = x  pour x ∈ [-π/2, π/2]</code></pre>
-Dérivée : <code>arcsin'(x) = 1/√(1-x²)</code> pour <code>x ∈ ]-1,1[</code>.
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définition</span>
+\(\sin : [-\pi /2, \pi /2] \to [-1,1]\) est bijective (strictement croissante). Sa réciproque : \(\arcsin : [-1,1] \to [-\pi /2,\pi /2]\).
+<div>\[\begin{aligned}\sin(\arcsin x)&=x\quad\text{pour }x\in[-1,1]\\ \arcsin(\sin x)&=x\quad\text{pour }x\in\left[-\tfrac{\pi}{2},\tfrac{\pi}{2}\right]\end{aligned}\]</div>
+Dérivée : \(\arcsin '(x) = 1/\sqrt{1-x^{2}}\) pour \(x \in ]-1,1[\).
 </div>
 
 <h3>Arctangente</h3>
-<div class="box info">
-<span class="box-title">📌 Définition</span>
-<code>tan : ]-π/2, π/2[ → R</code> est bijective. Sa réciproque : <code>arctan : R → ]-π/2, π/2[</code>.
-<pre><code>tan(arctan x) = x  pour tout x
-arctan(tan x) = x  pour x ∈ ]-π/2, π/2[</code></pre>
-Dérivée : <code>arctan'(x) = 1/(1+x²)</code>, pour tout <code>x ∈ R</code>.
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définition</span>
+\(\tan : ]-\pi /2, \pi /2[ \to \mathbb{R}\) est bijective. Sa réciproque : \(\arctan : \mathbb{R} \to ]-\pi /2, \pi /2[\).
+<div>\[\begin{aligned}\tan(\arctan x)&=x\quad\text{pour tout }x\\ \arctan(\tan x)&=x\quad\text{pour }x\in\left]-\tfrac{\pi}{2},\tfrac{\pi}{2}\right[\end{aligned}\]</div>
+Dérivée : \(\arctan '(x) = 1/(1+x^{2})\), pour tout \(x \in \mathbb{R}\).
 </div>
 <div class="box tip">
 <span class="box-title">💡 Méthode générale pour dériver ces fonctions</span>
-Toujours le même principe : partir de <code>cos(arccos x) = x</code>, dériver les deux côtés (dérivée d'une composée), isoler <code>arccos'(x)</code>, puis exprimer <code>sin(arccos x)</code> en fonction de <code>x</code> via <code>cos²+sin²=1</code>. C'est une démonstration-type à savoir refaire.
+Toujours le même principe : partir de \(\cos (\arccos x) = x\), dériver les deux côtés (dérivée d'une composée), isoler \(\arccos '(x)\), puis exprimer \(\sin (\arccos x)\) en fonction de \(x\) via \(\cos ^{2}+\sin ^{2}=1\). C'est une démonstration-type à savoir refaire.
 </div>
 <div class="box warn">
 <span class="box-title">⚠️ Piège classique aux exercices</span>
-<code>arccos(cos x) = x</code> n'est vrai <strong>que si x ∈ [0,π]</strong> ! Pour un <code>x</code> hors de cet intervalle, il faut d'abord le ramener dans <code>[0,π]</code> en utilisant la <code>2π</code>-périodicité et la parité de cos. Même remarque pour arcsin et arctan avec leurs intervalles respectifs.
+\(\arccos (\cos x) = x\) n'est vrai <strong>que si x ∈ [0,π]</strong> ! Pour un \(x\) hors de cet intervalle, il faut d'abord le ramener dans \([0,\pi ]\) en utilisant la \(2\pi\)-périodicité et la parité de cos. Même remarque pour arcsin et arctan avec leurs intervalles respectifs.
 </div>
 
 <h2>3️⃣ Fonctions hyperboliques et leurs réciproques</h2>
-<div class="box info">
-<span class="box-title">📌 Définitions — ch, sh, th</span>
-<pre><code>ch x = (eˣ + e⁻ˣ) / 2      (cosinus hyperbolique)
-sh x = (eˣ - e⁻ˣ) / 2      (sinus hyperbolique)
-th x = sh x / ch x          (tangente hyperbolique)</code></pre>
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définitions — ch, sh, th</span>
+<div>\[\begin{aligned}\operatorname{ch}x&=\frac{e^x+e^{-x}}{2}&&\text{(cosinus hyperbolique)}\\ \operatorname{sh}x&=\frac{e^x-e^{-x}}{2}&&\text{(sinus hyperbolique)}\\ \operatorname{th}x&=\frac{\operatorname{sh}x}{\operatorname{ch}x}&&\text{(tangente hyperbolique)}\end{aligned}\]</div>
 </div>
-<div class="box info">
-<span class="box-title">📌 Proposition 5 — Identité et dérivées fondamentales</span>
-<code>ch²x - sh²x = 1</code> (analogue hyperbolique de <code>cos²+sin²=1</code>) ; <code>ch' = sh</code>, <code>sh' = ch</code>, <code>th' = 1 - th² = 1/ch²</code>.
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Proposition 5 — Identité et dérivées fondamentales</span>
+\(\operatorname{ch} ^{2}x - \operatorname{sh} ^{2}x = 1\) (analogue hyperbolique de \(\cos ^{2}+\sin ^{2}=1\)) ; \(\operatorname{ch} ' = \operatorname{sh}\), \(\operatorname{sh} ' = \operatorname{ch}\), \(\operatorname{th} ' = 1 - \operatorname{th} ^{2} = 1/\operatorname{ch} ^{2}\).
 </div>
-<p><code>sh</code> et <code>th</code> sont bijectives sur <code>R</code> (impaires, strictement croissantes). <code>ch</code> restreinte à <code>[0,+∞[</code> est bijective vers <code>[1,+∞[</code>.</p>
+<p>\(\operatorname{sh}\) et \(\operatorname{th}\) sont bijectives sur \(\mathbb{R}\) (impaires, strictement croissantes). \(\operatorname{ch}\) restreinte à \([0,+\infty [\) est bijective vers \([1,+\infty [\).</p>
 <table>
 <tr><th>Fonction</th><th>Réciproque</th><th>Formule explicite</th><th>Dérivée de la réciproque</th></tr>
-<tr><td><code>ch|[0,+∞[</code></td><td><code>Argch : [1,+∞[ → [0,+∞[</code></td><td><code>ln(x + √(x²-1))</code></td><td><code>1/√(x²-1)</code>, x&gt;1</td></tr>
-<tr><td><code>sh</code></td><td><code>Argsh : R → R</code></td><td><code>ln(x + √(x²+1))</code></td><td><code>1/√(x²+1)</code></td></tr>
-<tr><td><code>th</code></td><td><code>Argth : ]-1,1[ → R</code></td><td><code>½ ln((1+x)/(1-x))</code></td><td><code>1/(1-x²)</code>, |x|&lt;1</td></tr>
+<tr><td>\(\operatorname{ch} |[0,+\infty [\)</td><td>\(\operatorname{Argch} : [1,+\infty [ \to [0,+\infty [\)</td><td>\(\ln (x + \sqrt{x^{2}-1})\)</td><td>\(1/\sqrt{x^{2}-1}\), x&gt;1</td></tr>
+<tr><td>\(\operatorname{sh}\)</td><td>\(\operatorname{Argsh} : \mathbb{R} \to \mathbb{R}\)</td><td>\(\ln (x + \sqrt{x^{2}+1})\)</td><td>\(1/\sqrt{x^{2}+1}\)</td></tr>
+<tr><td>\(\operatorname{th}\)</td><td>\(\operatorname{Argth} : ]-1,1[ \to \mathbb{R}\)</td><td>\(\tfrac12 \ln ((1+x)/(1-x))\)</td><td>\(1/(1-x^{2})\), |x|&lt;1</td></tr>
 </table>
 <div class="box tip">
 <span class="box-title">💡 Pourquoi "hyperboliques" ?</span>
-De même que <code>t ↦ (cos t, sin t)</code> décrit le cercle <code>x²+y²=1</code> (trigonométrie <strong>circulaire</strong>), la courbe <code>t ↦ (ch t, sh t)</code> décrit l'hyperbole <code>x²-y²=1</code> (trigonométrie <strong>hyperbolique</strong>) — c'est exactement ce que dit l'identité <code>ch²-sh²=1</code>.
+De même que \(t \mapsto (\cos t, \sin t)\) décrit le cercle \(x^{2}+y^{2}=1\) (trigonométrie <strong>circulaire</strong>), la courbe \(t \mapsto (\operatorname{ch} t, \operatorname{sh} t)\) décrit l'hyperbole \(x^{2}-y^{2}=1\) (trigonométrie <strong>hyperbolique</strong>) — c'est exactement ce que dit l'identité \(\operatorname{ch} ^{2}-\operatorname{sh} ^{2}=1\).
 </div>
 
 <h2>📊 Formulaire récapitulatif des dérivées (fonctions de ce chapitre)</h2>
 <table>
 <tr><th>Fonction</th><th>Dérivée</th><th>Domaine de validité</th></tr>
-<tr><td><code>ln x</code></td><td><code>1/x</code></td><td><code>x &gt; 0</code></td></tr>
-<tr><td><code>eˣ</code></td><td><code>eˣ</code></td><td><code>R</code></td></tr>
-<tr><td><code>arccos x</code></td><td><code>-1/√(1-x²)</code></td><td><code>]-1,1[</code></td></tr>
-<tr><td><code>arcsin x</code></td><td><code>1/√(1-x²)</code></td><td><code>]-1,1[</code></td></tr>
-<tr><td><code>arctan x</code></td><td><code>1/(1+x²)</code></td><td><code>R</code></td></tr>
-<tr><td><code>ch x</code></td><td><code>sh x</code></td><td><code>R</code></td></tr>
-<tr><td><code>sh x</code></td><td><code>ch x</code></td><td><code>R</code></td></tr>
-<tr><td><code>th x</code></td><td><code>1 - th²x = 1/ch²x</code></td><td><code>R</code></td></tr>
+<tr><td>\(\ln x\)</td><td>\(1/x\)</td><td>\(x &gt; 0\)</td></tr>
+<tr><td>\(e^{x}\)</td><td>\(e^{x}\)</td><td>\(\mathbb{R}\)</td></tr>
+<tr><td>\(\arccos x\)</td><td>\(-1/\sqrt{1-x^{2}}\)</td><td>\(]-1,1[\)</td></tr>
+<tr><td>\(\arcsin x\)</td><td>\(1/\sqrt{1-x^{2}}\)</td><td>\(]-1,1[\)</td></tr>
+<tr><td>\(\arctan x\)</td><td>\(1/(1+x^{2})\)</td><td>\(\mathbb{R}\)</td></tr>
+<tr><td>\(\operatorname{ch} x\)</td><td>\(\operatorname{sh} x\)</td><td>\(\mathbb{R}\)</td></tr>
+<tr><td>\(\operatorname{sh} x\)</td><td>\(\operatorname{ch} x\)</td><td>\(\mathbb{R}\)</td></tr>
+<tr><td>\(\operatorname{th} x\)</td><td>\(1 - \operatorname{th} ^{2}x = 1/\operatorname{ch} ^{2}x\)</td><td>\(\mathbb{R}\)</td></tr>
 </table>
 
 

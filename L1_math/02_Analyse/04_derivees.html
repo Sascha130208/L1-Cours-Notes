@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <title>Dérivée d'une fonction</title>
 <link rel="stylesheet" href="../style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="cours.css">
 </head>
 <body>
 <div class="topbar"><a href="../../index.html#analyse">← Sommaire</a><span>Analyse — Chapitre 5</span></div>
@@ -13,108 +18,108 @@
 
 <p>Dernier chapitre du bloc « 5 premiers chapitres » : on formalise la dérivée, on apprend à dériver n'importe quelle fonction usuelle, puis on établit les grands théorèmes (Rolle, accroissements finis) qui relient le signe de la dérivée au comportement global de la fonction.</p>
 
+<div class="legend"><span class="tag def">DÉF</span> définition à savoir au mot près &nbsp; <span class="tag thm">THM</span> théorème ou propriété à savoir énoncer &nbsp; <span style="background:linear-gradient(transparent 58%,#fff176 58%)">surligné</span> = le mot important &nbsp; ✏️ = dessin du prof à recopier</div>
 <h2>1️⃣ Dérivée en un point</h2>
-<div class="box info">
-<span class="box-title">📌 Définition 1 — Dérivabilité</span>
-<code>f</code> est <strong>dérivable en x₀</strong> si le taux d'accroissement <code>(f(x)-f(x₀))/(x-x₀)</code> a une limite finie quand <code>x → x₀</code>. Cette limite s'appelle le <strong>nombre dérivé</strong> <code>f'(x₀)</code> :
-<pre><code>f'(x₀) = lim(x→x₀) [f(x) - f(x₀)] / (x - x₀)
-       = lim(h→0)  [f(x₀+h) - f(x₀)] / h</code></pre>
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définition 1 — Dérivabilité</span>
+\(f\) est <strong>dérivable en x₀</strong> si le taux d'accroissement \((f(x)-f(x_{0}))/(x-x_{0})\) a une limite finie quand \(x \to x_{0}\). Cette limite s'appelle le <strong>nombre dérivé</strong> \(f'(x_{0})\) :
+<div>\[\begin{aligned}f'(x_0)&=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}\\&=\lim_{h\to 0}\frac{f(x_0+h)-f(x_0)}{h}\end{aligned}\]</div>
 </div>
 <div class="box tip">
 <span class="box-title">💡 Interprétation géométrique — la tangente</span>
-<code>f'(x₀)</code> est le coefficient directeur de la <strong>tangente</strong> au graphe de <code>f</code> au point <code>(x₀, f(x₀))</code>. Équation de la tangente : <code>y = (x-x₀)f'(x₀) + f(x₀)</code>.
+\(f'(x_{0})\) est le coefficient directeur de la <strong>tangente</strong> au graphe de \(f\) au point \((x_{0}, f(x_{0}))\). Équation de la tangente : \(y = (x-x_{0})f'(x_{0}) + f(x_{0})\).
 </div>
 
-<div class="box info">
-<span class="box-title">📌 Proposition 1 — Écriture avec un développement</span>
-<code>f</code> est dérivable en <code>x₀</code> ssi il existe <code>ℓ ∈ R</code> et une fonction <code>ε</code> avec <code>ε(x) → 0</code> quand <code>x → x₀</code>, telles que <code>f(x) = f(x₀) + (x-x₀)ℓ + (x-x₀)ε(x)</code>.
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Proposition 1 — Écriture avec un développement</span>
+\(f\) est dérivable en \(x_{0}\) ssi il existe \(\ell \in \mathbb{R}\) et une fonction \(\varepsilon\) avec \(\varepsilon (x) \to 0\) quand \(x \to x_{0}\), telles que \(f(x) = f(x_{0}) + (x-x_{0})\ell + (x-x_{0})\varepsilon (x)\).
 </div>
-<div class="box info">
-<span class="box-title">📌 Proposition 2 — Dérivable ⇒ continue</span>
-Si <code>f</code> est dérivable en <code>x₀</code>, alors <code>f</code> est continue en <code>x₀</code>.
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Proposition 2 — Dérivable ⇒ continue</span>
+Si \(f\) est dérivable en \(x_{0}\), alors \(f\) est continue en \(x_{0}\).
 </div>
 <div class="box warn">
 <span class="box-title">⚠️ La réciproque est fausse !</span>
-<code>f(x) = |x|</code> est continue en 0 mais pas dérivable en 0 : le taux d'accroissement vaut <code>+1</code> à droite et <code>-1</code> à gauche — deux « demi-tangentes » de directions différentes, pas de tangente unique.
+\(f(x) = |x|\) est continue en 0 mais pas dérivable en 0 : le taux d'accroissement vaut \(+1\) à droite et \(-1\) à gauche — deux « demi-tangentes » de directions différentes, pas de tangente unique.
 </div>
 
+<div class="dessins"><div class="dt">✏️ Les dessins du prof à recopier</div><div class="fgrid"><figure><img src="../Revision_Controle_Analyse/img/21oct_h1_tangente.png" alt=""><figcaption>f'(a) = pente de la tangente, limite des pentes des cordes</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/21oct_h2_racine.png" alt=""><figcaption>√x en 0 : tangente verticale, pas dérivable</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/21oct_h3_abs.png" alt=""><figcaption>|x| : continue en 0 mais pas dérivable</figcaption></figure></div></div>
 <h2>2️⃣ Calcul des dérivées</h2>
-<div class="box info">
-<span class="box-title">📌 Proposition 3 — Opérations</span>
-<pre><code>(f+g)' = f'+g'          (λf)' = λf'          (f×g)' = f'g + fg'
-(1/f)' = -f'/f²  (f(x)≠0)      (f/g)' = (f'g - fg')/g²  (g(x)≠0)</code></pre>
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Proposition 3 — Opérations</span>
+<div>\[\begin{aligned}(f+g)'&=f'+g'\\ (\lambda f)'&=\lambda f'\\ (fg)'&=f'g+fg'\\ \Big(\frac1f\Big)'&=-\frac{f'}{f^2}\quad(f\ne0)\\ \Big(\frac fg\Big)'&=\frac{f'g-fg'}{g^2}\quad(g\ne0)\end{aligned}\]</div>
 </div>
 
 <h3>Formulaire des dérivées usuelles</h3>
 <table>
-<tr><th>Fonction</th><th>Dérivée</th><th>Composée <code>u(x)</code></th><th>Dérivée de la composée</th></tr>
-<tr><td><code>xⁿ</code></td><td><code>nx^(n-1)</code></td><td><code>uⁿ</code></td><td><code>nu'u^(n-1)</code></td></tr>
-<tr><td><code>1/x</code></td><td><code>-1/x²</code></td><td><code>1/u</code></td><td><code>-u'/u²</code></td></tr>
-<tr><td><code>√x</code></td><td><code>1/(2√x)</code></td><td><code>√u</code></td><td><code>u'/(2√u)</code></td></tr>
-<tr><td><code>xᵃ</code></td><td><code>ax^(a-1)</code></td><td><code>uᵃ</code></td><td><code>au'u^(a-1)</code></td></tr>
-<tr><td><code>eˣ</code></td><td><code>eˣ</code></td><td><code>eᵘ</code></td><td><code>u'eᵘ</code></td></tr>
-<tr><td><code>ln x</code></td><td><code>1/x</code></td><td><code>ln u</code></td><td><code>u'/u</code></td></tr>
-<tr><td><code>cos x</code></td><td><code>-sin x</code></td><td><code>cos u</code></td><td><code>-u'sin u</code></td></tr>
-<tr><td><code>sin x</code></td><td><code>cos x</code></td><td><code>sin u</code></td><td><code>u'cos u</code></td></tr>
-<tr><td><code>tan x</code></td><td><code>1+tan²x = 1/cos²x</code></td><td><code>tan u</code></td><td><code>u'(1+tan²u)</code></td></tr>
+<tr><th>Fonction</th><th>Dérivée</th><th>Composée \(u(x)\)</th><th>Dérivée de la composée</th></tr>
+<tr><td>\(x^{n}\)</td><td>\(nx^{n-1}\)</td><td>\(u^{n}\)</td><td>\(nu'u^{n-1}\)</td></tr>
+<tr><td>\(1/x\)</td><td>\(-1/x^{2}\)</td><td>\(1/u\)</td><td>\(-u'/u^{2}\)</td></tr>
+<tr><td>\(\sqrt{x}\)</td><td>\(1/(2\sqrt{x})\)</td><td>\(\sqrt{u}\)</td><td>\(u'/(2\sqrt{u})\)</td></tr>
+<tr><td>\(x^{a}\)</td><td>\(ax^{a-1}\)</td><td>\(u^{a}\)</td><td>\(au'u^{a-1}\)</td></tr>
+<tr><td>\(e^{x}\)</td><td>\(e^{x}\)</td><td>\(e^{u}\)</td><td>\(u'e^{u}\)</td></tr>
+<tr><td>\(\ln x\)</td><td>\(1/x\)</td><td>\(\ln u\)</td><td>\(u'/u\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\(-\sin x\)</td><td>\(\cos u\)</td><td>\(-u'\sin u\)</td></tr>
+<tr><td>\(\sin x\)</td><td>\(\cos x\)</td><td>\(\sin u\)</td><td>\(u'\cos u\)</td></tr>
+<tr><td>\(\tan x\)</td><td>\(1+\tan ^{2}x = 1/\cos ^{2}x\)</td><td>\(\tan u\)</td><td>\(u'(1+\tan ^{2}u)\)</td></tr>
 </table>
 <div class="box tip">
 <span class="box-title">💡 Astuce mémo</span>
-Toutes les formules pour <code>xⁿ</code>, <code>1/x</code>, <code>√x</code>, <code>xᵃ</code> découlent en fait d'une seule : <code>xᵃ = e^(a ln x)</code>, dérivée par composition. Si tu dois dériver une fonction avec un <strong>exposant variable</strong> (ex. <code>2ˣ</code>), repasse toujours par la forme exponentielle : <code>2ˣ = e^(x ln 2)</code>, donc <code>(2ˣ)' = ln(2)·2ˣ</code>.
+Toutes les formules pour \(x^{n}\), \(1/x\), \(\sqrt{x}\), \(x^{a}\) découlent en fait d'une seule : \(x^{a} = e^{a \ln x}\), dérivée par composition. Si tu dois dériver une fonction avec un <strong>exposant variable</strong> (ex. \(2^{x}\)), repasse toujours par la forme exponentielle : \(2^{x} = e^{x \ln 2}\), donc \((2^{x})' = \ln (2)\cdot 2^{x}\).
 </div>
 
 <h3>Dérivée d'une composée</h3>
-<div class="box info">
-<span class="box-title">📌 Proposition 4</span>
-Si <code>f</code> dérivable en <code>x</code> et <code>g</code> dérivable en <code>f(x)</code>, alors <code>g∘f</code> est dérivable en <code>x</code> :
-<pre><code>(g∘f)'(x) = g'(f(x)) · f'(x)</code></pre>
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Proposition 4</span>
+Si \(f\) dérivable en \(x\) et \(g\) dérivable en \(f(x)\), alors \(g\circ f\) est dérivable en \(x\) :
+<div>\[(g\circ f)'(x)=g'\big(f(x)\big)\cdot f'(x)\]</div>
 </div>
 
 <h3>Dérivée de la bijection réciproque</h3>
-<div class="box info">
-<span class="box-title">📌 Corollaire 1</span>
-Si <code>f : I → J</code> est dérivable et bijective, et <code>f'</code> ne s'annule pas, alors <code>f⁻¹</code> est dérivable et :
-<pre><code>(f⁻¹)'(x) = 1 / f'(f⁻¹(x))</code></pre>
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Corollaire 1</span>
+Si \(f : I \to J\) est dérivable et bijective, et \(f'\) ne s'annule pas, alors \(f^{-1}\) est dérivable et :
+<div>\[(f^{-1})'(x)=\frac{1}{f'\big(f^{-1}(x)\big)}\]</div>
 </div>
 <div class="box tip">
 <span class="box-title">💡 Méthode pour retrouver la formule sans l'apprendre par cœur</span>
-Pars de <code>f(g(x)) = x</code> (avec <code>g = f⁻¹</code>), dérive les deux côtés (composée à gauche) : <code>f'(g(x))·g'(x) = 1</code>, donc <code>g'(x) = 1/f'(g(x))</code>. C'est exactement la méthode déjà utilisée au chapitre 4 pour dériver arccos, arcsin, arctan.
+Pars de \(f(g(x)) = x\) (avec \(g = f^{-1}\)), dérive les deux côtés (composée à gauche) : \(f'(g(x))\cdot g'(x) = 1\), donc \(g'(x) = 1/f'(g(x))\). C'est exactement la méthode déjà utilisée au chapitre 4 pour dériver arccos, arcsin, arctan.
 </div>
 
 <h3>Dérivées successives</h3>
-<div class="box info">
-<span class="box-title">📌 Définition — f⁽ⁿ⁾</span>
-<code>f⁽⁰⁾=f</code>, <code>f⁽¹⁾=f'</code>, <code>f⁽²⁾=f''</code>, et <code>f⁽ⁿ⁺¹⁾ = (f⁽ⁿ⁾)'</code>. Si <code>f⁽ⁿ⁾</code> existe, <code>f</code> est dite <strong>n fois dérivable</strong>.
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définition — f⁽ⁿ⁾</span>
+\(f^{(0)}=f\), \(f^{(1)}=f'\), \(f^{(2)}=f''\), et \(f^{(n+1)} = (f^{(n)})'\). Si \(f^{(n)}\) existe, \(f\) est dite <strong>n fois dérivable</strong>.
 </div>
-<div class="box info">
-<span class="box-title">📌 Théorème 1 — Formule de Leibniz</span>
-<code>(f·g)⁽ⁿ⁾ = Σ(k=0 à n) C(n,k) f⁽ⁿ⁻ᵏ⁾ · g⁽ᵏ⁾</code>
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Théorème 1 — Formule de Leibniz</span>
+\((f\cdot g)^{(n)} = \sum _{k=0}^{n} \binom{n}{k} f^{(n-k)} \cdot g^{(k)}\)
 </div>
 <div class="box tip">
 <span class="box-title">💡 C'est le binôme de Newton, en version dérivées</span>
-Mêmes coefficients binomiaux <code>C(n,k)</code>. Pour <code>n=1</code> : on retrouve <code>(fg)' = f'g+fg'</code>. Utile quand l'une des deux fonctions a des dérivées qui s'annulent au bout d'un moment (comme un polynôme).
+Mêmes coefficients binomiaux \(\binom{n}{k}\). Pour \(n=1\) : on retrouve \((fg)' = f'g+fg'\). Utile quand l'une des deux fonctions a des dérivées qui s'annulent au bout d'un moment (comme un polynôme).
 </div>
 
 <h2>3️⃣ Extremum local, théorème de Rolle</h2>
-<div class="box info">
-<span class="box-title">📌 Définition 3</span>
-<code>x₀</code> est un <strong>point critique</strong> si <code>f'(x₀)=0</code>. <code>f</code> a un <strong>maximum local</strong> en <code>x₀</code> s'il existe un intervalle <code>J</code> contenant <code>x₀</code> tel que <code>f(x) ≤ f(x₀)</code> pour tout <code>x</code> proche. Idem minimum local (avec ≥). <strong>Extremum</strong> = maximum ou minimum local.
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définition 3</span>
+\(x_{0}\) est un <strong>point critique</strong> si \(f'(x_{0})=0\). \(f\) a un <strong>maximum local</strong> en \(x_{0}\) s'il existe un intervalle \(J\) contenant \(x_{0}\) tel que \(f(x) \le f(x_{0})\) pour tout \(x\) proche. Idem minimum local (avec ≥). <strong>Extremum</strong> = maximum ou minimum local.
 </div>
-<div class="box info">
-<span class="box-title">📌 Théorème 2</span>
-Si <code>f</code> dérivable sur un <strong>intervalle ouvert</strong> et admet un extremum local en <code>x₀</code>, alors <code>f'(x₀) = 0</code>.
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Théorème 2</span>
+Si \(f\) dérivable sur un <strong>intervalle ouvert</strong> et admet un extremum local en \(x_{0}\), alors \(f'(x_{0}) = 0\).
 </div>
 <div class="box warn">
 <span class="box-title">⚠️ Deux pièges classiques</span>
 <ol>
-<li><strong>La réciproque est fausse</strong> : <code>f(x)=x³</code> vérifie <code>f'(0)=0</code> mais 0 n'est ni un max ni un min local (point d'inflexion). Point critique ⇏ extremum.</li>
-<li><strong>L'intervalle doit être ouvert.</strong> Sur <code>[a,b]</code>, un extremum peut se trouver <strong>aux bords</strong> sans que la dérivée s'y annule — il faut toujours comparer les valeurs aux points critiques <em>et</em> aux extrémités a, b.</li>
+<li><strong>La réciproque est fausse</strong> : \(f(x)=x^{3}\) vérifie \(f'(0)=0\) mais 0 n'est ni un max ni un min local (point d'inflexion). Point critique ⇏ extremum.</li>
+<li><strong>L'intervalle doit être ouvert.</strong> Sur \([a,b]\), un extremum peut se trouver <strong>aux bords</strong> sans que la dérivée s'y annule — il faut toujours comparer les valeurs aux points critiques <em>et</em> aux extrémités a, b.</li>
 </ol>
 </div>
 
-<div class="box info">
-<span class="box-title">📌 Théorème 3 — Théorème de Rolle</span>
-Si <code>f</code> est continue sur <code>[a,b]</code>, dérivable sur <code>]a,b[</code>, et <code>f(a) = f(b)</code>, alors <strong>il existe c ∈ ]a,b[ tel que f'(c) = 0</strong>.
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Théorème 3 — Théorème de Rolle</span>
+Si \(f\) est continue sur \([a,b]\), dérivable sur \(]a,b[\), et \(f(a) = f(b)\), alors <strong>il existe c ∈ ]a,b[ tel que f'(c) = 0</strong>.
 </div>
 <div class="box tip">
 <span class="box-title">💡 Interprétation géométrique</span>
@@ -122,53 +127,56 @@ Si une courbe part et revient à la même hauteur, il y a forcément un point o�
 </div>
 <div class="box tip">
 <span class="box-title">📝 Application — les racines de P et P'</span>
-Si <code>P</code> a <code>n</code> racines réelles distinctes <code>α₁ &lt; ... &lt; αₙ</code>, alors <code>P'</code> a au moins <code>n-1</code> racines réelles distinctes (une entre chaque paire de racines consécutives de <code>P</code>, par Rolle appliqué <code>n-1</code> fois).
+Si \(P\) a \(n\) racines réelles distinctes \(\alpha _{1} &lt; \ldots &lt; \alpha _{n}\), alors \(P'\) a au moins \(n-1\) racines réelles distinctes (une entre chaque paire de racines consécutives de \(P\), par Rolle appliqué \(n-1\) fois).
 </div>
 
+<div class="dessins"><div class="dt">✏️ Les dessins du prof à recopier</div><div class="fgrid"><figure><img src="../Revision_Controle_Analyse/img/25nov_h1_extrema.png" alt=""><figcaption>Maxima locaux (bleu) et minima locaux (orange)</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/21oct_h9_maxlocal.png" alt=""><figcaption>Max local en a ⇒ f'(a) = 0 (pentes ≥ 0 à gauche, ≤ 0 à droite)</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/21oct_h8_cube.png" alt=""><figcaption>x³ : f'(0) = 0 mais pas d'extremum</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/25nov_h2_rolle.png" alt=""><figcaption>Théorème de Rolle : f(a) = f(b) ⇒ tangente horizontale en c</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/25nov_h2_rolle_contre.png" alt=""><figcaption>Contre-exemple si f(a) ≠ f(b)</figcaption></figure></div></div>
 <h2>4️⃣ Théorème des accroissements finis (TAF)</h2>
-<div class="box info">
-<span class="box-title">📌 Théorème 4 — TAF</span>
-Si <code>f</code> continue sur <code>[a,b]</code>, dérivable sur <code>]a,b[</code>, alors il existe <code>c ∈ ]a,b[</code> tel que :
-<pre><code>f(b) - f(a) = f'(c) · (b - a)</code></pre>
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Théorème 4 — TAF</span>
+Si \(f\) continue sur \([a,b]\), dérivable sur \(]a,b[\), alors il existe \(c \in ]a,b[\) tel que :
+<div>\[f(b)-f(a)=f'(c)\,(b-a)\]</div>
 </div>
 <div class="box tip">
 <span class="box-title">💡 Rolle est un cas particulier du TAF</span>
-Le TAF généralise Rolle (qui correspond au cas <code>f(a)=f(b)</code>). Géométriquement : il existe un point où la tangente est <strong>parallèle à la corde</strong> (AB).
+Le TAF généralise Rolle (qui correspond au cas \(f(a)=f(b)\)). Géométriquement : il existe un point où la tangente est <strong>parallèle à la corde</strong> (AB).
 </div>
 
+<div class="dessins"><div class="dt">✏️ Les dessins du prof à recopier</div><div class="fgrid"><figure><img src="../Revision_Controle_Analyse/img/p55_taf.png" alt=""><figcaption>TAF : tangente en c parallèle à la corde AB</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/25nov_h4_taf.png" alt=""><figcaption>TAF (cours du 25/11)</figcaption></figure></div></div>
 <h3>Lien croissance / signe de la dérivée</h3>
-<div class="box info">
-<span class="box-title">📌 Corollaire 2 — À connaître par cœur</span>
-Pour <code>f</code> continue sur <code>[a,b]</code>, dérivable sur <code>]a,b[</code> :
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Corollaire 2 — À connaître par cœur</span>
+Pour \(f\) continue sur \([a,b]\), dérivable sur \(]a,b[\) :
 <ul>
-<li><code>f' ≥ 0 sur ]a,b[ ⟺ f croissante</code></li>
-<li><code>f' ≤ 0 sur ]a,b[ ⟺ f décroissante</code></li>
-<li><code>f' = 0 sur ]a,b[ ⟺ f constante</code></li>
-<li><code>f' &gt; 0 sur ]a,b[ ⟹ f strictement croissante</code> (implication seule, pas équivalence !)</li>
+<li>\(f' \ge 0 \text{ sur } ]a,b[ \iff f \text{ croissante}\)</li>
+<li>\(f' \le 0 \text{ sur } ]a,b[ \iff f \text{ décroissante}\)</li>
+<li>\(f' = 0 \text{ sur } ]a,b[ \iff f \text{ constante}\)</li>
+<li>\(f' &gt; 0 \text{ sur } ]a,b[ \implies f \text{ strictement croissante}\) (implication seule, pas équivalence !)</li>
 </ul>
 </div>
 <div class="box warn">
 <span class="box-title">⚠️ La réciproque de "f' > 0 ⇒ strict." est fausse</span>
-<code>f(x) = x³</code> est strictement croissante sur R, pourtant <code>f'(0) = 0</code>. Une dérivée positive suffit pour la stricte croissance, mais n'est pas nécessaire (elle peut s'annuler en des points isolés).
+\(f(x) = x^{3}\) est strictement croissante sur \(\mathbb{R}\), pourtant \(f'(0) = 0\). Une dérivée positive suffit pour la stricte croissance, mais n'est pas nécessaire (elle peut s'annuler en des points isolés).
 </div>
 
-<div class="box info">
-<span class="box-title">📌 Corollaire 3 — Inégalité des accroissements finis (IAF)</span>
-Si <code>|f'(x)| ≤ M</code> pour tout <code>x ∈ I</code>, alors <code>∀x,y ∈ I, |f(x) - f(y)| ≤ M|x-y|</code>.
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Corollaire 3 — Inégalité des accroissements finis (IAF)</span>
+Si \(|f'(x)| \le M\) pour tout \(x \in I\), alors \(\forall x,y \in I, |f(x) - f(y)| \le M|x-y|\).
 </div>
 <div class="box tip">
 <span class="box-title">📝 Exemple emblématique</span>
-Pour <code>f = sin</code>, <code>|f'| = |cos| ≤ 1</code>, donc <code>|sin x - sin y| ≤ |x-y|</code> pour tous <code>x,y</code>. En particulier avec <code>y=0</code> : <code>|sin x| ≤ |x|</code> — une inégalité omniprésente pour majorer des expressions contenant sin près de 0 (théorème des gendarmes).
+Pour \(f = \sin\), \(|f'| = |\cos | \le 1\), donc \(|\sin x - \sin y| \le |x-y|\) pour tous \(x,y\). En particulier avec \(y=0\) : \(|\sin x| \le |x|\) — une inégalité omniprésente pour majorer des expressions contenant sin près de 0 (théorème des gendarmes).
 </div>
 
+<div class="dessins"><div class="dt">✏️ Les dessins du prof à recopier</div><div class="fgrid"><figure><img src="../Revision_Controle_Analyse/img/25nov_h7_cube.png" alt=""><figcaption>x³ strictement croissante, f'(0) = 0</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/25nov_h7_inverse.png" alt=""><figcaption>1/x : f' &lt; 0 mais pas décroissante sur ℝ* (pas un intervalle)</figcaption></figure></div></div>
 <h3>Règle de l'Hospital</h3>
-<div class="box info">
-<span class="box-title">📌 Corollaire 4 — Règle de l'Hospital</span>
-Si <code>f(x₀)=g(x₀)=0</code>, <code>g'</code> ne s'annule pas près de <code>x₀</code> (sauf en x₀), et <code>lim(x→x₀) f'(x)/g'(x) = ℓ</code>, alors <code>lim(x→x₀) f(x)/g(x) = ℓ</code>.
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Corollaire 4 — Règle de l'Hospital</span>
+Si \(f(x_{0})=g(x_{0})=0\), \(g'\) ne s'annule pas près de \(x_{0}\) (sauf en x₀), et \(\lim _{x\to x_{0}} f'(x)/g'(x) = \ell\), alors \(\lim _{x\to x_{0}} f(x)/g(x) = \ell\).
 </div>
 <div class="box tip">
 <span class="box-title">💡 Pour lever une forme indéterminée 0/0</span>
-C'est l'outil réflexe pour calculer une limite du type <code>0/0</code> : on dérive séparément le numérateur et le dénominateur. Exemple : <code>lim(x→1) ln(x²+x-1)/ln(x) = lim (2x+1)/(x²+x-1) × x = 3</code>.
+C'est l'outil réflexe pour calculer une limite du type \(0/0\) : on dérive séparément le numérateur et le dénominateur. Exemple : \(\lim _{x\to 1} \ln (x^{2}+x-1)/\ln (x) = \lim (2x+1)/(x^{2}+x-1) \times x = 3\).
 </div>
 
 <h2>📊 Récapitulatif — la chaîne logique du chapitre</h2>

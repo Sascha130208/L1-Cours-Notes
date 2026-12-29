@@ -1,0 +1,23 @@
+/* Style des cours d'analyse : LaTeX, couleurs de la fiche, mobile */
+html{-webkit-text-size-adjust:100%}
+.page{max-width:860px;overflow-wrap:break-word}
+.box{overflow-x:auto}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 2px;margin:.6em 0}
+table{display:block;overflow-x:auto;max-width:100%}
+.box.def{background:#f1f8f1;border-color:#2e7d32;color:#1b3a1d}
+.box.def .box-title{color:#2e7d32}
+.box.thm{background:#fdf3f3;border-color:#c62828;color:#3d1616}
+.box.thm .box-title{color:#c62828}
+.box.def strong,.box.thm strong,.box.def b,.box.thm b{background:linear-gradient(transparent 58%,#fff176 58%);padding:0 2px}
+.tag{display:inline-block;font-size:.72em;font-weight:700;color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:2px;letter-spacing:.3px}
+.tag.def{background:#2e7d32}.tag.thm{background:#c62828}
+.legend{font-size:.9em;margin:10px 0 18px;padding:8px 12px;border:1px dashed #aaa;border-radius:8px;background:#fff}
+.dessins{margin:1.2em 0 1.6em;padding:10px 12px;border:1px solid #f0c999;background:#fffaf2;border-radius:8px}
+.dessins>.dt{font-weight:700;color:#b45f06;margin-bottom:8px}
+.dessins .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.dessins figure{margin:0;background:#fff;border:1px solid #e3e3e3;border-radius:6px;padding:6px;text-align:center}
+.dessins img{max-width:100%;max-height:240px;object-fit:contain}
+.dessins figcaption{font-size:.82em;color:#555;margin-top:4px}
+.hp{display:inline-block;font-size:.75em;font-weight:700;background:#eee;color:#555;border-radius:4px;padding:1px 6px;vertical-align:2px}
+@media (max-width:600px){.page{padding-left:12px;padding-right:12px}.box{padding:12px 12px}.katex{font-size:1.02em}}

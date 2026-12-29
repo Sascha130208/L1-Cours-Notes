@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <title>Les nombres réels</title>
 <link rel="stylesheet" href="../style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="cours.css">
 </head>
 <body>
 <div class="topbar"><a href="../../index.html#analyse">← Sommaire</a><span>Analyse — Chapitre 1</span></div>
@@ -13,110 +18,113 @@
 
 <p>Ce chapitre pose les fondations de tout le cours d'analyse : qu'est-ce qu'un nombre réel, comment le manipuler (ordre, valeur absolue, partie entière), et la notion-clé de <strong>borne supérieure</strong> qui remplace le maximum quand celui-ci n'existe pas.</p>
 
+<div class="legend"><span class="tag def">DÉF</span> définition à savoir au mot près &nbsp; <span class="tag thm">THM</span> théorème ou propriété à savoir énoncer &nbsp; <span style="background:linear-gradient(transparent 58%,#fff176 58%)">surligné</span> = le mot important &nbsp; ✏️ = dessin du prof à recopier</div>
 <h2>❓ Pourquoi ce chapitre</h2>
 <div class="box tip">
 <span class="box-title">💡 Le fil rouge du cours</span>
-Deux exemples très simples guident tout le chapitre : les nombres <code>√10</code> et <code>1,10^(1/12)</code>. On va apprendre à montrer que <code>√10</code> n'est pas rationnel, puis à l'encadrer entre deux entiers consécutifs — les outils qu'on construit ici (suites, limites, fonctions continues) serviront ensuite à en calculer des centaines de décimales.
+Deux exemples très simples guident tout le chapitre : les nombres \(\sqrt{10}\) et \(1,10^{1/12}\). On va apprendre à montrer que \(\sqrt{10}\) n'est pas rationnel, puis à l'encadrer entre deux entiers consécutifs — les outils qu'on construit ici (suites, limites, fonctions continues) serviront ensuite à en calculer des centaines de décimales.
 </div>
 
-<h2>1️⃣ L'ensemble des rationnels Q</h2>
-<div class="box info">
-<span class="box-title">📌 Définition — Nombres rationnels</span>
-<code>Q = { p/q | p ∈ Z, q ∈ N* }</code>
+<h2>1️⃣ L'ensemble des rationnels \(\mathbb{Q}\)</h2>
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définition — Nombres rationnels</span>
+\(\mathbb{Q} = \{ p/q | p \in \mathbb{Z}, q \in \mathbb{N}^* \}\)
 </div>
-<p>Les nombres décimaux (de la forme <code>a/10ⁿ</code> avec <code>a ∈ Z</code>, <code>n ∈ N</code>) sont des exemples de rationnels.</p>
+<p>Les nombres décimaux (de la forme \(a/10^{n}\) avec \(a \in \mathbb{Z}\), \(n \in \mathbb{N}\)) sont des exemples de rationnels.</p>
 
-<div class="box info">
-<span class="box-title">📌 Proposition 1</span>
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Proposition 1</span>
 Un nombre est rationnel <strong>si et seulement s'il</strong> admet une écriture décimale périodique ou finie.
 </div>
-<p>Exemple : <code>3/5 = 0,6</code> (finie), <code>1/3 = 0,333...</code> (périodique).</p>
+<p>Exemple : \(3/5 = 0,6\) (finie), \(1/3 = 0,333\ldots\) (périodique).</p>
 
 <h3>√2 n'est pas rationnel</h3>
-<div class="box info">
-<span class="box-title">📌 Proposition 2</span>
-<code>√2 ∉ Q</code>
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Proposition 2</span>
+\(\sqrt{2} \notin \mathbb{Q}\)
 </div>
 <div class="box tip">
 <span class="box-title">📝 Démonstration (par l'absurde) — à connaître par cœur</span>
-Supposons par l'absurde que <code>√2 ∈ Q</code>. Alors il existe <code>p ∈ Z</code>, <code>q ∈ N*</code> <strong>premiers entre eux</strong> (fraction irréductible) tels que <code>√2 = p/q</code>.<br><br>
-En élevant au carré : <code>2q² = p²</code>. Donc <code>p²</code> est pair, donc <code>p</code> est pair (si p était impair, p² serait impair). On écrit <code>p = 2p'</code>.<br><br>
-En remplaçant : <code>2q² = 4p'²</code>, donc <code>q² = 2p'²</code>. Donc <code>q</code> est pair aussi, par le même argument.<br><br>
-Mais alors <code>p</code> et <code>q</code> sont <strong>tous les deux pairs</strong>, ce qui contredit le fait qu'ils sont premiers entre eux. <strong>Contradiction</strong>, donc <code>√2 ∉ Q</code>.
+Supposons par l'absurde que \(\sqrt{2} \in \mathbb{Q}\). Alors il existe \(p \in \mathbb{Z}\), \(q \in \mathbb{N}^*\) <strong>premiers entre eux</strong> (fraction irréductible) tels que \(\sqrt{2} = p/q\).<br><br>
+En élevant au carré : \(2q^{2} = p^{2}\). Donc \(p^{2}\) est pair, donc \(p\) est pair (si p était impair, p² serait impair). On écrit \(p = 2p'\).<br><br>
+En remplaçant : \(2q^{2} = 4p'^{2}\), donc \(q^{2} = 2p'^{2}\). Donc \(q\) est pair aussi, par le même argument.<br><br>
+Mais alors \(p\) et \(q\) sont <strong>tous les deux pairs</strong>, ce qui contredit le fait qu'ils sont premiers entre eux. <strong>Contradiction</strong>, donc \(\sqrt{2} \notin \mathbb{Q}\).
 </div>
-<p>Les irrationnels apparaissent naturellement en géométrie : la diagonale d'un carré de côté 1 vaut <code>√2</code> ; la circonférence d'un cercle de rayon 1/2 vaut <code>π</code> (irrationnel aussi) ; <code>e = exp(1)</code> également.</p>
+<p>Les irrationnels apparaissent naturellement en géométrie : la diagonale d'un carré de côté 1 vaut \(\sqrt{2}\) ; la circonférence d'un cercle de rayon 1/2 vaut \(\pi\) (irrationnel aussi) ; \(e = \exp (1)\) également.</p>
 
-<h2>2️⃣ Propriétés de R</h2>
+<div class="dessins"><div class="dt">✏️ Les dessins du prof à recopier</div><div class="fgrid"><figure><img src="../Revision_Controle_Analyse/img/p05_racine2.png" alt=""><figcaption>Diagonale du carré de côté 1 : √2</figcaption></figure></div></div>
+<h2>2️⃣ Propriétés de \(\mathbb{R}\)</h2>
 
-<div class="box info">
-<span class="box-title">📌 Propriété (R1)</span>
-<code>(R, +, ×)</code> est un <strong>corps commutatif</strong> : addition et multiplication usuelles, commutatives, associatives, distributives, avec neutres 0 et 1, opposé et inverse (pour <code>a ≠ 0</code>).
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Propriété (R1)</span>
+\((\mathbb{R}, +, \times )\) est un <strong>corps commutatif</strong> : addition et multiplication usuelles, commutatives, associatives, distributives, avec neutres 0 et 1, opposé et inverse (pour \(a \ne 0\)).
 </div>
 
 <h3>Relation d'ordre</h3>
-<div class="box info">
-<span class="box-title">📌 Définitions — relation d'ordre</span>
-Une relation <code>R</code> sur un ensemble <code>E</code> est une <strong>relation d'ordre</strong> si elle est :
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définitions — relation d'ordre</span>
+Une relation \(\mathcal{R}\) sur un ensemble \(E\) est une <strong>relation d'ordre</strong> si elle est :
 <ul>
-<li><strong>réflexive</strong> : <code>∀x, xRx</code> ;</li>
-<li><strong>antisymétrique</strong> : <code>(xRy et yRx) ⇒ x = y</code> ;</li>
-<li><strong>transitive</strong> : <code>(xRy et yRz) ⇒ xRz</code>.</li>
+<li><strong>réflexive</strong> : \(\forall x, x\mathrel{\mathcal{R}}x\) ;</li>
+<li><strong>antisymétrique</strong> : \((x\mathrel{\mathcal{R}}y \text{ et } y\mathrel{\mathcal{R}}x) \Rightarrow x = y\) ;</li>
+<li><strong>transitive</strong> : \((x\mathrel{\mathcal{R}}y \text{ et } y\mathrel{\mathcal{R}}z) \Rightarrow x\mathrel{\mathcal{R}}z\).</li>
 </ul>
-Elle est <strong>totale</strong> si de plus <code>∀x, y ∈ E</code>, on a <code>xRy</code> ou <code>yRx</code> (deux éléments sont toujours comparables).
+Elle est <strong>totale</strong> si de plus \(\forall x, y \in E\), on a \(x\mathrel{\mathcal{R}}y\) ou \(y\mathrel{\mathcal{R}}x\) (deux éléments sont toujours comparables).
 </div>
-<div class="box info">
-<span class="box-title">📌 Propriété (R2)</span>
-La relation <code>≤</code> sur <code>R</code> est une relation d'ordre, et elle est totale. Les opérations sont compatibles avec l'ordre : <code>a ≤ b et c ≤ d ⇒ a+c ≤ b+d</code>, <code>a ≤ b et c ≥ 0 ⇒ ac ≤ bc</code>, <code>a ≤ b et c ≤ 0 ⇒ ac ≥ bc</code> (⚠️ on inverse le sens quand on multiplie par un négatif).
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Propriété (R2)</span>
+La relation \(\le\) sur \(\mathbb{R}\) est une relation d'ordre, et elle est totale. Les opérations sont compatibles avec l'ordre : \(a \le b \text{ et } c \le d \Rightarrow a+c \le b+d\), \(a \le b \text{ et } c \ge 0 \Rightarrow ac \le bc\), \(a \le b \text{ et } c \le 0 \Rightarrow ac \ge bc\) (⚠️ on inverse le sens quand on multiplie par un négatif).
 </div>
 
 <h3>Propriété d'Archimède</h3>
-<div class="box info">
-<span class="box-title">📌 Propriété (R3) — Archimède</span>
-<code>R</code> est archimédien : <code>∀x ∈ R, ∃n ∈ N, n > x</code>. Autrement dit, aucun réel n'est « plus grand que tous les entiers ».
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Propriété (R3) — Archimède</span>
+\(\mathbb{R}\) est archimédien : \(\forall x \in \mathbb{R}, \exists n \in \mathbb{N}, n &gt; x\). Autrement dit, aucun réel n'est « plus grand que tous les entiers ».
 </div>
 
-<div class="box info">
-<span class="box-title">📌 Proposition 3 — Partie entière</span>
-Soit <code>x ∈ R</code>. Il existe un <strong>unique</strong> entier relatif, noté <code>E(x)</code> (ou <code>⌊x⌋</code>), tel que <code>E(x) ≤ x < E(x) + 1</code>.
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Proposition 3 — Partie entière</span>
+Soit \(x \in \mathbb{R}\). Il existe un <strong>unique</strong> entier relatif, noté \(\operatorname{E}(x)\) (ou \(\lfloor x\rfloor\)), tel que \(\operatorname{E}(x) \le x &lt; \operatorname{E}(x) + 1\).
 </div>
-<p><strong>Exemple 1.</strong> <code>E(2,853) = 2</code>, <code>E(π) = 3</code>, <code>E(-3,5) = -4</code> (⚠️ pas -3 ! on arrondit toujours <em>vers le bas</em>).</p>
-<p><strong>Exemple 2 — encadrement.</strong> <code>3² = 9 < 10 < 16 = 4²</code> donc <code>3 < √10 < 4</code>, donc <code>E(√10) = 3</code>.</p>
+<p><strong>Exemple 1.</strong> \(\operatorname{E}(2,853) = 2\), \(\operatorname{E}(\pi ) = 3\), \(\operatorname{E}(-3,5) = -4\) (⚠️ pas -3 ! on arrondit toujours <em>vers le bas</em>).</p>
+<p><strong>Exemple 2 — encadrement.</strong> \(3^{2} = 9 &lt; 10 &lt; 16 = 4^{2}\) donc \(3 &lt; \sqrt{10} &lt; 4\), donc \(\operatorname{E}(\sqrt{10}) = 3\).</p>
 
 <h3>Valeur absolue</h3>
-<div class="box info">
-<span class="box-title">📌 Définition — Valeur absolue</span>
-<code>|x| = x</code> si <code>x ≥ 0</code>, <code>|x| = -x</code> si <code>x < 0</code>.
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définition — Valeur absolue</span>
+\(|x| = x\) si \(x \ge 0\), \(|x| = -x\) si \(x &lt; 0\).
 </div>
-<div class="box info">
-<span class="box-title">📌 Proposition 4</span>
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Proposition 4</span>
 <ol>
-<li><code>|x| ≥ 0</code> ; <code>|-x| = |x|</code> ; <code>|x| > 0 ⟺ x ≠ 0</code></li>
-<li><code>√(x²) = |x|</code></li>
-<li><code>|xy| = |x||y|</code></li>
-<li><strong>Inégalité triangulaire</strong> : <code>|x + y| ≤ |x| + |y|</code></li>
-<li><strong>Seconde inégalité triangulaire</strong> : <code>||x| - |y|| ≤ |x - y|</code></li>
+<li>\(|x| \ge 0\) ; \(|-x| = |x|\) ; \(|x| &gt; 0 \iff x \ne 0\)</li>
+<li>\(\sqrt{x^{2}} = |x|\)</li>
+<li>\(|xy| = |x||y|\)</li>
+<li><strong>Inégalité triangulaire</strong> : \(|x + y| \le |x| + |y|\)</li>
+<li><strong>Seconde inégalité triangulaire</strong> : \(||x| - |y|| \le |x - y|\)</li>
 </ol>
 </div>
 <div class="box tip">
 <span class="box-title">💡 Interprétation géométrique</span>
-<code>|x - y|</code> représente la <strong>distance</strong> entre <code>x</code> et <code>y</code> sur la droite numérique. En particulier <code>|x-a| < r ⟺ x ∈ ]a-r, a+r[</code> : c'est la notion de <strong>voisinage</strong>, essentielle pour définir les limites au chapitre suivant.
+\(|x - y|\) représente la <strong>distance</strong> entre \(x\) et \(y\) sur la droite numérique. En particulier \(|x-a| &lt; r \iff x \in ]a-r, a+r[\) : c'est la notion de <strong>voisinage</strong>, essentielle pour définir les limites au chapitre suivant.
 </div>
 
-<h3>Densité de Q dans R</h3>
-<div class="box info">
-<span class="box-title">📌 Théorème 1 — Densité</span>
+<div class="dessins"><div class="dt">✏️ Les dessins du prof à recopier</div><div class="fgrid"><figure><img src="../Revision_Controle_Analyse/img/p07_abs.png" alt=""><figcaption>Graphe de y = |x|</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/p08_dist.png" alt=""><figcaption>Distances |x| et |x − y| sur la droite</figcaption></figure><figure><img src="../Revision_Controle_Analyse/img/p08_voisinage.png" alt=""><figcaption>V voisinage de a : contient I = ]a−r, a+r[</figcaption></figure></div></div>
+<h3>Densité de \(\mathbb{Q}\) dans \(\mathbb{R}\)</h3>
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Théorème 1 — Densité</span>
 <ol>
-<li><code>Q</code> est <strong>dense</strong> dans <code>R</code> : tout intervalle ouvert non vide de <code>R</code> contient une infinité de rationnels.</li>
-<li><code>R \ Q</code> est dense dans <code>R</code> : tout intervalle ouvert non vide contient une infinité d'irrationnels.</li>
+<li>\(\mathbb{Q}\) est <strong>dense</strong> dans \(\mathbb{R}\) : tout intervalle ouvert non vide de \(\mathbb{R}\) contient une infinité de rationnels.</li>
+<li>\(\mathbb{R} \setminus \mathbb{Q}\) est dense dans \(\mathbb{R}\) : tout intervalle ouvert non vide contient une infinité d'irrationnels.</li>
 </ol>
 </div>
 <h3>Démonstration détaillée : tout intervalle contient un rationnel</h3>
-<p><strong>À démontrer.</strong> Pour tous réels <code>a &lt; b</code>, il existe <code>r ∈ Q</code> tel que <code>a &lt; r &lt; b</code>.</p>
+<p><strong>À démontrer.</strong> Pour tous réels \(a &lt; b\), il existe \(r \in \mathbb{Q}\) tel que \(a &lt; r &lt; b\).</p>
 
 <div class="box tip">
 <span class="box-title">💡 L'idée en une image : la règle graduée</span>
-Fixons un entier <code>q ≥ 1</code>. Les fractions de dénominateur <code>q</code>, c'est-à-dire les <code>p/q</code> avec <code>p ∈ Z</code>, sont <strong>espacées de 1/q</strong> sur la droite : ce sont les graduations d'une règle.<br>
-Si le pas <code>1/q</code> est <strong>strictement plus petit</strong> que la longueur <code>b − a</code> de l'intervalle, une graduation tombe forcément dans <code>]a, b[</code> : on ne peut pas « sauter par-dessus ».
+Fixons un entier \(q \ge 1\). Les fractions de dénominateur \(q\), c'est-à-dire les \(p/q\) avec \(p \in \mathbb{Z}\), sont <strong>espacées de 1/q</strong> sur la droite : ce sont les graduations d'une règle.<br>
+Si le pas \(1/q\) est <strong>strictement plus petit</strong> que la longueur \(b - a\) de l'intervalle, une graduation tombe forcément dans \(]a, b[\) : on ne peut pas « sauter par-dessus ».
 </div>
 
 <svg viewBox="0 0 640 230" role="img" aria-label="Droite réelle avec les fractions p/q espacées de 1/q, l'intervalle ]a,b[ de longueur b-a, et la première fraction p/q après a" style="max-width:680px;width:100%;display:block;margin:1em auto">
@@ -151,110 +159,111 @@ Si le pas <code>1/q</code> est <strong>strictement plus petit</strong> que la lo
 <text x="197" y="203" text-anchor="middle" font-size="15" fill="#0d9488">pas 1/q  (plus petit que b − a)</text>
 </svg>
 
-<p><strong>Étape 1 — choisir q grâce à Archimède.</strong> Comme <code>a &lt; b</code>, on a <code>b − a &gt; 0</code>, donc <code>M = 1/(b−a)</code> est bien un réel. La propriété d'Archimède (« pour tout réel M il existe un entier plus grand que M ») donne un <code>q ∈ N*</code> tel que</p>
+<p><strong>Étape 1 — choisir q grâce à Archimède.</strong> Comme \(a &lt; b\), on a \(b - a &gt; 0\), donc \(M = 1/(b-a)\) est bien un réel. La propriété d'Archimède (« pour tout réel M il existe un entier plus grand que M ») donne un \(q \in \mathbb{N}^*\) tel que</p>
 <div class="box info">
-<code>q &gt; 1/(b − a)</code>
+\(q &gt; 1/(b - a)\)
 </div>
-<p>On multiplie par <code>b − a &gt; 0</code> (le sens de l'inégalité est conservé) : <code>q(b − a) &gt; 1</code>, soit <strong><code>1/q &lt; b − a</code></strong>. C'est exactement la condition « pas &lt; longueur » du dessin.</p>
+<p>On multiplie par \(b - a &gt; 0\) (le sens de l'inégalité est conservé) : \(q(b - a) &gt; 1\), soit <strong>\(1/q &lt; b - a\)</strong>. C'est exactement la condition « pas &lt; longueur » du dessin.</p>
 
-<p><strong>Étape 2 — choisir p avec la partie entière.</strong> On pose <code>p = E(aq) + 1</code>. Par définition de la partie entière, <code>E(aq) ≤ aq &lt; E(aq) + 1</code>, donc</p>
+<p><strong>Étape 2 — choisir p avec la partie entière.</strong> On pose \(p = \operatorname{E}(aq) + 1\). Par définition de la partie entière, \(\operatorname{E}(aq) \le aq &lt; \operatorname{E}(aq) + 1\), donc</p>
 <div class="box info">
-<code>p − 1 ≤ aq &lt; p</code>
+\(p - 1 \le aq &lt; p\)
 </div>
-<p>Ainsi <code>p</code> est le plus petit entier <em>strictement</em> supérieur à <code>aq</code> : <code>p/q</code> est la <strong>première graduation à droite de a</strong>.</p>
+<p>Ainsi \(p\) est le plus petit entier <em>strictement</em> supérieur à \(aq\) : \(p/q\) est la <strong>première graduation à droite de a</strong>.</p>
 
 <p><strong>Étape 3 — vérifier que a &lt; p/q &lt; b.</strong></p>
 <ul>
-<li><em>Minoration.</em> On divise <code>aq &lt; p</code> par <code>q &gt; 0</code> : <code>a &lt; p/q</code>.</li>
-<li><em>Majoration.</em> On divise <code>p − 1 ≤ aq</code> par <code>q</code> : <code>p/q − 1/q ≤ a</code>, donc <code>p/q ≤ a + 1/q</code>. Or <code>1/q &lt; b − a</code> (étape 1), d'où <code>p/q ≤ a + 1/q &lt; a + (b − a) = b</code>.</li>
+<li><em>Minoration.</em> On divise \(aq &lt; p\) par \(q &gt; 0\) : \(a &lt; p/q\).</li>
+<li><em>Majoration.</em> On divise \(p - 1 \le aq\) par \(q\) : \(p/q - 1/q \le a\), donc \(p/q \le a + 1/q\). Or \(1/q &lt; b - a\) (étape 1), d'où \(p/q \le a + 1/q &lt; a + (b - a) = b\).</li>
 </ul>
 
 <div class="box tip">
 <span class="box-title">📝 Conclusion</span>
-On a <code>a &lt; p/q &lt; b</code> avec <code>p ∈ Z</code> et <code>q ∈ N*</code>, donc <code>r = p/q ∈ Q</code> convient. ∎<br><br>
-<strong>Résumé en 3 lignes :</strong> (1) Archimède ⇒ <code>q &gt; 1/(b−a)</code>, donc <code>1/q &lt; b−a</code> ; (2) <code>p = E(aq)+1</code> ⇒ <code>p−1 ≤ aq &lt; p</code> ; (3) on en déduit <code>a &lt; p/q ≤ a + 1/q &lt; b</code>.
+On a \(a &lt; p/q &lt; b\) avec \(p \in \mathbb{Z}\) et \(q \in \mathbb{N}^*\), donc \(r = p/q \in \mathbb{Q}\) convient. ∎<br><br>
+<strong>Résumé en 3 lignes :</strong> (1) Archimède ⇒ \(q &gt; 1/(b-a)\), donc \(1/q &lt; b-a\) ; (2) \(p = \operatorname{E}(aq)+1\) ⇒ \(p-1 \le aq &lt; p\) ; (3) on en déduit \(a &lt; p/q \le a + 1/q &lt; b\).
 </div>
 
 <div class="box warn">
 <span class="box-title">⚠️ Pièges classiques</span>
 <ul>
-<li>On ne dit pas « q est plus petit que 1/(b−a) » : c'est l'inverse, <code>q</code> doit être <strong>plus grand</strong>. Plus <code>q</code> est grand, plus la règle est finement graduée.</li>
-<li>Le <code>+1</code> dans <code>p = E(aq)+1</code> sert à avoir <code>p/q</code> <strong>strictement</strong> plus grand que <code>a</code> (avec <code>p = E(aq)</code> on pourrait avoir <code>p/q = a</code>, ou être à gauche de <code>a</code>).</li>
-<li>Pour la majoration, il faut une inégalité <strong>stricte</strong> quelque part : elle vient de <code>1/q &lt; b − a</code>.</li>
+<li>On ne dit pas « q est plus petit que 1/(b−a) » : c'est l'inverse, \(q\) doit être <strong>plus grand</strong>. Plus \(q\) est grand, plus la règle est finement graduée.</li>
+<li>Le \(+1\) dans \(p = \operatorname{E}(aq)+1\) sert à avoir \(p/q\) <strong>strictement</strong> plus grand que \(a\) (avec \(p = \operatorname{E}(aq)\) on pourrait avoir \(p/q = a\), ou être à gauche de \(a\)).</li>
+<li>Pour la majoration, il faut une inégalité <strong>stricte</strong> quelque part : elle vient de \(1/q &lt; b - a\).</li>
 </ul>
 </div>
 
 <div class="box tip">
 <span class="box-title">💡 Et pour un irrationnel ?</span>
-On prend un rationnel <code>r</code> dans <code>]a − √2, b − √2[</code> (même preuve, l'intervalle a la même longueur <code>b − a &gt; 0</code>), puis <code>r + √2 ∈ ]a, b[</code> est irrationnel (somme d'un rationnel et d'un irrationnel). D'où la densité de <code>R \ Q</code>.
+On prend un rationnel \(r\) dans \(]a - \sqrt{2}, b - \sqrt{2}[\) (même preuve, l'intervalle a la même longueur \(b - a &gt; 0\)), puis \(r + \sqrt{2} \in ]a, b[\) est irrationnel (somme d'un rationnel et d'un irrationnel). D'où la densité de \(\mathbb{R} \setminus \mathbb{Q}\).
 </div>
 
 <h2>3️⃣ Borne supérieure, borne inférieure</h2>
 
 <div class="box warn">
 <span class="box-title">⚠️ Pourquoi ce n'est pas juste "maximum"</span>
-L'intervalle <code>]0, 1[</code> n'a <strong>ni</strong> plus grand ni plus petit élément (pour tout <code>x</code> dans l'intervalle, on trouve toujours un élément plus proche du bord). Pourtant, intuitivement, « 1 » joue un rôle particulier : c'est le plus petit majorant. C'est exactement ce que formalise la borne supérieure.
+L'intervalle \(]0, 1[\) n'a <strong>ni</strong> plus grand ni plus petit élément (pour tout \(x\) dans l'intervalle, on trouve toujours un élément plus proche du bord). Pourtant, intuitivement, « 1 » joue un rôle particulier : c'est le plus petit majorant. C'est exactement ce que formalise la borne supérieure.
 </div>
 
 <h3>Majorants, minorants</h3>
-<div class="box info">
-<span class="box-title">📌 Définitions</span>
-Soit <code>A</code> une partie non vide de <code>R</code>.
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définitions</span>
+Soit \(A\) une partie non vide de \(\mathbb{R}\).
 <ul>
-<li><code>M</code> est un <strong>majorant</strong> de <code>A</code> si <code>∀x ∈ A, x ≤ M</code>.</li>
-<li><code>m</code> est un <strong>minorant</strong> de <code>A</code> si <code>∀x ∈ A, x ≥ m</code>.</li>
-<li><code>A</code> est <strong>majorée</strong> (resp. <strong>minorée</strong>) si elle admet un majorant (resp. un minorant). <strong>Bornée</strong> = majorée et minorée.</li>
+<li>\(M\) est un <strong>majorant</strong> de \(A\) si \(\forall x \in A, x \le M\).</li>
+<li>\(m\) est un <strong>minorant</strong> de \(A\) si \(\forall x \in A, x \ge m\).</li>
+<li>\(A\) est <strong>majorée</strong> (resp. <strong>minorée</strong>) si elle admet un majorant (resp. un minorant). <strong>Bornée</strong> = majorée et minorée.</li>
 </ul>
 </div>
 <p><strong>Attention</strong> : il n'y a pas unicité du majorant (tout nombre plus grand qu'un majorant en est aussi un).</p>
 
+<div class="dessins"><div class="dt">✏️ Les dessins du prof à recopier</div><div class="fgrid"><figure><img src="../Revision_Controle_Analyse/img/p09_majorants.png" alt=""><figcaption>A = [0,1[ : minorants ]−∞,0], majorants [1,+∞[</figcaption></figure></div></div>
 <h3>Maximum, minimum</h3>
-<div class="box info">
-<span class="box-title">📌 Définition</span>
-<code>α</code> est le <strong>plus grand élément</strong> (maximum, noté <code>max A</code>) de <code>A</code> si <code>α ∈ A</code> <strong>et</strong> <code>∀x ∈ A, x ≤ α</code>. S'il existe, il est unique.
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définition</span>
+\(\alpha\) est le <strong>plus grand élément</strong> (maximum, noté \(\max A\)) de \(A\) si \(\alpha \in A\) <strong>et</strong> \(\forall x \in A, x \le \alpha\). S'il existe, il est unique.
 </div>
-<p>Exemple : <code>max[a,b] = b</code>. Mais <code>]a,b[</code> n'a ni maximum ni minimum : ils <strong>n'existent pas toujours</strong>.</p>
+<p>Exemple : \(\max [a,b] = b\). Mais \(]a,b[\) n'a ni maximum ni minimum : ils <strong>n'existent pas toujours</strong>.</p>
 
 <h3>La borne supérieure : la solution</h3>
-<div class="box info">
-<span class="box-title">📌 Définition 9 — Borne supérieure / inférieure</span>
-<code>α</code> est la <strong>borne supérieure</strong> de <code>A</code> (notée <code>sup A</code>) si <code>α</code> est un majorant de <code>A</code> et si c'est le <strong>plus petit</strong> des majorants. Idem pour <code>inf A</code>, le plus grand des minorants.
+<div class="box def">
+<span class="box-title"><span class="tag def">DÉF</span>Définition 9 — Borne supérieure / inférieure</span>
+\(\alpha\) est la <strong>borne supérieure</strong> de \(A\) (notée \(\sup A\)) si \(\alpha\) est un majorant de \(A\) et si c'est le <strong>plus petit</strong> des majorants. Idem pour \(\inf A\), le plus grand des minorants.
 </div>
-<p><strong>Exemple.</strong> <code>sup ]a,b[ = b</code> (même si <code>b ∉ ]a,b[</code> !), <code>inf ]a,b[ = a</code>.</p>
+<p><strong>Exemple.</strong> \(\sup ]a,b[ = b\) (même si \(b \notin ]a,b[\) !), \(\inf ]a,b[ = a\).</p>
 
-<div class="box info">
-<span class="box-title">📌 Théorème 2 (R4) — Existence de la borne supérieure</span>
-<strong>Toute partie non vide et majorée de R admet une borne supérieure.</strong> De même, toute partie non vide et minorée admet une borne inférieure.
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Théorème 2 (R4) — Existence de la borne supérieure</span>
+<strong>Toute partie non vide et majorée de \(\mathbb{R}\) admet une borne supérieure.</strong> De même, toute partie non vide et minorée admet une borne inférieure.
 </div>
 <div class="box tip">
 <span class="box-title">💡 Pourquoi c'est LE théorème fondamental de ce chapitre</span>
-C'est ce théorème qui fait toute la différence entre <code>Q</code> et <code>R</code> : dans <code>Q</code>, l'ensemble <code>{x ∈ Q : x² ≤ 2}</code> est majoré mais n'a pas de borne supérieure rationnelle (ce serait <code>√2</code>, qui n'est pas dans <code>Q</code>). C'est précisément la propriété qui « bouche les trous » de <code>Q</code> pour construire <code>R</code>.
+C'est ce théorème qui fait toute la différence entre \(\mathbb{Q}\) et \(\mathbb{R}\) : dans \(\mathbb{Q}\), l'ensemble \(\{x \in \mathbb{Q} : x^{2} \le 2\}\) est majoré mais n'a pas de borne supérieure rationnelle (ce serait \(\sqrt{2}\), qui n'est pas dans \(\mathbb{Q}\)). C'est précisément la propriété qui « bouche les trous » de \(\mathbb{Q}\) pour construire \(\mathbb{R}\).
 </div>
 
-<div class="box info">
-<span class="box-title">📌 Proposition 5 — Caractérisation pratique de sup A</span>
-<code>sup A</code> est l'unique réel vérifiant :
+<div class="box thm">
+<span class="box-title"><span class="tag thm">THM</span>Proposition 5 — Caractérisation pratique de sup A</span>
+\(\sup A\) est l'unique réel vérifiant :
 <ol>
-<li>si <code>x ∈ A</code>, alors <code>x ≤ sup A</code> (c'est un majorant) ;</li>
-<li>pour tout <code>y &lt; sup A</code>, il existe <code>x ∈ A</code> tel que <code>y &lt; x</code> (aucun nombre plus petit n'est majorant).</li>
+<li>si \(x \in A\), alors \(x \le \sup A\) (c'est un majorant) ;</li>
+<li>pour tout \(y &lt; \sup A\), il existe \(x \in A\) tel que \(y &lt; x\) (aucun nombre plus petit n'est majorant).</li>
 </ol>
 </div>
 <div class="box tip">
 <span class="box-title">📝 Exemple rédigé — A = {1 - 1/n | n ∈ N*}</span>
-Montrons que <code>sup A = 1</code> avec la caractérisation.<br><br>
-<strong>(i)</strong> Pour tout <code>n ∈ N*</code>, <code>1 - 1/n &lt; 1</code>, donc 1 est bien un majorant de A.<br><br>
-<strong>(ii)</strong> Soit <code>y &lt; 1</code>. On cherche <code>n</code> tel que <code>y &lt; 1 - 1/n</code>, c'est-à-dire <code>1/n &lt; 1 - y</code>, c'est-à-dire <code>n &gt; 1/(1-y)</code>. Un tel <code>n</code> existe par la propriété d'Archimède (car <code>1-y &gt; 0</code>). Donc <code>x = 1 - 1/n ∈ A</code> convient.<br><br>
-Par la caractérisation, <code>sup A = 1</code>. Et on vérifie que <code>min A = 0</code> (atteint en <code>n=1</code>), mais A n'a <strong>pas de maximum</strong> (on montre par l'absurde qu'aucun <code>u_n</code> ne peut être le plus grand élément).
+Montrons que \(\sup A = 1\) avec la caractérisation.<br><br>
+<strong>(i)</strong> Pour tout \(n \in \mathbb{N}^*\), \(1 - 1/n &lt; 1\), donc 1 est bien un majorant de A.<br><br>
+<strong>(ii)</strong> Soit \(y &lt; 1\). On cherche \(n\) tel que \(y &lt; 1 - 1/n\), c'est-à-dire \(1/n &lt; 1 - y\), c'est-à-dire \(n &gt; 1/(1-y)\). Un tel \(n\) existe par la propriété d'Archimède (car \(1-y &gt; 0\)). Donc \(x = 1 - 1/n \in A\) convient.<br><br>
+Par la caractérisation, \(\sup A = 1\). Et on vérifie que \(\min A = 0\) (atteint en \(n=1\)), mais A n'a <strong>pas de maximum</strong> (on montre par l'absurde qu'aucun \(u_n\) ne peut être le plus grand élément).
 </div>
 
 <h2>📊 Tableau récapitulatif</h2>
 <table>
 <tr><th>Notion</th><th>Existe toujours (si A non vide) ?</th></tr>
 <tr><td>Majorant / minorant</td><td>Non — seulement si A est majorée / minorée</td></tr>
-<tr><td>max / min</td><td>Non, même si A est bornée (ex : <code>]0,1[</code>)</td></tr>
+<tr><td>max / min</td><td>Non, même si A est bornée (ex : \(]0,1[\))</td></tr>
 <tr><td>sup / inf</td><td><strong>Oui</strong>, dès que A est majorée / minorée (Théorème R4)</td></tr>
 </table>
-<p>Si <code>max A</code> existe, alors <code>sup A = max A</code>. La borne supérieure généralise le maximum et existe beaucoup plus souvent.</p>
+<p>Si \(\max A\) existe, alors \(\sup A = \max A\). La borne supérieure généralise le maximum et existe beaucoup plus souvent.</p>
 
 
 <style>.res{margin-top:40px;border-top:3px solid #ddd;padding-top:10px}.res-sec{margin:18px 0}.res-sec h3 small{font-weight:normal;color:#777;font-size:.8em}</style><div class="res"><h2>🧰 Exercices et ressources du chapitre</h2><p>Tu as lu le cours ? Fais les exos dans cet ordre : TD, puis exos d'examen, puis flashcards.</p><div class="res-sec"><h3>✍️ Exercices de TD corrigés <small>à faire juste après le cours</small></h3><div class="grid-cards"><div class="card"><a href="../Exercices/exercices_analyse_feuille1.html">Feuille 1 corrigée</a><p>ℚ, intervalles, sup/inf, partie entière</p></div></div></div><div class="res-sec"><h3>📝 Exos de partiel et d'examen <small>avec corrections</small></h3><div class="grid-cards"><div class="card"><a href="../Revision_Partiel_Analyse/partiel_blanc_corrige.html#ex1">Entraînement au partiel, ex. 1</a><p>Question de cours : sup, inf (corrigé)</p></div></div></div><div class="res-sec"><h3>🃏 Flashcards <small>seuls les thèmes de ce chapitre sont cochés</small></h3><div class="grid-cards"><div class="card"><a href="../Flashcards/analyse_partiel.html?t=Reels">🃏 Flashcards « Réels »</a><p>16 cartes</p></div></div></div><div class="res-sec"><h3>🧠 Fiche <small>à avoir à côté pendant les exos</small></h3><div class="grid-cards"><div class="card"><a href="../Revision_Controle_Analyse/fiche_complete.html#ch1">🧠 Fiche de révision</a><p>Chapitre 1 avec explications et dessins</p></div></div></div><div class="res-sec"><h3>📂 Documents du prof <small>PDF de MesCoursJV</small></h3><div class="grid-cards"><div class="card"><a href="pdf/Cours_14_octobre.pdf">📝 Notes manuscrites du 14/10</a><p>Cours écrit au tableau</p></div><div class="card"><a href="pdf/Notes_de_cours_prof.pdf">📄 Notes de cours du prof</a><p>Le poly complet (PDF)</p></div><div class="card"><a href="pdf/Polycopie_Exo7.pdf">📄 Polycopié Exo7</a><p>Chapitres 1 à 5 (PDF)</p></div></div></div><div class="res-sec"><h3>🎯 Sujets complets <small>tout le programme</small></h3><div class="grid-cards"><div class="card"><a href="pdf/Sujet_entrainement_partiel.pdf">Sujet entraînement partiel</a><p>PDF du prof</p></div><div class="card"><a href="pdf/Corrige_entrainement_partiel.pdf">Corrigé entraînement partiel</a><p>PDF du prof</p></div><div class="card"><a href="pdf/Partiel_annule.pdf">Partiel annulé</a><p>PDF du prof</p></div><div class="card"><a href="pdf/Corrige_partiel_annule.pdf">Corrigé partiel annulé</a><p>PDF manuscrit du prof</p></div><div class="card"><a href="pdf/Sujet_entrainement_controle.pdf">Sujet entraînement contrôle</a><p>PDF du prof (pas de corrigé officiel)</p></div></div></div></div>
