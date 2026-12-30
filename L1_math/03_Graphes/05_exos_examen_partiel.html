@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphes — Exos type examen et partiel (corrigés + indications)</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 6px; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; border-bottom: 2px solid var(--border); }
+.tabs button { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 10px 10px 0 0; border: 2px solid var(--border); border-bottom: none; background: #fff; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: #c27803; border-color: #c27803; color: #fff; }
+.tabs button span { display: block; font-weight: 400; font-size: .8em; }
+.panel[hidden] { display: none; }
+.exo { background: #fff; border: 1px solid var(--border); border-left: 5px solid #c27803; border-radius: 10px; padding: 14px 18px; margin: 22px 0; }
+.exo h2 { margin-top: 4px; border: none; }
+.meta { font-size: .88em; color: var(--muted); margin: -6px 0 10px; }
+.meta b { color: #c27803; }
+.enonce { background: var(--info-bg); border-left: 4px solid var(--info-border); padding: 10px 14px; border-radius: 6px; color: var(--info-text); }
+.enonce ol { margin: 6px 0 0; padding-left: 22px; }
+.enonce li { margin: 3px 0; }
+details.corr { border-color: var(--tip-border); background: var(--tip-bg); }
+details.corr > summary { color: var(--tip-text); }
+.go-ind { display: inline-block; margin: 10px 0 2px; font-weight: 700; color: #c27803; text-decoration: none; }
+.go-ind:hover { text-decoration: underline; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.toolbar button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+.toolbar button:hover { border-color: #c27803; }
+.ind { background: #fff; border: 1px solid var(--border); border-left: 5px solid #2ec27e; border-radius: 10px; padding: 12px 18px; margin: 18px 0; }
+.ind h3 { margin-top: 2px; }
+.ind dl { margin: 6px 0; }
+.ind dt { font-weight: 700; margin-top: 8px; }
+.ind dd { margin: 2px 0 0 0; }
+.ind details { background: #fffdf5; }
+.back { font-size: .9em; color: var(--primary); text-decoration: none; font-weight: 600; }
+.back:hover { text-decoration: underline; }
+svg.graph { display: block; max-width: 100%; height: auto; margin: 8px auto; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+svg.graph text { font-family: "Segoe UI", Arial, sans-serif; }
+.part { margin-top: 34px; padding: 10px 14px; border-radius: 8px; background: #fdf3e1; color: #7a4a06; font-weight: 700; font-size: 1.15em; }
+.ok { color: #1e8449; font-weight: 700; }
+.ko { color: #c0392b; font-weight: 700; }
+table.small td, table.small th { padding: 5px 9px; }
+@media print { .tabs, .toolbar, .go-ind, .back { display: none; } .panel[hidden] { display: block; } details { display: block; } }
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../../index.html#graphes">← Sommaire</a><span>Graphes — Exos d'examen et de partiel</span></div>
+<div class="page">
+
+<span class="chip">🎓 Cours L2</span><span class="chip">🎯 Type examen / partiel</span><span class="chip">22 exos corrigés</span>
+<h1>🎯 Graphes : les exos importants, type examen et partiel</h1>
+
+<p>Les exercices qui tombent, regroupés au même endroit. La <strong>partie A</strong> reprend le format du <strong>partiel de novembre 2025</strong> (degrés, modélisation, coloration, graphes critiques) ; la <strong>partie B</strong> couvre la suite du cours pour l'<strong>examen final</strong> (planarité, Euler/Hamilton, arbres, connexité, Kruskal, Dijkstra, PERT, Hall). Les énoncés sont calqués sur le partiel, les TD 1-2 et le poly.</p>
+
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-exos" aria-controls="exos" aria-selected="true">📝 Exercices + corrections<span>l'énoncé, puis la correction juste en dessous</span></button>
+  <button role="tab" id="tab-indices" aria-controls="indices" aria-selected="false">💡 Indications &amp; tips<span>quel théorème, coups de pouce, pièges</span></button>
+</div>
+
+<!-- =================================================================== ONGLET 1 -->
+<section class="panel" id="exos" role="tabpanel" aria-labelledby="tab-exos">
+
+<div class="box tip">
+<span class="box-title">💡 Comment s'en servir</span>
+Lis l'énoncé et cherche au brouillon <strong>avant</strong> d'ouvrir la correction. Si tu bloques, ne regarde pas tout de suite la solution : clique sur <strong>« 💡 Je bloque »</strong> sous l'exo, tu arrives sur l'onglet <em>Indications</em> avec le théorème à utiliser et des coups de pouce progressifs.
+</div>
+
+<div class="toolbar">
+  <button type="button" id="open-all">✅ Déplier toutes les corrections</button>
+  <button type="button" id="close-all">🙈 Tout replier</button>
+</div>
+
+<h2>🧭 Les 22 exercices</h2>
+<table class="small">
+<tr><th>#</th><th>Exercice</th><th>Notion</th><th>Origine</th><th>Niveau</th></tr>
+<tr><td colspan="5"><strong>Partie A : type partiel</strong></td></tr>
+<tr><td><a href="#ex-1">1</a></td><td>Logiciels et langages</td><td>Modéliser, \(K_n\), compter les arêtes</td><td>partiel 2025</td><td>★</td></tr>
+<tr><td><a href="#ex-2">2</a></td><td>Est-ce possible ?</td><td>Poignées de mains, graphe régulier</td><td>TD 1</td><td>★</td></tr>
+<tr><td><a href="#ex-3">3</a></td><td>Deux personnes ont le même nombre d'amis</td><td>Tiroirs sur les degrés</td><td>partiel 2025 = TD 1</td><td>★★</td></tr>
+<tr><td><a href="#ex-4">4</a></td><td>Suites graphiques</td><td>Havel-Hakimi, \(d\le n-1\)</td><td>TD 1</td><td>★★</td></tr>
+<tr><td><a href="#ex-5">5</a></td><td>Graphe autocomplémentaire</td><td>Complémentaire, isomorphisme</td><td>TD 1</td><td>★★</td></tr>
+<tr><td><a href="#ex-6">6</a></td><td>Les aquariums</td><td>Glouton, Welsh-Powell, \(\chi\)</td><td>partiel 2025 / TD 2</td><td>★</td></tr>
+<tr><td><a href="#ex-7">7</a></td><td>Biparti et ordre du glouton</td><td>Biparti, cycle impair</td><td>partiel 2025</td><td>★★</td></tr>
+<tr><td><a href="#ex-8">8</a></td><td>Graphes critiques</td><td>Démonstrations sur \(\chi\)</td><td>partiel 2025 (6 pts)</td><td>★★★</td></tr>
+<tr><td><a href="#ex-9">9</a></td><td>\(\chi(G)\cdot\chi(\overline G)\ge n\)</td><td>Clique / stable</td><td>TD 2</td><td>★★</td></tr>
+<tr><td><a href="#ex-10">10</a></td><td>Polynôme chromatique</td><td>Suppression / contraction</td><td>TD 2</td><td>★★</td></tr>
+<tr><td><a href="#ex-11">11</a></td><td>Le tournoi</td><td>Indice chromatique \(\chi'\)</td><td>TD 2</td><td>★★</td></tr>
+<tr><td colspan="5"><strong>Partie B : type examen final</strong></td></tr>
+<tr><td><a href="#ex-12">12</a></td><td>Compter faces, sommets, arêtes</td><td>Formule d'Euler</td><td>TD 2</td><td>★</td></tr>
+<tr><td><a href="#ex-13">13</a></td><td>Planaire ou pas ?</td><td>\(a\le3s-6\), \(a\le2s-4\), \(\mathrm{Cr}(K_6)\)</td><td>TD 2</td><td>★★</td></tr>
+<tr><td><a href="#ex-14">14</a></td><td>D'un seul trait</td><td>Eulérien / semi-eulérien</td><td>poly / TD 2</td><td>★</td></tr>
+<tr><td><a href="#ex-15">15</a></td><td>Tournée hamiltonienne</td><td>Ore, Dirac, biparti</td><td>poly</td><td>★★</td></tr>
+<tr><td><a href="#ex-16">16</a></td><td>Arbres : feuilles et forêts</td><td>\(m=n-1\), poignées de mains</td><td>TD 2</td><td>★</td></tr>
+<tr><td><a href="#ex-17">17</a></td><td>Décoder un code de Prüfer</td><td>Prüfer, Cayley</td><td>poly</td><td>★</td></tr>
+<tr><td><a href="#ex-18">18</a></td><td>Assez d'arêtes ⇒ connexe</td><td>Démos de connexité</td><td>TD 2</td><td>★★★</td></tr>
+<tr><td><a href="#ex-19">19</a></td><td>Réseau le moins cher</td><td>Kruskal, Prim</td><td>poly</td><td>★</td></tr>
+<tr><td><a href="#ex-20">20</a></td><td>Plus court chemin</td><td>Dijkstra</td><td>poly</td><td>★</td></tr>
+<tr><td><a href="#ex-21">21</a></td><td>Planifier un chantier</td><td>PERT, chemin critique</td><td>poly</td><td>★★</td></tr>
+<tr><td><a href="#ex-22">22</a></td><td>Affecter les stagiaires</td><td>Lemme de Hall</td><td>poly</td><td>★</td></tr>
+</table>
+
+<div class="part">Partie A — Type partiel : degrés, modélisation, coloration</div>
+
+<!-- ============ EXO 1 -->
+<div class="exo" id="ex-1">
+<h2>1️⃣ Logiciels et langages</h2>
+<p class="meta"><b>Type partiel 2025</b> · environ 3 pts · notions : modéliser, \(K_n\), compter les arêtes</p>
+<div class="enonce">
+Une entreprise développe \(n\ge2\) logiciels. Chaque langage de programmation utilisé dans l'entreprise sert à écrire <strong>exactement deux</strong> logiciels, et deux logiciels quelconques ont <strong>exactement un</strong> langage en commun.
+<ol>
+<li>Modéliser la situation par un graphe dont les sommets sont les logiciels. Que représentent les arêtes ? Quel graphe obtient-on ?</li>
+<li>Exprimer le nombre \(s\) de langages en fonction de \(n\).</li>
+<li>Combien de langages utilise chaque logiciel ?</li>
+<li>On sait que chaque logiciel utilise 5 langages. Combien y a-t-il de logiciels et de langages ?</li>
+<li>L'entreprise peut-elle utiliser exactement 50 langages ?</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> On relie deux logiciels par une arête pour chaque langage qu'ils ont en commun : un langage sert à exactement deux logiciels, donc <strong>un langage = une arête</strong>. Deux logiciels quelconques ont exactement un langage commun : deux sommets quelconques sont reliés par exactement une arête. Le graphe est simple et tous les sommets sont reliés deux à deux : c'est le <strong>graphe complet \(K_n\)</strong>.</p>
+<p><strong>2.</strong> Le nombre de langages est le nombre d'arêtes de \(K_n\) : \(s=\binom n2=\dfrac{n(n-1)}{2}\).</p>
+<p><strong>3.</strong> Le nombre de langages d'un logiciel est le degré de son sommet. Dans \(K_n\), chaque sommet est relié aux \(n-1\) autres : chaque logiciel utilise <strong>\(n-1\) langages</strong>.</p>
+<p><strong>4.</strong> \(n-1=5\) donc <strong>\(n=6\) logiciels</strong>, et \(s=\dfrac{6\times5}{2}=\) <strong>15 langages</strong>.<br>
+<em>Contrôle (poignées de mains) :</em> \(\sum d=6\times5=30=2\times15\). ✔</p>
+<p><strong>5.</strong> Il faudrait \(\dfrac{n(n-1)}2=50\), c'est-à-dire \(n(n-1)=100\). Or \(10\times9=90\) et \(11\times10=110\), et \(n\mapsto n(n-1)\) est strictement croissante pour \(n\ge1\) : aucun entier ne convient. <strong>Impossible.</strong></p>
+</details>
+<a class="go-ind" href="#ind-1">💡 Je bloque : indications pour l'exo 1</a>
+</div>
+
+<!-- ============ EXO 2 -->
+<div class="exo" id="ex-2">
+<h2>2️⃣ Est-ce possible ?</h2>
+<p class="meta"><b>Type TD 1 / partiel</b> · environ 3 pts · notions : poignées de mains, graphes réguliers</p>
+<div class="enonce">
+<ol>
+<li>Dans un groupe de 7 personnes, chacune connaît exactement 3 autres personnes du groupe. Est-ce possible ?</li>
+<li>Un graphe simple a 12 arêtes et tous ses sommets ont le même degré \(d\). Quelles sont les valeurs possibles du nombre de sommets \(n\) ? Pour chacune, donner un exemple de graphe.</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> On modélise par le graphe simple \(G\) : sommets = personnes, arête = « se connaissent ». Alors \(d(x)=3\) pour les 7 sommets, donc \(\sum_x d(x)=21\).<br>
+Par le lemme des poignées de mains, \(\sum_x d(x)=2m\) est <strong>pair</strong>. Or 21 est impair : contradiction. <strong>La situation est impossible.</strong></p>
+<p><strong>2.</strong> Par les poignées de mains, \(nd=2m=24\). De plus, dans un graphe simple, \(d\le n-1\). Et \(d\ge1\) puisqu'il y a des arêtes.<br>
+On cherche donc les couples \((n,d)\) avec \(nd=24\) et \(1\le d\le n-1\) :</p>
+<table class="small">
+<tr><th>\(d\)</th><th>\(n=24/d\)</th><th>\(d\le n-1\) ?</th><th>Exemple</th></tr>
+<tr><td>1</td><td>24</td><td class="ok">oui</td><td>12 arêtes disjointes (un couplage)</td></tr>
+<tr><td>2</td><td>12</td><td class="ok">oui</td><td>le cycle \(C_{12}\)</td></tr>
+<tr><td>3</td><td>8</td><td class="ok">oui</td><td>le cube</td></tr>
+<tr><td>4</td><td>6</td><td class="ok">oui</td><td>l'octaèdre (\(K_6\) privé de 3 arêtes disjointes)</td></tr>
+<tr><td>6</td><td>4</td><td class="ko">non</td><td>\(6&gt;3\)</td></tr>
+<tr><td>8, 12, 24</td><td>3, 2, 1</td><td class="ko">non</td><td>\(d&gt;n-1\)</td></tr>
+</table>
+<p>Donc <strong>\(n\in\{6,8,12,24\}\)</strong>.</p>
+</details>
+<a class="go-ind" href="#ind-2">💡 Je bloque : indications pour l'exo 2</a>
+</div>
+
+<!-- ============ EXO 3 -->
+<div class="exo" id="ex-3">
+<h2>3️⃣ Deux personnes ont le même nombre d'amis</h2>
+<p class="meta"><b>Partiel 2025 ex. 2 = TD 1 ex. 3</b> · environ 4 pts · notion : principe des tiroirs</p>
+<div class="enonce">
+<ol>
+<li>Montrer que dans tout graphe simple à \(n\ge2\) sommets, il existe deux sommets de même degré.</li>
+<li>Traduire ce résultat sur un groupe de personnes.</li>
+<li>Donner un graphe simple à 4 sommets dans lequel <strong>exactement</strong> deux sommets ont le même degré.</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> Soit \(G\) simple à \(n\ge2\) sommets. Chaque sommet est relié à au plus les \(n-1\) autres, donc \(d(x)\in\{0,1,\dots,n-1\}\) : \(n\) valeurs possibles.</p>
+<p>Montrons que les valeurs \(0\) et \(n-1\) ne peuvent <strong>pas</strong> être prises toutes les deux. Supposons qu'un sommet \(u\) vérifie \(d(u)=n-1\) et un sommet \(v\) vérifie \(d(v)=0\). Alors \(u\neq v\) (car \(n-1\ge1&gt;0\)). Comme \(u\) est relié à tous les autres sommets, il est relié à \(v\), donc \(d(v)\ge1\) : contradiction.</p>
+<p>Les degrés prennent donc leurs valeurs dans \(\{0,\dots,n-2\}\) ou dans \(\{1,\dots,n-1\}\) : <strong>au plus \(n-1\) valeurs</strong> pour \(n\) sommets. Par le <strong>principe des tiroirs</strong>, deux sommets ont le même degré. ∎</p>
+<p><strong>2.</strong> Sommets = personnes, arête = « sont amis » (relation symétrique, personne n'est ami avec soi-même : graphe simple). Le degré est le nombre d'amis. <strong>Dans tout groupe d'au moins 2 personnes, deux personnes ont le même nombre d'amis dans le groupe.</strong></p>
+<p><strong>3.</strong> Sommets \(a,b,c,d\), arêtes \(\{a,b\},\{b,c\},\{b,d\},\{c,d\}\). Degrés : \(d(a)=1\), \(d(b)=3\), \(d(c)=2\), \(d(d)=2\). Seuls \(c\) et \(d\) ont le même degré. ✔</p>
+</details>
+<a class="go-ind" href="#ind-3">💡 Je bloque : indications pour l'exo 3</a>
+</div>
+
+<!-- ============ EXO 4 -->
+<div class="exo" id="ex-4">
+<h2>4️⃣ Suites graphiques</h2>
+<p class="meta"><b>Type TD 1</b> · environ 3 pts · notions : somme paire, \(d\le n-1\), Havel-Hakimi</p>
+<div class="enonce">
+Une suite d'entiers est <em>graphique</em> si c'est la suite des degrés d'un graphe <strong>simple</strong>. Les suites suivantes sont-elles graphiques ? Si oui, dessiner un graphe.
+<ol>
+<li>\((3,3,3,1)\)</li>
+<li>\((5,5,4,3,2,1)\)</li>
+<li>\((3,3,2,2,2,2)\)</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> La somme vaut 10 (paire) et \(n=4\), \(\max=3=n-1\) : les tests rapides passent. Mais un sommet de degré \(3=n-1\) est relié à <strong>tous</strong> les autres. Il y a trois tels sommets, donc le 4ᵉ sommet est relié à chacun d'eux : il est de degré au moins 3, pas 1. Contradiction : <strong>non graphique</strong>.</p>
+<p><strong>2.</strong> Somme \(20\) paire, \(n=6\), \(\max=5=n-1\). Les deux sommets de degré 5 sont reliés à tous les autres, donc <strong>tout</strong> sommet a un degré \(\ge2\). Or la suite contient un 1 : <strong>non graphique</strong>.<br>
+<em>Même chose avec Havel-Hakimi :</em> on retire le 5 et on enlève 1 aux 5 suivants : \((4,3,2,1,0)\). On retire le 4 et on enlève 1 aux 4 suivants : \((2,1,0,-1)\). Un degré négatif apparaît : non graphique.</p>
+<p><strong>3.</strong> Somme \(14\) paire, \(\max=3\le5\). Havel-Hakimi :</p>
+<pre><code>(3,3,2,2,2,2)  on retire 3, -1 sur les 3 suivants → (2,1,1,2,2) → trié (2,2,2,1,1)
+(2,2,2,1,1)    on retire 2, -1 sur les 2 suivants → (1,1,1,1)
+(1,1,1,1)      on retire 1, -1 sur le suivant    → (0,1,1)   → trié (1,1,0)
+(1,1,0)        on retire 1, -1 sur le suivant    → (0,0)     ✔</code></pre>
+<p>On aboutit à une suite nulle : <strong>graphique</strong>. Un graphe qui convient : sommets \(a,b\) (degré 3) et \(c,d,e,f\) (degré 2), arêtes \(ab,\ ac,\ ad,\ cd,\ be,\ bf,\ ef\) (deux triangles \(acd\) et \(bef\) reliés par \(ab\)). Contrôle : \(3+3+2+2+2+2=14=2\times7\). ✔</p>
+</details>
+<a class="go-ind" href="#ind-4">💡 Je bloque : indications pour l'exo 4</a>
+</div>
+
+<!-- ============ EXO 5 -->
+<div class="exo" id="ex-5">
+<h2>5️⃣ Graphe autocomplémentaire</h2>
+<p class="meta"><b>Type TD 1</b> · environ 3 pts · notions : complémentaire, isomorphisme</p>
+<div class="enonce">
+Un graphe simple \(G\) est <em>autocomplémentaire</em> s'il est isomorphe à son complémentaire \(\overline G\).
+<ol>
+<li>Montrer que si \(G\) est autocomplémentaire à \(n\) sommets, alors \(m=\dfrac{n(n-1)}4\).</li>
+<li>En déduire que \(n\equiv0\) ou \(n\equiv1\pmod 4\).</li>
+<li>Montrer que le chemin \(P_4\) (\(a-b-c-d\)) et le cycle \(C_5\) sont autocomplémentaires.</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> Toute paire de sommets est une arête de \(G\) ou de \(\overline G\), et jamais des deux : \(m(G)+m(\overline G)=\binom n2=\dfrac{n(n-1)}2\). Deux graphes isomorphes ont le même nombre d'arêtes, donc \(m(G)=m(\overline G)\), d'où \(2m=\dfrac{n(n-1)}2\), soit \(m=\dfrac{n(n-1)}4\).</p>
+<p><strong>2.</strong> \(m\) est entier, donc \(4\mid n(n-1)\). Comme \(n\) et \(n-1\) sont consécutifs, un seul est pair, et c'est lui qui doit être divisible par 4 : \(4\mid n\) ou \(4\mid n-1\), c'est-à-dire \(n\equiv0\) ou \(1\pmod4\). ∎</p>
+<p><strong>3.</strong> <em>\(P_4\)</em> : arêtes \(ab, bc, cd\). Complémentaire : les \(6-3=3\) autres paires, \(ac, ad, bd\), c'est-à-dire le chemin \(c-a-d-b\). La bijection \(\varphi(a)=c,\ \varphi(b)=a,\ \varphi(c)=d,\ \varphi(d)=b\) envoie \(ab\mapsto ca\), \(bc\mapsto ad\), \(cd\mapsto db\) : les 3 arêtes de \(P_4\) vont sur les 3 arêtes de \(\overline{P_4}\). Donc \(P_4\cong\overline{P_4}\).</p>
+<p><em>\(C_5\)</em> : sommets \(1,\dots,5\), arêtes \(12,23,34,45,51\). Complémentaire : \(13,35,52,24,41\), qui forme le cycle \(1-3-5-2-4-1\) (l'étoile à 5 branches). La bijection \(1\mapsto1,\ 2\mapsto3,\ 3\mapsto5,\ 4\mapsto2,\ 5\mapsto4\) envoie \(12\mapsto13,\ 23\mapsto35,\ 34\mapsto52,\ 45\mapsto24,\ 51\mapsto41\). Donc \(C_5\cong\overline{C_5}\). ∎<br>
+<em>Contrôle avec la question 1 :</em> \(n=4\) donne \(m=3\) ✔, \(n=5\) donne \(m=5\) ✔.</p>
+</details>
+<a class="go-ind" href="#ind-5">💡 Je bloque : indications pour l'exo 5</a>
+</div>
+
+<!-- ============ EXO 6 -->
+<div class="exo" id="ex-6">
+<h2>6️⃣ Les aquariums</h2>
+<p class="meta"><b>Type partiel 2025 ex. 4 / TD 2</b> · environ 5 pts · notions : modélisation, glouton, Welsh-Powell, \(\chi\)</p>
+<div class="enonce">
+Un animalier doit placer 7 espèces de poissons \(A,B,C,D,E,F,G\) dans des aquariums. Certaines espèces ne peuvent pas cohabiter :<br>
+\(A\) avec \(B,C,E\) ; \(B\) avec \(C,D\) ; \(C\) avec \(D,F\) ; \(D\) avec \(E,G\) ; \(E\) avec \(F,G\) ; \(F\) avec \(G\).
+<ol>
+<li>Modéliser la situation par un graphe. Que cherche-t-on ?</li>
+<li>Appliquer l'algorithme glouton dans l'ordre alphabétique.</li>
+<li>Appliquer l'algorithme de Welsh-Powell.</li>
+<li>Déterminer le nombre minimum d'aquariums et donner une répartition.</li>
+</ol>
+</div>
+<div id="g6"></div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> Sommets = espèces, arête = « ne peuvent pas cohabiter » (arête = conflit). Un aquarium contient des espèces deux à deux compatibles, c'est-à-dire un <strong>stable</strong>. Répartir en aquariums = <strong>colorier</strong> le graphe (une couleur = un aquarium). Le nombre minimum d'aquariums est le <strong>nombre chromatique \(\chi(G)\)</strong>.<br>
+Arêtes : \(AB, AC, AE, BC, BD, CD, CF, DE, DG, EF, EG, FG\) (12 arêtes). Degrés : \(d(A)=3,\ d(B)=3,\ d(C)=4,\ d(D)=4,\ d(E)=4,\ d(F)=3,\ d(G)=3\). Contrôle : somme \(24=2\times12\) ✔.</p>
+<p><strong>2. Glouton, ordre \(A,B,C,D,E,F,G\)</strong> (chaque sommet prend la plus petite couleur non utilisée par ses voisins <em>déjà coloriés</em>) :</p>
+<table class="small">
+<tr><th>Sommet</th><th>Voisins déjà coloriés</th><th>Couleur</th></tr>
+<tr><td>A</td><td>—</td><td>1</td></tr>
+<tr><td>B</td><td>A(1)</td><td>2</td></tr>
+<tr><td>C</td><td>A(1), B(2)</td><td>3</td></tr>
+<tr><td>D</td><td>B(2), C(3)</td><td>1</td></tr>
+<tr><td>E</td><td>A(1), D(1)</td><td>2</td></tr>
+<tr><td>F</td><td>C(3), E(2)</td><td>1</td></tr>
+<tr><td>G</td><td>D(1), E(2), F(1)</td><td>3</td></tr>
+</table>
+<p>3 couleurs : \(\{A,D,F\}\), \(\{B,E\}\), \(\{C,G\}\).</p>
+<p><strong>3. Welsh-Powell.</strong> Ordre par degrés décroissants : \(C, D, E\) (degré 4), puis \(A, B, F, G\) (degré 3).</p>
+<pre><code>Couleur 1 : C ; D voisin de C → non ; E non voisin de C → oui ;
+            A, B voisins de C → non ; F voisin de C → non ; G voisin de E → non.
+            → couleur 1 = {C, E}
+Couleur 2 : D ; A non voisin de D → oui ; B voisin de D → non ;
+            F voisin ni de D ni de A → oui ; G voisin de D → non.
+            → couleur 2 = {D, A, F}
+Couleur 3 : B ; G non voisin de B → oui.
+            → couleur 3 = {B, G}</code></pre>
+<p><strong>4. Valeur exacte de \(\chi\).</strong><br>
+<em>Majoration :</em> les deux algorithmes donnent un coloriage à 3 couleurs, donc \(\chi(G)\le3\).<br>
+<em>Minoration :</em> \(A,B,C\) sont deux à deux reliés (\(AB, AC, BC\)) : c'est un triangle \(K_3\), qui demande 3 couleurs distinctes. Donc \(\chi(G)\ge3\).<br>
+<strong>Conclusion : \(\chi(G)=3\), il faut 3 aquariums</strong>, par exemple \(\{A,D,F\}\), \(\{B,E\}\), \(\{C,G\}\). On vérifie qu'aucun aquarium ne contient d'arête : \(AD, AF, DF\) ne sont pas des arêtes, \(BE\) non plus, \(CG\) non plus. ✔</p>
+</details>
+<a class="go-ind" href="#ind-6">💡 Je bloque : indications pour l'exo 6</a>
+</div>
+
+<!-- ============ EXO 7 -->
+<div class="exo" id="ex-7">
+<h2>7️⃣ Biparti et ordre du glouton</h2>
+<p class="meta"><b>Type partiel 2025 ex. 4</b> · environ 4 pts · notions : biparti, glouton, cycle impair</p>
+<div class="enonce">
+Soit \(G\) le graphe de sommets \(1,\dots,6\) et d'arêtes \(12,\ 14,\ 16,\ 23,\ 25,\ 34,\ 36,\ 45\).
+<ol>
+<li>Montrer que \(G\) est biparti. En déduire \(\chi(G)\).</li>
+<li>Appliquer l'algorithme glouton dans l'ordre \(1,2,3,4,5,6\).</li>
+<li>Appliquer l'algorithme glouton dans l'ordre \(5,6,1,2,3,4\). Que conclure ?</li>
+<li>Montrer qu'un graphe qui contient un cycle de longueur impaire n'est pas biparti. En déduire \(\chi(C_7)\).</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> Posons \(U=\{1,3,5\}\) et \(W=\{2,4,6\}\). Chaque arête relie un sommet de \(U\) à un sommet de \(W\) : \(1\!-\!2,\ 1\!-\!4,\ 1\!-\!6,\ 3\!-\!2,\ 5\!-\!2,\ 3\!-\!4,\ 3\!-\!6,\ 5\!-\!4\). Donc \(G\) est <strong>biparti</strong>. On colorie \(U\) en couleur 1 et \(W\) en couleur 2 : coloriage propre, donc \(\chi(G)\le2\) ; et \(G\) a au moins une arête, donc \(\chi(G)\ge2\). <strong>\(\chi(G)=2\)</strong>.</p>
+<p><strong>2. Ordre 1,…,6.</strong> 1 → 1 ; 2 (voisin 1 coloré 1) → 2 ; 3 (voisin 2 coloré 2) → 1 ; 4 (voisins 1 et 3 colorés 1) → 2 ; 5 (voisins 2 et 4 colorés 2) → 1 ; 6 (voisins 1 et 3 colorés 1) → 2. <strong>2 couleurs</strong> : optimal.</p>
+<p><strong>3. Ordre 5,6,1,2,3,4.</strong></p>
+<table class="small">
+<tr><th>Sommet</th><th>Voisins déjà coloriés</th><th>Couleur</th></tr>
+<tr><td>5</td><td>—</td><td>1</td></tr>
+<tr><td>6</td><td>— (5 et 6 ne sont pas voisins)</td><td>1</td></tr>
+<tr><td>1</td><td>6(1)</td><td>2</td></tr>
+<tr><td>2</td><td>1(2), 5(1)</td><td>3</td></tr>
+<tr><td>3</td><td>2(3), 6(1)</td><td>2</td></tr>
+<tr><td>4</td><td>1(2), 3(2), 5(1)</td><td>3</td></tr>
+</table>
+<p><strong>3 couleurs</strong> alors que \(\chi(G)=2\). <strong>Conclusion :</strong> le résultat du glouton dépend de l'ordre ; il donne seulement une <strong>majoration</strong> de \(\chi\), jamais la valeur exacte à lui seul.</p>
+<p><strong>4.</strong> Soit \(G\) biparti de parties \(U,W\), et \((x_0,x_1,\dots,x_k=x_0)\) un cycle. Chaque arête change de partie, donc \(x_i\) est dans la même partie que \(x_0\) si et seulement si \(i\) est pair. Comme \(x_k=x_0\), \(k\) est <strong>pair</strong>. Donc un graphe biparti n'a pas de cycle impair, et par contraposée, <strong>un graphe avec un cycle impair n'est pas biparti</strong>. ∎<br>
+Pour \(C_7\) : il n'est pas biparti (c'est un cycle impair), donc \(\chi(C_7)\ge3\) (car \(\chi\le2\iff\) biparti). On le colorie avec 3 couleurs : \(1,2,1,2,1,2,3\) en faisant le tour. Donc <strong>\(\chi(C_7)=3\)</strong>.</p>
+</details>
+<a class="go-ind" href="#ind-7">💡 Je bloque : indications pour l'exo 7</a>
+</div>
+
+<!-- ============ EXO 8 -->
+<div class="exo" id="ex-8">
+<h2>8️⃣ Graphes critiques</h2>
+<p class="meta"><b>Partiel 2025 ex. 5</b> · environ 6 pts · l'exo « dur » du partiel</p>
+<div class="enonce">
+Un graphe \(G\) est dit <em>critique</em> si tout sous-graphe \(H\neq G\) (on retire au moins un sommet ou une arête) vérifie \(\chi(H)&lt;\chi(G)\).
+<ol>
+<li>Montrer que \(K_n\) est critique (\(n\ge2\)).</li>
+<li>Donner un graphe qui n'est pas critique.</li>
+<li>Montrer qu'un graphe critique est connexe.</li>
+<li>Montrer que tout graphe \(G\) contient un sous-graphe critique \(H\) avec \(\chi(H)=\chi(G)\).</li>
+<li>Montrer que le cycle impair \(C_{2k+1}\) est critique.</li>
+<li>Montrer que si \(G\) est critique avec \(\chi(G)=k\), alors tout sommet a un degré \(\ge k-1\).</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> \(\chi(K_n)=n\). Soit \(H\neq K_n\) un sous-graphe.<br>
+• Si \(H\) a perdu un sommet, \(H\) est contenu dans \(K_{n-1}\), donc \(\chi(H)\le n-1\).<br>
+• Sinon \(H\) a tous les sommets mais a perdu une arête \(xy\) : \(H\) est contenu dans \(K_n-xy\). On colorie \(x\) et \(y\) avec la même couleur (ils ne sont plus voisins) et les \(n-2\) autres sommets avec \(n-2\) autres couleurs : \(n-1\) couleurs. Donc \(\chi(H)\le n-1\).<br>
+Dans tous les cas \(\chi(H)&lt;n=\chi(K_n)\) : <strong>\(K_n\) est critique</strong>. (On a utilisé : \(H\subset H'\Rightarrow\chi(H)\le\chi(H')\).)</p>
+<p><strong>2.</strong> Le chemin \(a-b-c\) : \(\chi=2\), mais le sous-graphe formé de la seule arête \(ab\) a aussi \(\chi=2\). Il n'est <strong>pas critique</strong>.</p>
+<p><strong>3.</strong> Par l'absurde : supposons \(G\) critique mais non connexe. Alors \(G=G_1\cup G_2\) avec \(G_1,G_2\) non vides et sans arête entre eux. On colorie chaque morceau séparément (on peut réutiliser les mêmes couleurs), donc \(\chi(G)=\max(\chi(G_1),\chi(G_2))\), disons \(=\chi(G_1)\). Mais \(G_1\neq G\) est un sous-graphe avec \(\chi(G_1)=\chi(G)\) : contradiction avec « critique ». ∎</p>
+<p><strong>4.</strong> L'ensemble des sous-graphes \(H\) de \(G\) tels que \(\chi(H)=\chi(G)\) est non vide (il contient \(G\)) et fini. On en choisit un, \(H_0\), avec un nombre <strong>minimal</strong> de sommets + arêtes. Si \(H'\neq H_0\) est un sous-graphe de \(H_0\), alors \(H'\) est un sous-graphe de \(G\) plus petit que \(H_0\), donc \(\chi(H')\neq\chi(G)\) par minimalité ; comme \(\chi(H')\le\chi(H_0)=\chi(G)\), on a \(\chi(H')&lt;\chi(H_0)\). Donc <strong>\(H_0\) est critique</strong> et \(\chi(H_0)=\chi(G)\). ∎</p>
+<p><strong>5.</strong> \(\chi(C_{2k+1})=3\) (cycle impair, voir exo 7). Un sous-graphe \(H\neq C_{2k+1}\) a perdu une arête ou un sommet, donc il est contenu dans un <strong>chemin</strong> (le cycle privé d'une arête ou d'un sommet). Un chemin est biparti (on alterne deux couleurs), donc \(\chi(H)\le2&lt;3\). <strong>\(C_{2k+1}\) est critique.</strong></p>
+<p><strong>6.</strong> Par l'absurde : soit \(v\) un sommet avec \(d(v)\le k-2\). \(G-v\neq G\), donc \(\chi(G-v)\le k-1\) : on colorie \(G-v\) avec \(k-1\) couleurs. Les voisins de \(v\) utilisent au plus \(d(v)\le k-2\) couleurs : il reste une couleur libre parmi les \(k-1\), qu'on donne à \(v\). On obtient un coloriage de \(G\) avec \(k-1\) couleurs, donc \(\chi(G)\le k-1\) : contradiction. Donc <strong>\(d(v)\ge k-1\) pour tout \(v\)</strong>. ∎</p>
+</details>
+<a class="go-ind" href="#ind-8">💡 Je bloque : indications pour l'exo 8</a>
+</div>
+
+<!-- ============ EXO 9 -->
+<div class="exo" id="ex-9">
+<h2>9️⃣ \(\chi(G)\cdot\chi(\overline G)\ge n\)</h2>
+<p class="meta"><b>Type TD 2</b> · environ 3 pts · notions : stable, clique, complémentaire</p>
+<div class="enonce">
+Soit \(G\) un graphe simple à \(n\) sommets.
+<ol>
+<li>Montrer qu'un stable de \(G\) est une clique de \(\overline G\).</li>
+<li>En déduire que \(\chi(G)\cdot\chi(\overline G)\ge n\).</li>
+<li>Application : \(G\) a 10 sommets et est biparti avec au moins une arête. Minorer \(\chi(\overline G)\).</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> Si \(S\) est un stable de \(G\), deux sommets distincts de \(S\) ne sont pas reliés dans \(G\), donc ils sont reliés dans \(\overline G\) : \(S\) est une clique de \(\overline G\).</p>
+<p><strong>2.</strong> Soit \(k=\chi(G)\) et un coloriage optimal de \(G\) en classes \(S_1,\dots,S_k\). Chaque \(S_i\) est un stable de \(G\), donc une clique de \(\overline G\). Une clique à \(|S_i|\) sommets demande \(|S_i|\) couleurs distinctes, donc \(|S_i|\le\chi(\overline G)\). En sommant :
+\[n=|S_1|+\dots+|S_k|\le k\,\chi(\overline G)=\chi(G)\,\chi(\overline G).\] ∎</p>
+<p><strong>3.</strong> \(G\) biparti avec une arête : \(\chi(G)=2\). Donc \(2\,\chi(\overline G)\ge10\), soit <strong>\(\chi(\overline G)\ge5\)</strong>.</p>
+</details>
+<a class="go-ind" href="#ind-9">💡 Je bloque : indications pour l'exo 9</a>
+</div>
+
+<!-- ============ EXO 10 -->
+<div class="exo" id="ex-10">
+<h2>🔟 Polynôme chromatique</h2>
+<p class="meta"><b>Type TD 2</b> · environ 4 pts · notion : \(P_G=P_{G-e}-P_{G/e}\)</p>
+<div class="enonce">
+On note \(P_G(k)\) le nombre de coloriages propres de \(G\) avec \(k\) couleurs disponibles.
+<ol>
+<li>Calculer \(P_{C_4}(k)\) avec la formule de suppression-contraction.</li>
+<li>En déduire \(\chi(C_4)\) et le nombre de coloriages de \(C_4\) avec 3 couleurs.</li>
+<li>Calculer le polynôme du « losange » \(K_4\) privé d'une arête, puis son nombre chromatique.</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> Soit \(e\) une arête de \(C_4\). \(C_4-e\) est le chemin \(P_4\) (un arbre à 4 sommets) et \(C_4/e\) est le triangle \(C_3=K_3\). Donc
+\[P_{C_4}(k)=P_{P_4}(k)-P_{K_3}(k)=k(k-1)^3-k(k-1)(k-2).\]
+On factorise : \(k(k-1)\big[(k-1)^2-(k-2)\big]=k(k-1)(k^2-3k+3)\).<br>
+Développé : \(P_{C_4}(k)=k^4-4k^3+6k^2-3k\). <em>Contrôles :</em> unitaire de degré \(n=4\) ✔ ; coefficient de \(k^3\) égal à \(-m=-4\) ✔ ; formule de \(C_n\) : \((k-1)^4+(k-1)\) donne bien la même chose ✔.</p>
+<p><strong>2.</strong> \(P(1)=0\) et \(P(2)=2\times1\times1=2&gt;0\) : <strong>\(\chi(C_4)=2\)</strong>. Avec 3 couleurs : \(P(3)=3\times2\times3=\) <strong>18 coloriages</strong>.</p>
+<p><strong>3.</strong> Le losange : triangle \(abc\) + sommet \(d\) relié à \(b\) et \(c\). On colorie le triangle : \(k(k-1)(k-2)\) façons ; puis \(d\) doit éviter les 2 couleurs (distinctes) de \(b\) et \(c\) : \(k-2\) choix. Donc
+\[P(k)=k(k-1)(k-2)^2=k^4-5k^3+8k^2-4k\]
+(coefficient \(-5=-m\) ✔). \(P(2)=0\) et \(P(3)=6&gt;0\) : <strong>\(\chi=3\)</strong>.</p>
+</details>
+<a class="go-ind" href="#ind-10">💡 Je bloque : indications pour l'exo 10</a>
+</div>
+
+<!-- ============ EXO 11 -->
+<div class="exo" id="ex-11">
+<h2>1️⃣1️⃣ Le tournoi</h2>
+<p class="meta"><b>Type TD 2</b> · environ 3 pts · notion : indice chromatique</p>
+<div class="enonce">
+Des équipes jouent un tournoi où chaque équipe rencontre une fois chacune des autres. Une équipe joue au plus un match par jour.
+<ol>
+<li>Modéliser : que cherche-t-on ?</li>
+<li>Avec 6 équipes, montrer qu'il faut au moins 5 jours, puis donner un calendrier en 5 jours.</li>
+<li>Avec 7 équipes, montrer qu'il faut au moins 7 jours.</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> Sommets = équipes, arête = match : le graphe est \(K_n\). Un jour = un ensemble de matchs sans équipe commune = un ensemble d'arêtes deux à deux non adjacentes. Colorier les <strong>arêtes</strong> (une couleur = un jour) : on cherche l'<strong>indice chromatique</strong> \(\chi'(K_n)\).</p>
+<p><strong>2.</strong> Chaque équipe a 5 matchs, et au plus un par jour : il faut au moins 5 jours (\(\chi'\ge\Delta=5\)). Calendrier en 5 jours :</p>
+<table class="small">
+<tr><th>Jour 1</th><th>Jour 2</th><th>Jour 3</th><th>Jour 4</th><th>Jour 5</th></tr>
+<tr><td>1-6, 2-5, 3-4</td><td>2-6, 1-3, 4-5</td><td>3-6, 2-4, 1-5</td><td>4-6, 3-5, 1-2</td><td>5-6, 1-4, 2-3</td></tr>
+</table>
+<p>Les 15 matchs apparaissent chacun une fois et chaque équipe joue une fois par jour. <strong>\(\chi'(K_6)=5\)</strong>.</p>
+<p><strong>3.</strong> \(K_7\) a \(\binom72=21\) matchs. Un jour, les équipes qui jouent vont par paires : au plus \(\lfloor7/2\rfloor=3\) matchs par jour. Donc il faut au moins \(21/3=\) <strong>7 jours</strong> (et c'est possible : \(\chi'(K_7)=7\)). Ici la borne \(\Delta=6\) ne suffit pas : c'est le comptage qui donne le bon minimum.</p>
+</details>
+<a class="go-ind" href="#ind-11">💡 Je bloque : indications pour l'exo 11</a>
+</div>
+
+<div class="part">Partie B — Type examen final : planarité, parcours, arbres, algorithmes</div>
+
+<!-- ============ EXO 12 -->
+<div class="exo" id="ex-12">
+<h2>1️⃣2️⃣ Compter faces, sommets, arêtes</h2>
+<p class="meta"><b>Type TD 2</b> · environ 3 pts · notion : formule d'Euler</p>
+<div class="enonce">
+<ol>
+<li>Un graphe planaire connexe est 3-régulier et une de ses représentations planaires a 10 faces. Combien a-t-il de sommets et d'arêtes ?</li>
+<li>Montrer que tout graphe planaire simple a un sommet de degré \(\le5\).</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> 3-régulier : par les poignées de mains, \(3s=2a\), donc \(a=\dfrac{3s}2\). Planaire connexe : formule d'Euler \(s-a+f=2\) avec \(f=10\) :
+\[s-\frac{3s}{2}+10=2\iff\frac{s}{2}=8\iff s=16,\qquad a=24.\]
+<strong>16 sommets et 24 arêtes.</strong> Contrôle : \(a\le3s-6=42\) ✔. (Exemple : le prisme à base octogonale, 8 faces carrées + 2 octogones.)</p>
+<p><strong>2.</strong> Si \(s\le2\), tous les degrés sont \(\le1\). Sinon \(s\ge3\) et \(a\le3s-6\). Supposons par l'absurde que tous les sommets ont un degré \(\ge6\). Alors \(2a=\sum d(x)\ge6s\), donc \(a\ge3s&gt;3s-6\) : contradiction. ∎</p>
+</details>
+<a class="go-ind" href="#ind-12">💡 Je bloque : indications pour l'exo 12</a>
+</div>
+
+<!-- ============ EXO 13 -->
+<div class="exo" id="ex-13">
+<h2>1️⃣3️⃣ Planaire ou pas ?</h2>
+<p class="meta"><b>Type TD 2</b> · environ 5 pts · notions : \(a\le3s-6\), \(a\le2s-4\), nombre de croisements</p>
+<div class="enonce">
+<ol>
+<li>Montrer que \(K_5\) n'est pas planaire.</li>
+<li>Un graphe simple connexe a 8 sommets et 19 arêtes. Est-il planaire ?</li>
+<li>Un graphe biparti connexe a 7 sommets et 11 arêtes. Est-il planaire ?</li>
+<li>\(K_{2,5}\) est-il planaire ?</li>
+<li>Montrer que tout dessin de \(K_6\) dans le plan a au moins 3 croisements.</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>Rappel démontré :</strong> si \(G\) est planaire, simple, connexe avec \(s\ge3\), chaque face est de degré \(\ge3\) et \(\sum_f d(f)=2a\), donc \(3f\le2a\). Avec Euler \(f=2-s+a\) : \(3(2-s+a)\le2a\), soit <strong>\(a\le3s-6\)</strong>. S'il n'y a pas de triangle (par exemple biparti), les faces sont de degré \(\ge4\) : \(4f\le2a\), d'où <strong>\(a\le2s-4\)</strong>.</p>
+<p><strong>1.</strong> \(K_5\) : \(s=5\), \(a=10\). Si \(K_5\) était planaire, on aurait \(10\le3\times5-6=9\) : faux. <strong>\(K_5\) n'est pas planaire.</strong></p>
+<p><strong>2.</strong> \(3\times8-6=18&lt;19\) : l'inégalité est violée, <strong>non planaire</strong>.</p>
+<p><strong>3.</strong> Biparti donc sans triangle : il faudrait \(a\le2\times7-4=10\). Or \(a=11\) : <strong>non planaire</strong>. (Remarque : \(3s-6=15\) ne permettait pas de conclure, il fallait utiliser « biparti ».)</p>
+<p><strong>4.</strong> <strong>Oui.</strong> On place les 2 sommets \(u\) (en haut) et \(v\) (en bas), et les 5 autres sur une ligne horizontale entre eux. Chacun des 5 est relié à \(u\) par un segment vers le haut et à \(v\) par un segment vers le bas : aucun croisement. (Un dessin sans croisement suffit pour prouver la planarité ; c'est cohérent avec « \(K_{p,q}\) planaire \(\iff p\le2\) ou \(q\le2\) ».)</p>
+<p><strong>5.</strong> \(K_6\) : \(s=6\), \(a=15\). Prenons un dessin avec \(c\) croisements (deux arêtes se coupent en un point, au plus une fois). On remplace chaque croisement par un nouveau sommet : chaque croisement ajoute 1 sommet et coupe 2 arêtes en 2, donc ajoute 2 arêtes. On obtient un graphe planaire simple connexe avec \(s'=6+c\) et \(a'=15+2c\). Donc
+\[15+2c\le3(6+c)-6=12+3c\iff c\ge3.\]
+<strong>Au moins 3 croisements</strong> (et 3 est atteint : \(\mathrm{Cr}(K_6)=3\)).</p>
+</details>
+<a class="go-ind" href="#ind-13">💡 Je bloque : indications pour l'exo 13</a>
+</div>
+
+<!-- ============ EXO 14 -->
+<div class="exo" id="ex-14">
+<h2>1️⃣4️⃣ D'un seul trait</h2>
+<p class="meta"><b>Type poly / TD 2</b> · environ 3 pts · notion : théorème d'Euler (eulérien)</p>
+<div class="enonce">
+Un facteur doit parcourir les rues d'un quartier, représenté ci-dessous (sommets = carrefours, arêtes = rues).
+<ol>
+<li>Peut-il passer une et une seule fois par chaque rue ? Si oui, d'où doit-il partir ?</li>
+<li>Donner un tel parcours.</li>
+<li>Quelle rue faudrait-il ajouter pour qu'il puisse revenir à son point de départ ?</li>
+</ol>
+</div>
+<div id="g14"></div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> Le graphe est connexe. Degrés :</p>
+<table class="small">
+<tr><th>Sommet</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+<tr><td>Voisins</td><td>B, C</td><td>A, C, D</td><td>A, B, D, E</td><td>B, C, E, F</td><td>C, D, F</td><td>D, E</td></tr>
+<tr><td>Degré</td><td>2</td><td><strong>3</strong></td><td>4</td><td>4</td><td><strong>3</strong></td><td>2</td></tr>
+</table>
+<p>Contrôle : \(\sum d=18=2\times9\) (9 rues) ✔. Il y a <strong>exactement 2 sommets de degré impair</strong>, \(B\) et \(E\). Le graphe étant connexe, par le théorème d'Euler il existe une <strong>chaîne eulérienne</strong>, qui doit <strong>partir de \(B\) et arriver en \(E\)</strong> (ou l'inverse). Il n'y a pas de cycle eulérien (il faudrait tous les degrés pairs).</p>
+<p><strong>2.</strong> \(B-A-C-B-D-C-E-D-F-E\). Rues utilisées : \(BA, AC, CB, BD, DC, CE, ED, DF, FE\) : les 9 rues, chacune une fois. ✔</p>
+<p><strong>3.</strong> On ajoute la rue \(\{B,E\}\) (elle n'existe pas encore) : \(B\) et \(E\) passent au degré 4, tous les degrés sont pairs, le graphe devient <strong>eulérien</strong>. Cycle : le parcours précédent suivi de \(E-B\).</p>
+</details>
+<a class="go-ind" href="#ind-14">💡 Je bloque : indications pour l'exo 14</a>
+</div>
+
+<!-- ============ EXO 15 -->
+<div class="exo" id="ex-15">
+<h2>1️⃣5️⃣ Tournée hamiltonienne</h2>
+<p class="meta"><b>Type poly</b> · environ 4 pts · notions : Ore, Dirac, biparti non hamiltonien</p>
+<div class="enonce">
+<ol>
+<li>Soit \(G\) le graphe de sommets \(1,\dots,6\) : les sommets \(1,\dots,5\) sont reliés deux à deux <strong>sauf</strong> 1 et 2, et le sommet 6 est relié uniquement à 1 et 2. Le théorème de Dirac s'applique-t-il ? Montrer avec le théorème d'Ore que \(G\) est hamiltonien, puis donner un cycle hamiltonien.</li>
+<li>Montrer que \(K_{3,4}\) n'est pas hamiltonien.</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> \(n=6\). Degrés : \(d(1)=4\) (3, 4, 5, 6), \(d(2)=4\) (3, 4, 5, 6), \(d(3)=d(4)=d(5)=4\) (les 4 autres sommets parmi 1…5), \(d(6)=2\).<br>
+<em>Dirac</em> demande \(d(v)\ge n/2=3\) pour tout \(v\) : faux pour 6. <strong>Dirac ne s'applique pas.</strong><br>
+<em>Ore</em> : on liste les paires <strong>non reliées</strong> : \(\{1,2\},\{3,6\},\{4,6\},\{5,6\}\).</p>
+<table class="small">
+<tr><th>Paire non reliée</th><th>\(d(v)+d(w)\)</th><th>\(\ge6\) ?</th></tr>
+<tr><td>{1,2}</td><td>4 + 4 = 8</td><td class="ok">oui</td></tr>
+<tr><td>{3,6}, {4,6}, {5,6}</td><td>4 + 2 = 6</td><td class="ok">oui</td></tr>
+</table>
+<p>\(G\) est simple, \(n\ge3\), et \(d(v)+d(w)\ge n\) pour toute paire non reliée : par le <strong>théorème d'Ore</strong>, \(G\) est <strong>hamiltonien</strong>.<br>
+Cycle : \(6-1-3-4-5-2-6\). Arêtes \(61, 13, 34, 45, 52, 26\) : toutes présentes, chaque sommet visité une fois. ✔</p>
+<p><strong>2.</strong> \(K_{3,4}\) est biparti, parties \(U\) (3 sommets) et \(W\) (4 sommets). Un cycle alterne entre \(U\) et \(W\), donc il contient autant de sommets de \(U\) que de \(W\). Un cycle hamiltonien passerait par les 7 sommets, donc il faudrait \(|U|=|W|\) : \(3\neq4\). <strong>\(K_{3,4}\) n'est pas hamiltonien.</strong> (Plus simple : un cycle dans un biparti est de longueur paire, et 7 est impair.)</p>
+</details>
+<a class="go-ind" href="#ind-15">💡 Je bloque : indications pour l'exo 15</a>
+</div>
+
+<!-- ============ EXO 16 -->
+<div class="exo" id="ex-16">
+<h2>1️⃣6️⃣ Arbres : feuilles et forêts</h2>
+<p class="meta"><b>Type TD 2</b> · environ 4 pts · notions : \(m=n-1\), poignées de mains</p>
+<div class="enonce">
+<ol>
+<li>Un arbre a 3 sommets de degré 4, 2 sommets de degré 3, et tous les autres sommets sont des feuilles. Combien a-t-il de feuilles ?</li>
+<li>Montrer qu'un arbre à \(n\ge2\) sommets a au moins deux feuilles.</li>
+<li>Montrer qu'une forêt à \(n\) sommets et \(k\) composantes connexes a \(n-k\) arêtes. Combien de composantes a une forêt à 20 sommets et 15 arêtes ?</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> Soit \(f\) le nombre de feuilles. \(n=3+2+f=5+f\), et un arbre a \(m=n-1=4+f\) arêtes. Poignées de mains :
+\[3\times4+2\times3+f\times1=2(4+f)\iff18+f=8+2f\iff f=10.\]
+<strong>10 feuilles</strong> (15 sommets, 14 arêtes ; contrôle : \(12+6+10=28=2\times14\) ✔).</p>
+<p><strong>2.</strong> Un arbre à \(n\ge2\) sommets est connexe, donc tout sommet a un degré \(\ge1\). Il a \(n-1\) arêtes donc \(\sum d=2n-2\). S'il avait au plus une feuille, les autres sommets (au moins \(n-1\)) seraient de degré \(\ge2\) : \(\sum d\ge1+2(n-1)=2n-1&gt;2n-2\). Contradiction : <strong>au moins deux feuilles</strong>. ∎</p>
+<p><strong>3.</strong> Les composantes \(T_1,\dots,T_k\) d'une forêt sont des arbres, à \(n_1,\dots,n_k\) sommets, donc à \(n_i-1\) arêtes. Total : \(\sum(n_i-1)=n-k\). ∎<br>
+Application : \(15=20-k\) donc <strong>\(k=5\) composantes</strong>.</p>
+</details>
+<a class="go-ind" href="#ind-16">💡 Je bloque : indications pour l'exo 16</a>
+</div>
+
+<!-- ============ EXO 17 -->
+<div class="exo" id="ex-17">
+<h2>1️⃣7️⃣ Décoder un code de Prüfer</h2>
+<p class="meta"><b>Type poly</b> · environ 3 pts · notions : Prüfer, Cayley</p>
+<div class="enonce">
+<ol>
+<li>Reconstruire l'arbre étiqueté sur \(\{1,\dots,7\}\) dont le code de Prüfer est \((4,4,3,1,1)\).</li>
+<li>Combien existe-t-il d'arbres étiquetés sur \(\{1,\dots,7\}\) ?</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> Le code a \(n-2=5\) termes, donc \(n=7\). Un sommet \(x\) apparaît \(d(x)-1\) fois : \(d(4)=3\), \(d(1)=3\), \(d(3)=2\), et \(2,5,6,7\) sont des feuilles. À chaque étape, on relie la <strong>plus petite feuille disponible</strong> (sommet qui n'apparaît plus dans la suite du code et pas encore utilisé) au premier terme du code, puis on la retire.</p>
+<table class="small">
+<tr><th>Étape</th><th>Code restant</th><th>Feuilles disponibles</th><th>Arête</th></tr>
+<tr><td>1</td><td>(4,4,3,1,1)</td><td>2, 5, 6, 7</td><td>2 — 4</td></tr>
+<tr><td>2</td><td>(4,3,1,1)</td><td>5, 6, 7</td><td>5 — 4</td></tr>
+<tr><td>3</td><td>(3,1,1)</td><td>4, 6, 7</td><td>4 — 3</td></tr>
+<tr><td>4</td><td>(1,1)</td><td>3, 6, 7</td><td>3 — 1</td></tr>
+<tr><td>5</td><td>(1)</td><td>6, 7</td><td>6 — 1</td></tr>
+<tr><td>fin</td><td>()</td><td>1, 7</td><td>1 — 7</td></tr>
+</table>
+<p>Arbre : <strong>\(\{2,4\},\{5,4\},\{4,3\},\{3,1\},\{6,1\},\{1,7\}\)</strong>. Contrôles : 6 arêtes \(=n-1\) ✔ ; degrés \(d(1)=3,\ d(4)=3,\ d(3)=2\) ✔.</p>
+<p><strong>2.</strong> Formule de Cayley : \(n^{n-2}=7^5=\) <strong>16 807</strong> arbres.</p>
+</details>
+<a class="go-ind" href="#ind-17">💡 Je bloque : indications pour l'exo 17</a>
+</div>
+
+<!-- ============ EXO 18 -->
+<div class="exo" id="ex-18">
+<h2>1️⃣8️⃣ Assez d'arêtes ⇒ connexe</h2>
+<p class="meta"><b>Type TD 2</b> · environ 5 pts · deux démonstrations classiques</p>
+<div class="enonce">
+Soit \(G\) un graphe simple à \(n\ge2\) sommets.
+<ol>
+<li>Montrer que si tout sommet vérifie \(d(x)\ge\dfrac{n-1}2\), alors \(G\) est connexe.</li>
+<li>Montrer que si \(G\) a strictement plus de \(\dfrac{(n-1)(n-2)}2\) arêtes, alors \(G\) est connexe.</li>
+<li>Montrer que la borne de la question 2 est optimale.</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> Soient \(x\neq y\). Si \(x\) et \(y\) sont reliés, c'est fini. Sinon, les voisinages \(N(x)\) et \(N(y)\) sont inclus dans \(S\setminus\{x,y\}\), qui a \(n-2\) éléments. Or \(|N(x)|+|N(y)|\ge\dfrac{n-1}2+\dfrac{n-1}2=n-1&gt;n-2\). Donc \(N(x)\cap N(y)\neq\emptyset\) : il existe \(z\) voisin des deux, et \(x-z-y\) est un chemin. Tous les sommets sont reliés par un chemin : <strong>\(G\) est connexe</strong>. ∎</p>
+<p><strong>2.</strong> Par contraposée : supposons \(G\) non connexe. On sépare les sommets en \(S_1\) (une composante connexe, \(p\) sommets) et \(S_2\) (le reste, \(n-p\) sommets), avec \(1\le p\le n-1\) et aucune arête entre \(S_1\) et \(S_2\). Les \(p(n-p)\) paires « une dans \(S_1\), une dans \(S_2\) » ne sont donc pas des arêtes :
+\[m\le\binom n2-p(n-p).\]
+Or \(p(n-p)-(n-1)=(p-1)(n-p-1)\ge0\), donc \(p(n-p)\ge n-1\) et
+\[m\le\frac{n(n-1)}2-(n-1)=\frac{(n-1)(n-2)}2.\]
+Donc si \(m&gt;\dfrac{(n-1)(n-2)}2\), \(G\) est connexe. ∎</p>
+<p><strong>3.</strong> Le graphe « \(K_{n-1}\) + un sommet isolé » a exactement \(\dfrac{(n-1)(n-2)}2\) arêtes et n'est pas connexe : on ne peut pas remplacer « strictement plus » par « au moins ».</p>
+</details>
+<a class="go-ind" href="#ind-18">💡 Je bloque : indications pour l'exo 18</a>
+</div>
+
+<!-- ============ EXO 19 -->
+<div class="exo" id="ex-19">
+<h2>1️⃣9️⃣ Réseau le moins cher</h2>
+<p class="meta"><b>Type poly</b> · environ 3 pts · notions : arbre couvrant minimal, Kruskal, Prim</p>
+<div class="enonce">
+On veut relier 6 bâtiments \(A,\dots,F\) par un réseau de fibre au coût minimal. Les liaisons possibles et leur coût sont sur le dessin.
+<ol>
+<li>Appliquer l'algorithme de Kruskal. Quel est le coût minimal ?</li>
+<li>Vérifier avec l'algorithme de Prim en partant de \(A\).</li>
+</ol>
+</div>
+<div id="g19"></div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1. Kruskal</strong> : arêtes par coût <strong>croissant</strong> ; on garde une arête si elle ne crée pas de cycle (elle relie deux composantes différentes).</p>
+<table class="small">
+<tr><th>Arête</th><th>Coût</th><th>Décision</th><th>Composantes</th></tr>
+<tr><td>DE</td><td>1</td><td class="ok">gardée</td><td>{D,E} {A} {B} {C} {F}</td></tr>
+<tr><td>BC</td><td>2</td><td class="ok">gardée</td><td>{D,E} {B,C} {A} {F}</td></tr>
+<tr><td>AC</td><td>3</td><td class="ok">gardée</td><td>{D,E} {A,B,C} {F}</td></tr>
+<tr><td>AB</td><td>4</td><td class="ko">rejetée (cycle A-B-C)</td><td>inchangé</td></tr>
+<tr><td>BD</td><td>5</td><td class="ok">gardée</td><td>{A,B,C,D,E} {F}</td></tr>
+<tr><td>CE</td><td>6</td><td class="ko">rejetée</td><td>inchangé</td></tr>
+<tr><td>CD</td><td>7</td><td class="ko">rejetée</td><td>inchangé</td></tr>
+<tr><td>DF</td><td>8</td><td class="ok">gardée</td><td>{A,B,C,D,E,F}</td></tr>
+</table>
+<p>On a \(n-1=5\) arêtes : on s'arrête. Arbre : \(DE, BC, AC, BD, DF\). <strong>Coût minimal : \(1+2+3+5+8=19\).</strong></p>
+<p><strong>2. Prim depuis A</strong> (à chaque étape, l'arête la moins chère qui sort de l'arbre) : \(A\to C\) (3), \(C\to B\) (2), \(B\to D\) (5), \(D\to E\) (1), \(D\to F\) (8). Mêmes arêtes, coût 19. ✔</p>
+</details>
+<a class="go-ind" href="#ind-19">💡 Je bloque : indications pour l'exo 19</a>
+</div>
+
+<!-- ============ EXO 20 -->
+<div class="exo" id="ex-20">
+<h2>2️⃣0️⃣ Plus court chemin</h2>
+<p class="meta"><b>Type poly</b> · environ 4 pts · notion : algorithme de Dijkstra</p>
+<div class="enonce">
+Déterminer, avec l'algorithme de Dijkstra, la distance de \(s\) à chaque sommet du graphe (non orienté) ci-dessous, puis un plus court chemin de \(s\) à \(t\).
+</div>
+<div id="g20"></div>
+<details class="corr"><summary>✅ Correction</summary>
+<p>Tous les poids sont positifs : Dijkstra s'applique. À chaque étape on <strong>fixe</strong> le sommet non fixé de plus petite distance, puis on met à jour ses voisins. Notation : distance (prédécesseur).</p>
+<table class="small">
+<tr><th>Fixé</th><th>a</th><th>b</th><th>c</th><th>d</th><th>t</th></tr>
+<tr><td>s (0)</td><td>4 (s)</td><td><strong>1 (s)</strong></td><td>∞</td><td>∞</td><td>∞</td></tr>
+<tr><td>b (1)</td><td><strong>3 (b)</strong></td><td>—</td><td>6 (b)</td><td>9 (b)</td><td>∞</td></tr>
+<tr><td>a (3)</td><td>—</td><td>—</td><td><strong>4 (a)</strong></td><td>9 (b)</td><td>∞</td></tr>
+<tr><td>c (4)</td><td>—</td><td>—</td><td>—</td><td><strong>7 (c)</strong></td><td>10 (c)</td></tr>
+<tr><td>d (7)</td><td>—</td><td>—</td><td>—</td><td>—</td><td><strong>8 (d)</strong></td></tr>
+<tr><td>t (8)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</table>
+<p>Distances : \(a=3,\ b=1,\ c=4,\ d=7,\ t=8\).<br>
+On remonte les prédécesseurs depuis \(t\) : \(t\leftarrow d\leftarrow c\leftarrow a\leftarrow b\leftarrow s\). <strong>Plus court chemin : \(s-b-a-c-d-t\), longueur \(1+2+1+3+1=8\).</strong><br>
+<em>Remarque :</em> l'arête directe \(s-a\) (4) est plus longue que le détour \(s-b-a\) (3), et \(c-t\) (6) plus longue que \(c-d-t\) (4) : c'est exactement ce que l'algorithme corrige.</p>
+</details>
+<a class="go-ind" href="#ind-20">💡 Je bloque : indications pour l'exo 20</a>
+</div>
+
+<!-- ============ EXO 21 -->
+<div class="exo" id="ex-21">
+<h2>2️⃣1️⃣ Planifier un chantier (PERT)</h2>
+<p class="meta"><b>Type poly</b> · environ 5 pts · notions : niveaux, dates au plus tôt / au plus tard, chemin critique</p>
+<div class="enonce">
+<table class="small">
+<tr><th>Tâche</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
+<tr><td>Durée (jours)</td><td>3</td><td>2</td><td>4</td><td>2</td><td>5</td><td>3</td><td>2</td></tr>
+<tr><td>Doit attendre la fin de</td><td>—</td><td>—</td><td>A</td><td>A, B</td><td>C, D</td><td>D</td><td>E, F</td></tr>
+</table>
+<ol>
+<li>Construire le graphe d'ordonnancement.</li>
+<li>Calculer les dates au plus tôt et la durée minimale du chantier.</li>
+<li>Calculer les dates au plus tard et les marges. Quel est le chemin critique ?</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p><strong>1.</strong> Un sommet par tâche + « début » (durée 0) et « fin ». Arc \(i\to j\) de poids \(d_i\) (durée de \(i\)) si \(j\) attend \(i\) :
+début→A (0), début→B (0), A→C (3), A→D (3), B→D (2), C→E (4), D→E (2), D→F (2), E→G (5), F→G (3), G→fin (2). Le graphe est sans circuit.</p>
+<p><strong>2. Au plus tôt</strong> \(t_j=\max_{i\to j}(t_i+d_i)\) (plus long chemin depuis le début), sommets traités par niveaux :</p>
+<table class="small">
+<tr><th>Tâche</th><th>Calcul</th><th>\(t\) au plus tôt</th></tr>
+<tr><td>A, B</td><td>sources</td><td>0</td></tr>
+<tr><td>C</td><td>\(0+3\)</td><td>3</td></tr>
+<tr><td>D</td><td>\(\max(0+3,\ 0+2)\)</td><td>3</td></tr>
+<tr><td>E</td><td>\(\max(3+4,\ 3+2)\)</td><td>7</td></tr>
+<tr><td>F</td><td>\(3+2\)</td><td>5</td></tr>
+<tr><td>G</td><td>\(\max(7+5,\ 5+3)\)</td><td>12</td></tr>
+<tr><td>fin</td><td>\(12+2\)</td><td><strong>14</strong></td></tr>
+</table>
+<p><strong>Durée minimale : 14 jours.</strong></p>
+<p><strong>3. Au plus tard</strong> \(T_i=\min_{i\to j}(T_j)-d_i\), en partant de la fin (\(T_{\text{fin}}=14\)) :</p>
+<table class="small">
+<tr><th>Tâche</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
+<tr><td>Au plus tôt</td><td>0</td><td>0</td><td>3</td><td>3</td><td>7</td><td>5</td><td>12</td></tr>
+<tr><td>Au plus tard</td><td>0</td><td>3</td><td>3</td><td>5</td><td>7</td><td>9</td><td>12</td></tr>
+<tr><td>Marge</td><td><strong>0</strong></td><td>3</td><td><strong>0</strong></td><td>2</td><td><strong>0</strong></td><td>4</td><td><strong>0</strong></td></tr>
+</table>
+<p>Détail : \(T_G=14-2=12\) ; \(T_E=12-5=7\) ; \(T_F=12-3=9\) ; \(T_C=7-4=3\) ; \(T_D=\min(7,9)-2=5\) ; \(T_A=\min(T_C,T_D)-3=0\) ; \(T_B=5-2=3\).<br>
+<strong>Chemin critique : début → A → C → E → G → fin</strong> (tâches de marge nulle ; \(3+4+5+2=14\)). Tout retard sur A, C, E ou G retarde le chantier ; B peut prendre 3 jours de retard, D 2 jours, F 4 jours.</p>
+</details>
+<a class="go-ind" href="#ind-21">💡 Je bloque : indications pour l'exo 21</a>
+</div>
+
+<!-- ============ EXO 22 -->
+<div class="exo" id="ex-22">
+<h2>2️⃣2️⃣ Affecter les stagiaires</h2>
+<p class="meta"><b>Type poly</b> · environ 3 pts · notion : lemme de Hall</p>
+<div class="enonce">
+Cinq stagiaires \(a_1,\dots,a_5\) doivent recevoir chacun un poste différent parmi \(p_1,\dots,p_5\). Postes acceptés :<br>
+\(a_1:\{p_1,p_3\}\) ; \(a_2:\{p_1,p_3\}\) ; \(a_3:\{p_1,p_3\}\) ; \(a_4:\{p_2,p_3,p_4,p_5\}\) ; \(a_5:\{p_2,p_4\}\).
+<ol>
+<li>Peut-on satisfaire tout le monde ?</li>
+<li>Et si \(a_3\) accepte aussi \(p_5\) ?</li>
+</ol>
+</div>
+<details class="corr"><summary>✅ Correction</summary>
+<p>Graphe biparti : stagiaires d'un côté, postes de l'autre, arête = « accepte ». On cherche un <strong>couplage parfait</strong>. Lemme de Hall : il existe \(\iff\) \(|N(S)|\ge|S|\) pour tout ensemble \(S\) de stagiaires.</p>
+<p><strong>1.</strong> \(S=\{a_1,a_2,a_3\}\) : \(N(S)=\{p_1,p_3\}\), donc \(|N(S)|=2&lt;3=|S|\). La condition de Hall est violée : <strong>impossible</strong>. (Trois stagiaires se partagent deux postes.)</p>
+<p><strong>2.</strong> On exhibe une affectation : \(a_1\to p_1,\ a_2\to p_3,\ a_3\to p_5,\ a_4\to p_4,\ a_5\to p_2\). Chaque poste est accepté et les 5 postes sont distincts : <strong>possible</strong>.</p>
+</details>
+<a class="go-ind" href="#ind-22">💡 Je bloque : indications pour l'exo 22</a>
+</div>
+
+</section>
+
+<!-- =================================================================== ONGLET 2 -->
+<section class="panel" id="indices" role="tabpanel" aria-labelledby="tab-indices" hidden>
+
+<h2>🆘 Je ne sais pas quoi faire : les 5 réflexes</h2>
+<ol>
+<li><strong>Dessine le graphe</strong>, même si l'énoncé donne une liste ou une matrice. Note à côté : simple ? orienté ? connexe ? biparti ? pondéré ?</li>
+<li><strong>Calcule les degrés</strong> et vérifie \(\sum d=2m\). La moitié des exos se débloque ici.</li>
+<li><strong>Traduis l'énoncé</strong> en vocabulaire de graphes (tableau ci-dessous) : « incompatibles », « sans croisement », « chaque rue une fois »…</li>
+<li><strong>Repère la question</strong> : prouver une existence (on <em>construit</em> un exemple), une impossibilité (<em>par l'absurde</em> + un comptage), une valeur exacte (<em>borne inf + borne sup</em>).</li>
+<li><strong>Cherche le théorème</strong> dans la grille, écris son nom sur la copie et vérifie ses hypothèses une par une.</li>
+</ol>
+
+<h2>🧭 Si l'énoncé dit… → pense à…</h2>
+<table>
+<tr><th>Dans l'énoncé</th><th>Traduction</th><th>Théorème / outil</th></tr>
+<tr><td>« se connaissent », « se serrent la main », « nombre d'amis »</td><td>arête, degré</td><td>Poignées de mains \(\sum d=2m\) ; nb de sommets impairs pair</td></tr>
+<tr><td>« deux quelconques ont exactement un … en commun »</td><td>graphe complet</td><td>\(K_n\) : \(m=\frac{n(n-1)}2\), degré \(n-1\)</td></tr>
+<tr><td>« montrer que deux … ont le même … »</td><td>deux sommets de même degré</td><td>Principe des tiroirs (\(0\) et \(n-1\) incompatibles)</td></tr>
+<tr><td>« existe-t-il un graphe de degrés … »</td><td>suite graphique</td><td>Somme paire, \(d\le n-1\), Havel-Hakimi</td></tr>
+<tr><td>« incompatibles », « ne peuvent pas être ensemble », « nombre minimum de groupes / créneaux / salles »</td><td>arête = conflit, coloriage des sommets</td><td>\(\chi(G)\) : clique (borne inf) + glouton / Welsh-Powell (borne sup)</td></tr>
+<tr><td>« plus grand groupe tous compatibles »</td><td>clique (dans le graphe des compatibilités)</td><td>Chercher \(K_k\), justifier la maximalité</td></tr>
+<tr><td>« matchs / examens en parallèle », « nombre de jours »</td><td>coloriage des arêtes</td><td>\(\chi'\) : Vizing \(\Delta\le\chi'\le\Delta+1\), \(\chi'(K_n)\)</td></tr>
+<tr><td>« deux groupes », « chaque … est relié à chaque … »</td><td>biparti, \(K_{p,q}\)</td><td>Biparti \(\iff\) pas de cycle impair \(\iff\chi\le2\)</td></tr>
+<tr><td>« sans croisement », « faces », « régions »</td><td>planarité</td><td>Euler \(s-a+f=2\) ; \(a\le3s-6\) ; \(a\le2s-4\) sans triangle</td></tr>
+<tr><td>« d'un seul trait », « chaque rue / pont une seule fois »</td><td>chaîne / cycle eulérien</td><td>Euler : 0 ou 2 sommets impairs (+ connexe)</td></tr>
+<tr><td>« chaque ville une seule fois », « tournée »</td><td>cycle hamiltonien</td><td>Ore / Dirac (suffisant) ; biparti déséquilibré ⇒ non</td></tr>
+<tr><td>« sans cycle », « réseau minimal », « \(n-1\) liaisons »</td><td>arbre</td><td>\(m=n-1\), \(\ge2\) feuilles, Cayley, Prüfer</td></tr>
+<tr><td>« coût minimal pour tout relier »</td><td>arbre couvrant minimal</td><td>Kruskal (croissant, pas de cycle) ou Prim</td></tr>
+<tr><td>« trajet le plus court / le moins cher »</td><td>plus court chemin</td><td>Dijkstra (poids \(\ge0\)) ; Bellman si sans circuit</td></tr>
+<tr><td>« tâches », « antériorités », « durée minimale du projet »</td><td>ordonnancement</td><td>PERT : plus long chemin, marges, chemin critique</td></tr>
+<tr><td>« affecter chacun à un … différent »</td><td>couplage dans un biparti</td><td>Hall \(|N(S)|\ge|S|\) ; sinon exhiber l'affectation</td></tr>
+<tr><td>« nombre de chemins de longueur \(k\) »</td><td>puissances de la matrice</td><td>\((A^k)_{ij}\)</td></tr>
+<tr><td>« isomorphes ? »</td><td>bijection qui respecte les arêtes</td><td>Oui : donner \(\varphi\) ; non : un invariant différent</td></tr>
+</table>
+
+<h2>🧱 Les 4 schémas de preuve qui reviennent tout le temps</h2>
+<div class="box info">
+<span class="box-title">1. Impossibilité par comptage</span>
+« Supposons qu'un tel graphe existe. Alors [poignées de mains / Euler / tiroirs]… donc [quantité] est à la fois paire et impaire / \(\le9\) et \(=10\)… Contradiction. » <em>Exos 2, 4, 12, 13.</em>
+</div>
+<div class="box info">
+<span class="box-title">2. Valeur exacte de \(\chi\) (ou d'un minimum)</span>
+« <strong>Majoration</strong> : voici un coloriage à \(k\) couleurs, donc \(\chi\le k\). <strong>Minoration</strong> : \(G\) contient [une clique \(K_k\) / un cycle impair], donc \(\chi\ge k\). Donc \(\chi=k\). » Il faut <strong>les deux</strong>. <em>Exos 6, 7, 11.</em>
+</div>
+<div class="box info">
+<span class="box-title">3. Minimalité / par l'absurde sur un objet extrême</span>
+« Parmi tous les … choisissons-en un minimal (moins d'arêtes, chemin le plus long…). » Puis on montre qu'un objet plus petit contredirait le choix. <em>Exos 8.4, 16.2.</em>
+</div>
+<div class="box info">
+<span class="box-title">4. Existence : on construit</span>
+Pour « il existe », « est hamiltonien », « est planaire », « est graphique », « est isomorphe » : un <strong>exemple explicite et vérifié</strong> vaut toutes les théories. <em>Exos 4.3, 5, 13.4, 14, 15, 22.2.</em>
+</div>
+
+<h2>🏁 Tips pour le jour J</h2>
+<div class="box tip">
+<span class="box-title">✅ Ce qui rapporte des points</span>
+<ul>
+<li><strong>Nommer le théorème</strong> (« par le lemme des poignées de mains », « par la formule d'Euler ») et <strong>vérifier ses hypothèses</strong> (connexe ? simple ? \(s\ge3\) ? poids positifs ?).</li>
+<li>Pour les algorithmes : un <strong>tableau</strong> étape par étape (glouton, Kruskal, Dijkstra, PERT). Le correcteur note la méthode, pas seulement le résultat.</li>
+<li>Toujours un <strong>contrôle</strong> en fin d'exo : \(\sum d=2m\), arbre à \(n-1\) arêtes, chemin vérifié arête par arête.</li>
+<li>Pour \(\chi\) : coloriage <strong>et</strong> clique. Sans la minoration, la question n'est qu'à moitié traitée.</li>
+<li>Le partiel faisait ~23 points pour une note sur 20 : commence par les questions de modélisation et de calcul, garde les démos (type graphes critiques) pour la fin.</li>
+</ul>
+</div>
+<div class="box warn">
+<span class="box-title">⚠️ Les pièges classiques</span>
+<ul>
+<li>« Même suite de degrés donc isomorphes » : <strong>faux</strong> (\(C_6\) et deux triangles).</li>
+<li>Ore / Dirac ne testés que sur les paires <strong>non reliées</strong> (Ore), et ce sont des conditions <strong>suffisantes</strong> : s'ils échouent, on ne peut rien conclure.</li>
+<li>\(a\le3s-6\) ne suffit pas pour \(K_{3,3}\) : il faut \(a\le2s-4\) (biparti).</li>
+<li>Le glouton ne donne pas \(\chi\), il donne une borne supérieure qui dépend de l'ordre.</li>
+<li>Prüfer : on écrit le <strong>voisin</strong> de la plus petite feuille, pas la feuille.</li>
+<li>Dijkstra : on fixe le sommet de plus petite distance <strong>parmi les non fixés</strong>, et uniquement avec des poids positifs.</li>
+<li>PERT : au plus tôt = <strong>max</strong> (plus long chemin), pas min.</li>
+</ul>
+</div>
+
+<h2>🔎 Indications exercice par exercice</h2>
+<p>Pour chaque exo : le théorème à utiliser, puis des coups de pouce <strong>de plus en plus forts</strong> (à ouvrir un par un), et le piège à éviter.</p>
+
+<div class="ind" id="ind-1">
+<h3>Exo 1 — Logiciels et langages</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Modélisation + nombre d'arêtes de \(K_n\) : \(m=\frac{n(n-1)}2\), degré \(n-1\).</dd>
+<dt>🎯 Mot-clé</dt><dd>« deux quelconques ont exactement un … en commun » → chaque paire de sommets est reliée une fois → graphe complet.</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Un langage relie exactement deux logiciels : c'est une arête. Que vaut alors « nombre de langages » ? Et « nombre de langages d'un logiciel » ?</details>
+<details><summary>💡 Coup de pouce 2</summary>Nombre de langages = nombre d'arêtes ; langages d'un logiciel = degré. Pour la question 5, résous \(n(n-1)=100\) en encadrant entre deux entiers consécutifs.</details>
+<p><strong>⚠️ Piège :</strong> inverser sommets et arêtes. Ici l'énoncé impose les sommets (les logiciels).</p>
+<a class="back" href="#ex-1">↩ Revenir à l'exo 1</a>
+</div>
+
+<div class="ind" id="ind-2">
+<h3>Exo 2 — Est-ce possible ?</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Lemme des poignées de mains \(\sum d(x)=2m\) ; dans un graphe simple \(d\le n-1\).</dd>
+<dt>🎯 Mot-clé</dt><dd>On donne des degrés et on demande « possible ? » ou « combien ? » → poignées de mains.</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Question 1 : calcule la somme des degrés. Que dit le lemme sur sa parité ?</details>
+<details><summary>💡 Coup de pouce 2</summary>Question 2 : tous de degré \(d\) donne \(nd=2\times12\). Liste les diviseurs de 24, puis élimine ceux où \(d&gt;n-1\). Pour chaque cas restant, pense à : arêtes disjointes, cycle, cube, octaèdre.</details>
+<p><strong>⚠️ Piège :</strong> oublier la contrainte \(d\le n-1\) (sinon on garde \(n=4\), \(d=6\), absurde dans un graphe simple).</p>
+<a class="back" href="#ex-2">↩ Revenir à l'exo 2</a>
+</div>
+
+<div class="ind" id="ind-3">
+<h3>Exo 3 — Même nombre d'amis</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Principe des tiroirs : \(n\) objets dans \(n-1\) tiroirs ⇒ deux objets dans le même tiroir.</dd>
+<dt>🎯 Mot-clé</dt><dd>« montrer que deux … ont le même … » → tiroirs.</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Quelles valeurs peut prendre le degré d'un sommet dans un graphe simple à \(n\) sommets ? Combien de valeurs ?</details>
+<details><summary>💡 Coup de pouce 2</summary>Il y a \(n\) valeurs \(0,\dots,n-1\) pour \(n\) sommets : pas encore assez pour conclure. Montre que \(0\) et \(n-1\) ne peuvent pas être présents en même temps (un sommet relié à tous est relié au sommet isolé…).</details>
+<details><summary>💡 Coup de pouce 3</summary>Il reste au plus \(n-1\) valeurs possibles pour \(n\) sommets : les tiroirs concluent.</details>
+<p><strong>⚠️ Piège :</strong> ne pas justifier que le graphe est <strong>simple</strong> (sinon les degrés ne sont pas bornés par \(n-1\)).</p>
+<a class="back" href="#ex-3">↩ Revenir à l'exo 3</a>
+</div>
+
+<div class="ind" id="ind-4">
+<h3>Exo 4 — Suites graphiques</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Tests de rejet dans l'ordre : somme impaire ? terme \(&gt;n-1\) ? Puis Havel-Hakimi.</dd>
+<dt>🎯 Mot-clé</dt><dd>« graphique », « existe-t-il un graphe simple dont les degrés sont … ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Un sommet de degré \(n-1\) est relié à <strong>tous</strong> les autres. S'il y en a plusieurs, quel est le degré minimum des autres sommets ?</details>
+<details><summary>💡 Coup de pouce 2</summary>Havel-Hakimi : retire le plus grand terme \(d\), enlève 1 aux \(d\) termes suivants, retrie. Un terme négatif ⇒ non graphique ; que des 0 ⇒ graphique. Pour construire le graphe, remonte les étapes.</details>
+<p><strong>⚠️ Piège :</strong> conclure « graphique » juste parce que la somme est paire : c'est nécessaire, pas suffisant.</p>
+<a class="back" href="#ex-4">↩ Revenir à l'exo 4</a>
+</div>
+
+<div class="ind" id="ind-5">
+<h3>Exo 5 — Autocomplémentaire</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>\(m(G)+m(\overline G)=\frac{n(n-1)}2\) ; des graphes isomorphes ont le même nombre d'arêtes.</dd>
+<dt>🎯 Mot-clé</dt><dd>« isomorphe à son complémentaire ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Chaque paire de sommets est une arête de \(G\) ou de \(\overline G\). Que vaut \(m(G)+m(\overline G)\) ?</details>
+<details><summary>💡 Coup de pouce 2</summary>\(4\mid n(n-1)\) : parmi \(n\) et \(n-1\), un seul est pair. Pour \(P_4\) et \(C_5\), écris les arêtes du complémentaire puis cherche la bijection en suivant le nouveau chemin / cycle.</details>
+<p><strong>⚠️ Piège :</strong> pour montrer l'isomorphisme, il faut une <strong>bijection explicite</strong> et vérifier toutes les arêtes, pas seulement « ils se ressemblent ».</p>
+<a class="back" href="#ex-5">↩ Revenir à l'exo 5</a>
+</div>
+
+<div class="ind" id="ind-6">
+<h3>Exo 6 — Les aquariums</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Coloriage des sommets : glouton, Welsh-Powell (borne sup), clique (borne inf).</dd>
+<dt>🎯 Mot-clé</dt><dd>« ne peuvent pas cohabiter », « nombre minimum d'aquariums » → arête = conflit, on cherche \(\chi\).</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Fais un tableau « sommet | voisins déjà coloriés | couleur » : chaque sommet prend la plus petite couleur libre.</details>
+<details><summary>💡 Coup de pouce 2</summary>Les algos donnent 3 couleurs. Pour prouver qu'on ne peut pas faire 2, cherche trois espèces deux à deux incompatibles (un triangle).</details>
+<p><strong>⚠️ Piège :</strong> écrire « le glouton donne 3 donc \(\chi=3\) ». Il faut la clique \(ABC\) pour la minoration.</p>
+<a class="back" href="#ex-6">↩ Revenir à l'exo 6</a>
+</div>
+
+<div class="ind" id="ind-7">
+<h3>Exo 7 — Biparti et glouton</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Biparti \(\iff\chi\le2\iff\) pas de cycle impair. Glouton = borne sup qui dépend de l'ordre.</dd>
+<dt>🎯 Mot-clé</dt><dd>« biparti », « cycle de longueur impaire ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Pour montrer biparti : <strong>donne</strong> les deux parties et vérifie chaque arête. Essaie impairs / pairs.</details>
+<details><summary>💡 Coup de pouce 2</summary>Question 4 : le long d'un cycle, chaque arête fait changer de partie. Combien de changements pour revenir au point de départ ?</details>
+<p><strong>⚠️ Piège :</strong> dans le glouton, ne regarder que les voisins <strong>déjà coloriés</strong> (dans l'ordre 5, 6, …, les sommets 5 et 6 prennent tous les deux la couleur 1).</p>
+<a class="back" href="#ex-7">↩ Revenir à l'exo 7</a>
+</div>
+
+<div class="ind" id="ind-8">
+<h3>Exo 8 — Graphes critiques</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>\(H\subset G\Rightarrow\chi(H)\le\chi(G)\) ; \(\chi\) d'un graphe non connexe = max des \(\chi\) des morceaux ; raisonnement par l'absurde et par minimalité.</dd>
+<dt>🎯 Mot-clé</dt><dd>« tout sous-graphe \(H\neq G\) » → un sous-graphe strict a perdu <strong>un sommet ou une arête</strong> : il suffit de traiter ces deux cas.</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1 (Q1, Q5)</summary>Tout sous-graphe strict est contenu dans « \(G\) moins une arête » ou « \(G\) moins un sommet ». Colorie ces deux graphes avec une couleur de moins. Pour \(K_n-xy\) : \(x\) et \(y\) peuvent partager une couleur. Pour \(C_{2k+1}\) : on obtient un chemin.</details>
+<details><summary>💡 Coup de pouce 2 (Q3)</summary>Par l'absurde : si \(G=G_1\cup G_2\) sans arête entre eux, alors \(\chi(G)=\max(\chi(G_1),\chi(G_2))\). Lequel des deux est un sous-graphe strict de même \(\chi\) ?</details>
+<details><summary>💡 Coup de pouce 3 (Q4)</summary>Parmi les sous-graphes qui ont le même \(\chi\) que \(G\) (il y en a : \(G\) lui-même), prends-en un avec le moins possible de sommets + arêtes.</details>
+<details><summary>💡 Coup de pouce 4 (Q6)</summary>Si \(d(v)\le k-2\) : colorie \(G-v\) avec \(k-1\) couleurs (possible car \(G\) critique). Combien de couleurs les voisins de \(v\) bloquent-ils au maximum ?</details>
+<p><strong>⚠️ Piège :</strong> oublier le cas « on retire un sommet » dans Q1, ou confondre « sous-graphe » et « sous-graphe induit ».</p>
+<a class="back" href="#ex-8">↩ Revenir à l'exo 8</a>
+</div>
+
+<div class="ind" id="ind-9">
+<h3>Exo 9 — \(\chi(G)\chi(\overline G)\ge n\)</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Classe de couleur = stable ; stable de \(G\) = clique de \(\overline G\) ; une clique à \(k\) sommets demande \(k\) couleurs.</dd>
+<dt>🎯 Mot-clé</dt><dd>Inégalité mélangeant \(G\) et \(\overline G\) → passer par stables / cliques.</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Découpe les \(n\) sommets en \(\chi(G)\) classes de couleur. Majore la taille de chaque classe par \(\chi(\overline G)\).</details>
+<details><summary>💡 Coup de pouce 2</summary>\(n=\) somme des tailles des classes \(\le\) (nombre de classes) \(\times\) (taille max).</details>
+<p><strong>⚠️ Piège :</strong> écrire « \(\chi(\overline G)=n-\chi(G)\) » : c'est faux en général.</p>
+<a class="back" href="#ex-9">↩ Revenir à l'exo 9</a>
+</div>
+
+<div class="ind" id="ind-10">
+<h3>Exo 10 — Polynôme chromatique</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>\(P_G=P_{G-e}-P_{G/e}\) ; arbre : \(k(k-1)^{n-1}\) ; \(K_n\) : \(k(k-1)\cdots(k-n+1)\) ; \(\chi\) = plus petit \(k\) avec \(P(k)&gt;0\).</dd>
+<dt>🎯 Mot-clé</dt><dd>« nombre de coloriages avec \(k\) couleurs ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Supprimer une arête de \(C_4\) donne un arbre ; la contracter donne un triangle. Tu connais les deux polynômes.</details>
+<details><summary>💡 Coup de pouce 2</summary>Pour le losange, compte directement : colorie d'abord le triangle, puis le sommet restant (il voit 2 couleurs différentes).</details>
+<p><strong>⚠️ Piège :</strong> vérifie toujours : unitaire de degré \(n\), coefficient de \(k^{n-1}\) égal à \(-m\), \(P(\chi-1)=0\).</p>
+<a class="back" href="#ex-10">↩ Revenir à l'exo 10</a>
+</div>
+
+<div class="ind" id="ind-11">
+<h3>Exo 11 — Le tournoi</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Indice chromatique : \(\chi'\ge\Delta\) ; comptage du nombre max d'arêtes par couleur ; \(\chi'(K_n)=n-1\) si \(n\) pair, \(n\) si impair.</dd>
+<dt>🎯 Mot-clé</dt><dd>« au plus un match par jour », « nombre de jours » → colorier les arêtes.</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Borne inf pour 6 équipes : combien de matchs joue une équipe ?</details>
+<details><summary>💡 Coup de pouce 2</summary>Calendrier : fixe l'équipe 6 et fais « tourner » 1…5 ; le jour \(i\), 6 joue contre \(i\) et les autres s'apparient symétriquement autour de \(i\). Pour 7 équipes : combien de matchs au maximum un même jour ?</details>
+<p><strong>⚠️ Piège :</strong> colorier les <strong>sommets</strong> au lieu des arêtes.</p>
+<a class="back" href="#ex-11">↩ Revenir à l'exo 11</a>
+</div>
+
+<div class="ind" id="ind-12">
+<h3>Exo 12 — Formule d'Euler</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>\(s-a+f=2\) (planaire connexe) + poignées de mains ; \(a\le3s-6\).</dd>
+<dt>🎯 Mot-clé</dt><dd>« faces », « représentation planaire ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>3-régulier ⇒ \(3s=2a\). Remplace \(a\) dans Euler : une équation, une inconnue.</details>
+<details><summary>💡 Coup de pouce 2</summary>Q2 par l'absurde : si tous les degrés sont \(\ge6\), que donne \(\sum d=2a\) ? Compare avec \(a\le3s-6\).</details>
+<p><strong>⚠️ Piège :</strong> oublier la face extérieure dans le compte des faces.</p>
+<a class="back" href="#ex-12">↩ Revenir à l'exo 12</a>
+</div>
+
+<div class="ind" id="ind-13">
+<h3>Exo 13 — Planaire ou pas ?</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Non planaire : \(a&gt;3s-6\), ou \(a&gt;2s-4\) si sans triangle, ou \(K_5\) / \(K_{3,3}\) caché. Planaire : un dessin.</dd>
+<dt>🎯 Mot-clé</dt><dd>« planaire », « croisements », « relier sans que ça se coupe ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Calcule \(3s-6\) et compare à \(a\). Si ça ne conclut pas et que le graphe est biparti, calcule \(2s-4\).</details>
+<details><summary>💡 Coup de pouce 2</summary>Croisements de \(K_6\) : transforme chaque croisement en sommet. Combien de sommets et d'arêtes en plus ? Applique \(a'\le3s'-6\).</details>
+<p><strong>⚠️ Piège :</strong> \(a\le3s-6\) vérifié ne prouve <strong>pas</strong> la planarité (\(K_{3,3}\) le vérifie et n'est pas planaire).</p>
+<a class="back" href="#ex-13">↩ Revenir à l'exo 13</a>
+</div>
+
+<div class="ind" id="ind-14">
+<h3>Exo 14 — D'un seul trait</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Théorème d'Euler (connexe) : 0 sommet impair ⇒ cycle eulérien ; 2 sommets impairs ⇒ chaîne eulérienne entre eux ; sinon impossible.</dd>
+<dt>🎯 Mot-clé</dt><dd>« chaque rue une seule fois », « sans lever le crayon ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Fais le tableau des degrés et entoure les impairs.</details>
+<details><summary>💡 Coup de pouce 2</summary>Pars de \(B\), et à chaque carrefour évite de prendre une rue qui t'isolerait de rues non encore parcourues. Pour revenir au départ, relie les deux sommets impairs.</details>
+<p><strong>⚠️ Piège :</strong> confondre eulérien (chaque <strong>arête</strong> une fois) et hamiltonien (chaque <strong>sommet</strong> une fois). Et ne pas oublier de dire « connexe ».</p>
+<a class="back" href="#ex-14">↩ Revenir à l'exo 14</a>
+</div>
+
+<div class="ind" id="ind-15">
+<h3>Exo 15 — Hamiltonien</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Dirac : \(d(v)\ge n/2\) partout. Ore : \(d(v)+d(w)\ge n\) pour toute paire <strong>non reliée</strong>. Non hamiltonien : biparti avec \(|U|\neq|W|\), sommet de degré 1, non connexe.</dd>
+<dt>🎯 Mot-clé</dt><dd>« passer une fois par chaque sommet et revenir ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Liste <strong>d'abord</strong> les paires non reliées (il n'y en a que 4), puis teste Ore uniquement sur elles.</details>
+<details><summary>💡 Coup de pouce 2</summary>Pour le cycle : 6 n'a que deux voisins, 1 et 2, donc le cycle contient forcément \(1-6-2\). Complète en passant par 3, 4, 5. Pour \(K_{3,4}\) : un cycle alterne entre les deux côtés.</details>
+<p><strong>⚠️ Piège :</strong> conclure « non hamiltonien » parce que Dirac échoue. Dirac et Ore sont seulement suffisants.</p>
+<a class="back" href="#ex-15">↩ Revenir à l'exo 15</a>
+</div>
+
+<div class="ind" id="ind-16">
+<h3>Exo 16 — Arbres</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Arbre : \(m=n-1\) ; combiné avec \(\sum d=2m\). Forêt à \(k\) composantes : \(m=n-k\).</dd>
+<dt>🎯 Mot-clé</dt><dd>« arbre », « feuilles », « forêt ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Appelle \(f\) le nombre de feuilles. Exprime \(n\), puis \(m=n-1\), puis écris les poignées de mains : une équation en \(f\).</details>
+<details><summary>💡 Coup de pouce 2</summary>Q2 par l'absurde : avec au plus une feuille, minore \(\sum d\) et compare à \(2(n-1)\).</details>
+<p><strong>⚠️ Piège :</strong> oublier qu'un arbre à \(n\ge2\) sommets n'a aucun sommet de degré 0.</p>
+<a class="back" href="#ex-16">↩ Revenir à l'exo 16</a>
+</div>
+
+<div class="ind" id="ind-17">
+<h3>Exo 17 — Prüfer</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Code de longueur \(n-2\) ; \(x\) apparaît \(d(x)-1\) fois ; Cayley \(n^{n-2}\).</dd>
+<dt>🎯 Mot-clé</dt><dd>« code de Prüfer », « nombre d'arbres étiquetés ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Repère d'abord les feuilles : les sommets qui n'apparaissent pas dans le code.</details>
+<details><summary>💡 Coup de pouce 2</summary>À chaque étape : plus petite feuille disponible — premier terme du code. On raye les deux, et le terme rayé devient feuille s'il n'apparaît plus dans la suite. À la fin, relie les deux sommets restants.</details>
+<p><strong>⚠️ Piège :</strong> un sommet du code n'est disponible comme feuille qu'<strong>après</strong> sa dernière apparition.</p>
+<a class="back" href="#ex-17">↩ Revenir à l'exo 17</a>
+</div>
+
+<div class="ind" id="ind-18">
+<h3>Exo 18 — Connexité</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Q1 : voisin commun par les tiroirs. Q2 : contraposée, on compte les paires « coupées » entre deux morceaux.</dd>
+<dt>🎯 Mot-clé</dt><dd>« montrer que \(G\) est connexe » → montrer que deux sommets quelconques sont reliés par un chemin, ou contraposée.</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Q1 : si \(x\) et \(y\) ne sont pas voisins, leurs voisins sont parmi les \(n-2\) autres sommets. \(|N(x)|+|N(y)|\) est-il plus grand que \(n-2\) ?</details>
+<details><summary>💡 Coup de pouce 2</summary>Q2 : si \(G\) n'est pas connexe, coupe en deux paquets de \(p\) et \(n-p\) sommets sans arête entre eux. Il manque au moins \(p(n-p)\) arêtes. Montre \(p(n-p)\ge n-1\) en factorisant \((p-1)(n-p-1)\).</details>
+<p><strong>⚠️ Piège :</strong> croire qu'un graphe « avec beaucoup d'arêtes » est forcément connexe sans calcul : \(K_{n-1}\) + un sommet isolé est le contre-exemple limite.</p>
+<a class="back" href="#ex-18">↩ Revenir à l'exo 18</a>
+</div>
+
+<div class="ind" id="ind-19">
+<h3>Exo 19 — Kruskal / Prim</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Kruskal : arêtes par poids croissant, garder si pas de cycle, s'arrêter à \(n-1\) arêtes. Prim : faire grossir un seul arbre.</dd>
+<dt>🎯 Mot-clé</dt><dd>« relier tous les … au coût minimal ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Trie les 10 arêtes par coût et fais un tableau avec une colonne « composantes ».</details>
+<details><summary>💡 Coup de pouce 2</summary>Une arête dont les deux extrémités sont déjà dans la même composante crée un cycle : on la rejette. Tu dois finir avec 5 arêtes.</details>
+<p><strong>⚠️ Piège :</strong> s'arrêter avant d'avoir relié \(F\), ou garder une arête qui ferme un cycle.</p>
+<a class="back" href="#ex-19">↩ Revenir à l'exo 19</a>
+</div>
+
+<div class="ind" id="ind-20">
+<h3>Exo 20 — Dijkstra</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Dijkstra (poids \(\ge0\)) : fixer le plus proche non fixé, mettre à jour \(\mathrm{Dist}(y)=\min(\mathrm{Dist}(y),\mathrm{Dist}(x)+f(x,y))\), noter le prédécesseur.</dd>
+<dt>🎯 Mot-clé</dt><dd>« plus court chemin », « distance ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Tableau : une ligne par sommet fixé, une colonne par sommet, case = « distance (prédécesseur) ».</details>
+<details><summary>💡 Coup de pouce 2</summary>Après avoir fixé \(b\) (distance 1), la distance de \(a\) passe de 4 à \(1+2=3\). Continue ainsi ; à la fin remonte les prédécesseurs depuis \(t\).</details>
+<p><strong>⚠️ Piège :</strong> fixer un sommet dès qu'on le découvre : on ne fixe que le minimum parmi les non fixés.</p>
+<a class="back" href="#ex-20">↩ Revenir à l'exo 20</a>
+</div>
+
+<div class="ind" id="ind-21">
+<h3>Exo 21 — PERT</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Au plus tôt = plus <strong>long</strong> chemin depuis le début (max) ; au plus tard en remontant depuis la fin (min) ; marge = tard − tôt ; chemin critique = marges nulles.</dd>
+<dt>🎯 Mot-clé</dt><dd>« tâches », « antériorités », « durée minimale », « retard ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Traite les tâches dans l'ordre des niveaux : une tâche n'est calculée que quand tous ses prédécesseurs le sont. \(t_j=\max(t_i+d_i)\).</details>
+<details><summary>💡 Coup de pouce 2</summary>Au plus tard : \(T_{\text{fin}}=14\), puis \(T_i=\min(T_j)-d_i\) sur les successeurs \(j\). Les tâches avec marge 0 forment le chemin critique.</details>
+<p><strong>⚠️ Piège :</strong> prendre le min au lieu du max pour les dates au plus tôt (une tâche attend <strong>tous</strong> ses prédécesseurs).</p>
+<a class="back" href="#ex-21">↩ Revenir à l'exo 21</a>
+</div>
+
+<div class="ind" id="ind-22">
+<h3>Exo 22 — Hall</h3>
+<dl>
+<dt>🧰 Outil</dt><dd>Lemme de Hall : couplage parfait \(\iff|N(S)|\ge|S|\) pour tout \(S\). Pour « impossible » : un seul \(S\) qui viole ; pour « possible » : exhiber l'affectation.</dd>
+<dt>🎯 Mot-clé</dt><dd>« chacun un … différent », « affecter ».</dd>
+</dl>
+<details><summary>💡 Coup de pouce 1</summary>Regarde les stagiaires qui ont des vœux très restreints. Combien de postes différents se partagent-ils à eux tous ?</details>
+<details><summary>💡 Coup de pouce 2</summary>Dans la question 2, commence par placer les stagiaires les plus contraints (\(a_1,a_2,a_3\)), puis \(a_5\), puis \(a_4\).</details>
+<p><strong>⚠️ Piège :</strong> vérifier Hall sur les \(2^5-1=31\) sous-ensembles pour montrer que c'est possible : exhiber l'affectation est bien plus rapide.</p>
+<a class="back" href="#ex-22">↩ Revenir à l'exo 22</a>
+</div>
+
+</section>
+
+<div class="nav-links" style="margin-top:30px">
+<a href="03_exos_types.html">✍️ Exos types par notion</a> · <a href="04_feuille_A4_examen.html">📄 Feuille A4 de l'examen</a> · <a href="01_definitions_completes.html">⭐ Toutes les définitions</a> · <a href="../../index.html#graphes">← Sommaire</a>
+</div>
+
+</div>
+
+<script>
+/* ---------- Onglets ---------- */
+(function () {
+  var tabs = document.querySelectorAll('.tabs [role="tab"]');
+  function show(panelId, scrollTarget) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === panelId;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (scrollTarget) {
+      var d = scrollTarget.closest('details');
+      if (d && !d.open) d.open = true;
+      scrollTarget.scrollIntoView({ block: 'start' });
+      window.scrollBy(0, -105);
+    }
+  }
+  function fromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (el.getAttribute('role') === 'tabpanel') { show(id); return; }
+    var panel = el.closest('[role="tabpanel"]');
+    if (panel) show(panel.id, el);
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      show(t.getAttribute('aria-controls'));
+      history.replaceState(null, '', '#' + t.getAttribute('aria-controls'));
+      window.scrollTo({ top: document.querySelector('.tabs').offsetTop - 4 });
+    });
+  });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  document.getElementById('open-all').addEventListener('click', function () {
+    document.querySelectorAll('details.corr').forEach(function (d) { d.open = true; });
+  });
+  document.getElementById('close-all').addEventListener('click', function () {
+    document.querySelectorAll('details.corr').forEach(function (d) { d.open = false; });
+  });
+})();
+
+/* ---------- Dessins de graphes (SVG) ---------- */
+function drawGraph(id, nodes, edges, w, h) {
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+  svg.setAttribute('width', w);
+  svg.setAttribute('class', 'graph');
+  function el(tag, attrs, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (txt !== undefined) e.textContent = txt;
+    svg.appendChild(e);
+    return e;
+  }
+  edges.forEach(function (e) {
+    var a = nodes[e[0]], b = nodes[e[1]], bend = e[3] || 0;
+    var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.sqrt(dx * dx + dy * dy);
+    var cx = mx - dy / L * bend, cy = my + dx / L * bend;
+    el('path', { d: 'M' + a[0] + ' ' + a[1] + ' Q' + cx + ' ' + cy + ' ' + b[0] + ' ' + b[1], stroke: '#5b6172', 'stroke-width': 2, fill: 'none' });
+    if (e[2] !== undefined && e[2] !== null) {
+      var lx = (mx + cx) / 2 + (bend ? 0 : -dy / L * 11), ly = (my + cy) / 2 + (bend ? 0 : dx / L * 11);
+      el('rect', { x: lx - 10, y: ly - 9, width: 20, height: 17, rx: 4, fill: '#fff3e6', stroke: '#f5a623' });
+      el('text', { x: lx, y: ly + 4.5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#7a4a06' }, e[2]);
+    }
+  });
+  for (var n in nodes) {
+    el('circle', { cx: nodes[n][0], cy: nodes[n][1], r: 15, fill: '#c27803', stroke: '#fff', 'stroke-width': 2 });
+    el('text', { x: nodes[n][0], y: nodes[n][1] + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#fff' }, n);
+  }
+  document.getElementById(id).appendChild(svg);
+}
+drawGraph('g6',
+  { A: [50, 50], B: [200, 80], C: [110, 150], D: [300, 120], E: [420, 180], G: [270, 190], F: [150, 260] },
+  [['A','B'],['A','C'],['A','E',null,-170],['B','C'],['B','D'],['C','D'],['C','F'],['D','E'],['D','G'],['E','F'],['E','G'],['F','G']],
+  460, 290);
+drawGraph('g14',
+  { A: [40, 100], B: [140, 30], C: [140, 170], D: [260, 30], E: [260, 170], F: [360, 100] },
+  [['A','B'],['A','C'],['B','C'],['B','D'],['C','D'],['C','E'],['D','E'],['D','F'],['E','F']],
+  400, 200);
+drawGraph('g19',
+  { A: [40, 140], B: [150, 50], C: [150, 230], D: [270, 140], E: [270, 250], F: [400, 50] },
+  [['A','B',4],['A','C',3],['B','C',2],['B','D',5],['C','D',7],['C','E',6],['D','E',1],['D','F',8],['E','F',9],['B','F',10]],
+  440, 280);
+drawGraph('g20',
+  { s: [40, 100], a: [150, 30], b: [150, 170], c: [270, 30], d: [270, 170], t: [380, 100] },
+  [['s','a',4],['s','b',1],['a','b',2],['a','c',1],['b','c',5],['b','d',8],['c','d',3],['c','t',6],['d','t',1]],
+  420, 200);
+</script>
+</body>
+</html>
